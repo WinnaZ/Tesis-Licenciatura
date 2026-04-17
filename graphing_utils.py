@@ -57,7 +57,7 @@ def plot_amplitud(history: list) -> None:
 
     _show_fullscreen(fig)
 
-#TODO: Normalize
+
 def plot_lorenz(history: list) -> None:
     initial, history = history[0], history[1:]
     # only diffusion states (index 1 of each step) plus initial
