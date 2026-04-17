@@ -58,7 +58,9 @@ def diffusion(circuit : QuantumCircuit, in_qbits: QuantumRegister):
 def _optimal_iterations(n : int) -> float:
     return round(math.pi / 4 * math.sqrt(2**n))
 
-def grover_measured(n: int, steps:int) -> tuple[QuantumCircuit, list]:
+def run_grover(n: int, steps: int | None = None) -> tuple[QuantumCircuit, list]:
+    if not steps:
+        steps = _optimal_iterations(n)
     qbits_in = QuantumRegister(n)
 
     #Creo el Circuito
@@ -95,8 +97,3 @@ def grover_measured(n: int, steps:int) -> tuple[QuantumCircuit, list]:
         history.append([oracle_state, diffusion_state])
 
     return circuit, history
-
-
-_, history = grover_measured(n=4, steps=_optimal_iterations(4))
-plot_amplitud(history)
-plot_lorenz(history)
