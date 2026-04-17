@@ -57,7 +57,7 @@ def plot_amplitud(history: list) -> None:
 
     _show_fullscreen(fig)
 
-
+#TODO: Normalize
 def plot_lorenz(history: list) -> None:
     initial, history = history[0], history[1:]
     # only diffusion states (index 1 of each step) plus initial
@@ -66,12 +66,14 @@ def plot_lorenz(history: list) -> None:
     colors = plt.cm.viridis(np.linspace(0, 1, len(labeled)))
 
     fig, ax = plt.subplots(figsize=(8, 5))
+    N = len(initial)
+    x_norm = np.linspace(0, 1, N + 1)
     for m, (label, vec) in enumerate(labeled):
         probs = vec ** 2
         lorenz = np.concatenate([[0], np.cumsum(np.sort(probs)[::-1])])
-        ax.plot(lorenz, color=colors[m], marker='.', markersize=4, label=label)
+        ax.plot(x_norm, lorenz, color=colors[m], marker='.', markersize=4, label=label)
 
-    ax.set_xlabel('x', fontsize=30)
+    ax.set_xlabel('x / N', fontsize=30)
     ax.set_ylabel(r'$\sum p^m_{[x\']}$', fontsize=18)
     ax.set_title(f'Diagrama de Lorenz — Grover ({n} qubits)', fontsize=22)
     ax.set_ylim(0, 1)
