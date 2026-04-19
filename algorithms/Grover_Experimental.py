@@ -1,11 +1,11 @@
 import math
-from typing import NamedTuple
 
-import numpy as np
 from qiskit import QuantumCircuit, QuantumRegister
 from qiskit_aer import AerSimulator
 from qiskit_ibm_runtime import SamplerV2
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+
+from models import RunHistory
 
 # en grover, pensamos en un plano generado por |w⟩ y |s'⟩ (el estado generado
 #  por la superposicion de todos los estados MENOS el estado objetivo)
@@ -29,10 +29,6 @@ class Grover:
     Unlike Grover_Theoretical, this version measures the final state using SamplerV2,
     which is compatible with real IBM quantum hardware.
     """
-
-    class Result(NamedTuple):
-        circuit: QuantumCircuit
-        history: list
 
     def __init__(self, n: int, steps: int | None = None, shots: int = 1024):
         self.n = n
@@ -93,7 +89,7 @@ class Grover:
     def _optimal_iterations(self, n: int) -> float:
         return round(math.pi / 4 * math.sqrt(2**n))
 
-    def run(self) -> tuple[QuantumCircuit, list]:
+    def run(self) -> RunHistory:
         n = self.n
         steps = self.steps
         qbits_in = QuantumRegister(n)
@@ -119,6 +115,5 @@ class Grover:
         job = sampler.run([isa_circuit], shots=self.shots)
         counts = job.result()[0].data.meas.get_counts()
 
-        # history contiene los counts del estado final (en vez de amplitudes por paso)
-        history = [counts]
-        return Grover.Result(circuit, history)
+        run_history = RunHistory.from_measurement(counts, n_qubits=n, n_iterations=steps, shots=self.shots)
+        return run_history

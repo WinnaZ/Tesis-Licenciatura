@@ -1,15 +1,22 @@
 import math
-from typing import NamedTuple
 
 import numpy as np
 from qiskit import QuantumCircuit, QuantumRegister
 from qiskit.quantum_info import Statevector
 
 from shell_aesthetics import RST, TEAL, VIOLET, FUCHSIA
+from models import RunHistory
 
 def _bar(prob: float, width: int = 24) -> str:
     filled = round(prob * width)
     return "█" * filled + "░" * (width - filled)
+
+def _cute_print(i: int, steps: int, marked_label: str, p_ora: float, p_diff: float) -> None:
+    print(
+        f"{TEAL}── Iteration {i + 1}/{steps} {'─' * 28}{RST}\n"
+        f"  {VIOLET}after oracle    │{RST} P({marked_label}) = {p_ora:.4f}  {VIOLET}{_bar(p_ora)}{RST}\n"
+        f"  {FUCHSIA}after diffusion │{RST} P({marked_label}) = {p_diff:.4f}  {FUCHSIA}{_bar(p_diff)}{RST}"
+    )
 
 # en grover, pensamos en un plano generado por |w⟩ y |s'⟩ (el estado generado
 #  por la superposicion de todos los estados MENOS el estado objetivo)
@@ -30,10 +37,6 @@ class Grover:
     where sin(θ) = 1/√N and N = 2^n. After k = π/4 * √N iterations, the probability
     of measuring the marked state is maximized (≈ 1).
     """
-
-    class Result(NamedTuple):
-        circuit: QuantumCircuit
-        history: list
 
     def __init__(self, n: int, steps: int | None = None):
         self.n = n
@@ -85,7 +88,7 @@ class Grover:
     def _optimal_iterations(self, n: int) -> float:
         return round(math.pi / 4 * math.sqrt(2**n))
 
-    def run(self) -> tuple[QuantumCircuit, list]:
+    def run(self) -> RunHistory:
         n = self.n
         N = 2 ** n
         steps = self.steps
@@ -99,33 +102,28 @@ class Grover:
 
         # me guardo los estados para medirlos
         sv = Statevector.from_label('0' * n).evolve(circuit)
-        # history[0] = initial state, history[i] = [oracle_state, diffusion_state]
-
-        history = [sv.data.real.copy()]
-        # loop principal
+        initial = sv.data.real.copy()
 
         marked = n * "1"
         marked_label = f"|{marked}⟩"
+        step_pairs = []
 
         for i in range(steps):
             step = QuantumCircuit(qbits_in)
             self.oracle(step, qbits_in)
             sv = sv.evolve(step)
-            oracle_state = sv.data.real.copy()
+            oracle_sv = sv.data.real.copy()
 
             step = QuantumCircuit(qbits_in)
             self.diffusion(step, qbits_in)
             sv = sv.evolve(step)
-            diffusion_state = sv.data.real.copy()
+            diffusion_sv = sv.data.real.copy()
 
-            history.append([oracle_state, diffusion_state])
+            step_pairs.append((oracle_sv, diffusion_sv))
 
-            p_ora  = float(oracle_state[N - 1] ** 2)
-            p_diff = float(diffusion_state[N - 1] ** 2)
-            print(
-                f"{TEAL}── Iteration {i + 1}/{steps} {'─' * 28}{RST}\n"
-                f"  {VIOLET}oracle    │{RST} P({marked_label}) = {p_ora:.4f}  {VIOLET}{_bar(p_ora)}{RST}\n"
-                f"  {FUCHSIA}diffusion │{RST} P({marked_label}) = {p_diff:.4f}  {FUCHSIA}{_bar(p_diff)}{RST}"
-            )
+            p_ora  = float(oracle_sv[N - 1] ** 2)
+            p_diff = float(diffusion_sv[N - 1] ** 2)
+            _cute_print(i, steps, marked_label, p_ora, p_diff)
 
-        return Grover.Result(circuit, history)
+        run_history = RunHistory.from_statevectors(n, initial, step_pairs)
+        return run_history

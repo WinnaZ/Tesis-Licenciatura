@@ -138,15 +138,10 @@ class QuantumZoeShell(cmd.Cmd):
             result = entry['fn'](**kwargs).run()
         except Exception:
             import traceback; traceback.print_exc(); return
-        if hasattr(result, '_fields'):
-            outputs = tuple(f'{algo_name}_{f}' for f in result._fields)
-            for name, val in zip(outputs, result):
-                _namespace[name] = val
-        else:
-            _namespace['result'] = result
-            outputs = ('result',)
+        key = f'{algo_name}_history'
+        _namespace[key] = result
         _namespace['_last_algo'] = algo_name
-        print(f'{_G}Saved: {", ".join(outputs)}{_R}')
+        print(f'{_G}Saved: {key}{_R}')
 
     def complete_experiment(self, text, line, begidx, _):
         if len(line[:begidx].split()) == 1:
@@ -174,14 +169,9 @@ class QuantumZoeShell(cmd.Cmd):
             result = entry['fn'](n=n, s=s).run()
         except Exception:
             import traceback; traceback.print_exc(); return
-        if hasattr(result, '_fields'):
-            outputs = tuple(f'{exp_name}_{f}' for f in result._fields)
-            for name, val in zip(outputs, result):
-                _namespace[name] = val
-        else:
-            _namespace['result'] = result
-            outputs = ('result',)
-        print(f'{_G}Saved: {", ".join(outputs)}{_R}')
+        key = f'{exp_name}_history'
+        _namespace[key] = result
+        print(f'{_G}Saved: {key}{_R}')
 
     def do_graph(self, line):
         """graph <name> <variable>  — plot a graph using a namespace variable"""

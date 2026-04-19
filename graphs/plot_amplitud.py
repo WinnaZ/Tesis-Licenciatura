@@ -1,4 +1,5 @@
 from graphs.grapher import Grapher
+from models import QuantumState, MeasurementResult
 
 
 class PlotAmplitud(Grapher):
@@ -10,17 +11,31 @@ class PlotAmplitud(Grapher):
     interactive navigation, and exports the full sequence as a GIF.
     """
 
+    _SUBLABELS = ['oráculo', 'difusión']
+
     def plot(self) -> None:
         import matplotlib.pyplot as plt
         import numpy as np
         from matplotlib.animation import FuncAnimation
         from matplotlib.widgets import Slider
 
-        initial, history = self.history[0], self.history[1:]
-        step_labels = ['inicial'] + [label for i in range(len(history)) for label in (f'paso {i+1} — oráculo', f'paso {i+1} — difusión')]
-        vectors = [initial] + [state for paso in history for state in paso]
+        rh = self.run_history
+        frames: list[tuple[str, np.ndarray]] = [('inicial', rh.initial_state.amplitudes)]
 
-        n = int(np.log2(len(vectors[0])))
+        for i, step in enumerate(rh.steps):
+            for j, substep in enumerate(step.substeps):
+                if substep is None:
+                    continue
+                if isinstance(substep, QuantumState):
+                    sublabel = self._SUBLABELS[j] if j < len(self._SUBLABELS) else f'sub-paso {j}'
+                    frames.append((f'paso {i+1} — {sublabel}', substep.amplitudes))
+                elif isinstance(substep, MeasurementResult):
+                    frames.append((f'paso {i+1} — medición', np.sqrt(substep.probabilities)))
+
+        step_labels = [label for label, _ in frames]
+        vectors = [vec for _, vec in frames]
+
+        n = rh.n_qubits
         target_idx = 2**n - 1
         labels = [format(i, f'0{n}b') for i in range(2**n)]
         colors = ["#328a1e" if i == target_idx else "#2481be" for i in range(2**n)]

@@ -1,6 +1,8 @@
 import os
 from abc import ABC, abstractmethod
 
+from models import RunHistory
+
 _FILES_DIR = os.path.join(os.path.dirname(__file__), '..', 'files')
 
 
@@ -12,8 +14,8 @@ class Grapher(ABC):
     via __init__, implement plot(), and can use _show_fullscreen as a shared utility.
     """
 
-    def __init__(self, history: list, source_name: str = ''):
-        self.history = history
+    def __init__(self, run_history: RunHistory, source_name: str = ''):
+        self.run_history = run_history
         self._source_prefix = source_name.rsplit('_', 1)[0] if '_' in source_name else source_name
 
     @abstractmethod
