@@ -7,7 +7,6 @@ if os.path.exists(_VENV_PYTHON) and sys.executable != _VENV_PYTHON:
     os.execv(_VENV_PYTHON, [_VENV_PYTHON] + sys.argv)
 
 from prompt_toolkit import PromptSession
-from prompt_toolkit.auto_suggest import AutoSuggestFromHistory
 from prompt_toolkit.completion import Completer, Completion
 from prompt_toolkit.history import FileHistory
 from prompt_toolkit.shortcuts.prompt import CompleteStyle
@@ -47,7 +46,6 @@ class QuantumZoeShell(cmd.Cmd):
     def cmdloop(self, intro=None):
         session = PromptSession(
             history=FileHistory(_HISTORY),
-            auto_suggest=AutoSuggestFromHistory(),
             completer=_CmdCompleter(self),
             enable_history_search=True,
             complete_while_typing=False,
