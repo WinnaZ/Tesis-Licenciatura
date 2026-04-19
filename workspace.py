@@ -7,7 +7,7 @@ from Grover import run_grover, _optimal_iterations
 from graphing_utils import plot_amplitud, plot_lorenz
 from ascii_art import intro as _intro
 
-# ── history ──────────────────────────────────────────────────────────────────
+# This saves the user history behond a session
 _HISTORY = os.path.expanduser('~/.zoe_quantum_history')
 try:
     readline.read_history_file(_HISTORY)
@@ -16,7 +16,6 @@ except FileNotFoundError:
 readline.set_history_length(1000)
 atexit.register(readline.write_history_file, _HISTORY)
 
-# ── registries ───────────────────────────────────────────────────────────────
 ALGORITHMS = {
     'grover': {
         'fn': run_grover,
@@ -41,7 +40,6 @@ for entry in ALGORITHMS.values():
     _namespace[entry['fn'].__name__] = entry['fn']
     _namespace.update(entry.get('extras', {}))
 
-# ── colors ───────────────────────────────────────────────────────────────────
 _R       = '\001\033[0m\002'
 _TEAL    = '\001\033[1;36m\002'
 _VIOLET  = '\001\033[1;38;5;93m\002'
@@ -55,7 +53,6 @@ class QuantumZoeShell(cmd.Cmd):
 
     prompt = f'{_TEAL}>{_VIOLET}>{_FUCHSIA}>{_R} '
 
-    # ── eval loop ────────────────────────────────────────────────────────────
     def default(self, line):
         try:
             result = eval(line, _namespace)
@@ -69,7 +66,7 @@ class QuantumZoeShell(cmd.Cmd):
         except Exception as e:
             print(f'{_E}{type(e).__name__}: {e}{_R}')
 
-    #autocomplete: include namespace names alongside shell commands ────────
+    #autocomplete: include namespace names alongside shell commands 
     def completenames(self, text, *ignored):
         cmds = super().completenames(text, *ignored)
         ns = [k for k in _namespace if k.startswith(text) and k not in cmds]
@@ -78,7 +75,7 @@ class QuantumZoeShell(cmd.Cmd):
     def completedefault(self, text, *_):
         return [k for k in _namespace if k.startswith(text)]
 
-    # ── commands ─────────────────────────────────────────────────────────────
+    # commands
     def do_list_algorithms(self, _):
         """List all available quantum algorithms."""
         for name, entry in ALGORITHMS.items():
