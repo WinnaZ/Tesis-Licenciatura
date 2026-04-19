@@ -1,4 +1,5 @@
 import math
+from typing import NamedTuple
 
 import numpy as np
 from qiskit import QuantumCircuit, QuantumRegister
@@ -24,7 +25,9 @@ class Grover:
     of measuring the marked state is maximized (≈ 1).
     """
 
-    outputs = ('circ', 'history')
+    class Result(NamedTuple):
+        circuit: QuantumCircuit
+        history: list
 
     def __init__(self, n: int, steps: int | None = None):
         self.n = n
@@ -114,4 +117,4 @@ class Grover:
             # me lo guardo para graficos
             history.append([oracle_state, diffusion_state])
 
-        return circuit, history
+        return Grover.Result(circuit, history)
