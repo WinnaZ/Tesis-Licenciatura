@@ -1,27 +1,47 @@
 import cmd
-import readline
-import atexit
 import os
+import sys
 
-from shell_aesthetics import intro as _intro, _R, _TEAL, _VIOLET, _FUCHSIA, _G, _E
+_VENV_PYTHON = os.path.expanduser('~/.virtualenvs/tesis/bin/python3')
+if os.path.exists(_VENV_PYTHON) and sys.executable != _VENV_PYTHON:
+    os.execv(_VENV_PYTHON, [_VENV_PYTHON] + sys.argv)
+
+from prompt_toolkit import PromptSession
+from prompt_toolkit.auto_suggest import AutoSuggestFromHistory
+from prompt_toolkit.history import FileHistory
+from prompt_toolkit.shortcuts.prompt import CompleteStyle
+
+from shell_aesthetics import intro as _intro, _R, _G, _E, _TEAL, _VIOLET, _FUCHSIA, prompt as _PROMPT, completion_style as _STYLE
 from context import ALGORITHMS, GRAPHS, namespace as _namespace
 
-# This saves the user history behond a session
 _HISTORY = os.path.expanduser('~/.zoe_quantum_history')
-try:
-    readline.read_history_file(_HISTORY)
-except FileNotFoundError:
-    pass
-readline.set_history_length(1000)
-atexit.register(readline.write_history_file, _HISTORY)
-readline.parse_and_bind('"\e[A": history-search-backward')
-readline.parse_and_bind('"\e[B": history-search-forward')
 
 
 class QuantumZoeShell(cmd.Cmd):
-    intro = _intro
-
+    intro  = _intro
     prompt = f'{_TEAL}>{_VIOLET}>{_FUCHSIA}>{_R} '
+
+    def cmdloop(self, intro=None):
+        session = PromptSession(
+            history=FileHistory(_HISTORY),
+            auto_suggest=AutoSuggestFromHistory(),
+            enable_history_search=True,
+            complete_while_typing=False,
+            complete_style=CompleteStyle.MULTI_COLUMN,
+            style=_STYLE,
+        )
+        self.preloop()
+        print(self.intro)
+        while True:
+            try:
+                line = session.prompt(_PROMPT)
+                self.onecmd(line)
+            except KeyboardInterrupt:
+                print()
+                continue
+            except EOFError:
+                print('\nByeeee!')
+                break
 
     def default(self, line):
         try:
@@ -36,30 +56,29 @@ class QuantumZoeShell(cmd.Cmd):
         except Exception as e:
             print(f'{_E}{type(e).__name__}: {e}{_R}')
 
-    #autocomplete: include namespace names alongside shell commands
     def completenames(self, text, *ignored):
         cmds = super().completenames(text, *ignored)
-        ns = [k for k in _namespace if k.startswith(text) and k not in cmds]
+        ns   = [k for k in _namespace if k.startswith(text) and not k.startswith('_') and k not in cmds]
         return cmds + ns
 
     def completedefault(self, text, *_):
-        return [k for k in _namespace if k.startswith(text)]
+        return [k for k in _namespace if k.startswith(text) and not k.startswith('_')]
 
     def complete_graph(self, text, line, begidx, _):
         args = line[:begidx].split()
-        if len(args) == 1:  # completing graph name
+        if len(args) == 1:
             return [k for k in GRAPHS if k.startswith(text)]
-        if len(args) == 2:  # completing variable name
+        if len(args) == 2:
             return [k for k in _namespace if k.startswith(text) and not k.startswith('_')]
         return []
 
     def complete_run(self, text, line, begidx, _):
-        args = line[:begidx].split()
-        if len(args) == 1:  # completing algorithm name
+        if len(line[:begidx].split()) == 1:
             return [k for k in ALGORITHMS if k.startswith(text)]
         return []
 
     # commands
+
     def do_list_algorithms(self, _):
         """List all available quantum algorithms."""
         for name, entry in ALGORITHMS.items():
@@ -84,10 +103,10 @@ class QuantumZoeShell(cmd.Cmd):
             print(f'{_E}Unknown algorithm "{algo_name}". Try: {", ".join(ALGORITHMS)}{_R}')
             return
         try:
-            n = int(rest[0])
+            n     = int(rest[0])
             steps = int(rest[1]) if len(rest) > 1 else None
         except ValueError:
-            print(f'Usage: run <algorithm> <n> [steps]')
+            print('Usage: run <algorithm> <n> [steps]')
             return
         kwargs = {'n': n, 'steps': steps} if steps is not None else {'n': n}
         print(f'Running {algo_name}: n={n}, steps={steps or "optimal"}...')
@@ -118,8 +137,8 @@ class QuantumZoeShell(cmd.Cmd):
             return
         entry['fn'](_namespace[var]).plot()
 
-    def do_EOF(self, line):
-        print("\nByeeee!")
+    def do_EOF(self, _):
+        print('\nByeeee!')
         return True
 
 

@@ -24,7 +24,7 @@ intro = (
     '                      | | |                                \n'
     '\n'
     '\033[1;36m============================================================================================================\033[0m\n'
-    "                        Zoe's Quantum Workshop                                  \n"
+    "                        Zoe's Quantum Workspace                                 \n"
     '\033[1;36m============================================================================================================\033[0m\n'
     'type \033[1mhelp\033[0m or \033[1mlist_algorithms\033[0m to start'
 )
@@ -35,3 +35,17 @@ _VIOLET  = '\001\033[1;38;5;93m\002'
 _FUCHSIA = '\001\033[1;38;5;201m\002'
 _G = '\001\033[0;32m\002'
 _E = '\001\033[0;31m\002'
+
+from prompt_toolkit.formatted_text import ANSI
+from prompt_toolkit.styles import Style
+
+prompt = ANSI('\033[1;36m>\033[1;38;5;93m>\033[1;38;5;201m>\033[0m ')
+
+completion_style = Style.from_dict({
+    'completion-menu.completion':              'bg:#1c1c2e fg:#a9b1d6',
+    'completion-menu.completion.current':      'bg:#7aa2f7 fg:#1c1c2e bold',
+    'completion-menu.meta.completion':         'bg:#1c1c2e fg:#565f89',
+    'completion-menu.meta.completion.current': 'bg:#7aa2f7 fg:#1c1c2e',
+    'scrollbar.background': 'bg:#1c1c2e',
+    'scrollbar.button':     'bg:#7aa2f7',
+})
