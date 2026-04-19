@@ -137,6 +137,13 @@ class QuantumZoeShell(cmd.Cmd):
             return
         entry['fn'](_namespace[var]).plot()
 
+    def do_ls(self, _):
+        """List all available commands."""
+        names = [n[3:] for n in dir(self) if n.startswith('do_') and n != 'do_EOF']
+        for name in sorted(names):
+            doc = (getattr(self, f'do_{name}').__doc__ or '').strip().splitlines()[0]
+            print(f'  {_G}{name:<20}{_R} {doc}')
+
     def do_EOF(self, _):
         print('\nByeeee!')
         return True
