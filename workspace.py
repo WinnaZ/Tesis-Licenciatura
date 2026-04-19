@@ -8,8 +8,31 @@ if os.path.exists(_VENV_PYTHON) and sys.executable != _VENV_PYTHON:
 
 from prompt_toolkit import PromptSession
 from prompt_toolkit.auto_suggest import AutoSuggestFromHistory
+from prompt_toolkit.completion import Completer, Completion
 from prompt_toolkit.history import FileHistory
 from prompt_toolkit.shortcuts.prompt import CompleteStyle
+
+
+class _CmdCompleter(Completer):
+    def __init__(self, shell):
+        self.shell = shell
+
+    def get_completions(self, document, complete_event):
+        text = document.text_before_cursor
+        words = text.split()
+        at_new_word = text.endswith(' ')
+
+        if not words or (not at_new_word and len(words) == 1):
+            prefix = words[0] if words else ''
+            for c in self.shell.completenames(prefix, text, 0, len(prefix)):
+                yield Completion(c, start_position=-len(prefix))
+        else:
+            cmd_name = words[0]
+            prefix = '' if at_new_word else words[-1]
+            begidx = len(text) - len(prefix)
+            fn = getattr(self.shell, f'complete_{cmd_name}', self.shell.completedefault)
+            for c in fn(prefix, text, begidx, len(text)):
+                yield Completion(c, start_position=-len(prefix))
 
 from shell_aesthetics import intro as _intro, _R, _G, _E, _TEAL, _VIOLET, _FUCHSIA, prompt as _PROMPT, completion_style as _STYLE
 from context import ALGORITHMS, GRAPHS, EXPERIMENTS, namespace as _namespace
@@ -25,6 +48,7 @@ class QuantumZoeShell(cmd.Cmd):
         session = PromptSession(
             history=FileHistory(_HISTORY),
             auto_suggest=AutoSuggestFromHistory(),
+            completer=_CmdCompleter(self),
             enable_history_search=True,
             complete_while_typing=False,
             complete_style=CompleteStyle.MULTI_COLUMN,
