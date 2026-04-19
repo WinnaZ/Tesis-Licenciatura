@@ -191,7 +191,7 @@ class QuantumZoeShell(cmd.Cmd):
         if var not in _namespace:
             print(f'{_E}Unknown variable "{var}".{_R}')
             return
-        entry['fn'](_namespace[var]).plot()
+        entry['fn'](_namespace[var], source_name=var).plot()
 
     def do_ls(self, _):
         """List all available commands."""

@@ -1,4 +1,7 @@
+import os
 from abc import ABC, abstractmethod
+
+_FILES_DIR = os.path.join(os.path.dirname(__file__), '..', 'files')
 
 
 class Grapher(ABC):
@@ -9,11 +12,17 @@ class Grapher(ABC):
     via __init__, implement plot(), and can use _show_fullscreen as a shared utility.
     """
 
-    def __init__(self, history: list):
+    def __init__(self, history: list, source_name: str = ''):
         self.history = history
+        self._source_prefix = source_name.rsplit('_', 1)[0] if '_' in source_name else source_name
 
     @abstractmethod
     def plot(self) -> None: ...
+
+    def _filepath(self, ext: str) -> str:
+        os.makedirs(_FILES_DIR, exist_ok=True)
+        prefix = f'{self._source_prefix}_' if self._source_prefix else ''
+        return os.path.join(_FILES_DIR, f'{prefix}{self.name}.{ext}')
 
     @staticmethod
     def _show_fullscreen(fig) -> None:
