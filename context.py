@@ -2,6 +2,9 @@ import importlib
 import inspect
 from pathlib import Path
 
+from prompt_toolkit.completion import Completer, Completion
+from prompt_toolkit.lexers import Lexer
+
 from graphs.grapher import Grapher
 from experiments.experiment import Experiment
 
@@ -55,3 +58,66 @@ for entry in ALGORITHMS.values():
     namespace[entry['fn'].__name__] = entry['fn']
 for entry in EXPERIMENTS.values():
     namespace[entry['fn'].__name__] = entry['fn']
+
+
+class CommandLexer(Lexer):
+    def lex_document(self, document):
+        text = document.text
+        def get_line(lineno):
+            if not text:
+                return [('', '')]
+            tokens = []
+            first, sep, rest = text.partition(' ')
+            if first == 'run':
+                tokens.append(('class:cmd-run', first))
+                if not sep:
+                    return tokens
+                name, sep2, tail = rest.partition(' ')
+                if name in ALGORITHMS:
+                    tokens.append(('', ' '))
+                    tokens.append(('class:cmd-algo', name))
+                elif name in EXPERIMENTS:
+                    tokens.append(('', ' '))
+                    tokens.append(('class:cmd-exp', name))
+                else:
+                    tokens.append(('', ' ' + name))
+                if sep2:
+                    tokens.append(('', ' ' + tail))
+                return tokens
+            elif first == 'graph':
+                tokens.append(('class:cmd-graph', first))
+                if not sep:
+                    return tokens
+                name, sep2, tail = rest.partition(' ')
+                if name in GRAPHS:
+                    tokens.append(('', ' '))
+                    tokens.append(('class:cmd-graph-name', name))
+                else:
+                    tokens.append(('', ' ' + name))
+                if sep2:
+                    tokens.append(('', ' ' + tail))
+                return tokens
+            return [('', text)]
+        return get_line
+
+
+class CmdCompleter(Completer):
+    def __init__(self, shell):
+        self.shell = shell
+
+    def get_completions(self, document, complete_event):
+        text = document.text_before_cursor
+        words = text.split()
+        at_new_word = text.endswith(' ')
+
+        if not words or (not at_new_word and len(words) == 1):
+            prefix = words[0] if words else ''
+            for c in self.shell.completenames(prefix, text, 0, len(prefix)):
+                yield Completion(c, start_position=-len(prefix))
+        else:
+            cmd_name = words[0]
+            prefix = '' if at_new_word else words[-1]
+            begidx = len(text) - len(prefix)
+            fn = getattr(self.shell, f'complete_{cmd_name}', self.shell.completedefault)
+            for c in fn(prefix, text, begidx, len(text)):
+                yield Completion(c, start_position=-len(prefix))

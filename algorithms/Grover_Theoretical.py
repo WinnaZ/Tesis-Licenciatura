@@ -4,7 +4,7 @@ import numpy as np
 from qiskit import QuantumCircuit, QuantumRegister
 from qiskit.quantum_info import Statevector
 
-from shell_aesthetics import RST, TEAL, VIOLET, FUCHSIA
+from shell_aesthetics import Colors, cprint
 from models import RunHistory
 
 def _bar(prob: float, width: int = 24) -> str:
@@ -12,11 +12,15 @@ def _bar(prob: float, width: int = 24) -> str:
     return "█" * filled + "░" * (width - filled)
 
 def _cute_print(i: int, steps: int, marked_label: str, p_ora: float, p_diff: float) -> None:
-    print(
-        f"{TEAL}── Iteration {i + 1}/{steps} {'─' * 28}{RST}\n"
-        f"  {VIOLET}after oracle    │{RST} P({marked_label}) = {p_ora:.4f}  {VIOLET}{_bar(p_ora)}{RST}\n"
-        f"  {FUCHSIA}after diffusion │{RST} P({marked_label}) = {p_diff:.4f}  {FUCHSIA}{_bar(p_diff)}{RST}"
-    )
+    cprint([
+        (Colors.TEAL,    f"── Iteration {i + 1}/{steps} {'─' * 28}\n"),
+        (Colors.VIOLET,  '  after oracle    │'),
+        (Colors.RST,     f' P({marked_label}) = {p_ora:.4f}  '),
+        (Colors.VIOLET,  f'{_bar(p_ora)}\n'),
+        (Colors.FUCHSIA, '  after diffusion │'),
+        (Colors.RST,     f' P({marked_label}) = {p_diff:.4f}  '),
+        (Colors.FUCHSIA, _bar(p_diff)),
+    ])
 
 # en grover, pensamos en un plano generado por |w⟩ y |s'⟩ (el estado generado
 #  por la superposicion de todos los estados MENOS el estado objetivo)

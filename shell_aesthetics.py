@@ -2,7 +2,7 @@ intro = (
     '\033[1;36m============================================================================================================\033[0m\n'
     '        .-o-.            .-o-.              .-o-.            .-o-.               \n'
     '     o-(   )-o       o-(   )-o          o-(   )-o       o-(   )-o               \n'
-    "        `-o-'            `-o-'              `-o-'            `-o-'               \n"
+    "        `-o-'            `-o-'              `-o-'              `-o-'               \n"
     '\033[1;36m             ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈\033[0m'
     '        \033[1;38;5;201mq0: ──H──●──────M\033[0m\n'
     '\033[1;36m          ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈\033[0m'
@@ -29,27 +29,35 @@ intro = (
     'type \033[1mhelp\033[0m or \033[1mlist_algorithms\033[0m to start'
 )
 
-_R       = '\001\033[0m\002'
-_TEAL    = '\001\033[1;36m\002'
-_VIOLET  = '\001\033[1;38;5;93m\002'
-_FUCHSIA = '\001\033[1;38;5;201m\002'
-_G = '\001\033[0;32m\002'
-_E = '\001\033[0;31m\002'
-
-# Raw ANSI codes for print() usage (no readline \001\002 wrappers)
-RST     = '\033[0m'
-TEAL    = '\033[1;36m'
-VIOLET  = '\033[1;38;5;93m'
-FUCHSIA = '\033[1;38;5;201m'
-GREEN   = '\033[0;32m'
-RED     = '\033[0;31m'
-
-from prompt_toolkit.formatted_text import ANSI
+from prompt_toolkit import print_formatted_text
+from prompt_toolkit.formatted_text import FormattedText
 from prompt_toolkit.styles import Style
 
-prompt = ANSI('\033[1;36m>\033[1;38;5;93m>\033[1;38;5;201m>\033[0m ')
 
-completion_style = Style.from_dict({
+class Colors:
+    TEAL         = 'class:teal'
+    VIOLET       = 'class:violet'
+    FUCHSIA      = 'class:fuchsia'
+    FOREST_GREEN = 'class:forest-green'
+    GREEN        = 'class:green'
+    RED          = 'class:red'
+    PINK         = 'class:pink'  
+    RST          = ''
+
+
+style = Style.from_dict({
+    'teal':         'fg:ansicyan bold',
+    'violet':       'fg:#9057d4 bold',
+    'fuchsia':      'fg:#d966cc bold',
+    'forest-green': 'fg:#008700 bold',
+    'green':        'fg:ansigreen',
+    'red':          'fg:ansired',
+    'pink':         'fg:#ff87af bold',
+    'cmd-run':        'fg:#008700 bold',
+    'cmd-graph':      'fg:#008700 bold',
+    'cmd-algo':       'fg:ansicyan bold',
+    'cmd-exp':        'fg:#9057d4 bold',
+    'cmd-graph-name': 'fg:#d966cc bold',
     'completion-menu.completion':              'bg:#1c1c2e fg:#a9b1d6',
     'completion-menu.completion.current':      'bg:#7aa2f7 fg:#1c1c2e bold',
     'completion-menu.meta.completion':         'bg:#1c1c2e fg:#565f89',
@@ -57,3 +65,15 @@ completion_style = Style.from_dict({
     'scrollbar.background': 'bg:#1c1c2e',
     'scrollbar.button':     'bg:#7aa2f7',
 })
+
+
+def cprint(parts, end='\n', flush=False):
+    print_formatted_text(FormattedText(parts), style=style, end=end, flush=flush)
+
+
+prompt = FormattedText([
+    (Colors.TEAL,    '>'),
+    (Colors.VIOLET,  '>'),
+    (Colors.FUCHSIA, '>'),
+    ('', ' '),
+])

@@ -7,46 +7,24 @@ if os.path.exists(_VENV_PYTHON) and sys.executable != _VENV_PYTHON:
     os.execv(_VENV_PYTHON, [_VENV_PYTHON] + sys.argv)
 
 from prompt_toolkit import PromptSession
-from prompt_toolkit.completion import Completer, Completion
 from prompt_toolkit.history import FileHistory
 from prompt_toolkit.shortcuts.prompt import CompleteStyle
 
-
-class _CmdCompleter(Completer):
-    def __init__(self, shell):
-        self.shell = shell
-
-    def get_completions(self, document, complete_event):
-        text = document.text_before_cursor
-        words = text.split()
-        at_new_word = text.endswith(' ')
-
-        if not words or (not at_new_word and len(words) == 1):
-            prefix = words[0] if words else ''
-            for c in self.shell.completenames(prefix, text, 0, len(prefix)):
-                yield Completion(c, start_position=-len(prefix))
-        else:
-            cmd_name = words[0]
-            prefix = '' if at_new_word else words[-1]
-            begidx = len(text) - len(prefix)
-            fn = getattr(self.shell, f'complete_{cmd_name}', self.shell.completedefault)
-            for c in fn(prefix, text, begidx, len(text)):
-                yield Completion(c, start_position=-len(prefix))
-
-from shell_aesthetics import intro as _intro, _R, _G, _E, _TEAL, _VIOLET, _FUCHSIA, prompt as _PROMPT, completion_style as _STYLE
-from context import ALGORITHMS, GRAPHS, EXPERIMENTS, namespace as _namespace
+from shell_aesthetics import intro as _intro, Colors, cprint, prompt as _PROMPT, style as _STYLE
+from context import ALGORITHMS, GRAPHS, EXPERIMENTS, namespace as _namespace, CommandLexer, CmdCompleter
 
 _HISTORY = os.path.expanduser('~/.zoe_quantum_history')
 
 
 class QuantumZoeShell(cmd.Cmd):
     intro  = _intro
-    prompt = f'{_TEAL}>{_VIOLET}>{_FUCHSIA}>{_R} '
+    prompt = '>>> '
 
     def cmdloop(self, intro=None):
         session = PromptSession(
             history=FileHistory(_HISTORY),
-            completer=_CmdCompleter(self),
+            lexer=CommandLexer(),
+            completer=CmdCompleter(self),
             enable_history_search=True,
             complete_while_typing=False,
             complete_style=CompleteStyle.MULTI_COLUMN,
@@ -69,14 +47,14 @@ class QuantumZoeShell(cmd.Cmd):
         try:
             result = eval(line, _namespace)
             if result is not None:
-                print(f'{_G}{result}{_R}')
+                cprint([(Colors.GREEN, str(result))])
         except SyntaxError:
             try:
                 exec(line, _namespace)
             except Exception as e:
-                print(f'{_E}{type(e).__name__}: {e}{_R}')
+                cprint([(Colors.RED, f'{type(e).__name__}: {e}')])
         except Exception as e:
-            print(f'{_E}{type(e).__name__}: {e}{_R}')
+            cprint([(Colors.RED, f'{type(e).__name__}: {e}')])
 
     def completenames(self, text, *ignored):
         cmds = super().completenames(text, *ignored)
@@ -105,13 +83,13 @@ class QuantumZoeShell(cmd.Cmd):
         """List all available quantum algorithms."""
         for name, entry in ALGORITHMS.items():
             desc = (entry['fn'].__doc__ or '').strip().splitlines()[0]
-            print(f'  {_G}{name:<20}{_R} {desc}')
+            cprint([(Colors.GREEN, f'  {name:<20}'), ('', f' {desc}')])
 
     def do_list_graphs(self, _):
         """List all available graphing functions."""
         for name, entry in GRAPHS.items():
             desc = (entry['fn'].__doc__ or '').strip().splitlines()[0]
-            print(f'  {_G}{name:<20}{_R} {desc}')
+            cprint([(Colors.GREEN, f'  {name:<20}'), ('', f' {desc}')])
 
     def do_run(self, line):
         """run <name> <n> [steps|s]  — run an algorithm (n, [steps]) or experiment (n, s shots)"""
@@ -125,7 +103,7 @@ class QuantumZoeShell(cmd.Cmd):
         entry = EXPERIMENTS.get(name) if is_experiment else ALGORITHMS.get(name)
         if entry is None:
             all_names = {**ALGORITHMS, **EXPERIMENTS}
-            print(f'{_E}Unknown "{name}". Try: {", ".join(all_names)}{_R}')
+            cprint([(Colors.RED, f'Unknown "{name}". Try: {", ".join(all_names)}')])
             return
         try:
             n      = int(rest[0])
@@ -135,7 +113,7 @@ class QuantumZoeShell(cmd.Cmd):
             return
         if is_experiment:
             if second is None:
-                print(f'{_E}Experiments require shots: run {name} <n> <s>{_R}')
+                cprint([(Colors.RED, f'Experiments require shots: run {name} <n> <s>')])
                 return
             print(f'Running experiment {name}: n={n}, s={second} shots per step...')
             kwargs = {'n': n, 's': second}
@@ -149,7 +127,7 @@ class QuantumZoeShell(cmd.Cmd):
         key = f'{name}_history'
         _namespace[key] = result
         _namespace['_last_algo'] = name
-        print(f'{_G}Saved: {key}{_R}')
+        cprint([(Colors.GREEN, f'Saved: {key}')])
 
     def do_graph(self, line):
         """graph <name> <variable>  — plot a graph using a namespace variable"""
@@ -160,10 +138,10 @@ class QuantumZoeShell(cmd.Cmd):
         name, var = parts[0], parts[1]
         entry = GRAPHS.get(name)
         if entry is None:
-            print(f'{_E}Unknown graph "{name}". Try: {", ".join(GRAPHS)}{_R}')
+            cprint([(Colors.RED, f'Unknown graph "{name}". Try: {", ".join(GRAPHS)}')])
             return
         if var not in _namespace:
-            print(f'{_E}Unknown variable "{var}".{_R}')
+            cprint([(Colors.RED, f'Unknown variable "{var}".')])
             return
         try:
             entry['fn'](_namespace[var], source_name=var).plot()
@@ -175,7 +153,7 @@ class QuantumZoeShell(cmd.Cmd):
         names = [n[3:] for n in dir(self) if n.startswith('do_') and n != 'do_EOF']
         for name in sorted(names):
             doc = (getattr(self, f'do_{name}').__doc__ or '').strip().splitlines()[0]
-            print(f'  {_G}{name:<20}{_R} {doc}')
+            cprint([(Colors.GREEN, f'  {name:<20}'), ('', f' {doc}')])
 
     def do_EOF(self, _):
         print('\nByeeee!')

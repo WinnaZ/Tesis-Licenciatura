@@ -5,18 +5,22 @@ import numpy as np
 from algorithms.Grover_Experimental import Grover
 from experiments.experiment import Experiment
 from models import RunHistory
-from shell_aesthetics import RST, TEAL, VIOLET, FUCHSIA
+from shell_aesthetics import Colors, cprint
 
 def _bar(prob: float, width: int = 24) -> str:
     filled = round(prob * width)
     return "█" * filled + "░" * (width - filled)
 
 def _cute_print_shot(i: int, s: int, pad: int) -> None:
-    print(f"  {VIOLET}shot {i + 1:{pad}}/{s}{RST}", end="\r", flush=True)
+    cprint([(Colors.VIOLET, f"  shot {i + 1:{pad}}/{s}")], end="\r", flush=True)
 
 def _cute_print_step(k: int, steps: int, marked_label: str, p_marked: float) -> None:
-    print(f"{TEAL}── Step {k}/{steps} {'─' * 28}{RST}")
-    print(f"  {FUCHSIA}final │{RST} P({marked_label}) = {p_marked:.4f}  {FUCHSIA}{_bar(p_marked)}{RST}")
+    cprint([(Colors.TEAL, f"── Step {k}/{steps} {'─' * 28}")])
+    cprint([
+        (Colors.FUCHSIA, '  final │'),
+        (Colors.RST,     f' P({marked_label}) = {p_marked:.4f}  '),
+        (Colors.FUCHSIA, _bar(p_marked)),
+    ])
 
 
 class GroverShots(Experiment):
