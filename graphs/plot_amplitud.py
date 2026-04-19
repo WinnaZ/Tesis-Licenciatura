@@ -1,6 +1,4 @@
 import os
-import matplotlib.pyplot as plt
-import numpy as np
 
 from graphs.grapher import Grapher
 
@@ -9,6 +7,7 @@ os.makedirs(_FILES_DIR, exist_ok=True)
 
 
 class PlotAmplitud(Grapher):
+    name = 'amplitud'
     """
     Animated bar chart of Grover state amplitudes.
 
@@ -17,6 +16,8 @@ class PlotAmplitud(Grapher):
     """
 
     def plot(self) -> None:
+        import matplotlib.pyplot as plt
+        import numpy as np
         from matplotlib.animation import FuncAnimation
         from matplotlib.widgets import Slider
 

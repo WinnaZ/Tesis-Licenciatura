@@ -1,4 +1,3 @@
-import matplotlib.pyplot as plt
 from abc import ABC, abstractmethod
 
 
@@ -18,6 +17,7 @@ class Grapher(ABC):
 
     @staticmethod
     def _show_fullscreen(fig) -> None:
+        import matplotlib.pyplot as plt
         manager = fig.canvas.manager
         manager.resize(*manager.window.maxsize())
         plt.show()

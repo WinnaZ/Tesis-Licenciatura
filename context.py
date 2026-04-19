@@ -27,7 +27,7 @@ def _load_graphs() -> dict:
         mod = importlib.import_module(f'graphs.{path.stem}')
         for _, cls in inspect.getmembers(mod, inspect.isclass):
             if cls.__module__ == mod.__name__ and issubclass(cls, Grapher) and cls is not Grapher:
-                result[path.stem] = {'fn': cls}
+                result[getattr(cls, 'name', path.stem)] = {'fn': cls}
                 break
     return result
 

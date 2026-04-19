@@ -100,5 +100,5 @@ def run(qc: QuantumCircuit, n: int, optimal_iterations: float):
     plt.savefig('grover_manual_result.png', dpi=150)
     plt.show()
 
-n = 3
-run(simple_grover(n), n, _optimal_iterations(n))
+# n = 3
+# run(simple_grover(n), n, _optimal_iterations(n))

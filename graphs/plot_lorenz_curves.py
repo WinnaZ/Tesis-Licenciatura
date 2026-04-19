@@ -1,6 +1,4 @@
 import os
-import matplotlib.pyplot as plt
-import numpy as np
 
 from graphs.grapher import Grapher
 
@@ -9,6 +7,7 @@ os.makedirs(_FILES_DIR, exist_ok=True)
 
 
 class PlotLorenzCurves(Grapher):
+    name = 'lorenz_curves'
     """
     Lorenz diagram of probability concentration across Grover steps.
 
@@ -17,6 +16,8 @@ class PlotLorenzCurves(Grapher):
     """
 
     def plot(self) -> None:
+        import matplotlib.pyplot as plt
+        import numpy as np
         initial, history = self.history[0], self.history[1:]
         # only diffusion states (index 1 of each step) plus initial
         labeled = [('inicial', initial)] + [(f'paso {i+1} — difusión', paso[1]) for i, paso in enumerate(history)]
