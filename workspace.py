@@ -12,7 +12,7 @@ from prompt_toolkit.history import FileHistory
 from prompt_toolkit.shortcuts.prompt import CompleteStyle
 
 from shell_aesthetics import intro as _intro, _R, _G, _E, _TEAL, _VIOLET, _FUCHSIA, prompt as _PROMPT, completion_style as _STYLE
-from context import ALGORITHMS, GRAPHS, namespace as _namespace
+from context import ALGORITHMS, GRAPHS, EXPERIMENTS, namespace as _namespace
 
 _HISTORY = os.path.expanduser('~/.zoe_quantum_history')
 
@@ -119,6 +119,38 @@ class QuantumZoeShell(cmd.Cmd):
             _namespace['result'] = result
             outputs = ('result',)
         _namespace['_last_algo'] = algo_name
+        print(f'{_G}Saved: {", ".join(outputs)}{_R}')
+
+    def complete_experiment(self, text, line, begidx, _):
+        if len(line[:begidx].split()) == 1:
+            return [k for k in EXPERIMENTS if k.startswith(text)]
+        return []
+
+    def do_experiment(self, line):
+        """experiment <name> <n> <s>  — run an experiment with n qubits and s shots per step"""
+        parts = line.split()
+        if len(parts) < 3:
+            print(f'Usage: experiment <name> <n> <s>\nExperiments: {", ".join(EXPERIMENTS)}')
+            return
+        exp_name, *rest = parts
+        entry = EXPERIMENTS.get(exp_name)
+        if entry is None:
+            print(f'{_E}Unknown experiment "{exp_name}". Try: {", ".join(EXPERIMENTS)}{_R}')
+            return
+        try:
+            n, s = int(rest[0]), int(rest[1])
+        except ValueError:
+            print('Usage: experiment <name> <n> <s>')
+            return
+        print(f'Running experiment {exp_name}: n={n}, s={s} shots per step...')
+        result = entry['fn'](n=n, s=s).run()
+        if hasattr(result, '_fields'):
+            outputs = tuple(f'{exp_name}_{f}' for f in result._fields)
+            for name, val in zip(outputs, result):
+                _namespace[name] = val
+        else:
+            _namespace['result'] = result
+            outputs = ('result',)
         print(f'{_G}Saved: {", ".join(outputs)}{_R}')
 
     def do_graph(self, line):
