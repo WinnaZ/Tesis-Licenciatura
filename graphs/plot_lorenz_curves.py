@@ -1,9 +1,4 @@
-import os
-
 from graphs.grapher import Grapher
-
-_FILES_DIR = os.path.join(os.path.dirname(__file__), '..', 'files')
-os.makedirs(_FILES_DIR, exist_ok=True)
 
 
 class PlotLorenzCurves(Grapher):
@@ -29,16 +24,17 @@ class PlotLorenzCurves(Grapher):
         x_norm = np.linspace(0, 1, N + 1)
         for m, (label, vec) in enumerate(labeled):
             probs = vec ** 2
-            lorenz = np.concatenate([[0], np.cumsum(np.sort(probs)[::-1])])
+            lorenz = np.clip(np.concatenate([[0], np.cumsum(np.sort(probs)[::-1])]), 0, 1)
             ax.plot(x_norm, lorenz, color=colors[m], marker='.', markersize=4, label=label)
 
         ax.set_xlabel('x / N', fontsize=30)
         ax.set_ylabel(r'$\sum p^m_{[x\']}$', fontsize=18)
         ax.set_title(f'Diagrama de Lorenz — Grover ({n} qubits)', fontsize=22)
         ax.set_ylim(0, 1)
+        ax.autoscale(False)
         ax.tick_params(labelsize=16)
         ax.legend(fontsize=30)
         plt.tight_layout()
-        plt.savefig(os.path.join(_FILES_DIR, 'grover_lorenz.png'), dpi=150)
+        plt.savefig(self._filepath('png'), dpi=150)
 
         self._show_fullscreen(fig)

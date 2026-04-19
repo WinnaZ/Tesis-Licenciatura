@@ -1,9 +1,4 @@
-import os
-
 from graphs.grapher import Grapher
-
-_FILES_DIR = os.path.join(os.path.dirname(__file__), '..', 'files')
-os.makedirs(_FILES_DIR, exist_ok=True)
 
 
 class PlotAmplitud(Grapher):
@@ -46,7 +41,7 @@ class PlotAmplitud(Grapher):
         # guardar gif
         fig_gif, ax_gif = plt.subplots(figsize=(12, 7))
         anim = FuncAnimation(fig_gif, lambda m: draw(ax_gif, m), frames=len(vectors), interval=700)
-        anim.save(os.path.join(_FILES_DIR, 'grover_amplitud.gif'), writer='pillow', dpi=100)
+        anim.save(self._filepath('gif'), writer='pillow', dpi=100)
         plt.close(fig_gif)
 
         # grafico interactivo con slider
