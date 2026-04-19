@@ -130,16 +130,24 @@ class QuantumZoeShell(cmd.Cmd):
         cprint([(Colors.GREEN, f'Saved: {key}')])
 
     def do_graph(self, line):
-        """graph <name> <variable>  — plot a graph using a namespace variable"""
+        """graph <name> [variable]  — plot a graph; uses last run result if variable omitted"""
         parts = line.split()
-        if len(parts) < 2:
-            print(f'Usage: graph <name> <variable>\nGraphs: {", ".join(GRAPHS)}')
+        if not parts:
+            print(f'Usage: graph <name> [variable]\nGraphs: {", ".join(GRAPHS)}')
             return
-        name, var = parts[0], parts[1]
+        name = parts[0]
         entry = GRAPHS.get(name)
         if entry is None:
             cprint([(Colors.RED, f'Unknown graph "{name}". Try: {", ".join(GRAPHS)}')])
             return
+        if len(parts) >= 2:
+            var = parts[1]
+        else:
+            last = _namespace.get('_last_algo')
+            if last is None:
+                cprint([(Colors.RED, 'No variable given and nothing has been run yet.')])
+                return
+            var = f'{last}_history'
         if var not in _namespace:
             cprint([(Colors.RED, f'Unknown variable "{var}".')])
             return
