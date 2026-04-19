@@ -4,8 +4,6 @@ import numpy as np
 from qiskit import QuantumCircuit, QuantumRegister
 from qiskit.quantum_info import Statevector
 
-from graphing_utils import plot_amplitud, plot_lorenz
-
 # en grover, pensamos en un plano generado por |w⟩ y |s'⟩ (el estado generado
 #  por la superposicion de todos los estados MENOS el estado objetivo)
 # |s'⟩ es |s⟩ SIN el componente de |w⟩ (renormalizado)
@@ -25,6 +23,8 @@ class Grover:
     where sin(θ) = 1/√N and N = 2^n. After k = π/4 * √N iterations, the probability
     of measuring the marked state is maximized (≈ 1).
     """
+
+    outputs = ('circ', 'history')
 
     def __init__(self, n: int, steps: int | None = None):
         self.n = n

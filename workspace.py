@@ -3,9 +3,8 @@ import readline
 import atexit
 import os
 
-from Grover import run_grover, _optimal_iterations
-from graphing_utils import plot_amplitud, plot_lorenz
-from ascii_art import intro as _intro
+from shell_aesthetics import intro as _intro, _R, _TEAL, _VIOLET, _FUCHSIA, _G, _E
+from context import ALGORITHMS, GRAPHS, namespace as _namespace
 
 # This saves the user history behond a session
 _HISTORY = os.path.expanduser('~/.zoe_quantum_history')
@@ -15,37 +14,6 @@ except FileNotFoundError:
     pass
 readline.set_history_length(1000)
 atexit.register(readline.write_history_file, _HISTORY)
-
-ALGORITHMS = {
-    'grover': {
-        'fn': run_grover,
-        'desc': 'Grover search — grover_measured(n, steps)',
-        'extras': {'_optimal_iterations': _optimal_iterations},
-    },
-}
-
-GRAPHS = {
-    'plot_amplitud': {
-        'fn': plot_amplitud,
-        'desc': 'Amplitude bar chart with slider and GIF export',
-    },
-    'plot_lorenz': {
-        'fn': plot_lorenz,
-        'desc': 'Lorenz diagram of probability concentration per step',
-    },
-}
-
-_namespace = {name: entry['fn'] for name, entry in GRAPHS.items()}
-for entry in ALGORITHMS.values():
-    _namespace[entry['fn'].__name__] = entry['fn']
-    _namespace.update(entry.get('extras', {}))
-
-_R       = '\001\033[0m\002'
-_TEAL    = '\001\033[1;36m\002'
-_VIOLET  = '\001\033[1;38;5;93m\002'
-_FUCHSIA = '\001\033[1;38;5;201m\002'
-_G = '\001\033[0;32m\002'
-_E = '\001\033[0;31m\002'
 
 
 class QuantumZoeShell(cmd.Cmd):
@@ -66,7 +34,7 @@ class QuantumZoeShell(cmd.Cmd):
         except Exception as e:
             print(f'{_E}{type(e).__name__}: {e}{_R}')
 
-    #autocomplete: include namespace names alongside shell commands 
+    #autocomplete: include namespace names alongside shell commands
     def completenames(self, text, *ignored):
         cmds = super().completenames(text, *ignored)
         ns = [k for k in _namespace if k.startswith(text) and k not in cmds]
@@ -79,12 +47,14 @@ class QuantumZoeShell(cmd.Cmd):
     def do_list_algorithms(self, _):
         """List all available quantum algorithms."""
         for name, entry in ALGORITHMS.items():
-            print(f'  {_G}{name:<20}{_R} {entry["desc"]}')
+            desc = (entry['fn'].__doc__ or '').strip().splitlines()[0]
+            print(f'  {_G}{name:<20}{_R} {desc}')
 
     def do_list_graphs(self, _):
         """List all available graphing functions."""
         for name, entry in GRAPHS.items():
-            print(f'  {_G}{name:<20}{_R} {entry["desc"]}')
+            desc = (entry['fn'].__doc__ or '').strip().splitlines()[0]
+            print(f'  {_G}{name:<20}{_R} {desc}')
 
     def do_run(self, line):
         """run <algorithm> <n> [steps]  — run an algorithm with n qubits"""
@@ -105,22 +75,30 @@ class QuantumZoeShell(cmd.Cmd):
             return
         kwargs = {'n': n, 'steps': steps} if steps is not None else {'n': n}
         print(f'Running {algo_name}: n={n}, steps={steps or "optimal"}...')
-        _namespace['circ'], _namespace['history'] = entry['fn'](**kwargs)
+        result = entry['fn'](**kwargs).run()
+        outputs = getattr(entry['fn'], 'outputs', None)
+        if outputs and isinstance(result, tuple):
+            for name, val in zip(outputs, result):
+                _namespace[name] = val
+        else:
+            _namespace['result'] = result
+            outputs = ('result',)
         print(f'{_G}Saved to circ and history.{_R}')
 
-    def do_graph_lorenz(self, _):
-        """Graph the Lorenz curve of the latest run."""
+    def do_graph(self, line):
+        """graph <name>  — plot a graph for the latest run"""
+        name = line.strip()
+        if not name:
+            print(f'Usage: graph <name>\nGraphs: {", ".join(GRAPHS)}')
+            return
+        entry = GRAPHS.get(name)
+        if entry is None:
+            print(f'{_E}Unknown graph "{name}". Try: {", ".join(GRAPHS)}{_R}')
+            return
         if 'history' not in _namespace:
             print(f'{_E}No run yet. Use: run <algorithm> <n> [steps]{_R}')
             return
-        plot_lorenz(_namespace['history'])
-
-    def do_graph_amplitud(self, _):
-        """Graph the amplitude chart of the latest run."""
-        if 'history' not in _namespace:
-            print(f'{_E}No run yet. Use: run <algorithm> <n> [steps]{_R}')
-            return
-        plot_amplitud(_namespace['history'])
+        entry['fn'](_namespace['history']).plot()
 
     def do_EOF(self, line):
         print("\nBye!")
