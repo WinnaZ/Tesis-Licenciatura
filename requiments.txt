@@ -1,4 +1,0 @@
-qiskit==2.3.1
-qiskit-aer==0.17.2
-numpy==2.4.2
-matplotlib==3.10.8
