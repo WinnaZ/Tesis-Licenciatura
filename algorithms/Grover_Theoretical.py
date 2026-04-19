@@ -115,12 +115,9 @@ class Grover:
 
             step = QuantumCircuit(qbits_in)
             self.diffusion(step, qbits_in)
-
-            # aplico el paso al statevector actual para obtener el nuevo estado
             sv = sv.evolve(step)
-
             diffusion_state = sv.data.real.copy()
-            # me lo guardo para graficos
+
             history.append([oracle_state, diffusion_state])
 
             p_ora  = float(oracle_state[N - 1] ** 2)
