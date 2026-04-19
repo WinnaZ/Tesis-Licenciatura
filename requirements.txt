@@ -1,0 +1,6 @@
+matplotlib==3.10.8
+numpy==2.4.2
+prompt_toolkit==3.0.52
+qiskit==2.3.1
+qiskit-aer==0.17.2
+qiskit-ibm-runtime==0.45.1
