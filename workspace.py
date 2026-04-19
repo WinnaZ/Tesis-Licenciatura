@@ -14,6 +14,8 @@ except FileNotFoundError:
     pass
 readline.set_history_length(1000)
 atexit.register(readline.write_history_file, _HISTORY)
+readline.parse_and_bind('"\e[A": history-search-backward')
+readline.parse_and_bind('"\e[B": history-search-forward')
 
 
 class QuantumZoeShell(cmd.Cmd):
@@ -42,6 +44,20 @@ class QuantumZoeShell(cmd.Cmd):
 
     def completedefault(self, text, *_):
         return [k for k in _namespace if k.startswith(text)]
+
+    def complete_graph(self, text, line, begidx, _):
+        args = line[:begidx].split()
+        if len(args) == 1:  # completing graph name
+            return [k for k in GRAPHS if k.startswith(text)]
+        if len(args) == 2:  # completing variable name
+            return [k for k in _namespace if k.startswith(text) and not k.startswith('_')]
+        return []
+
+    def complete_run(self, text, line, begidx, _):
+        args = line[:begidx].split()
+        if len(args) == 1:  # completing algorithm name
+            return [k for k in ALGORITHMS if k.startswith(text)]
+        return []
 
     # commands
     def do_list_algorithms(self, _):
@@ -76,32 +92,34 @@ class QuantumZoeShell(cmd.Cmd):
         kwargs = {'n': n, 'steps': steps} if steps is not None else {'n': n}
         print(f'Running {algo_name}: n={n}, steps={steps or "optimal"}...')
         result = entry['fn'](**kwargs).run()
-        outputs = getattr(entry['fn'], 'outputs', None)
-        if outputs and isinstance(result, tuple):
+        if hasattr(result, '_fields'):
+            outputs = tuple(f'{algo_name}_{f}' for f in result._fields)
             for name, val in zip(outputs, result):
                 _namespace[name] = val
         else:
             _namespace['result'] = result
             outputs = ('result',)
-        print(f'{_G}Saved to circ and history.{_R}')
+        _namespace['_last_algo'] = algo_name
+        print(f'{_G}Saved: {", ".join(outputs)}{_R}')
 
     def do_graph(self, line):
-        """graph <name>  — plot a graph for the latest run"""
-        name = line.strip()
-        if not name:
-            print(f'Usage: graph <name>\nGraphs: {", ".join(GRAPHS)}')
+        """graph <name> <variable>  — plot a graph using a namespace variable"""
+        parts = line.split()
+        if len(parts) < 2:
+            print(f'Usage: graph <name> <variable>\nGraphs: {", ".join(GRAPHS)}')
             return
+        name, var = parts[0], parts[1]
         entry = GRAPHS.get(name)
         if entry is None:
             print(f'{_E}Unknown graph "{name}". Try: {", ".join(GRAPHS)}{_R}')
             return
-        if 'history' not in _namespace:
-            print(f'{_E}No run yet. Use: run <algorithm> <n> [steps]{_R}')
+        if var not in _namespace:
+            print(f'{_E}Unknown variable "{var}".{_R}')
             return
-        entry['fn'](_namespace['history']).plot()
+        entry['fn'](_namespace[var]).plot()
 
     def do_EOF(self, line):
-        print("\nBye!")
+        print("\nByeeee!")
         return True
 
 
