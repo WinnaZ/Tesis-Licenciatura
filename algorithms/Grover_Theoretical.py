@@ -5,6 +5,12 @@ import numpy as np
 from qiskit import QuantumCircuit, QuantumRegister
 from qiskit.quantum_info import Statevector
 
+from shell_aesthetics import RST, TEAL, VIOLET, FUCHSIA
+
+def _bar(prob: float, width: int = 24) -> str:
+    filled = round(prob * width)
+    return "█" * filled + "░" * (width - filled)
+
 # en grover, pensamos en un plano generado por |w⟩ y |s'⟩ (el estado generado
 #  por la superposicion de todos los estados MENOS el estado objetivo)
 # |s'⟩ es |s⟩ SIN el componente de |w⟩ (renormalizado)
@@ -81,6 +87,7 @@ class Grover:
 
     def run(self) -> tuple[QuantumCircuit, list]:
         n = self.n
+        N = 2 ** n
         steps = self.steps
         qbits_in = QuantumRegister(n)
 
@@ -97,13 +104,12 @@ class Grover:
         history = [sv.data.real.copy()]
         # loop principal
 
-        for _ in range(steps):
-            # circuito temporal de un solo paso (oracle + diffusion),
-            # para no acumular iteraciones anteriores al evolucionar el statevector
+        marked = n * "1"
+        marked_label = f"|{marked}⟩"
+
+        for i in range(steps):
             step = QuantumCircuit(qbits_in)
-
             self.oracle(step, qbits_in)
-
             sv = sv.evolve(step)
             oracle_state = sv.data.real.copy()
 
@@ -116,5 +122,13 @@ class Grover:
             diffusion_state = sv.data.real.copy()
             # me lo guardo para graficos
             history.append([oracle_state, diffusion_state])
+
+            p_ora  = float(oracle_state[N - 1] ** 2)
+            p_diff = float(diffusion_state[N - 1] ** 2)
+            print(
+                f"{TEAL}── Iteration {i + 1}/{steps} {'─' * 28}{RST}\n"
+                f"  {VIOLET}oracle    │{RST} P({marked_label}) = {p_ora:.4f}  {VIOLET}{_bar(p_ora)}{RST}\n"
+                f"  {FUCHSIA}diffusion │{RST} P({marked_label}) = {p_diff:.4f}  {FUCHSIA}{_bar(p_diff)}{RST}"
+            )
 
         return Grover.Result(circuit, history)

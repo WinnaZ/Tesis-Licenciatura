@@ -36,6 +36,14 @@ _FUCHSIA = '\001\033[1;38;5;201m\002'
 _G = '\001\033[0;32m\002'
 _E = '\001\033[0;31m\002'
 
+# Raw ANSI codes for print() usage (no readline \001\002 wrappers)
+RST     = '\033[0m'
+TEAL    = '\033[1;36m'
+VIOLET  = '\033[1;38;5;93m'
+FUCHSIA = '\033[1;38;5;201m'
+GREEN   = '\033[0;32m'
+RED     = '\033[0;31m'
+
 from prompt_toolkit.formatted_text import ANSI
 from prompt_toolkit.styles import Style
 
