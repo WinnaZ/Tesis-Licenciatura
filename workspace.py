@@ -134,7 +134,10 @@ class QuantumZoeShell(cmd.Cmd):
             return
         kwargs = {'n': n, 'steps': steps} if steps is not None else {'n': n}
         print(f'Running {algo_name}: n={n}, steps={steps or "optimal"}...')
-        result = entry['fn'](**kwargs).run()
+        try:
+            result = entry['fn'](**kwargs).run()
+        except Exception:
+            import traceback; traceback.print_exc(); return
         if hasattr(result, '_fields'):
             outputs = tuple(f'{algo_name}_{f}' for f in result._fields)
             for name, val in zip(outputs, result):
@@ -167,7 +170,10 @@ class QuantumZoeShell(cmd.Cmd):
             print('Usage: experiment <name> <n> <s>')
             return
         print(f'Running experiment {exp_name}: n={n}, s={s} shots per step...')
-        result = entry['fn'](n=n, s=s).run()
+        try:
+            result = entry['fn'](n=n, s=s).run()
+        except Exception:
+            import traceback; traceback.print_exc(); return
         if hasattr(result, '_fields'):
             outputs = tuple(f'{exp_name}_{f}' for f in result._fields)
             for name, val in zip(outputs, result):
@@ -191,7 +197,10 @@ class QuantumZoeShell(cmd.Cmd):
         if var not in _namespace:
             print(f'{_E}Unknown variable "{var}".{_R}')
             return
-        entry['fn'](_namespace[var], source_name=var).plot()
+        try:
+            entry['fn'](_namespace[var], source_name=var).plot()
+        except Exception:
+            import traceback; traceback.print_exc()
 
     def do_ls(self, _):
         """List all available commands."""
