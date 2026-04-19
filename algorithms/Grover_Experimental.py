@@ -34,9 +34,10 @@ class Grover:
         circuit: QuantumCircuit
         history: list
 
-    def __init__(self, n: int, steps: int | None = None):
+    def __init__(self, n: int, steps: int | None = None, shots: int = 1024):
         self.n = n
         self.steps = steps if steps else self._optimal_iterations(n)
+        self.shots = shots
 
         # Local AerSimulator — same SamplerV2 interface, no account needed
         self.backend = AerSimulator()
@@ -115,7 +116,7 @@ class Grover:
         isa_circuit = pm.run(circuit)
 
         sampler = SamplerV2(mode=self.backend)
-        job = sampler.run([isa_circuit], shots=1024)
+        job = sampler.run([isa_circuit], shots=self.shots)
         counts = job.result()[0].data.meas.get_counts()
 
         # history contiene los counts del estado final (en vez de amplitudes por paso)
