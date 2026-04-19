@@ -96,7 +96,7 @@ class QuantumZoeShell(cmd.Cmd):
 
     def complete_run(self, text, line, begidx, _):
         if len(line[:begidx].split()) == 1:
-            return [k for k in ALGORITHMS if k.startswith(text)]
+            return [k for k in {**ALGORITHMS, **EXPERIMENTS} if k.startswith(text)]
         return []
 
     # commands
@@ -114,61 +114,41 @@ class QuantumZoeShell(cmd.Cmd):
             print(f'  {_G}{name:<20}{_R} {desc}')
 
     def do_run(self, line):
-        """run <algorithm> <n> [steps]  — run an algorithm with n qubits"""
+        """run <name> <n> [steps|s]  — run an algorithm (n, [steps]) or experiment (n, s shots)"""
         parts = line.split()
         if len(parts) < 2:
-            print(f'Usage: run <algorithm> <n> [steps]\nAlgorithms: {", ".join(ALGORITHMS)}')
+            all_names = {**ALGORITHMS, **EXPERIMENTS}
+            print(f'Usage: run <name> <n> [steps|s]\nAvailable: {", ".join(all_names)}')
             return
-        algo_name, *rest = parts
-        entry = ALGORITHMS.get(algo_name)
+        name, *rest = parts
+        is_experiment = name in EXPERIMENTS
+        entry = EXPERIMENTS.get(name) if is_experiment else ALGORITHMS.get(name)
         if entry is None:
-            print(f'{_E}Unknown algorithm "{algo_name}". Try: {", ".join(ALGORITHMS)}{_R}')
+            all_names = {**ALGORITHMS, **EXPERIMENTS}
+            print(f'{_E}Unknown "{name}". Try: {", ".join(all_names)}{_R}')
             return
         try:
-            n     = int(rest[0])
-            steps = int(rest[1]) if len(rest) > 1 else None
+            n      = int(rest[0])
+            second = int(rest[1]) if len(rest) > 1 else None
         except ValueError:
-            print('Usage: run <algorithm> <n> [steps]')
+            print('Usage: run <name> <n> [steps|s]')
             return
-        kwargs = {'n': n, 'steps': steps} if steps is not None else {'n': n}
-        print(f'Running {algo_name}: n={n}, steps={steps or "optimal"}...')
+        if is_experiment:
+            if second is None:
+                print(f'{_E}Experiments require shots: run {name} <n> <s>{_R}')
+                return
+            print(f'Running experiment {name}: n={n}, s={second} shots per step...')
+            kwargs = {'n': n, 's': second}
+        else:
+            print(f'Running {name}: n={n}, steps={second or "optimal"}...')
+            kwargs = {'n': n, 'steps': second} if second is not None else {'n': n}
         try:
             result = entry['fn'](**kwargs).run()
         except Exception:
             import traceback; traceback.print_exc(); return
-        key = f'{algo_name}_history'
+        key = f'{name}_history'
         _namespace[key] = result
-        _namespace['_last_algo'] = algo_name
-        print(f'{_G}Saved: {key}{_R}')
-
-    def complete_experiment(self, text, line, begidx, _):
-        if len(line[:begidx].split()) == 1:
-            return [k for k in EXPERIMENTS if k.startswith(text)]
-        return []
-
-    def do_experiment(self, line):
-        """experiment <name> <n> <s>  — run an experiment with n qubits and s shots per step"""
-        parts = line.split()
-        if len(parts) < 3:
-            print(f'Usage: experiment <name> <n> <s>\nExperiments: {", ".join(EXPERIMENTS)}')
-            return
-        exp_name, *rest = parts
-        entry = EXPERIMENTS.get(exp_name)
-        if entry is None:
-            print(f'{_E}Unknown experiment "{exp_name}". Try: {", ".join(EXPERIMENTS)}{_R}')
-            return
-        try:
-            n, s = int(rest[0]), int(rest[1])
-        except ValueError:
-            print('Usage: experiment <name> <n> <s>')
-            return
-        print(f'Running experiment {exp_name}: n={n}, s={s} shots per step...')
-        try:
-            result = entry['fn'](n=n, s=s).run()
-        except Exception:
-            import traceback; traceback.print_exc(); return
-        key = f'{exp_name}_history'
-        _namespace[key] = result
+        _namespace['_last_algo'] = name
         print(f'{_G}Saved: {key}{_R}')
 
     def do_graph(self, line):
