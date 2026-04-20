@@ -40,11 +40,16 @@ class GroverShots(Experiment):
     def __init__(self, n: int, s: int = 1024):
         self.n = n
         self.s = s  # number of separate single-shot runs per step
+    
+
+    def _optimal_iterations(self, n: int) -> float:
+        return round(math.pi / 4 * math.sqrt(2**n))
+    
 
     def run(self) -> RunHistory:
         n, s = self.n, self.s
         N = 2 ** n
-        steps = round(math.pi / 4 * math.sqrt(N))
+        steps = self._optimal_iterations(n)
 
         marked_label = f"|{'1' * n}⟩"
         pad = len(str(s))
@@ -54,7 +59,7 @@ class GroverShots(Experiment):
         for k in range(1, steps + 1):
             accumulated = np.zeros(N)
             for i in range(s):
-                accumulated += Grover(n, steps=k).run_experimental().final_state.probabilities
+                accumulated += Grover(n, steps=k).run_experimental().probabilities
                 _cute_print_shot(i, s, pad)
 
             avg_probs = accumulated / s

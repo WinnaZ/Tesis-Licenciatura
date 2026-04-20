@@ -50,7 +50,6 @@ class Grover:
     def __init__(self, n: int, steps: int | None = None):
         self.n = n
         self.steps = steps if steps else self._optimal_iterations(n)
-        self.run_history = RunHistory(self.n, self.steps)
 
         # Local AerSimulator — same SamplerV2 interface, no account needed
         self.backend = AerSimulator()
@@ -113,12 +112,14 @@ class Grover:
 
     def grover_alorithm(self, print = False) -> RunHistory:
         n, N = self.n, 2 ** self.n
+        run_history = RunHistory(self.n, self.steps)
+
         qbits_in = QuantumRegister(n)
         circuit = QuantumCircuit(qbits_in)
         circuit.h(qbits_in)
 
         initial = QuantumState.from_circuit(circuit, n, label="initial")
-        self.run_history.register_initial(initial)
+        run_history.register_initial(initial)
 
         marked_label = f"|{'1' * n}⟩"
         for i in range(self.steps):
@@ -129,13 +130,13 @@ class Grover:
             self.diffusion(circuit, qbits_in)
             after_diffusion = QuantumState.from_circuit(circuit, n, label=f"step {i + 1}")
            
-            self.run_history.register_step(after_oracle,after_diffusion)
+            run_history.register_step(after_oracle,after_diffusion)
             if print:
                 _cute_print(i, self.steps, marked_label, 
                             float(after_oracle.probabilities[N - 1]),
                             float(after_diffusion.probabilities[N - 1]))
 
-        return circuit, self.run_history
+        return circuit, run_history
 
     def run_experimental(self, shots: int = 1) -> RunHistory:
         circuit, _ = self.grover_alorithm()
@@ -146,7 +147,6 @@ class Grover:
 
         sampler = SamplerV2(mode=self.backend)
         result = sampler.run([isa_circuit], shots=shots).result()
-        state = ClassicalState.from_result(result, n_qubits=self.n, label="measurement")
-        self.run_history.register_step(state)
+        state = ClassicalState.from_result(result, n_qubits=self.n, label="final_state")
 
-        return self.run_history
+        return state

@@ -45,20 +45,19 @@ class QuantumState(State):
 
 
 class ClassicalState(State):
-    def __init__(self, probabilities: np.ndarray, label: str = ""):
-        self._probabilities = probabilities
+    def __init__(self, measured: int, n_qubits: int, label: str = ""):
+        self._measured = measured
+        self._n_qubits = n_qubits
         self.label = label
 
     @property
     def probabilities(self) -> np.ndarray:
-        return self._probabilities
+        probs = np.zeros(2 ** self._n_qubits)
+        probs[self._measured] = 1.0
+        return probs
 
     @classmethod
     def from_result(cls, result, n_qubits: int, label: str = "") -> ClassicalState:
         counts = result[0].data.meas.get_counts()
-        N = 2 ** n_qubits
-        probs = np.zeros(N)
-        for bitstring, count in counts.items():
-            probs[int(bitstring, 2)] += count
-        probs /= probs.sum()
-        return cls(probs, label=label)
+        bitstring = next(iter(counts))
+        return cls(int(bitstring, 2), n_qubits, label=label)
