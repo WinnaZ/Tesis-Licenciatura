@@ -1,31 +1,35 @@
 from __future__ import annotations
 
-import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-import numpy as np
+from models.quantum_state import State
 
-from models.quantum_state import QuantumState
-from models.measurement_result import MeasurementResult
-
-Substep = QuantumState | MeasurementResult | None
+Substep = State | None
 
 
 @dataclass
 class Step:
     index: int
     substeps: list[Substep]
+    labels: list[str | None] = field(default_factory=list)
 
     @property
-    def final_state(self) -> QuantumState | MeasurementResult:
+    def final_state(self) -> State:
         return next(s for s in reversed(self.substeps) if s is not None)
 
 
-@dataclass
 class RunHistory:
-    n_qubits: int
-    initial_state: QuantumState
-    steps: list[Step]
+    def __init__(self, n_qubits: int, n_steps: int):
+        self.n_qubits = n_qubits
+        self.n_steps = n_steps
+        self.initial_state: State | None = None
+        self.steps: list[Step] = []
+
+    def register_initial(self, state: State) -> None:
+        self.initial_state = state
+
+    def register_step(self, *substeps: Substep, labels: list[str | None] | None = None) -> None:
+        self.steps.append(Step(len(self.steps) + 1, list(substeps), labels or []))
 
     def __len__(self) -> int:
         return len(self.steps)
@@ -34,53 +38,5 @@ class RunHistory:
         return iter(self.steps)
 
     @property
-    def final_state(self) -> QuantumState | MeasurementResult:
+    def final_state(self) -> State:
         return self.steps[-1].final_state if self.steps else self.initial_state
-
-    @classmethod
-    def from_statevectors(
-        cls,
-        n_qubits: int,
-        initial: np.ndarray,
-        step_pairs: list[tuple[np.ndarray, np.ndarray]],
-    ) -> RunHistory:
-        initial_state = QuantumState(initial, label="initial")
-        steps = [
-            Step(i + 1, [
-                QuantumState(oracle, label="after oracle"),
-                QuantumState(diffusion, label="after diffusion"),
-            ])
-            for i, (oracle, diffusion) in enumerate(step_pairs)
-        ]
-        return cls(n_qubits=n_qubits, initial_state=initial_state, steps=steps)
-
-    @classmethod
-    def from_shots(
-        cls,
-        n_qubits: int,
-        step_amplitudes: list[np.ndarray],
-    ) -> RunHistory:
-        N = 2 ** n_qubits
-        initial_state = QuantumState(np.full(N, 1 / math.sqrt(N)), label="initial")
-        steps = [
-            Step(k + 1, [None, QuantumState(amplitudes, label=f"step {k + 1}")])
-            for k, amplitudes in enumerate(step_amplitudes)
-        ]
-        return cls(n_qubits=n_qubits, initial_state=initial_state, steps=steps)
-
-    @classmethod
-    def from_measurement(
-        cls,
-        counts: dict[str, int],
-        n_qubits: int,
-        n_iterations: int,
-        shots: int = 0,
-    ) -> RunHistory:
-        N = 2 ** n_qubits
-        initial_state = QuantumState(np.full(N, 1 / math.sqrt(N)), label="initial")
-        measurement = MeasurementResult(counts, n_qubits=n_qubits, shots=shots)
-        return cls(
-            n_qubits=n_qubits,
-            initial_state=initial_state,
-            steps=[Step(n_iterations, [measurement])],
-        )

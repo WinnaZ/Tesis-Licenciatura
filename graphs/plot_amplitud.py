@@ -1,5 +1,5 @@
 from graphs.grapher import Grapher
-from models import QuantumState, MeasurementResult
+from models import QuantumState, ClassicalState
 
 
 class PlotAmplitud(Grapher):
@@ -26,11 +26,9 @@ class PlotAmplitud(Grapher):
             for j, substep in enumerate(step.substeps):
                 if substep is None:
                     continue
-                if isinstance(substep, QuantumState):
-                    sublabel = self._SUBLABELS[j] if j < len(self._SUBLABELS) else f'sub-paso {j}'
-                    frames.append((f'paso {i+1} — {sublabel}', substep.amplitudes))
-                elif isinstance(substep, MeasurementResult):
-                    frames.append((f'paso {i+1} — medición', np.sqrt(substep.probabilities)))
+                sublabel = self._SUBLABELS[j] if j < len(self._SUBLABELS) else f'sub-paso {j}'
+                values = substep.amplitudes if isinstance(substep, QuantumState) else substep.probabilities
+                frames.append((f'paso {i+1} — {sublabel}', values))
 
         step_labels = [label for label, _ in frames]
         vectors = [vec for _, vec in frames]

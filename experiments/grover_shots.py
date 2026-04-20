@@ -1,10 +1,12 @@
 import math
+import sys
 
 import numpy as np
 
-from algorithms.Grover_Experimental import Grover
+from algorithms.Grover import Grover
 from experiments.experiment import Experiment
 from models import RunHistory
+from models.quantum_state import QuantumState
 from shell_aesthetics import Colors, cprint
 
 def _bar(prob: float, width: int = 24) -> str:
@@ -12,7 +14,9 @@ def _bar(prob: float, width: int = 24) -> str:
     return "█" * filled + "░" * (width - filled)
 
 def _cute_print_shot(i: int, s: int, pad: int) -> None:
-    cprint([(Colors.VIOLET, f"  shot {i + 1:{pad}}/{s}")], end="\r", flush=True)
+    cprint([(Colors.VIOLET, f"  shot {i + 1:{pad}}/{s}")], end="", flush=True)
+    sys.stdout.write("\r")
+    sys.stdout.flush()
 
 def _cute_print_step(k: int, steps: int, marked_label: str, p_marked: float) -> None:
     cprint([(Colors.TEAL, f"── Step {k}/{steps} {'─' * 28}")])
@@ -44,21 +48,20 @@ class GroverShots(Experiment):
 
         marked_label = f"|{'1' * n}⟩"
         pad = len(str(s))
-        step_amplitudes = []
+        self.run_history = RunHistory(n, steps)
+        self.run_history.register_initial(QuantumState(np.full(N, 1 / math.sqrt(N)), label="initial"))
 
         for k in range(1, steps + 1):
             accumulated = np.zeros(N)
             for i in range(s):
-                measurement = Grover(n, steps=k, shots=1).run().steps[0].final_state
-                for bitstring, count in measurement.counts.items():
-                    accumulated[int(bitstring, 2)] += count
+                accumulated += Grover(n, steps=k).run_experimental().final_state.probabilities
                 _cute_print_shot(i, s, pad)
 
             avg_probs = accumulated / s
             p_marked = float(avg_probs[N - 1])
 
             _cute_print_step(k, steps, marked_label, p_marked)
-            
-            step_amplitudes.append(np.sqrt(avg_probs))
 
-        return RunHistory.from_shots(n, step_amplitudes)
+            self.run_history.register_step(QuantumState(np.sqrt(avg_probs), label=f"step {k}"))
+
+        return self.run_history
