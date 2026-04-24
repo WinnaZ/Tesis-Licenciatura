@@ -42,6 +42,20 @@ class QuantumState(State):
         from qiskit.quantum_info import Statevector
         sv = Statevector(self.amplitudes).evolve(circuit)
         return QuantumState(sv.data.real.copy(), label=label)
+    
+    def normalize(self) -> QuantumState:
+        norm = np.linalg.norm(self.amplitudes)
+        return QuantumState(self.amplitudes / norm, label=self.label) if norm > 0 else self
+
+    @classmethod
+    def from_primitive_result(cls, result, n_qubits: int, label: str = "") -> QuantumState:
+        counts = result[0].data.meas.get_counts()
+        N = 2 ** n_qubits
+        total = sum(counts.values())
+        probs = np.zeros(N)
+        for bitstring, count in counts.items():
+            probs[int(bitstring, 2)] = count / total
+        return cls(np.sqrt(probs), label=label)
 
 
 class ClassicalState(State):

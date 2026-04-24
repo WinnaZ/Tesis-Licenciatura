@@ -47,9 +47,10 @@ class Grover:
     of measuring the marked state is maximized (≈ 1).
     """
 
-    def __init__(self, n: int, steps: int | None = None):
+    def __init__(self, n: int, steps: int | None = None, shots = 1):
         self.n = n
         self.steps = steps if steps else self._optimal_iterations(n)
+        self.shots = shots
 
         # Local AerSimulator — same SamplerV2 interface, no account needed
         self.backend = AerSimulator()
@@ -147,6 +148,8 @@ class Grover:
 
         sampler = SamplerV2(mode=self.backend)
         result = sampler.run([isa_circuit], shots=shots).result()
+        # breakpoint()
+
         state = ClassicalState.from_result(result, n_qubits=self.n, label="final_state")
 
-        return state
+        return result

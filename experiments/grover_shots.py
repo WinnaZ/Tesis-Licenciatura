@@ -26,6 +26,9 @@ def _cute_print_step(k: int, steps: int, marked_label: str, p_marked: float) -> 
         (Colors.FUCHSIA, _bar(p_marked)),
     ])
 
+def _print_histograma():
+    #TODO: Print histograma por step
+    pass
 
 class GroverShots(Experiment):
     """
@@ -52,21 +55,12 @@ class GroverShots(Experiment):
         steps = self._optimal_iterations(n)
 
         marked_label = f"|{'1' * n}⟩"
-        pad = len(str(s))
         self.run_history = RunHistory(n, steps)
         self.run_history.register_initial(QuantumState(np.full(N, 1 / math.sqrt(N)), label="initial"))
 
         for k in range(1, steps + 1):
-            accumulated = np.zeros(N)
-            for i in range(s):
-                accumulated += Grover(n, steps=k).run_experimental().probabilities
-                _cute_print_shot(i, s, pad)
-
-            avg_probs = accumulated / s
-            p_marked = float(avg_probs[N - 1])
-
-            _cute_print_step(k, steps, marked_label, p_marked)
-
-            self.run_history.register_step(QuantumState(np.sqrt(avg_probs), label=f"step {k}"))
-
+            result = Grover(n, steps=k).run_experimental(shots=s)
+            state = QuantumState.from_primitive_result(result, n_qubits=n, label=f"step {k}")
+            _cute_print_step(k, steps, marked_label, float(state.probabilities[N - 1]))
+            self.run_history.register_step(state)
         return self.run_history
