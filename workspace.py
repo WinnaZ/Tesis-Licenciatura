@@ -1,16 +1,14 @@
 import cmd
 import os
-import sys
-
-_VENV_PYTHON = os.path.expanduser('~/.virtualenvs/tesis/bin/python3')
-if os.path.exists(_VENV_PYTHON) and sys.executable != _VENV_PYTHON:
-    os.execv(_VENV_PYTHON, [_VENV_PYTHON] + sys.argv)
+import threading
+import time
 
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import FileHistory
 from prompt_toolkit.shortcuts.prompt import CompleteStyle
 
 from shell_aesthetics import intro as _intro, Colors, cprint, prompt as _PROMPT, style as _STYLE
+import context
 from context import ALGORITHMS, GRAPHS, EXPERIMENTS, namespace as _namespace, CommandLexer, CmdCompleter
 
 _HISTORY = os.path.expanduser('~/.zoe_quantum_history')
@@ -20,8 +18,57 @@ class QuantumZoeShell(cmd.Cmd):
     intro  = _intro
     prompt = '>>> '
 
+    def __init__(self):
+        super().__init__()
+        self._session = None
+        self._reload_pending = False
+        self._start_watcher()
+
+    def _start_watcher(self):
+        root = os.path.dirname(os.path.abspath(__file__))
+        watch_dirs = [os.path.join(root, d) for d in ('algorithms', 'graphs', 'experiments')]
+
+        def _mtimes():
+            result = {}
+            for d in watch_dirs:
+                for dirpath, _, files in os.walk(d):
+                    if '__pycache__' in dirpath:
+                        continue
+                    for f in files:
+                        if f.endswith('.py'):
+                            p = os.path.join(dirpath, f)
+                            try:
+                                result[p] = os.stat(p).st_mtime
+                            except OSError:
+                                pass
+            return result
+
+        def _watch():
+            mtimes = _mtimes()
+            while True:
+                time.sleep(0.5)
+                new = _mtimes()
+                if new != mtimes:
+                    mtimes = new
+                    self._reload_pending = True
+                    self._interrupt_prompt()
+
+        threading.Thread(target=_watch, daemon=True).start()
+
+    def _interrupt_prompt(self):
+        try:
+            app = self._session.app
+            if app and app.is_running and app.loop:
+                app.loop.call_soon_threadsafe(lambda: app.exit(result='__reload__'))
+        except Exception:
+            pass
+
+    def _do_reload(self):
+        context.reload_context()
+        cprint([(Colors.FOREST_GREEN, '↺')])
+
     def cmdloop(self, intro=None):
-        session = PromptSession(
+        self._session = PromptSession(
             history=FileHistory(_HISTORY),
             lexer=CommandLexer(),
             completer=CmdCompleter(self),
@@ -33,8 +80,13 @@ class QuantumZoeShell(cmd.Cmd):
         self.preloop()
         print(self.intro)
         while True:
+            if self._reload_pending:
+                self._reload_pending = False
+                self._do_reload()
             try:
-                line = session.prompt(_PROMPT)
+                line = self._session.prompt(_PROMPT)
+                if line == '__reload__':
+                    continue
                 self.onecmd(line)
             except KeyboardInterrupt:
                 print()
@@ -162,6 +214,10 @@ class QuantumZoeShell(cmd.Cmd):
         for name in sorted(names):
             doc = (getattr(self, f'do_{name}').__doc__ or '').strip().splitlines()[0]
             cprint([(Colors.GREEN, f'  {name:<20}'), ('', f' {doc}')])
+
+    def do_reload(self, _):
+        """Reload all modules from disk."""
+        self._do_reload()
 
     def do_EOF(self, _):
         print('\nByeeee!')

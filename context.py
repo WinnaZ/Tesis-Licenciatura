@@ -1,5 +1,6 @@
 import importlib
 import inspect
+import sys
 from pathlib import Path
 
 from prompt_toolkit.completion import Completer, Completion
@@ -58,6 +59,22 @@ for entry in ALGORITHMS.values():
     namespace[entry['fn'].__name__] = entry['fn']
 for entry in EXPERIMENTS.values():
     namespace[entry['fn'].__name__] = entry['fn']
+
+
+def reload_context():
+    _skip = {'graphs.grapher', 'experiments.experiment', 'experiments.__init__'}
+    for name, mod in list(sys.modules.items()):
+        if name.startswith(('algorithms.', 'graphs.', 'experiments.')) and name not in _skip:
+            importlib.reload(mod)
+    ALGORITHMS.clear();  ALGORITHMS.update(_load_algorithms())
+    GRAPHS.clear();      GRAPHS.update(_load_graphs())
+    EXPERIMENTS.clear(); EXPERIMENTS.update(_load_experiments())
+    user_vars = {k: v for k, v in namespace.items() if k.endswith('_history') or k == '_last_algo'}
+    namespace.clear()
+    namespace.update({n: e['fn'] for n, e in GRAPHS.items()})
+    for e in (*ALGORITHMS.values(), *EXPERIMENTS.values()):
+        namespace[e['fn'].__name__] = e['fn']
+    namespace.update(user_vars)
 
 
 class CommandLexer(Lexer):
