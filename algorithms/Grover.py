@@ -6,9 +6,9 @@ from qiskit_aer import AerSimulator
 from qiskit_ibm_runtime import SamplerV2
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
-from shell_aesthetics import Colors, cprint
 from models import RunHistory
 from models.quantum_state import ClassicalState, QuantumState
+from utils.printers import print_header, print_iteration, print_histograma
 
 # en grover, pensamos en un plano generado por |w⟩ y |s'⟩ (el estado generado
 #  por la superposicion de todos los estados MENOS el estado objetivo)
@@ -29,21 +29,6 @@ def random_solutions(n: int, m: int) -> list[list[int]]:
     return [to_bits(idx) for idx in indices]
 
 
-def _bar(prob: float, width: int = 24) -> str:
-    filled = round(prob * width)
-    return "█" * filled + "░" * (width - filled)
-
-
-def _cute_verbose(i: int, steps: int, marked_label: str, p_ora: float, p_diff: float) -> None:
-    cprint([
-        (Colors.TEAL,    f"── Iteration {i + 1}/{steps} {'─' * 28}\n"),
-        (Colors.VIOLET,  '  after oracle    │'),
-        (Colors.RST,     f' P({marked_label}) = {p_ora:.4f}  '),
-        (Colors.VIOLET,  f'{_bar(p_ora)}\n'),
-        (Colors.FUCHSIA, '  after diffusion │'),
-        (Colors.RST,     f' P({marked_label}) = {p_diff:.4f}  '),
-        (Colors.FUCHSIA, _bar(p_diff)),
-    ])
 
 
 class Grover:
@@ -124,11 +109,11 @@ class Grover:
         return optimal_iterations(n, m)
     
 
-    def run(self) -> RunHistory:
-        _, history = self.grover_alorithm(verbose=True)
+    def run(self, verbosity: int = 1) -> RunHistory:
+        _, history = self.grover_alorithm(verbosity=verbosity)
         return history
 
-    def grover_alorithm(self, verbose = False) -> RunHistory:
+    def grover_alorithm(self, verbosity: int = 0) -> RunHistory:
         n = self.n
         run_history = RunHistory(self.n, self.steps)
 
@@ -145,10 +130,8 @@ class Grover:
         )
         sol_indices = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
 
-        if verbose:
-            cprint([
-                (Colors.TEAL,   f"n={n}  m={self.m}  steps={self.steps}  solution: {marked_label}\n"),
-            ])
+        if verbosity >= 1:
+            print_header(n, self.m, self.steps, marked_label)
 
         for i in range(self.steps):
 
@@ -159,10 +142,12 @@ class Grover:
             after_diffusion = QuantumState.from_circuit(circuit, n, label=f"step {i + 1}")
 
             run_history.register_step(after_oracle, after_diffusion)
-            if verbose:
+            if verbosity >= 1:
                 p_ora  = float(sum(after_oracle.probabilities[i]     for i in sol_indices))
                 p_diff = float(sum(after_diffusion.probabilities[i]  for i in sol_indices))
-                _cute_verbose(i, self.steps, marked_label, p_ora, p_diff)
+                print_iteration(i, self.steps, marked_label, p_ora, p_diff)
+            if verbosity >= 2:
+                print_histograma(after_diffusion, sol_indices)
 
         return circuit, run_history
 

@@ -1,0 +1,50 @@
+from models.quantum_state import QuantumState
+from shell_aesthetics import Colors, cprint
+
+
+def bar(prob: float, width: int = 24) -> str:
+    filled = round(prob * width)
+    return "█" * filled + "░" * (width - filled)
+
+
+def print_initial(state: QuantumState, sol_indices: list[int]) -> None:
+    cprint([(Colors.TEAL, f"── Initial {'─' * 33}")])
+    print_histograma(state, sol_indices)
+
+
+def print_header(n: int, m: int, steps: int, marked_label: str) -> None:
+    cprint([(Colors.TEAL, f"n={n}  m={m}  steps={steps}  solution: {marked_label}\n")])
+
+
+def print_iteration(i: int, steps: int, marked_label: str, p_ora: float, p_diff: float) -> None:
+    cprint([
+        (Colors.TEAL,    f"── Iteration {i + 1}/{steps} {'─' * 28}\n"),
+        (Colors.VIOLET,  '  after oracle    │'),
+        (Colors.RST,     f' P({marked_label}) = {p_ora:.4f}  '),
+        (Colors.VIOLET,  f'{bar(p_ora)}\n'),
+        (Colors.FUCHSIA, '  after diffusion │'),
+        (Colors.RST,     f' P({marked_label}) = {p_diff:.4f}  '),
+        (Colors.FUCHSIA, bar(p_diff)),
+    ])
+
+
+def print_step(k: int, steps: int, marked_label: str, p_marked: float) -> None:
+    cprint([(Colors.TEAL, f"── Step {k}/{steps} {'─' * 28}")])
+    cprint([
+        (Colors.FUCHSIA, '  final │'),
+        (Colors.RST,     f' P({marked_label}) = {p_marked:.4f}  '),
+        (Colors.FUCHSIA, bar(p_marked)),
+    ])
+
+
+def print_histograma(state: QuantumState, sol_indices: list[int]) -> None:
+    n = state.n_qubits
+    marked = set(sol_indices)
+    for i, prob in enumerate(state.probabilities):
+        label = f"|{format(i, f'0{n}b')}⟩"
+        color = Colors.FUCHSIA if i in marked else Colors.RST
+        cprint([
+            (Colors.RST, f'  {label} '),
+            (color,      bar(float(prob), width=60)),
+            (Colors.RST, f' {prob:.4f}'),
+        ])

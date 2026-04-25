@@ -3,22 +3,10 @@ import math
 import numpy as np
 
 from algorithms.Grover import Grover, optimal_iterations, random_solutions
+from utils.printers import print_step, print_histograma, print_initial
 from experiments.experiment import Experiment
 from models import RunHistory
 from models.quantum_state import QuantumState
-from shell_aesthetics import Colors, cprint
-
-def _bar(prob: float, width: int = 24) -> str:
-    filled = round(prob * width)
-    return "█" * filled + "░" * (width - filled)
-
-def _cute_print_step(k: int, steps: int, marked_label: str, p_marked: float) -> None:
-    cprint([(Colors.TEAL, f"── Step {k}/{steps} {'─' * 28}")])
-    cprint([
-        (Colors.FUCHSIA, '  final │'),
-        (Colors.RST,     f' P({marked_label}) = {p_marked:.4f}  '),
-        (Colors.FUCHSIA, _bar(p_marked)),
-    ])
 
 
 class GroverShots(Experiment):
@@ -38,7 +26,7 @@ class GroverShots(Experiment):
         self.solutions = random_solutions(n, m)
         self.steps = optimal_iterations(n, m)
 
-    def run(self) -> RunHistory:
+    def run(self, verbosity: int = 1) -> RunHistory:
         n, s = self.n, self.s
         N = 2 ** n
 
@@ -48,14 +36,21 @@ class GroverShots(Experiment):
         )
         sol_indices = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
 
+        initial = QuantumState(np.full(N, 1 / math.sqrt(N)), label="initial")
         self.run_history = RunHistory(n, self.steps)
-        self.run_history.register_initial(QuantumState(np.full(N, 1 / math.sqrt(N)), label="initial"))
+        self.run_history.register_initial(initial)
+
+        if verbosity >= 2:
+            print_initial(initial, sol_indices)
 
         for k in range(1, self.steps + 1):
             result = Grover(n, steps=k, solutions=self.solutions).run_experimental(shots=s)
             state = QuantumState.from_primitive_result(result, n_qubits=n, label=f"step {k}")
             p_marked = float(sum(state.probabilities[i] for i in sol_indices))
-            _cute_print_step(k, self.steps, marked_label, p_marked)
+            if verbosity >= 1:
+                print_step(k, self.steps, marked_label, p_marked)
+            if verbosity >= 2:
+                print_histograma(state, sol_indices)
             self.run_history.register_step(state)
 
         return self.run_history

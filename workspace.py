@@ -151,6 +151,8 @@ class QuantumZoeShell(cmd.Cmd):
             print(f'Usage: run <name> <n> [m] [steps]\nAvailable: {", ".join(all_names)}')
             return
         name, *rest = parts
+        verbosity = 2 if '-v' in rest or '--verbose' in rest else 1
+        rest = [r for r in rest if r not in ('-v', '--verbose')]
         is_experiment = name in EXPERIMENTS
         entry = EXPERIMENTS.get(name) if is_experiment else ALGORITHMS.get(name)
         if entry is None:
@@ -162,11 +164,11 @@ class QuantumZoeShell(cmd.Cmd):
             m     = int(rest[1]) if len(rest) > 1 else None
             steps = int(rest[2]) if len(rest) > 2 else None
         except ValueError:
-            print('Usage: run <name> <n> [m] [steps]')
+            print('Usage: run <name> <n> [m] [steps] [-v]')
             return
         if is_experiment:
             if m is None:
-                cprint([(Colors.RED, f'Experiments require shots: run {name} <n> <s> [m]')])
+                cprint([(Colors.RED, f'Experiments require shots: run {name} <n> <s> [m] [-v]')])
                 return
             print(f'Running experiment {name}: n={n}, s={m}, m={steps or 1}...')
             kwargs = {'n': n, 's': m}
@@ -180,7 +182,7 @@ class QuantumZoeShell(cmd.Cmd):
             if steps is not None:
                 kwargs['steps'] = steps
         try:
-            result = entry['fn'](**kwargs).run()
+            result = entry['fn'](**kwargs).run(verbosity=verbosity)
         except Exception:
             import traceback; traceback.print_exc(); return
         key = f'{name}_history'
