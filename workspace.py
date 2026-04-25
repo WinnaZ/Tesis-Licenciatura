@@ -62,11 +62,7 @@ class QuantumZoeShell(cmd.Cmd):
                 app.loop.call_soon_threadsafe(lambda: app.exit(result='__reload__'))
         except Exception:
             pass
-
-    def _do_reload(self):
-        context.reload_context()
-        cprint([(Colors.FOREST_GREEN, '↺')])
-
+       
     def cmdloop(self, intro=None):
         self._session = PromptSession(
             history=FileHistory(_HISTORY),
@@ -131,18 +127,6 @@ class QuantumZoeShell(cmd.Cmd):
 
     # commands
 
-    def do_list_algorithms(self, _):
-        """List all available quantum algorithms."""
-        for name, entry in ALGORITHMS.items():
-            desc = (entry['fn'].__doc__ or '').strip().splitlines()[0]
-            cprint([(Colors.GREEN, f'  {name:<20}'), ('', f' {desc}')])
-
-    def do_list_graphs(self, _):
-        """List all available graphing functions."""
-        for name, entry in GRAPHS.items():
-            desc = (entry['fn'].__doc__ or '').strip().splitlines()[0]
-            cprint([(Colors.GREEN, f'  {name:<20}'), ('', f' {desc}')])
-
     def do_run(self, line):
         """run <name> <n> [m] [steps]  — run an algorithm or experiment"""
         parts = line.split()
@@ -160,12 +144,25 @@ class QuantumZoeShell(cmd.Cmd):
             cprint([(Colors.RED, f'Unknown "{name}". Try: {", ".join(all_names)}')])
             return
         try:
-            n     = int(rest[0])
-            m     = int(rest[1]) if len(rest) > 1 else None
+            n = int(rest[0])
+        except (ValueError, IndexError):
+            print('Usage: run <name> <n> [m] [steps] [-v]')
+            return
+        # m accepts int (Grover: solution count) or string (DeutschJozsa: oracle type)
+        if len(rest) > 1:
+            try:
+                m = int(rest[1])
+            except ValueError:
+                m = rest[1]
+        else:
+            m = None
+        try:
             steps = int(rest[2]) if len(rest) > 2 else None
         except ValueError:
             print('Usage: run <name> <n> [m] [steps] [-v]')
             return
+        import inspect
+        accepted = set(inspect.signature(entry['fn'].__init__).parameters) - {'self'}
         if is_experiment:
             if m is None:
                 cprint([(Colors.RED, f'Experiments require shots: run {name} <n> <s> [m] [-v]')])
@@ -177,9 +174,9 @@ class QuantumZoeShell(cmd.Cmd):
         else:
             print(f'Running {name}: n={n}, m={m or 1}, steps={steps or "optimal"}...')
             kwargs = {'n': n}
-            if m is not None:
+            if m is not None and 'm' in accepted:
                 kwargs['m'] = m
-            if steps is not None:
+            if steps is not None and 'steps' in accepted:
                 kwargs['steps'] = steps
         try:
             result = entry['fn'](**kwargs).run(verbosity=verbosity)
@@ -226,7 +223,9 @@ class QuantumZoeShell(cmd.Cmd):
 
     def do_reload(self, _):
         """Reload all modules from disk."""
-        self._do_reload()
+        context.reload_context()
+        cprint([(Colors.FOREST_GREEN, '↺')])
+
 
     def do_EOF(self, _):
         print('\nByeeee!')
