@@ -1,9 +1,8 @@
 import math
-import sys
 
 import numpy as np
 
-from algorithms.Grover import Grover
+from algorithms.Grover import Grover, optimal_iterations, random_solutions
 from experiments.experiment import Experiment
 from models import RunHistory
 from models.quantum_state import QuantumState
@@ -13,11 +12,6 @@ def _bar(prob: float, width: int = 24) -> str:
     filled = round(prob * width)
     return "█" * filled + "░" * (width - filled)
 
-def _cute_print_shot(i: int, s: int, pad: int) -> None:
-    cprint([(Colors.VIOLET, f"  shot {i + 1:{pad}}/{s}")], end="", flush=True)
-    sys.stdout.write("\r")
-    sys.stdout.flush()
-
 def _cute_print_step(k: int, steps: int, marked_label: str, p_marked: float) -> None:
     cprint([(Colors.TEAL, f"── Step {k}/{steps} {'─' * 28}")])
     cprint([
@@ -26,9 +20,6 @@ def _cute_print_step(k: int, steps: int, marked_label: str, p_marked: float) -> 
         (Colors.FUCHSIA, _bar(p_marked)),
     ])
 
-def _print_histograma():
-    #TODO: Print histograma por step
-    pass
 
 class GroverShots(Experiment):
     """
@@ -40,27 +31,31 @@ class GroverShots(Experiment):
     show real experimental scatter.
     """
 
-    def __init__(self, n: int, s: int = 1024):
+    def __init__(self, n: int, s: int = 1024, m: int = 1):
         self.n = n
-        self.s = s  # number of separate single-shot runs per step
-    
-
-    def _optimal_iterations(self, n: int) -> float:
-        return round(math.pi / 4 * math.sqrt(2**n))
-    
+        self.s = s
+        self.m = m
+        self.solutions = random_solutions(n, m)
+        self.steps = optimal_iterations(n, m)
 
     def run(self) -> RunHistory:
         n, s = self.n, self.s
         N = 2 ** n
-        steps = self._optimal_iterations(n)
 
-        marked_label = f"|{'1' * n}⟩"
-        self.run_history = RunHistory(n, steps)
+        marked_label = " | ".join(
+            f"|{''.join(str(b) for b in reversed(sol))}⟩"
+            for sol in self.solutions
+        )
+        sol_indices = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
+
+        self.run_history = RunHistory(n, self.steps)
         self.run_history.register_initial(QuantumState(np.full(N, 1 / math.sqrt(N)), label="initial"))
 
-        for k in range(1, steps + 1):
-            result = Grover(n, steps=k).run_experimental(shots=s)
+        for k in range(1, self.steps + 1):
+            result = Grover(n, steps=k, solutions=self.solutions).run_experimental(shots=s)
             state = QuantumState.from_primitive_result(result, n_qubits=n, label=f"step {k}")
-            _cute_print_step(k, steps, marked_label, float(state.probabilities[N - 1]))
+            p_marked = float(sum(state.probabilities[i] for i in sol_indices))
+            _cute_print_step(k, self.steps, marked_label, p_marked)
             self.run_history.register_step(state)
+
         return self.run_history

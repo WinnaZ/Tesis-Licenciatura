@@ -144,11 +144,11 @@ class QuantumZoeShell(cmd.Cmd):
             cprint([(Colors.GREEN, f'  {name:<20}'), ('', f' {desc}')])
 
     def do_run(self, line):
-        """run <name> <n> [steps|s]  — run an algorithm (n, [steps]) or experiment (n, s shots)"""
+        """run <name> <n> [m] [steps]  — run an algorithm or experiment"""
         parts = line.split()
         if len(parts) < 2:
             all_names = {**ALGORITHMS, **EXPERIMENTS}
-            print(f'Usage: run <name> <n> [steps|s]\nAvailable: {", ".join(all_names)}')
+            print(f'Usage: run <name> <n> [m] [steps]\nAvailable: {", ".join(all_names)}')
             return
         name, *rest = parts
         is_experiment = name in EXPERIMENTS
@@ -158,20 +158,27 @@ class QuantumZoeShell(cmd.Cmd):
             cprint([(Colors.RED, f'Unknown "{name}". Try: {", ".join(all_names)}')])
             return
         try:
-            n      = int(rest[0])
-            second = int(rest[1]) if len(rest) > 1 else None
+            n     = int(rest[0])
+            m     = int(rest[1]) if len(rest) > 1 else None
+            steps = int(rest[2]) if len(rest) > 2 else None
         except ValueError:
-            print('Usage: run <name> <n> [steps|s]')
+            print('Usage: run <name> <n> [m] [steps]')
             return
         if is_experiment:
-            if second is None:
-                cprint([(Colors.RED, f'Experiments require shots: run {name} <n> <s>')])
+            if m is None:
+                cprint([(Colors.RED, f'Experiments require shots: run {name} <n> <s> [m]')])
                 return
-            print(f'Running experiment {name}: n={n}, s={second} shots per step...')
-            kwargs = {'n': n, 's': second}
+            print(f'Running experiment {name}: n={n}, s={m}, m={steps or 1}...')
+            kwargs = {'n': n, 's': m}
+            if steps is not None:
+                kwargs['m'] = steps
         else:
-            print(f'Running {name}: n={n}, steps={second or "optimal"}...')
-            kwargs = {'n': n, 'steps': second} if second is not None else {'n': n}
+            print(f'Running {name}: n={n}, m={m or 1}, steps={steps or "optimal"}...')
+            kwargs = {'n': n}
+            if m is not None:
+                kwargs['m'] = m
+            if steps is not None:
+                kwargs['steps'] = steps
         try:
             result = entry['fn'](**kwargs).run()
         except Exception:

@@ -1,4 +1,5 @@
 import math
+import random
 
 from qiskit import QuantumCircuit, QuantumRegister
 from qiskit_aer import AerSimulator
@@ -16,12 +17,24 @@ from models.quantum_state import ClassicalState, QuantumState
 # donde sin(θ) = 1/√8 (la amplitud de todos los estados, y en particular del marcado)
 
 
+def optimal_iterations(n: int, m: int = 1) -> int:
+    return round(math.pi / 4 * math.sqrt(2**n / m))
+
+
+def random_solutions(n: int, m: int) -> list[list[int]]:
+    N = 2 ** n
+    assert m <= N, "More solutions requested than states exist"
+    indices = random.sample(range(N), m)
+    to_bits = lambda idx: [(idx >> k) & 1 for k in range(n)]
+    return [to_bits(idx) for idx in indices]
+
+
 def _bar(prob: float, width: int = 24) -> str:
     filled = round(prob * width)
     return "█" * filled + "░" * (width - filled)
 
 
-def _cute_print(i: int, steps: int, marked_label: str, p_ora: float, p_diff: float) -> None:
+def _cute_verbose(i: int, steps: int, marked_label: str, p_ora: float, p_diff: float) -> None:
     cprint([
         (Colors.TEAL,    f"── Iteration {i + 1}/{steps} {'─' * 28}\n"),
         (Colors.VIOLET,  '  after oracle    │'),
@@ -47,9 +60,11 @@ class Grover:
     of measuring the marked state is maximized (≈ 1).
     """
 
-    def __init__(self, n: int, steps: int | None = None, shots = 1):
+    def __init__(self, n: int, m: int = 1, steps: int | None = None, shots=1, solutions: list[list[int]] | None = None):
         self.n = n
-        self.steps = steps if steps else self._optimal_iterations(n)
+        self.m = m
+        self.solutions = solutions if solutions is not None else self._random_solutions(n, m)
+        self.steps = steps if steps else self._optimal_iterations(n, m)
         self.shots = shots
 
         # Local AerSimulator — same SamplerV2 interface, no account needed
@@ -60,17 +75,19 @@ class Grover:
         # self.backend = service.least_busy(operational=True, simulator=False, min_num_qubits=n)
         # ----------------------------------------------------------
 
-    # El oraculo mas boludo. Marca el estado |1...1⟩
-    # Se podria marcar otros negando qbits especificos (aplicando X gates)
-    # Lo importante del oraculo es que marque el estado (los?) de interes,
-    #  especificamente invirtiendo la fase respecto al resto (reflexion sobre eje Z).
-    # La operacion es "simetrica" en todos los qubits (la diferencia entre control y
-    #  target parece ser algo medio "legacy" de la interfaz estandar).
-    # Esto es funcionalmente una generalizacion de CZ, aplicada multi-control.
-    def oracle(self, circuit: QuantumCircuit, in_qbits: QuantumRegister):
-        # circuit.x(in_qbits[0]) # esto para el estado 110 (notese que estan en little endian)
-        circuit.mcp(math.pi, in_qbits[:-1], in_qbits[-1])
-        # circuit.x(in_qbits[0]) # si se setean, despues tienen que deshacerse
+    def _random_solutions(self, n: int, m: int) -> list[list[int]]:
+        return random_solutions(n, m)
+
+    # El oraculo marca los estados solución usando X gates para convertir
+    # cada estado objetivo en |1…1⟩, aplica mcp(π), y deshace los X gates.
+    def oracle(self, circuit: QuantumCircuit, in_qbits: QuantumRegister, solutions: list[list[int]]):
+        for sol in solutions:
+            zeros = [in_qbits[k] for k, b in enumerate(sol) if b == 0]
+            if zeros:
+                circuit.x(zeros)
+            circuit.mcp(math.pi, in_qbits[:-1], in_qbits[-1])
+            if zeros:
+                circuit.x(zeros)
 
     # Nota: el angulo entre los dos ejes de reflexion es 2θ
     # la "inversion sobre el promedio" es la descripcion en espacio de amplitud
@@ -103,16 +120,16 @@ class Grover:
         # Salida del campo computacional.
         circuit.h(in_qbits)
 
-    def _optimal_iterations(self, n: int) -> float:
-        return round(math.pi / 4 * math.sqrt(2**n))
+    def _optimal_iterations(self, n: int, m: int = 1) -> int:
+        return optimal_iterations(n, m)
     
 
     def run(self) -> RunHistory:
-        _, history = self.grover_alorithm(print=True)
+        _, history = self.grover_alorithm(verbose=True)
         return history
 
-    def grover_alorithm(self, print = False) -> RunHistory:
-        n, N = self.n, 2 ** self.n
+    def grover_alorithm(self, verbose = False) -> RunHistory:
+        n = self.n
         run_history = RunHistory(self.n, self.steps)
 
         qbits_in = QuantumRegister(n)
@@ -122,20 +139,30 @@ class Grover:
         initial = QuantumState.from_circuit(circuit, n, label="initial")
         run_history.register_initial(initial)
 
-        marked_label = f"|{'1' * n}⟩"
+        marked_label = " | ".join(
+            f"|{''.join(str(b) for b in reversed(sol))}⟩"
+            for sol in self.solutions
+        )
+        sol_indices = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
+
+        if verbose:
+            cprint([
+                (Colors.TEAL,   f"n={n}  m={self.m}  steps={self.steps}  solution: {marked_label}\n"),
+            ])
+
         for i in range(self.steps):
 
-            self.oracle(circuit, qbits_in)
+            self.oracle(circuit, qbits_in, self.solutions)
             after_oracle = QuantumState.from_circuit(circuit, n, label=f"step {i + 1}")
 
             self.diffusion(circuit, qbits_in)
             after_diffusion = QuantumState.from_circuit(circuit, n, label=f"step {i + 1}")
-           
-            run_history.register_step(after_oracle,after_diffusion)
-            if print:
-                _cute_print(i, self.steps, marked_label, 
-                            float(after_oracle.probabilities[N - 1]),
-                            float(after_diffusion.probabilities[N - 1]))
+
+            run_history.register_step(after_oracle, after_diffusion)
+            if verbose:
+                p_ora  = float(sum(after_oracle.probabilities[i]     for i in sol_indices))
+                p_diff = float(sum(after_diffusion.probabilities[i]  for i in sol_indices))
+                _cute_verbose(i, self.steps, marked_label, p_ora, p_diff)
 
         return circuit, run_history
 
