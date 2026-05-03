@@ -1,6 +1,9 @@
 import math
 
 from qiskit import QuantumCircuit, QuantumRegister
+from qiskit_aer import AerSimulator
+from qiskit_ibm_runtime import SamplerV2
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
 from models import RunHistory
 from models.quantum_state import QuantumState
@@ -32,25 +35,31 @@ class QFT:
     de Fourier. El circuito usa O(n²) compuertas: n Hadamard, n(n-1)/2 compuertas
     de fase controlada (CP), y ⌊n/2⌋ SWAPs para revertir el orden de bits.
 
-    n: número de qubits
-    m: índice del estado de entrada x ∈ [0, 2^n − 1] — el shell lo pasa como
-       segundo argumento posicional (igual que m en Grover)
+    n:     número de qubits
+    m:     índice del estado de entrada x ∈ [0, 2^n − 1]
+    steps: cuántos pasos del núcleo QFT aplicar (None = todos los n pasos)
+           útil para ver la transformada a medias, o para QFTShots
     """
 
-    def __init__(self, n: int, m: int = 0):
+    def __init__(self, n: int, m: int = 0, steps: int | None = None):
         self.n = n
         # Tomamos módulo para que cualquier x fuera de rango quede bien definido
         self.x = int(m) % (2 ** n)
+        self.steps = steps if steps is not None else n
+
+        # Simulador local AerSimulator — misma interfaz SamplerV2, no requiere cuenta
+        self.backend = AerSimulator()
 
     def run(self, verbosity: int = 1) -> RunHistory:
         _, history = self.qft_algorithm(verbosity=verbosity)
         return history
 
     def qft_algorithm(self, verbosity: int = 0) -> tuple[QuantumCircuit, RunHistory]:
-        n = self.n
+        n, steps = self.n, self.steps
 
-        # n pasos (uno por qubit procesado) + 1 paso final tras los SWAPs
-        run_history = RunHistory(n, n + 1)
+        # steps pasos de qubit + 1 paso final (solo cuando el circuito es completo)
+        n_history_steps = steps + (1 if steps >= n else 0)
+        run_history = RunHistory(n, n_history_steps)
 
         qbits = QuantumRegister(n)
         circuit = QuantumCircuit(qbits)
@@ -66,7 +75,7 @@ class QFT:
 
         x_label = f"|{format(self.x, f'0{n}b')}⟩"
         if verbosity >= 1:
-            cprint([(Colors.TEAL, f"n={n}  input: {x_label}\n")])
+            cprint([(Colors.TEAL, f"n={n}  steps={steps}  input: {x_label}\n")])
 
         # ── Núcleo de la QFT ──────────────────────────────────────────────────
         # Procesamos los qubits de más significativo (n-1) a menos significativo (0).
@@ -77,17 +86,18 @@ class QFT:
         #      factor de fase e^{2πi/2^k} que exige la definición de la QFT.
         #      Cuanto más lejano es el qubit de control, más pequeño el ángulo
         #      (las contribuciones de bits menos significativos son más finas).
-        for i in range(n - 1, -1, -1):
-            circuit.h(qbits[i])
+        for step_idx, i in enumerate(range(n - 1, -1, -1)):
+            if step_idx >= steps:
+                break
 
+            circuit.h(qbits[i])
             for j in range(i - 1, -1, -1):
                 # La distancia entre qubits determina la resolución de la fase:
-                # k = i - j pasos de distancia → ángulo π/2^k
+                # distancia d = i - j → ángulo π/2^d
                 angle = math.pi / 2 ** (i - j)
                 circuit.cp(angle, qbits[j], qbits[i])
 
-            step_num = n - 1 - i
-            after_step = QuantumState.from_circuit(circuit, n, label=f"qubit {step_num}")
+            after_step = QuantumState.from_circuit(circuit, n, label=f"qubit {step_idx}")
             run_history.register_step(after_step)
 
             if verbosity >= 1:
@@ -95,7 +105,7 @@ class QFT:
                 max_idx = int(after_step.probabilities.argmax())
                 max_label = f"|{format(max_idx, f'0{n}b')}⟩"
                 cprint([
-                    (Colors.VIOLET, f"  qubit {step_num} │ "),
+                    (Colors.VIOLET, f"  qubit {step_idx} │ "),
                     (Colors.RST,    f"max: P({max_label}) = {max_prob:.4f}  "),
                     (Colors.VIOLET, bar(max_prob)),
                 ])
@@ -106,20 +116,36 @@ class QFT:
         # El circuito produce los qubits en orden invertido respecto a la
         # definición estándar de la QFT. Los SWAPs corrigen eso: el qubit más
         # significativo del resultado queda en qbits[n-1] como se espera.
+        # Solo se aplican cuando el circuito es completo (steps >= n).
         # (En muchos algoritmos — como la estimación de fase — se omiten estos
         # SWAPs porque la inversión se puede absorber en el circuito siguiente.)
-        for i in range(n // 2):
-            circuit.swap(qbits[i], qbits[n - 1 - i])
+        if steps >= n:
+            for i in range(n // 2):
+                circuit.swap(qbits[i], qbits[n - 1 - i])
 
-        final = QuantumState.from_circuit(circuit, n, label="final")
-        run_history.register_step(final)
+            final = QuantumState.from_circuit(circuit, n, label="final")
+            run_history.register_step(final)
 
-        if verbosity >= 1:
-            cprint([
-                (Colors.FUCHSIA, "  final   │ "),
-                (Colors.RST,     f"QFT{x_label} computada — amplitudes uniformes con fases\n"),
-            ])
-        if verbosity >= 2:
-            print_histograma(final, [])
+            if verbosity >= 1:
+                cprint([
+                    (Colors.FUCHSIA, "  final   │ "),
+                    (Colors.RST,     f"QFT{x_label} computada — amplitudes uniformes con fases\n"),
+                ])
+            if verbosity >= 2:
+                print_histograma(final, [])
 
         return circuit, run_history
+
+    def run_experimental(self, shots: int = 1024):
+        # Ejecutar el circuito QFT con mediciones reales (sampling).
+        # En lugar del vector de estado exacto, simulamos lo que ocurriría en
+        # hardware real: el resultado es una distribución de mediciones con ruido de shot.
+        circuit, _ = self.qft_algorithm()
+        circuit.measure_all()
+
+        pm = generate_preset_pass_manager(backend=self.backend, optimization_level=1)
+        isa_circuit = pm.run(circuit)
+
+        sampler = SamplerV2(mode=self.backend)
+        result = sampler.run([isa_circuit], shots=shots).result()
+        return result
