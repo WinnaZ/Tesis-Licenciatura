@@ -11,8 +11,6 @@ class PlotAmplitud(Grapher):
     interactive navigation, and exports the full sequence as a GIF.
     """
 
-    _SUBLABELS = ['oráculo', 'difusión']
-
     def plot(self) -> None:
         import matplotlib.pyplot as plt
         import numpy as np
@@ -20,15 +18,14 @@ class PlotAmplitud(Grapher):
         from matplotlib.widgets import Slider
 
         rh = self.run_history
-        frames: list[tuple[str, np.ndarray]] = [('inicial', rh.initial_state.amplitudes)]
+        frames: list[tuple[str, np.ndarray]] = [(rh.initial_state.label, rh.initial_state.amplitudes)]
 
         for i, step in enumerate(rh.steps):
-            for j, substep in enumerate(step.substeps):
+            for substep in step.substeps:
                 if substep is None:
                     continue
-                sublabel = self._SUBLABELS[j] if j < len(self._SUBLABELS) else f'sub-paso {j}'
                 values = substep.amplitudes if isinstance(substep, QuantumState) else substep.probabilities
-                frames.append((f'paso {i+1} — {sublabel}', values))
+                frames.append((f'paso {i+1} — {substep.label}', values))
 
         step_labels = [label for label, _ in frames]
         vectors = [vec for _, vec in frames]
@@ -48,7 +45,8 @@ class PlotAmplitud(Grapher):
             ax.set_xlabel('Estado', fontsize=24)
             ax.tick_params(axis='x', rotation=60, labelsize=18)
             ax.tick_params(axis='y', labelsize=18)
-            ax.set_title(f'Grover ({n} qubits) — {step_labels[m]}', fontsize=28)
+            source = self._source_prefix or 'Algoritmo'
+            ax.set_title(f'{source} ({n} qubits) — {step_labels[m]}', fontsize=28)
             ax.spines[['top', 'right']].set_visible(False)
 
         # guardar gif

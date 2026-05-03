@@ -47,12 +47,12 @@ class PlotHistogram(Grapher):
             ax.axhline(uniform, color='#e74c3c', linewidth=1.5, linestyle='--',
                        label=f'uniforme (1/{N} = {uniform:.4f})')
             ax.set_ylim(0, 1)
-            ax.set_ylabel('Probabilidad', fontsize=22)
-            ax.set_xlabel('Estado', fontsize=22)
-            ax.tick_params(axis='x', rotation=45, labelsize=14)
-            ax.tick_params(axis='y', labelsize=16)
-            ax.set_title(f'Histograma ({n} qubits) — {step_labels[m]}', fontsize=22)
-            ax.legend(fontsize=14)
+            ax.set_ylabel('Probabilidad', fontsize=28)
+            ax.set_xlabel('Estado', fontsize=28)
+            ax.tick_params(axis='x', rotation=45, labelsize=20)
+            ax.tick_params(axis='y', labelsize=20)
+            ax.set_title(f'Histograma ({n} qubits) — {step_labels[m]}', fontsize=30)
+            ax.legend(fontsize=20)
             ax.spines[['top', 'right']].set_visible(False)
 
         fig, ax = plt.subplots(figsize=(15, 8))
