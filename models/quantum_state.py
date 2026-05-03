@@ -36,7 +36,13 @@ class QuantumState(State):
     def from_circuit(cls, circuit, n_qubits: int, label: str = "") -> QuantumState:
         from qiskit.quantum_info import Statevector
         sv = Statevector.from_label('0' * n_qubits).evolve(circuit)
-        return cls(sv.data.real.copy(), label=label)
+        # Para circuitos con amplitudes reales (Grover, Deutsch-Jozsa) conservamos
+        # el signo, que es información útil para graficar la evolución de amplitudes.
+        # Para circuitos con amplitudes complejas (QFT y similares) el signo no tiene
+        # sentido: guardamos √prob en su lugar para que probabilities() sea correcto.
+        if np.allclose(sv.data.imag, 0):
+            return cls(sv.data.real.copy(), label=label)
+        return cls(np.sqrt(sv.probabilities()), label=label)
 
     def evolve(self, circuit, label: str = "") -> QuantumState:
         from qiskit.quantum_info import Statevector
