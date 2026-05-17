@@ -7,7 +7,7 @@ from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
 from models import RunHistory
 from models.quantum_state import QuantumState
-from utils.printers import bar, print_histograma
+from utils.printers import bar, print_histograma, print_circuit
 from shell_aesthetics import Colors, cprint
 from noise.Noise import Noise, IdentityNoise
 
@@ -53,7 +53,8 @@ class QFT:
         self.backend = AerSimulator()
 
     def run(self, verbosity: int = 1) -> RunHistory:
-        _, history = self.qft_algorithm(verbosity=verbosity)
+        circuit, history = self.qft_algorithm(verbosity=verbosity)
+        print_circuit(circuit)
         return history
 
     def qft_algorithm(self, verbosity: int = 0) -> tuple[QuantumCircuit, RunHistory]:

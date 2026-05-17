@@ -33,10 +33,14 @@ class DepolarizedGrover(Experiment):
         initial = QuantumState(np.full(N, 1 / math.sqrt(N)), label="initial")
         history.register_initial(initial)
 
+        if verbosity >= 1:
+            from utils.printers import print_circuit
+            circuit, _ = Grover(self.n, steps=self.optimal_steps, solutions=self.solutions).grover_alorithm()
+            print_circuit(circuit)
         if verbosity >= 2:
             print_initial(initial, sol_indices)
 
-        for k in range(1, self.optimal_steps):
+        for k in range(1, self.optimal_steps + 1):
             probs_sum = np.zeros(N)
             if verbosity >= 1:
                 print('\033[?25l', end='', flush=True)

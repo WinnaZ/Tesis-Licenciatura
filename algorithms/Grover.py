@@ -8,7 +8,7 @@ from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
 from models import RunHistory
 from models.quantum_state import ClassicalState, QuantumState
-from utils.printers import print_header, print_iteration, print_histograma
+from utils.printers import print_header, print_iteration, print_histograma, print_circuit
 from noise.Noise import Noise, IdentityNoise
 
 # en grover, pensamos en un plano generado por |w⟩ y |s'⟩ (el estado generado
@@ -109,10 +109,10 @@ class Grover:
 
     def _optimal_iterations(self, n: int, m: int = 1) -> int:
         return optimal_iterations(n, m)
-    
 
     def run(self, verbosity: int = 1) -> RunHistory:
-        _, history = self.grover_alorithm(verbosity=verbosity)
+        circuit, history = self.grover_alorithm(verbosity=verbosity)
+        print_circuit(circuit)
         return history
 
     def grover_alorithm(self, verbosity: int = 0) -> RunHistory:
@@ -155,8 +155,10 @@ class Grover:
 
         return circuit, run_history
 
-    def run_experimental(self, shots: int = 1) -> RunHistory:
+    def run_experimental(self, shots: int = 1, draw: bool = False) -> RunHistory:
         circuit, _ = self.grover_alorithm()
+        if draw:
+            print_circuit(circuit)
 
         circuit.measure_all()
         pm = generate_preset_pass_manager(backend=self.backend, optimization_level=1)

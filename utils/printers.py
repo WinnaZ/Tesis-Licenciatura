@@ -44,6 +44,12 @@ def print_step(k: int, steps: int, marked_label: str, p_marked: float) -> None:
     ])
 
 
+def print_circuit(circuit) -> None:
+    cprint([(Colors.TEAL, f"── Circuit {'─' * 31}")])
+    print(circuit.draw('text'))
+    print()
+
+
 def print_histograma(state: QuantumState, sol_indices: list[int]) -> None:
     n = state.n_qubits
     marked = set(sol_indices)

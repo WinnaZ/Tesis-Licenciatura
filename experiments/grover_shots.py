@@ -3,7 +3,7 @@ import math
 import numpy as np
 
 from algorithms.Grover import Grover, optimal_iterations, random_solutions
-from utils.printers import print_step, print_histograma, print_initial
+from utils.printers import print_step, print_histograma, print_initial, print_circuit
 from experiments.experiment import Experiment
 from models import RunHistory
 from models.quantum_state import QuantumState
@@ -40,6 +40,9 @@ class GroverShots(Experiment):
         self.run_history = RunHistory(n, self.steps)
         self.run_history.register_initial(initial)
 
+        if verbosity >= 1:
+            circuit, _ = Grover(n, steps=self.steps, solutions=self.solutions).grover_alorithm()
+            print_circuit(circuit)
         if verbosity >= 2:
             print_initial(initial, sol_indices)
 
