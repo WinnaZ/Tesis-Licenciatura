@@ -128,56 +128,67 @@ class QuantumZoeShell(cmd.Cmd):
     # commands
 
     def do_run(self, line):
-        """run <name> <n> [m] [steps]  — run an algorithm or experiment"""
+        """run <name> key=value [key=value ...] [-v]  — run an algorithm or experiment"""
+        import inspect
         parts = line.split()
-        if len(parts) < 2:
+        if len(parts) < 1:
             all_names = {**ALGORITHMS, **EXPERIMENTS}
-            print(f'Usage: run <name> <n> [m] [steps]\nAvailable: {", ".join(all_names)}')
+            print(f'Usage: run <name> key=value ...\nAvailable: {", ".join(all_names)}')
             return
         name, *rest = parts
         verbosity = 2 if '-v' in rest or '--verbose' in rest else 1
         rest = [r for r in rest if r not in ('-v', '--verbose')]
-        is_experiment = name in EXPERIMENTS
-        entry = EXPERIMENTS.get(name) if is_experiment else ALGORITHMS.get(name)
+        entry = EXPERIMENTS.get(name) or ALGORITHMS.get(name)
         if entry is None:
             all_names = {**ALGORITHMS, **EXPERIMENTS}
             cprint([(Colors.RED, f'Unknown "{name}". Try: {", ".join(all_names)}')])
             return
-        try:
-            n = int(rest[0])
-        except (ValueError, IndexError):
-            print('Usage: run <name> <n> [m] [steps] [-v]')
-            return
-        # m accepts int (Grover: solution count) or string (DeutschJozsa: oracle type)
-        if len(rest) > 1:
-            try:
-                m = int(rest[1])
-            except ValueError:
-                m = rest[1]
-        else:
-            m = None
-        try:
-            steps = int(rest[2]) if len(rest) > 2 else None
-        except ValueError:
-            print('Usage: run <name> <n> [m] [steps] [-v]')
-            return
-        import inspect
-        accepted = set(inspect.signature(entry['fn'].__init__).parameters) - {'self'}
-        if is_experiment:
-            if m is None:
-                cprint([(Colors.RED, f'Experiments require shots: run {name} <n> <s> [m] [-v]')])
+        accepted = inspect.signature(entry['fn'].__init__).parameters
+        kwargs = {}
+        for arg in rest:
+            if '=' not in arg:
+                cprint([(Colors.RED, f'Bad argument "{arg}". Use key=value format.')])
                 return
-            print(f'Running experiment {name}: n={n}, s={m}, m={steps or 1}...')
-            kwargs = {'n': n, 's': m}
-            if steps is not None:
-                kwargs['m'] = steps
-        else:
-            print(f'Running {name}: n={n}, m={m or 1}, steps={steps or "optimal"}...')
-            kwargs = {'n': n}
-            if m is not None and 'm' in accepted:
-                kwargs['m'] = m
-            if steps is not None and 'steps' in accepted:
-                kwargs['steps'] = steps
+            key, _, raw = arg.partition('=')
+            if key not in accepted:
+                cprint([(Colors.RED, f'Unknown param "{key}". Accepted: {", ".join(k for k in accepted if k != "self")}')])
+                return
+            hint = accepted[key].annotation
+            try:
+                if hint is float:
+                    val = float(raw)
+                elif hint is int:
+                    val = int(raw)
+                else:
+                    for cast in (int, float):
+                        try:
+                            val = cast(raw); break
+                        except ValueError:
+                            pass
+                    else:
+                        val = raw
+            except ValueError:
+                val = raw
+            kwargs[key] = val
+        missing = [
+            k for k, p in accepted.items()
+            if k != 'self'
+            and p.default is inspect.Parameter.empty
+            and k not in kwargs
+        ]
+        if missing:
+            sig_parts = []
+            for k, p in accepted.items():
+                if k == 'self':
+                    continue
+                if p.default is inspect.Parameter.empty:
+                    sig_parts.append(f'{k}=<required>')
+                else:
+                    sig_parts.append(f'{k}={p.default!r}')
+            cprint([(Colors.RED, f'Missing required: {", ".join(missing)}')])
+            cprint([('', f'Usage: run {name} {" ".join(sig_parts)}')])
+            return
+        print(f'Running {name}: {", ".join(f"{k}={v}" for k, v in kwargs.items())}...')
         try:
             result = entry['fn'](**kwargs).run(verbosity=verbosity)
         except Exception:
