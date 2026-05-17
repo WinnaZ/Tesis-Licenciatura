@@ -25,15 +25,16 @@ class PlotAmplitud(Grapher):
                 if substep is None:
                     continue
                 values = substep.amplitudes if isinstance(substep, QuantumState) else substep.probabilities
-                frames.append((f'paso {i+1} — {substep.label}', values))
+                frames.append((substep.label, values))
 
         step_labels = [label for label, _ in frames]
         vectors = [vec for _, vec in frames]
 
         n = rh.n_qubits
-        target_idx = 2**n - 1
+        target_indices = self._target_indices
+        target_label = '  '.join(f'|{format(i, f"0{n}b")}⟩' for i in target_indices)
         labels = [format(i, f'0{n}b') for i in range(2**n)]
-        colors = ["#328a1e" if i == target_idx else "#2481be" for i in range(2**n)]
+        colors = ["#e05c2a" if i in target_indices else "#2481be" for i in range(2**n)]
         max_ampl = max(np.abs(a).max() for a in vectors) * 1.15
 
         def draw(ax, m):
@@ -41,12 +42,14 @@ class PlotAmplitud(Grapher):
             ax.bar(labels, vectors[m], color=colors, edgecolor='white', linewidth=0.5)
             ax.set_ylim(-max_ampl, max_ampl)
             ax.axhline(0, color='black', linewidth=1)
-            ax.set_ylabel('Amplitud', fontsize=24)
-            ax.set_xlabel('Estado', fontsize=24)
+            ax.set_ylabel('Amplitude', fontsize=24)
+            ax.set_xlabel('State', fontsize=24)
             ax.tick_params(axis='x', rotation=60, labelsize=18)
             ax.tick_params(axis='y', labelsize=18)
-            source = self._source_prefix or 'Algoritmo'
-            ax.set_title(f'{source} ({n} qubits) — {step_labels[m]}', fontsize=28)
+            ax.set_title(
+                f'{self._algo_name}  |  {n} qubits  |  marked: {target_label}  —  {step_labels[m]}',
+                fontsize=24,
+            )
             ax.spines[['top', 'right']].set_visible(False)
 
         # guardar gif
@@ -61,7 +64,7 @@ class PlotAmplitud(Grapher):
         draw(ax, 0)
 
         ax_slider = plt.axes([0.15, 0.06, 0.7, 0.05])
-        slider = Slider(ax_slider, 'Paso', 0, len(vectors) - 1, valinit=0, valstep=1, color='#8e44ad')
+        slider = Slider(ax_slider, 'Step', 0, len(vectors) - 1, valinit=0, valstep=1, color='#8e44ad')
         slider.label.set_fontsize(18)
         slider.valtext.set_fontsize(18)
         def on_slider_change(_):

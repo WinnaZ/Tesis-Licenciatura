@@ -15,11 +15,10 @@ class PlotLorenzCurves(Grapher):
         import numpy as np
 
         rh = self.run_history
-        labeled = [('inicial', rh.initial_state.probabilities)]
-        for i, step in enumerate(rh.steps):
-            has_oracle = step.substeps[0] is not None
-            label = f'paso {i+1} — difusión' if has_oracle else f'paso {i+1}'
-            labeled.append((label, step.final_state.probabilities))
+        labeled = [(rh.initial_state.label or 'initial', rh.initial_state.probabilities)]
+        for step in rh.steps:
+            state = step.final_state
+            labeled.append((state.label, state.probabilities))
 
         n = rh.n_qubits
         N = rh.initial_state.n_states
@@ -31,13 +30,13 @@ class PlotLorenzCurves(Grapher):
             lorenz = np.clip(np.concatenate([[0], np.cumsum(np.sort(probs)[::-1])]), 0, 1)
             ax.plot(x_norm, lorenz, color=colors[m], marker='.', markersize=4, label=label)
 
-        ax.set_xlabel('x / N', fontsize=30)
-        ax.set_ylabel(r'$\sum p^m_{[x\']}$', fontsize=18)
-        ax.set_title(f'Diagrama de Lorenz — Grover ({n} qubits)', fontsize=22)
+        ax.set_xlabel('x / N', fontsize=22)
+        ax.set_ylabel(r'$\sum p^m_{[x\']}$', fontsize=22)
+        ax.set_title(f'Lorenz Diagram  —  {self._algo_name}  ({n} qubits)', fontsize=22)
         ax.set_ylim(0, 1)
         ax.autoscale(False)
         ax.tick_params(labelsize=16)
-        ax.legend(fontsize=30)
+        ax.legend(fontsize=16)
         plt.tight_layout()
         plt.savefig(self._filepath('png'), dpi=150)
 

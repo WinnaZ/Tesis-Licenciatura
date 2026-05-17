@@ -21,6 +21,19 @@ class Grapher(ABC):
     @abstractmethod
     def plot(self) -> None: ...
 
+    @property
+    def _algo_name(self) -> str:
+        return self._source_prefix.replace('_', ' ').title() if self._source_prefix else 'Algorithm'
+
+    @property
+    def _target_indices(self) -> list[int]:
+        import numpy as np
+        probs = self.run_history.final_state.probabilities
+        N = len(probs)
+        threshold = max(2.0 / N, probs.mean() + probs.std())
+        targets = list(np.where(probs > threshold)[0])
+        return targets if targets else [int(np.argmax(probs))]
+
     def _filepath(self, ext: str) -> str:
         os.makedirs(_FILES_DIR, exist_ok=True)
         prefix = f'{self._source_prefix}_' if self._source_prefix else ''
