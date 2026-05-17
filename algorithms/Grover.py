@@ -9,6 +9,7 @@ from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from models import RunHistory
 from models.quantum_state import ClassicalState, QuantumState
 from utils.printers import print_header, print_iteration, print_histograma
+from noise.Noise import Noise, IdentityNoise
 
 # en grover, pensamos en un plano generado por |w⟩ y |s'⟩ (el estado generado
 #  por la superposicion de todos los estados MENOS el estado objetivo)
@@ -45,12 +46,13 @@ class Grover:
     of measuring the marked state is maximized (≈ 1).
     """
 
-    def __init__(self, n: int, m: int = 1, steps: int | None = None, shots=1, solutions: list[list[int]] | None = None):
+    def __init__(self, n: int, m: int = 1, steps: int | None = None, shots=1, solutions: list[list[int]] | None = None, noise: Noise = IdentityNoise()):
         self.n = n
         self.m = m
         self.solutions = solutions if solutions is not None else self._random_solutions(n, m)
         self.steps = steps if steps else self._optimal_iterations(n, m)
         self.shots = shots
+        self.noise = noise
 
         # Local AerSimulator — same SamplerV2 interface, no account needed
         self.backend = AerSimulator()
@@ -141,6 +143,8 @@ class Grover:
             after_oracle = QuantumState.from_circuit(circuit, n, label=f"step {i + 1}")
 
             self.diffusion(circuit, qbits_in)
+            # Custom Noise!!
+            self.noise.apply(circuit, qbits_in)
             after_diffusion = QuantumState.from_circuit(circuit, n, label=f"step {i + 1}")
 
             run_history.register_step(after_oracle, after_diffusion)

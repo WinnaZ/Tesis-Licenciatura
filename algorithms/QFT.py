@@ -9,6 +9,7 @@ from models import RunHistory
 from models.quantum_state import QuantumState
 from utils.printers import bar, print_histograma
 from shell_aesthetics import Colors, cprint
+from noise.Noise import Noise, IdentityNoise
 
 # La Transformada Cuántica de Fourier (QFT) es el análogo cuántico de la
 # Transformada Discreta de Fourier (DFT). Transforma estados de la base
@@ -41,11 +42,12 @@ class QFT:
            útil para ver la transformada a medias, o para QFTShots
     """
 
-    def __init__(self, n: int, m: int = 0, steps: int | None = None):
+    def __init__(self, n: int, m: int = 0, steps: int | None = None, noise: Noise = IdentityNoise()):
         self.n = n
         # Tomamos módulo para que cualquier x fuera de rango quede bien definido
         self.x = int(m) % (2 ** n)
         self.steps = steps if steps is not None else n
+        self.noise = noise
 
         # Simulador local AerSimulator — misma interfaz SamplerV2, no requiere cuenta
         self.backend = AerSimulator()
@@ -97,6 +99,9 @@ class QFT:
                 angle = math.pi / 2 ** (i - j)
                 circuit.cp(angle, qbits[j], qbits[i])
 
+
+            # Apply our custom Noise!!
+            self.noise.apply(circuit, qbits)
             after_step = QuantumState.from_circuit(circuit, n, label=f"qubit {step_idx}")
             run_history.register_step(after_step)
 
