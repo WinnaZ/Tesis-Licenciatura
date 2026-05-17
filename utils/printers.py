@@ -28,6 +28,13 @@ def print_iteration(i: int, steps: int, marked_label: str, p_ora: float, p_diff:
     ])
 
 
+def print_rep_progress(k: int, steps: int, rep: int, total_reps: int) -> None:
+    frac = rep / total_reps
+    filled = round(frac * 24)
+    progress = "█" * filled + "░" * (24 - filled)
+    print(f"\r  step {k}/{steps}  rep {rep}/{total_reps}  {progress}  ", end='', flush=True)
+
+
 def print_step(k: int, steps: int, marked_label: str, p_marked: float) -> None:
     cprint([(Colors.TEAL, f"── Step {k}/{steps} {'─' * 28}")])
     cprint([

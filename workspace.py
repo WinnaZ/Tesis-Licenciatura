@@ -78,7 +78,7 @@ class QuantumZoeShell(cmd.Cmd):
         while True:
             if self._reload_pending:
                 self._reload_pending = False
-                self._do_reload()
+                self.do_reload(None)
             try:
                 line = self._session.prompt(_PROMPT)
                 if line == '__reload__':
