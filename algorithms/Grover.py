@@ -68,15 +68,13 @@ class Grover:
     # El oraculo marca los estados solución usando X gates para convertir
     # cada estado objetivo en |1…1⟩, aplica mcp(π), y deshace los X gates.
     def oracle(self, circuit: QuantumCircuit, in_qbits: QuantumRegister, solutions: list[list[int]]):
-        circuit.mcp(math.pi, in_qbits[:-1], in_qbits[-1])
-
-        # for sol in solutions:
-        #     zeros = [in_qbits[k] for k, b in enumerate(sol) if b == 0]
-        #     if zeros:
-        #         circuit.x(zeros)
-        #     circuit.mcp(math.pi, in_qbits[:-1], in_qbits[-1])
-        #     if zeros:
-        #         circuit.x(zeros)
+        for sol in solutions:
+            zeros = [in_qbits[k] for k, b in enumerate(sol) if b == 0]
+            if zeros:
+                circuit.x(zeros)
+            circuit.mcp(math.pi, in_qbits[:-1], in_qbits[-1])
+            if zeros:
+                circuit.x(zeros)
 
     # Nota: el angulo entre los dos ejes de reflexion es 2θ
     # la "inversion sobre el promedio" es la descripcion en espacio de amplitud
