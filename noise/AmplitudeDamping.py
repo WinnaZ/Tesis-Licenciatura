@@ -3,6 +3,7 @@ import numpy as np
 from qiskit import QuantumCircuit
 
 from noise.Noise import Noise
+from qiskit.quantum_info import Kraus
 
 # Amplitude damping models energy relaxation (T1 decay): spontaneous emission
 # where the qubit decays from the excited |1⟩ to the ground |0⟩ state.
@@ -28,8 +29,8 @@ class AmplitudeDamping(Noise):
         self.gamma = gamma
         self.K0 = np.array([[1, 0], [0, np.sqrt(1 - gamma)]], dtype=complex)
         self.K1 = np.array([[0, np.sqrt(gamma)], [0, 0]], dtype=complex)
+        self.kraus_channel = Kraus([self.K0, self.K1])
 
     def apply(self, circuit: QuantumCircuit, qubits) -> None:
         for qubit in qubits:
-            if np.random.random() < self.gamma:
-                circuit.reset(qubit)
+            circuit.append(self.kraus_channel, [qubit])

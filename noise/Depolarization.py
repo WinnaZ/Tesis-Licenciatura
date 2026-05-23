@@ -3,6 +3,7 @@ import numpy as np
 from qiskit import QuantumCircuit
 
 from noise.Noise import Noise
+from qiskit.quantum_info import Kraus
 
 
 class Depolarization(Noise):
@@ -21,16 +22,8 @@ class Depolarization(Noise):
         self.K2 = np.sqrt(p/4) * self.Y
         # K3 = sqrt(p/4)    * [[1,  0], [0, -1]]
         self.K3 = np.sqrt(p/4) * self.Z
-        # Sampling probabilities = squared Kraus coefficients
-        self._probs = [1 - 3*p/4, p/4, p/4, p/4]
+        self.kraus_channel = Kraus([self.K0, self.K1, self.K2, self.K3])
 
     def apply(self, circuit: QuantumCircuit, qubits) -> None:
-        for qubit in qubits:
-            choice = np.random.choice(4, p=self._probs)
-            if choice == 1:
-                circuit.x(qubit)
-            elif choice == 2:
-                circuit.y(qubit)
-            elif choice == 3:
-                circuit.z(qubit)
-            # choice == 0: K0 = identity, no gate needed
+        for qubit in range(0,4):
+            circuit.append(self.kraus_channel, [qubit])

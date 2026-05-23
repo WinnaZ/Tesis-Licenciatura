@@ -34,7 +34,14 @@ class QuantumState(State):
 
     @classmethod
     def from_circuit(cls, circuit, n_qubits: int, label: str = "") -> QuantumState:
-        from qiskit.quantum_info import Statevector
+        from qiskit.quantum_info import Statevector, DensityMatrix
+        has_kraus = any(
+            inst.operation.name == 'kraus'
+            for inst in circuit.data
+        )
+        if has_kraus:
+            dm = DensityMatrix.from_label('0' * n_qubits).evolve(circuit)
+            return cls(np.sqrt(dm.probabilities()), label=label)
         sv = Statevector.from_label('0' * n_qubits).evolve(circuit)
         # Para circuitos con amplitudes reales (Grover, Deutsch-Jozsa) conservamos
         # el signo, que es información útil para graficar la evolución de amplitudes.
