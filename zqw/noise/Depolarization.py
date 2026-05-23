@@ -25,5 +25,5 @@ class Depolarization(Noise):
         self.kraus_channel = Kraus([self.K0, self.K1, self.K2, self.K3])
 
     def apply(self, circuit: QuantumCircuit, qubits) -> None:
-        for qubit in range(0,4):
+        for qubit in qubits:
             circuit.append(self.kraus_channel, [qubit])

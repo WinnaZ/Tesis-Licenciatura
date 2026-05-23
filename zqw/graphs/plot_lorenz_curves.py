@@ -1,4 +1,5 @@
 from graphs.grapher import Grapher
+from utils.majorization import lorenz_curve
 
 
 class PlotLorenzCurves(Grapher):
@@ -27,7 +28,7 @@ class PlotLorenzCurves(Grapher):
         fig, ax = plt.subplots(figsize=(8, 5))
         x_norm = np.linspace(0, 1, N + 1)
         for m, (label, probs) in enumerate(labeled):
-            lorenz = np.clip(np.concatenate([[0], np.cumsum(np.sort(probs)[::-1])]), 0, 1)
+            lorenz = lorenz_curve(probs)
             ax.plot(x_norm, lorenz, color=colors[m], marker='.', markersize=4, label=label)
 
         ax.set_xlabel('x / N', fontsize=22)
