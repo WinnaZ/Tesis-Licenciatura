@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 
 from models import RunHistory
 
-_FILES_DIR = os.path.join(os.path.dirname(__file__), '..', 'files')
+_FILES_DIR = os.path.join(os.path.dirname(__file__), 'results')
 
 
 class Grapher(ABC):
