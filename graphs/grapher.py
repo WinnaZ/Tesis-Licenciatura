@@ -37,7 +37,8 @@ class Grapher(ABC):
     def _filepath(self, ext: str) -> str:
         os.makedirs(_FILES_DIR, exist_ok=True)
         prefix = f'{self._source_prefix}_' if self._source_prefix else ''
-        return os.path.join(_FILES_DIR, f'{prefix}{self.name}.{ext}')
+        n = self.run_history.n_qubits
+        return os.path.join(_FILES_DIR, f'{prefix}{n}q_{self.name}.{ext}')
 
     @staticmethod
     def _show_fullscreen(fig) -> None:
