@@ -11,11 +11,11 @@ from utils.printers import print_step, print_histograma, print_initial
 
 
 class AmplitudeDampedGrover(Experiment):
-    def __init__(self, n: int, s: int = 1024, m: int = 1, gamma: float = 0.01):
+    def __init__(self, n: int, s: int = 1024, m: int = 1, gamma: float = 0.01, solutions: list | None = None):
         self.n = n
         self.s = s
         self.m = m
-        self.solutions = random_solutions(n, m)
+        self.solutions = solutions if solutions is not None else random_solutions(n, m)
         self.optimal_steps = optimal_iterations(n, m)
         self.noise = AmplitudeDamping(gamma)
 
