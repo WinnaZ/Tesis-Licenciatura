@@ -28,6 +28,23 @@ def print_iteration(i: int, steps: int, marked_label: str, p_ora: float, p_diff:
     ])
 
 
+def print_sweep_progress(i: int, total: int, delta: float, pmax: float, arrow_broken: bool) -> None:
+    _FUCHSIA = '\033[1;35m'
+    _RED     = '\033[1;31m'
+    _TEAL    = '\033[1;36m'
+    _RST     = '\033[0m'
+    arrow_color = _RED if arrow_broken else _TEAL
+    arrow_label = 'broken' if arrow_broken else 'ok    '
+    sweep_bar   = bar((i + 1) / total, width=20)
+    print(
+        f'\r  δ={delta:.4f}  '
+        f'{_FUCHSIA}pmax={pmax:.3f} {bar(pmax, 16)}{_RST}  '
+        f'arrow={arrow_color}{arrow_label}{_RST}  '
+        f'{sweep_bar} [{i+1}/{total}]',
+        end='', flush=True,
+    )
+
+
 def print_rep_progress(k: int, steps: int, rep: int, total_reps: int) -> None:
     frac = rep / total_reps
     filled = round(frac * 24)

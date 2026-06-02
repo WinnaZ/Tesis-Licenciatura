@@ -10,7 +10,9 @@ def lorenz_curve(probs: np.ndarray) -> np.ndarray:
     Returns the Lorenz curve as a length-(N+1) array starting at 0,
     i.e. [0, p[0]↓, p[0]↓+p[1]↓, ..., 1].
     """
-    return np.clip(np.concatenate([[0.0], np.cumsum(np.sort(probs)[::-1])]), 0.0, 1.0)
+    curve = np.concatenate([[0.0], np.cumsum(np.sort(probs)[::-1])])
+    curve[-1] = 1.0  # pin to exact 1.0: √p²≠p in float causes cumsum to land at 1−ε
+    return np.clip(curve, 0.0, 1.0)
 
 
 def majorization_persistence(p_prev: np.ndarray, p_curr: np.ndarray) -> float:
