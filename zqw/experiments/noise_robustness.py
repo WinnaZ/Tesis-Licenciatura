@@ -9,14 +9,16 @@ from utils.printers import print_sweep_progress
 
 
 class NoiseRobustness(Experiment):
-    def __init__(self, n: int, noise_type: str = 'depolarization',
+    def __init__(self, n: int, noise_type: str,
                  delta_max: float = 0.004, delta_step: float = 1e-4):
         if noise_type not in NOISE_CLASSES:
             raise ValueError(f"noise_type must be one of {list(NOISE_CLASSES)}")
         self.n = n
         self.noise_type = noise_type
         self.delta_values = list(np.arange(0, delta_max + delta_step / 2, delta_step))
-        self.solutions = random_solutions(n, 1)
+        #self.solutions = random_solutions(n, 1)
+        mid = 2 ** (n - 1)
+        self.solutions = [[(mid >> k) & 1 for k in range(n)]]
         self.optimal_steps = optimal_iterations(n, 1)
         self.sol_indices = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
 
@@ -38,10 +40,7 @@ class NoiseRobustness(Experiment):
                 for k in range(1, len(probs_seq))
             ]
             arrow_broken = any(m < 0 for m in m_values)
-            pmax = max(
-                float(sum(p[idx] for idx in self.sol_indices))
-                for p in probs_seq[1:]
-            )
+            pmax = float(sum(probs_seq[-1][idx] for idx in self.sol_indices))
             result.register(history, pmax, arrow_broken)
 
             if result.delta_maj is None and arrow_broken:
@@ -63,10 +62,11 @@ class NoiseRobustness(Experiment):
             f'{result.delta_adv / result.delta_maj:.1f}'
             if result.delta_maj and result.delta_adv else 'N/A'
         )
+        fmt = lambda v: f'{v:.4f}' if v is not None else 'None'
         header = f"{'n':>3}  {'noise_type':<20}  {'p_min':>6}  {'δ_maj':>7}  {'δ_adv':>7}  {'ratio':>6}"
         row = (
             f"{result.n:>3}  {result.noise_type:<20}  {result.p_min:>6.3f}  "
-            f"{str(result.delta_maj or 'None'):>7}  {str(result.delta_adv or 'None'):>7}  {ratio:>6}"
+            f"{fmt(result.delta_maj):>7}  {fmt(result.delta_adv):>7}  {ratio:>6}"
         )
         print(header)
         print(row)
