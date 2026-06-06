@@ -95,7 +95,7 @@ class QuantumZoeShell(cmd.Cmd):
             all_names = {**ALGORITHMS, **EXPERIMENTS}
             cprint([(Colors.RED, f'Unknown "{name}". Try: {", ".join(all_names)}')])
             return
-        accepted = inspect.signature(entry['fn'].__init__).parameters
+        accepted = inspect.signature(entry.__init__).parameters
         kwargs = {}
         for arg in rest:
             if '=' not in arg:
@@ -148,7 +148,7 @@ class QuantumZoeShell(cmd.Cmd):
             return
         print(f'Running {name}: {", ".join(f"{k}={v}" for k, v in kwargs.items())}...')
         try:
-            result = entry['fn'](**kwargs).run(verbosity=verbosity)
+            result = entry(**kwargs).run(verbosity=verbosity)
         except Exception:
             import traceback; traceback.print_exc(); return
         key = f'{name}_history'
@@ -179,7 +179,7 @@ class QuantumZoeShell(cmd.Cmd):
             cprint([(Colors.RED, f'Unknown variable "{var}".')])
             return
         try:
-            entry['fn'](_namespace[var], source_name=var).plot()
+            entry(_namespace[var], source_name=var).plot()
         except Exception:
             import traceback; traceback.print_exc()
 
