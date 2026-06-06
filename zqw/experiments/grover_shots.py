@@ -7,7 +7,8 @@ from utils.printers import print_step, print_histograma, print_initial, print_ci
 from experiments.experiment import Experiment
 from models import RunHistory
 from models.quantum_state import QuantumState
-from noise.Noise import Noise, IdentityNoise
+from noise.Noise import Noise
+from noise.IdentityNoise import IdentityNoise
 
 
 class GroverShots(Experiment):

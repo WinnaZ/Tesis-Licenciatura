@@ -2,7 +2,7 @@ import importlib
 import inspect
 import pkgutil
 
-from noise.Noise import Noise, IdentityNoise
+from noise.Noise import Noise
 
 
 def _discover() -> dict[str, type]:

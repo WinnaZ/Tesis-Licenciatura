@@ -9,7 +9,8 @@ from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from models import RunHistory
 from models.quantum_state import ClassicalState, QuantumState
 from utils.printers import print_header, print_iteration, print_histograma, print_circuit
-from noise.Noise import Noise, IdentityNoise
+from noise.Noise import Noise
+from noise.IdentityNoise import IdentityNoise
 
 # en grover, pensamos en un plano generado por |w⟩ y |s'⟩ (el estado generado
 #  por la superposicion de todos los estados MENOS el estado objetivo)

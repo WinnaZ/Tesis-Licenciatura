@@ -9,7 +9,8 @@ from models import RunHistory
 from models.quantum_state import QuantumState
 from utils.printers import bar, print_histograma, print_circuit
 from shell_aesthetics import Colors, cprint
-from noise.Noise import Noise, IdentityNoise
+from noise.Noise import Noise
+from noise.IdentityNoise import IdentityNoise
 
 # La Transformada Cuántica de Fourier (QFT) es el análogo cuántico de la
 # Transformada Discreta de Fourier (DFT). Transforma estados de la base

@@ -8,6 +8,3 @@ class Noise(ABC):
     def apply(self, circuit: QuantumCircuit, qubits) -> None: ...
 
 
-class IdentityNoise(Noise):
-    def apply(self, circuit: QuantumCircuit, qubits) -> None:
-        pass
