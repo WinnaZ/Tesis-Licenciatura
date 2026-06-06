@@ -1,7 +1,5 @@
 import cmd
 import os
-import threading
-import time
 
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import FileHistory
@@ -21,48 +19,7 @@ class QuantumZoeShell(cmd.Cmd):
     def __init__(self):
         super().__init__()
         self._session = None
-        self._reload_pending = False
-        self._start_watcher()
 
-    def _start_watcher(self):
-        root = os.path.dirname(os.path.abspath(__file__))
-        watch_dirs = [os.path.join(root, d) for d in ('algorithms', 'graphs', 'experiments', 'noise')]
-
-        def _mtimes():
-            result = {}
-            for d in watch_dirs:
-                for dirpath, _, files in os.walk(d):
-                    if '__pycache__' in dirpath:
-                        continue
-                    for f in files:
-                        if f.endswith('.py'):
-                            p = os.path.join(dirpath, f)
-                            try:
-                                result[p] = os.stat(p).st_mtime
-                            except OSError:
-                                pass
-            return result
-
-        def _watch():
-            mtimes = _mtimes()
-            while True:
-                time.sleep(0.5)
-                new = _mtimes()
-                if new != mtimes:
-                    mtimes = new
-                    self._reload_pending = True
-                    self._interrupt_prompt()
-
-        threading.Thread(target=_watch, daemon=True).start()
-
-    def _interrupt_prompt(self):
-        try:
-            app = self._session.app
-            if app and app.is_running and app.loop:
-                app.loop.call_soon_threadsafe(lambda: app.exit(result='__reload__'))
-        except Exception:
-            pass
-       
     def cmdloop(self, intro=None):
         self._session = PromptSession(
             history=FileHistory(_HISTORY),
@@ -76,13 +33,8 @@ class QuantumZoeShell(cmd.Cmd):
         self.preloop()
         print(self.intro)
         while True:
-            if self._reload_pending:
-                self._reload_pending = False
-                self.do_reload(None)
             try:
                 line = self._session.prompt(_PROMPT)
-                if line == '__reload__':
-                    continue
                 self.onecmd(line)
             except KeyboardInterrupt:
                 print()
@@ -242,7 +194,6 @@ class QuantumZoeShell(cmd.Cmd):
         """Reload all modules from disk."""
         context.reload_context()
         cprint([(Colors.FOREST_GREEN, '↺')])
-
 
     def do_EOF(self, _):
         print('\nByeeee!')
