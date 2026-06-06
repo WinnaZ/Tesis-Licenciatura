@@ -58,12 +58,12 @@ style = Style.from_dict({
     'cmd-algo':       'fg:ansicyan bold',
     'cmd-exp':        'fg:#9057d4 bold',
     'cmd-graph-name': 'fg:#d966cc bold',
-    'completion-menu.completion':              'bg:#1c1c2e fg:#a9b1d6',
-    'completion-menu.completion.current':      'bg:#7aa2f7 fg:#1c1c2e bold',
-    'completion-menu.meta.completion':         'bg:#1c1c2e fg:#565f89',
-    'completion-menu.meta.completion.current': 'bg:#7aa2f7 fg:#1c1c2e',
-    'scrollbar.background': 'bg:#1c1c2e',
-    'scrollbar.button':     'bg:#7aa2f7',
+    'completion-menu.completion':              'bg:default fg:white',
+    'completion-menu.completion.current':      'noinherit bg:#ffffff fg:#1c1c2e bold',
+    'completion-menu.meta.completion':         'bg:default fg:#888888',
+    'completion-menu.meta.completion.current': 'noinherit bg:#ffffff fg:#1c1c2e',
+    'scrollbar.background': 'bg:default',
+    'scrollbar.button':     'bg:#ffffff',
 })
 
 
