@@ -12,6 +12,7 @@ from noise.IdentityNoise import IdentityNoise
 
 
 class GroverShots(Experiment):
+    name = 'grover_shots'
     """
     Builds a Grover amplitude history by averaging s separate experimental runs per step.
 

@@ -30,6 +30,7 @@ from noise.IdentityNoise import IdentityNoise
 
 
 class QFT:
+    name = 'qft'
     """
     Implementación de la Transformada Cuántica de Fourier (QFT).
 

@@ -11,6 +11,8 @@ from utils.printers import print_sweep_progress
 
 
 class NoiseRobustness(Experiment):
+    name = 'noise_robustness'
+
     def __init__(self, n: int, noise: type,
                  delta_max: float = 0.004, delta_step: float = 1e-4):
         self.n = n

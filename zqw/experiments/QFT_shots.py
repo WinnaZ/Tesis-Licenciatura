@@ -19,6 +19,7 @@ from shell_aesthetics import Colors, cprint
 
 
 class QFTShots(Experiment):
+    name = 'qft_shots'
     """
     Construye un historial de probabilidades QFT ejecutando el circuito
     experimentalmente con s shots para cada paso parcial k = 1…n.

@@ -34,6 +34,7 @@ def random_solutions(n: int, m: int) -> list[list[int]]:
 
 
 class Grover:
+    name = 'grover'
     """
     Implementation of Grover's algorithm for unstructured database search.
 

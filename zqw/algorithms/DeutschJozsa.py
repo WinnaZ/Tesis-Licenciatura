@@ -32,6 +32,7 @@ def random_balanced_string(n: int) -> list[int]:
 
 
 class DeutschJozsa:
+    name = 'deutschjozsa'
     """
     Implementation of the Deutsch-Jozsa algorithm.
 
