@@ -75,7 +75,7 @@ class QuantumZoeShell(cmd.Cmd):
     def complete_run(self, text, line, begidx, _):
         if len(line[:begidx].split()) == 1:
             return [k for k in {**ALGORITHMS, **EXPERIMENTS} if k.startswith(text)]
-        return []
+        return [k for k in _namespace if k.startswith(text) and not k.startswith('_')]
 
     # commands
 

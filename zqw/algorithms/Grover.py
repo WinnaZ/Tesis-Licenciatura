@@ -157,6 +157,9 @@ class Grover:
 
         return circuit, run_history
 
+    def with_steps(self, steps: int) -> 'Grover':
+        return Grover(self.n, m=self.m, steps=steps, solutions=self.solutions, noise=self.noise)
+
     def run_experimental(self, shots: int = 1, draw: bool = False) -> RunHistory:
         circuit, _ = self.grover_alorithm()
         if draw:

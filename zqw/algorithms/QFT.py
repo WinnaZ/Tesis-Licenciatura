@@ -144,6 +144,9 @@ class QFT:
 
         return circuit, run_history
 
+    def with_steps(self, steps: int) -> 'QFT':
+        return QFT(self.n, m=self.x, steps=steps, noise=self.noise)
+
     def run_experimental(self, shots: int = 1024):
         # Ejecutar el circuito QFT con mediciones reales (sampling).
         # En lugar del vector de estado exacto, simulamos lo que ocurriría en
