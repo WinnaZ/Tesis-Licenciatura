@@ -15,13 +15,15 @@ class Depolarization(Noise):
     def __init__(self, p: float):
         self.p = p
         # K0 = sqrt(1-3p/4) * [[1,  0], [0,  1]]
-        self.K0 = np.sqrt(1 - 3*p/4) * np.eye(2, dtype=complex)
+        # self.K0 = np.sqrt(1 - 3*p/4) * np.eye(2, dtype=complex)
+        self.K0 = np.sqrt(1 -p) * np.eye(2, dtype=complex)
         # K1 = sqrt(p/4)    * [[0,  1], [1,  0]]
-        self.K1 = np.sqrt(p/4) * self.X
+        # self.K1 = np.sqrt(p/4) * self.X
+        self.K1 = np.sqrt(p/3) * self.X
         # K2 = sqrt(p/4)    * [[0, -i], [i,  0]]
-        self.K2 = np.sqrt(p/4) * self.Y
+        self.K2 = np.sqrt(p/3) * self.Y
         # K3 = sqrt(p/4)    * [[1,  0], [0, -1]]
-        self.K3 = np.sqrt(p/4) * self.Z
+        self.K3 = np.sqrt(p/3) * self.Z
         self.kraus_channel = Kraus([self.K0, self.K1, self.K2, self.K3])
 
     def apply(self, circuit: QuantumCircuit, qubits) -> None:
