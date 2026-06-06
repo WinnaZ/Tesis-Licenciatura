@@ -1,33 +1,34 @@
+import inspect
+
 import numpy as np
 
-from algorithms.Grover import Grover, optimal_iterations, random_solutions
+from algorithms.Grover import Grover, optimal_iterations
 from experiments.experiment import Experiment
 from models.multi_run_history import MultiRunHistory
-from noise import NOISE_CLASSES, make_noise
+
 from utils.majorization import majorization_persistence, p_min_advantage
 from utils.printers import print_sweep_progress
 
 
 class NoiseRobustness(Experiment):
-    def __init__(self, n: int, noise_type: str,
+    def __init__(self, n: int, noise: type,
                  delta_max: float = 0.004, delta_step: float = 1e-4):
-        if noise_type not in NOISE_CLASSES:
-            raise ValueError(f"noise_type must be one of {list(NOISE_CLASSES)}")
         self.n = n
-        self.noise_type = noise_type
+        self._noise_cls   = noise
+        self._noise_param = list(inspect.signature(self._noise_cls.__init__).parameters.keys())[1]
+        self.noise_type   = self._noise_cls.__name__
         self.delta_values = list(np.arange(0, delta_max + delta_step / 2, delta_step))
-        #self.solutions = random_solutions(n, 1)
         mid = 2 ** (n - 1)
-        self.solutions = [[(mid >> k) & 1 for k in range(n)]]
+        self.solutions    = [[(mid >> k) & 1 for k in range(n)]]
         self.optimal_steps = optimal_iterations(n, 1)
-        self.sol_indices = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
+        self.sol_indices  = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
 
     def run(self, verbosity: int = 1) -> MultiRunHistory:
         p_min = p_min_advantage(self.n)
         result = MultiRunHistory(self.n, self.noise_type, p_min, self.delta_values)
 
         for i, delta in enumerate(self.delta_values):
-            noise = make_noise(self.noise_type, delta)
+            noise = self._noise_cls(**{self._noise_param: delta})
             _, history = Grover(
                 n=self.n, steps=self.optimal_steps,
                 solutions=self.solutions, noise=noise,

@@ -63,7 +63,7 @@ for entry in ALGORITHMS.values():
     namespace[entry['fn'].__name__] = entry['fn']
 for entry in EXPERIMENTS.values():
     namespace[entry['fn'].__name__] = entry['fn']
-for cls, _ in NOISE_CLASSES.values():
+for cls in NOISE_CLASSES.values():
     namespace[cls.__name__] = cls
 namespace['IdentityNoise'] = IdentityNoise
 
@@ -82,7 +82,7 @@ def reload_context():
     namespace.update({n: e['fn'] for n, e in GRAPHS.items()})
     for e in (*ALGORITHMS.values(), *EXPERIMENTS.values()):
         namespace[e['fn'].__name__] = e['fn']
-    for cls, _ in NOISE_CLASSES.values():
+    for cls in NOISE_CLASSES.values():
         namespace[cls.__name__] = cls
     namespace['IdentityNoise'] = IdentityNoise
     namespace.update(user_vars)
