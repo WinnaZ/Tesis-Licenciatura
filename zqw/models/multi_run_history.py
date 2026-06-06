@@ -6,7 +6,7 @@ from models.run_history import RunHistory
 class MultiRunHistory:
     def __init__(self, n: int, noise_type: str, p_min: float, delta_values: list[float]):
         self.n = n                                   # number of qubits
-        self.noise_type = noise_type                 # 'depolarizing' | 'amplitude_damping'
+        self.noise_type = noise_type                 # snake_case name of the noise channel
         self.p_min = p_min                           # Gawron criterion: minimum success probability to beat classical search
         self.delta_values = delta_values             # list of swept noise parameter values
         self.histories: list[RunHistory] = []        # one RunHistory per delta value, in order

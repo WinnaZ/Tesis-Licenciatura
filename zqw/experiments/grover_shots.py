@@ -7,6 +7,7 @@ from utils.printers import print_step, print_histograma, print_initial, print_ci
 from experiments.experiment import Experiment
 from models import RunHistory
 from models.quantum_state import QuantumState
+from noise.Noise import Noise, IdentityNoise
 
 
 class GroverShots(Experiment):
@@ -19,10 +20,11 @@ class GroverShots(Experiment):
     show real experimental scatter.
     """
 
-    def __init__(self, n: int, s: int = 1024, m: int = 1):
+    def __init__(self, n: int, s: int = 1024, m: int = 1, noise: Noise = IdentityNoise()):
         self.n = n
         self.s = s
         self.m = m
+        self.noise = noise
         self.solutions = random_solutions(n, m)
         self.steps = optimal_iterations(n, m)
 
@@ -47,7 +49,7 @@ class GroverShots(Experiment):
             print_initial(initial, sol_indices)
 
         for k in range(1, self.steps + 1):
-            result = Grover(n, steps=k, solutions=self.solutions).run_experimental(shots=s)
+            result = Grover(n, steps=k, solutions=self.solutions, noise=self.noise).run_experimental(shots=s)
             state = QuantumState.from_primitive_result(result, n_qubits=n, label=f"step {k}")
             p_marked = float(sum(state.probabilities[i] for i in sol_indices))
             if verbosity >= 1:

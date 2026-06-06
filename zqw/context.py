@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from prompt_toolkit.completion import Completer, Completion
+from prompt_toolkit.formatted_text import FormattedText
 from prompt_toolkit.lexers import Lexer
 
 from graphs.grapher import Grapher
@@ -54,26 +55,36 @@ ALGORITHMS  = _load_algorithms()
 GRAPHS      = _load_graphs()
 EXPERIMENTS = _load_experiments()
 
+from noise import NOISE_CLASSES
+from noise.Noise import IdentityNoise
+
 namespace = {name: entry['fn'] for name, entry in GRAPHS.items()}
 for entry in ALGORITHMS.values():
     namespace[entry['fn'].__name__] = entry['fn']
 for entry in EXPERIMENTS.values():
     namespace[entry['fn'].__name__] = entry['fn']
+for cls, _ in NOISE_CLASSES.values():
+    namespace[cls.__name__] = cls
+namespace['IdentityNoise'] = IdentityNoise
 
 
 def reload_context():
-    _skip = {'graphs.grapher', 'experiments.experiment', 'experiments.__init__'}
+    _skip = {'graphs.grapher', 'experiments.experiment', 'experiments.__init__', 'noise.Noise'}
     for name, mod in list(sys.modules.items()):
-        if name.startswith(('algorithms.', 'graphs.', 'experiments.')) and name not in _skip:
+        if name.startswith(('algorithms.', 'graphs.', 'experiments.', 'noise.')) and name not in _skip:
             importlib.reload(mod)
     ALGORITHMS.clear();  ALGORITHMS.update(_load_algorithms())
     GRAPHS.clear();      GRAPHS.update(_load_graphs())
     EXPERIMENTS.clear(); EXPERIMENTS.update(_load_experiments())
+    from noise import reload_noise_classes; reload_noise_classes()
     user_vars = {k: v for k, v in namespace.items() if k.endswith('_history') or k == '_last_algo'}
     namespace.clear()
     namespace.update({n: e['fn'] for n, e in GRAPHS.items()})
     for e in (*ALGORITHMS.values(), *EXPERIMENTS.values()):
         namespace[e['fn'].__name__] = e['fn']
+    for cls, _ in NOISE_CLASSES.values():
+        namespace[cls.__name__] = cls
+    namespace['IdentityNoise'] = IdentityNoise
     namespace.update(user_vars)
 
 
@@ -137,4 +148,12 @@ class CmdCompleter(Completer):
             begidx = len(text) - len(prefix)
             fn = getattr(self.shell, f'complete_{cmd_name}', self.shell.completedefault)
             for c in fn(prefix, text, begidx, len(text)):
-                yield Completion(c, start_position=-len(prefix))
+                if cmd_name == 'run':
+                    if c in ALGORITHMS:
+                        yield Completion(c, start_position=-len(prefix), display=FormattedText([('fg:ansicyan bold', c)]))
+                    elif c in EXPERIMENTS:
+                        yield Completion(c, start_position=-len(prefix), display=FormattedText([('fg:#9057d4 bold', c)]))
+                    else:
+                        yield Completion(c, start_position=-len(prefix))
+                else:
+                    yield Completion(c, start_position=-len(prefix))

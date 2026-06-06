@@ -26,7 +26,7 @@ class QuantumZoeShell(cmd.Cmd):
 
     def _start_watcher(self):
         root = os.path.dirname(os.path.abspath(__file__))
-        watch_dirs = [os.path.join(root, d) for d in ('algorithms', 'graphs', 'experiments')]
+        watch_dirs = [os.path.join(root, d) for d in ('algorithms', 'graphs', 'experiments', 'noise')]
 
         def _mtimes():
             result = {}
@@ -166,9 +166,15 @@ class QuantumZoeShell(cmd.Cmd):
                         except ValueError:
                             pass
                     else:
-                        val = raw
+                        try:
+                            val = eval(raw, _namespace)
+                        except Exception:
+                            val = raw
             except ValueError:
-                val = raw
+                try:
+                    val = eval(raw, _namespace)
+                except Exception:
+                    val = raw
             kwargs[key] = val
         missing = [
             k for k, p in accepted.items()

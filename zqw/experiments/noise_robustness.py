@@ -3,22 +3,16 @@ import numpy as np
 from algorithms.Grover import Grover, optimal_iterations, random_solutions
 from experiments.experiment import Experiment
 from models.multi_run_history import MultiRunHistory
-from noise.AmplitudeDamping import AmplitudeDamping
-from noise.Depolarization import Depolarization
+from noise import NOISE_CLASSES, make_noise
 from utils.majorization import majorization_persistence, p_min_advantage
 from utils.printers import print_sweep_progress
 
-_NOISE_CLASSES = {
-    'depolarizing':      (Depolarization,    'p'),
-    'amplitude_damping': (AmplitudeDamping,  'gamma'),
-}
-
 
 class NoiseRobustness(Experiment):
-    def __init__(self, n: int, noise_type: str = 'depolarizing',
+    def __init__(self, n: int, noise_type: str = 'depolarization',
                  delta_max: float = 0.004, delta_step: float = 1e-4):
-        if noise_type not in _NOISE_CLASSES:
-            raise ValueError(f"noise_type must be one of {list(_NOISE_CLASSES)}")
+        if noise_type not in NOISE_CLASSES:
+            raise ValueError(f"noise_type must be one of {list(NOISE_CLASSES)}")
         self.n = n
         self.noise_type = noise_type
         self.delta_values = list(np.arange(0, delta_max + delta_step / 2, delta_step))
@@ -27,12 +21,11 @@ class NoiseRobustness(Experiment):
         self.sol_indices = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
 
     def run(self, verbosity: int = 1) -> MultiRunHistory:
-        noise_cls, noise_param = _NOISE_CLASSES[self.noise_type]
         p_min = p_min_advantage(self.n)
         result = MultiRunHistory(self.n, self.noise_type, p_min, self.delta_values)
 
         for i, delta in enumerate(self.delta_values):
-            noise = noise_cls(**{noise_param: delta})
+            noise = make_noise(self.noise_type, delta)
             _, history = Grover(
                 n=self.n, steps=self.optimal_steps,
                 solutions=self.solutions, noise=noise,
