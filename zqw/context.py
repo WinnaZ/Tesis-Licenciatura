@@ -14,47 +14,23 @@ from experiments.experiment import Experiment
 _ROOT = Path(__file__).parent
 
 
-def _load_algorithms() -> dict[str, type]:
-    result = {}
-    for path in sorted((_ROOT / 'algorithms').glob('*.py')):
-        if path.stem.startswith('_'):
-            continue
-        mod = importlib.import_module(f'algorithms.{path.stem}')
-        for _, cls in inspect.getmembers(mod, inspect.isclass):
-            if cls.__module__ == mod.__name__ and hasattr(cls, 'run'):
-                result[path.stem.lower()] = cls
-                break
-    return result
+import pkgutil
 
-def _load_graphs() -> dict[str, type]:
+def _load(subdir: str, base: type = None) -> dict[str, type]:
     result = {}
-    for path in sorted((_ROOT / 'graphs').glob('*.py')):
-        if path.stem.startswith('_') or path.stem == 'grapher':
-            continue
-        mod = importlib.import_module(f'graphs.{path.stem}')
+    for info in pkgutil.iter_modules([str(_ROOT / subdir)]):
+        mod = importlib.import_module(f'{subdir}.{info.name}')
         for _, cls in inspect.getmembers(mod, inspect.isclass):
-            if cls.__module__ == mod.__name__ and issubclass(cls, Grapher) and cls is not Grapher:
-                result[getattr(cls, 'name', path.stem)] = cls
-                break
+            if cls.__module__ == mod.__name__:
+                if base is None or (issubclass(cls, base) and cls is not base):
+                    result[getattr(cls, 'name', info.name.lower())] = cls
+                    break
     return result
 
 
-def _load_experiments() -> dict[str, type]:
-    result = {}
-    for path in sorted((_ROOT / 'experiments').glob('*.py')):
-        if path.stem.startswith('_'):
-            continue
-        mod = importlib.import_module(f'experiments.{path.stem}')
-        for _, cls in inspect.getmembers(mod, inspect.isclass):
-            if cls.__module__ == mod.__name__ and issubclass(cls, Experiment) and cls is not Experiment:
-                result[path.stem.lower()] = cls
-                break
-    return result
-
-
-ALGORITHMS  = _load_algorithms()
-GRAPHS      = _load_graphs()
-EXPERIMENTS = _load_experiments()
+ALGORITHMS  = _load('algorithms')
+GRAPHS      = _load('graphs',      Grapher)
+EXPERIMENTS = _load('experiments', Experiment)
 
 from noise import NOISE_CLASSES
 from pprint import pprint
@@ -80,9 +56,9 @@ def reload_context():
     for name, mod in list(sys.modules.items()):
         if name.startswith(('algorithms.', 'graphs.', 'experiments.', 'noise.')) and name not in _skip:
             importlib.reload(mod)
-    ALGORITHMS.clear();  ALGORITHMS.update(_load_algorithms())
-    GRAPHS.clear();      GRAPHS.update(_load_graphs())
-    EXPERIMENTS.clear(); EXPERIMENTS.update(_load_experiments())
+    ALGORITHMS.clear();  ALGORITHMS.update(_load('algorithms'))
+    GRAPHS.clear();      GRAPHS.update(_load('graphs',      Grapher))
+    EXPERIMENTS.clear(); EXPERIMENTS.update(_load('experiments', Experiment))
     from noise import reload_noise_classes; reload_noise_classes()
     user_vars = {k: v for k, v in namespace.items() if k.endswith('_history') or k == '_last_algo'}
     _build_namespace(keep=user_vars)
