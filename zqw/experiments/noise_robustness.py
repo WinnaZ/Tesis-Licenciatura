@@ -4,7 +4,7 @@ import numpy as np
 
 from algorithms.Grover import Grover, optimal_iterations
 from experiments.experiment import Experiment
-from models.multi_run_history import MultiRunHistory
+from models.run_history import MultiRunHistory
 
 from utils.majorization import majorization_persistence, p_min_advantage
 from utils.printers import print_sweep_progress

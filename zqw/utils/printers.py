@@ -1,4 +1,4 @@
-from models.quantum_state import QuantumState
+from models.state import QuantumState
 from shell_aesthetics import Colors, cprint
 
 

@@ -1,12 +1,10 @@
 import math
 
 from qiskit import QuantumCircuit, QuantumRegister
-from qiskit_aer import AerSimulator
-from qiskit_ibm_runtime import SamplerV2
-from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
+from algorithms.algorithm import Algorithm
 from models import RunHistory
-from models.quantum_state import QuantumState
+from models.state import QuantumState
 from utils.printers import bar, print_histograma, print_circuit
 from shell_aesthetics import Colors, cprint
 from noise.Noise import Noise
@@ -29,7 +27,7 @@ from noise.IdentityNoise import IdentityNoise
 # Referencia: https://quantum.cloud.ibm.com/learning/en/modules/computer-science/qft
 
 
-class QFT:
+class QFT(Algorithm):
     name = 'qft'
     """
     Implementación de la Transformada Cuántica de Fourier (QFT).
@@ -44,15 +42,13 @@ class QFT:
            útil para ver la transformada a medias, o para QFTShots
     """
 
-    def __init__(self, n: int, m: int = 0, steps: int | None = None, noise: Noise = IdentityNoise()):
+    def __init__(self, n: int, m: int = 0, steps: int | None = None, noise: Noise = IdentityNoise(), backend=None):
+        super().__init__(backend=backend)
         self.n = n
         # Tomamos módulo para que cualquier x fuera de rango quede bien definido
         self.x = int(m) % (2 ** n)
         self.steps = steps if steps is not None else n
         self.noise = noise
-
-        # Simulador local AerSimulator — misma interfaz SamplerV2, no requiere cuenta
-        self.backend = AerSimulator()
 
     def run(self, verbosity: int = 1) -> RunHistory:
         circuit, history = self.qft_algorithm(verbosity=verbosity)
@@ -147,16 +143,6 @@ class QFT:
     def with_steps(self, steps: int) -> 'QFT':
         return QFT(self.n, m=self.x, steps=steps, noise=self.noise)
 
-    def run_experimental(self, shots: int = 1024):
-        # Ejecutar el circuito QFT con mediciones reales (sampling).
-        # En lugar del vector de estado exacto, simulamos lo que ocurriría en
-        # hardware real: el resultado es una distribución de mediciones con ruido de shot.
+    def _build_circuit(self) -> QuantumCircuit:
         circuit, _ = self.qft_algorithm()
-        circuit.measure_all()
-
-        pm = generate_preset_pass_manager(backend=self.backend, optimization_level=1)
-        isa_circuit = pm.run(circuit)
-
-        sampler = SamplerV2(mode=self.backend)
-        result = sampler.run([isa_circuit], shots=shots).result()
-        return result
+        return circuit

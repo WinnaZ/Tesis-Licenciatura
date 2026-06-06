@@ -2,8 +2,9 @@ import random
 
 from qiskit import QuantumCircuit, QuantumRegister
 
+from algorithms.algorithm import Algorithm
 from models import RunHistory
-from models.quantum_state import QuantumState
+from models.state import QuantumState
 from utils.printers import print_histograma
 from shell_aesthetics import Colors, cprint
 
@@ -31,7 +32,7 @@ def random_balanced_string(n: int) -> list[int]:
     return s
 
 
-class DeutschJozsa:
+class DeutschJozsa(Algorithm):
     name = 'deutschjozsa'
     """
     Implementation of the Deutsch-Jozsa algorithm.
@@ -53,6 +54,7 @@ class DeutschJozsa:
         m: str = BALANCED,
         s: list[int] | None = None,
     ):
+        super().__init__()
         self.n = n
         _aliases = {
             "balanced":   self.BALANCED,

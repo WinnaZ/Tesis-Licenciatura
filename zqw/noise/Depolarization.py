@@ -1,7 +1,5 @@
 import numpy as np
 
-from qiskit import QuantumCircuit
-
 from noise.Noise import Noise
 from qiskit.quantum_info import Kraus
 
@@ -25,7 +23,3 @@ class Depolarization(Noise):
         # K3 = sqrt(p/4)    * [[1,  0], [0, -1]]
         self.K3 = np.sqrt(p/3) * self.Z
         self.kraus_channel = Kraus([self.K0, self.K1, self.K2, self.K3])
-
-    def apply(self, circuit: QuantumCircuit, qubits) -> None:
-        for qubit in qubits:
-            circuit.append(self.kraus_channel, [qubit])

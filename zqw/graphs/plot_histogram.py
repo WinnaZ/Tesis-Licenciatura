@@ -1,5 +1,5 @@
 from graphs.grapher import Grapher
-from models.quantum_state import QuantumState
+from models.state import QuantumState
 
 
 class PlotHistogram(Grapher):

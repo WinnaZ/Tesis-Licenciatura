@@ -8,6 +8,7 @@ from prompt_toolkit.completion import Completer, Completion
 from prompt_toolkit.formatted_text import FormattedText
 from prompt_toolkit.lexers import Lexer
 
+from algorithms.algorithm import Algorithm
 from graphs.grapher import Grapher
 from experiments.experiment import Experiment
 
@@ -28,7 +29,7 @@ def _load(subdir: str, base: type = None) -> dict[str, type]:
     return result
 
 
-ALGORITHMS  = _load('algorithms')
+ALGORITHMS  = _load('algorithms', Algorithm)
 GRAPHS      = _load('graphs',      Grapher)
 EXPERIMENTS = _load('experiments', Experiment)
 
@@ -56,7 +57,7 @@ def reload_context():
     for name, mod in list(sys.modules.items()):
         if name.startswith(('algorithms.', 'graphs.', 'experiments.', 'noise.')) and name not in _skip:
             importlib.reload(mod)
-    ALGORITHMS.clear();  ALGORITHMS.update(_load('algorithms'))
+    ALGORITHMS.clear();  ALGORITHMS.update(_load('algorithms', Algorithm))
     GRAPHS.clear();      GRAPHS.update(_load('graphs',      Grapher))
     EXPERIMENTS.clear(); EXPERIMENTS.update(_load('experiments', Experiment))
     from noise import reload_noise_classes; reload_noise_classes()

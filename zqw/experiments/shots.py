@@ -1,6 +1,6 @@
 from experiments.experiment import Experiment
 from models import RunHistory
-from models.quantum_state import QuantumState
+from models.state import QuantumState
 from utils.printers import print_step, print_histograma
 
 

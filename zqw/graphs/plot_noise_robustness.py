@@ -3,7 +3,7 @@ import os
 import numpy as np
 
 from graphs.grapher import Grapher
-from models.multi_run_history import MultiRunHistory
+from models.run_history import MultiRunHistory
 
 _FILES_DIR = os.path.join(os.path.dirname(__file__), 'results')
 

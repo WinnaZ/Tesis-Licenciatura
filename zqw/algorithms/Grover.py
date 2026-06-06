@@ -2,12 +2,10 @@ import math
 import random
 
 from qiskit import QuantumCircuit, QuantumRegister
-from qiskit_aer import AerSimulator
-from qiskit_ibm_runtime import SamplerV2
-from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
+from algorithms.algorithm import Algorithm
 from models import RunHistory
-from models.quantum_state import ClassicalState, QuantumState
+from models.state import QuantumState
 from utils.printers import print_header, print_iteration, print_histograma, print_circuit
 from noise.Noise import Noise
 from noise.IdentityNoise import IdentityNoise
@@ -33,7 +31,7 @@ def random_solutions(n: int, m: int) -> list[list[int]]:
 
 
 
-class Grover:
+class Grover(Algorithm):
     name = 'grover'
     """
     Implementation of Grover's algorithm for unstructured database search.
@@ -48,21 +46,14 @@ class Grover:
     of measuring the marked state is maximized (≈ 1).
     """
 
-    def __init__(self, n: int, m: int = 1, steps: int | None = None, shots=1, solutions: list[list[int]] | None = None, noise: Noise = IdentityNoise()):
+    def __init__(self, n: int, m: int = 1, steps: int | None = None, shots=1, solutions: list[list[int]] | None = None, noise: Noise = IdentityNoise(), backend=None):
+        super().__init__(backend=backend)
         self.n = n
         self.m = m
         self.solutions = solutions if solutions is not None else self._random_solutions(n, m)
         self.steps = steps if steps else self._optimal_iterations(n, m)
         self.shots = shots
         self.noise = noise
-
-        # Local AerSimulator — same SamplerV2 interface, no account needed
-        self.backend = AerSimulator()
-        # --- Uncomment below to run on real IBM quantum hardware ---
-        # from qiskit_ibm_runtime import QiskitRuntimeService
-        # service = QiskitRuntimeService(channel="ibm_quantum_platform", token="YOUR_TOKEN")
-        # self.backend = service.least_busy(operational=True, simulator=False, min_num_qubits=n)
-        # ----------------------------------------------------------
 
     def _random_solutions(self, n: int, m: int) -> list[list[int]]:
         return random_solutions(n, m)
@@ -157,22 +148,9 @@ class Grover:
 
         return circuit, run_history
 
+    def _build_circuit(self) -> QuantumCircuit:
+        circuit, _ = self.grover_alorithm()
+        return circuit
+
     def with_steps(self, steps: int) -> 'Grover':
         return Grover(self.n, m=self.m, steps=steps, solutions=self.solutions, noise=self.noise)
-
-    def run_experimental(self, shots: int = 1, draw: bool = False) -> RunHistory:
-        circuit, _ = self.grover_alorithm()
-        if draw:
-            print_circuit(circuit)
-
-        circuit.measure_all()
-        pm = generate_preset_pass_manager(backend=self.backend, optimization_level=1)
-        isa_circuit = pm.run(circuit)
-
-        sampler = SamplerV2(mode=self.backend)
-        result = sampler.run([isa_circuit], shots=shots).result()
-        # breakpoint()
-
-        state = ClassicalState.from_result(result, n_qubits=self.n, label="final_state")
-
-        return result

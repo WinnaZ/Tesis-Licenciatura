@@ -1,10 +1,7 @@
-from abc import ABC, abstractmethod
-
 from qiskit import QuantumCircuit
 
 
-class Noise(ABC):
-    @abstractmethod
-    def apply(self, circuit: QuantumCircuit, qubits) -> None: ...
-
-
+class Noise:
+    def apply(self, circuit: QuantumCircuit, qubits) -> None:
+        for qubit in qubits:
+            circuit.append(self.kraus_channel, [qubit])

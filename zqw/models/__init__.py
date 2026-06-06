@@ -1,6 +1,5 @@
-from models.quantum_state import State, QuantumState, ClassicalState
-from models.run_history import Step, RunHistory, Substep
-from models.multi_run_history import MultiRunHistory
+from models.state import State, QuantumState, ClassicalState
+from models.run_history import Step, RunHistory, Substep, MultiRunHistory
 
 __all__ = [
     "State",
