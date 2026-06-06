@@ -58,6 +58,7 @@ style = Style.from_dict({
     'cmd-algo':       'fg:ansicyan bold',
     'cmd-exp':        'fg:#9057d4 bold',
     'cmd-graph-name': 'fg:#d966cc bold',
+    'completion-menu':                         'bg:default',
     'completion-menu.completion':              'bg:default fg:white',
     'completion-menu.completion.current':      'noinherit bg:#ffffff fg:#1c1c2e bold',
     'completion-menu.meta.completion':         'bg:default fg:#888888',
