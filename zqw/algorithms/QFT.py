@@ -2,7 +2,7 @@ import math
 
 from qiskit import QuantumCircuit, QuantumRegister
 
-from algorithms.algorithm import Algorithm
+from algorithms.Algorithm import Algorithm
 from models import RunHistory
 from models.state import QuantumState
 from utils.printers import bar, print_histograma, print_circuit

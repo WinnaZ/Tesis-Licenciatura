@@ -8,7 +8,7 @@ from prompt_toolkit.completion import Completer, Completion
 from prompt_toolkit.formatted_text import FormattedText
 from prompt_toolkit.lexers import Lexer
 
-from algorithms.algorithm import Algorithm
+from algorithms.Algorithm import Algorithm
 from graphs.grapher import Grapher
 from experiments.experiment import Experiment
 
@@ -40,6 +40,8 @@ import models as _models
 def _build_namespace(keep: dict = None):
     namespace.clear()
     namespace.update(GRAPHS)
+    namespace.update(ALGORITHMS)
+    namespace.update(EXPERIMENTS)
     for cls in (*ALGORITHMS.values(), *EXPERIMENTS.values(), *NOISE_CLASSES.values()):
         namespace[cls.__name__] = cls
     for _name in _models.__all__:

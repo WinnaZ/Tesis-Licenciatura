@@ -120,12 +120,12 @@ class QuantumZoeShell(cmd.Cmd):
                     else:
                         try:
                             val = eval(raw, _namespace)
-                        except Exception:
+                        except NameError:
                             val = raw
             except ValueError:
                 try:
                     val = eval(raw, _namespace)
-                except Exception:
+                except NameError:
                     val = raw
             kwargs[key] = val
         missing = [
@@ -170,16 +170,22 @@ class QuantumZoeShell(cmd.Cmd):
         if len(parts) >= 2:
             var = parts[1]
         else:
+            graph_var = f'{name}_history'
             last = _namespace.get('_last_algo')
-            if last is None:
+            if graph_var in _namespace:
+                var = graph_var
+            elif last is not None:
+                var = f'{last}_history'
+            else:
                 cprint([(Colors.RED, 'No variable given and nothing has been run yet.')])
                 return
-            var = f'{last}_history'
         if var not in _namespace:
             cprint([(Colors.RED, f'Unknown variable "{var}".')])
             return
         try:
             entry(_namespace[var], source_name=var).plot()
+        except NotImplementedError as e:
+            cprint([(Colors.RED, f'{type(e).__name__}: {e}')])
         except Exception:
             import traceback; traceback.print_exc()
 

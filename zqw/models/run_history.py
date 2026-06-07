@@ -41,6 +41,10 @@ class RunHistory:
     def final_state(self) -> State:
         return self.steps[-1].final_state if self.steps else self.initial_state
 
+    @property
+    def delta_values(self):
+        raise NotImplementedError(f"{type(self).__name__} does not support delta_values")
+
 
 class MultiRunHistory:
     def __init__(self, n: int, noise_type: str, p_min: float, delta_values: list[float]):
