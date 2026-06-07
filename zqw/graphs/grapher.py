@@ -14,9 +14,10 @@ class Grapher(ABC):
     via __init__, implement plot(), and can use _show_fullscreen as a shared utility.
     """
 
-    def __init__(self, run_history: RunHistory, source_name: str = ''):
+    def __init__(self, run_history: RunHistory, source_name: str = '', name: str | None = None):
         self.run_history = run_history
         self._source_prefix = source_name.rsplit('_', 1)[0] if '_' in source_name else source_name
+        self._custom_name = name
 
     @abstractmethod
     def plot(self) -> None: ...
@@ -36,6 +37,8 @@ class Grapher(ABC):
 
     def _filepath(self, ext: str) -> str:
         os.makedirs(_FILES_DIR, exist_ok=True)
+        if self._custom_name:
+            return os.path.join(_FILES_DIR, f'{self._custom_name}.{ext}')
         prefix = f'{self._source_prefix}_' if self._source_prefix else ''
         n = self.run_history.n_qubits
         return os.path.join(_FILES_DIR, f'{prefix}{n}q_{self.name}.{ext}')
