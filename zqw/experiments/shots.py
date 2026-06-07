@@ -25,6 +25,10 @@ class Shots(Experiment):
 
         run_history = RunHistory(n, max_steps)
 
+        initial_result = algo.with_steps(0).run_experimental(shots=s)
+        initial_state = QuantumState.from_primitive_result(initial_result, n_qubits=n, label='initial')
+        run_history.register_initial(initial_state)
+
         for k in range(1, max_steps + 1):
             result = algo.with_steps(k).run_experimental(shots=s)
             state  = QuantumState.from_primitive_result(result, n_qubits=n, label=f'step {k}')
