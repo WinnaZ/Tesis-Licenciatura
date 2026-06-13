@@ -11,8 +11,9 @@ _FILES_DIR = os.path.join(os.path.dirname(__file__), 'results')
 class PlotNoiseRobustness(Grapher):
     name = 'noise_robustness'
 
-    def __init__(self, result: MultiRunHistory, source_name: str = ''):
+    def __init__(self, result: MultiRunHistory, source_name: str = '', o: str | None = None):
         self.result = result
+        self._custom_name = o
 
     def plot(self) -> None:
         import matplotlib.pyplot as plt
@@ -25,7 +26,7 @@ class PlotNoiseRobustness(Grapher):
 
         # pmax curve: solid before δ_maj, dashed after (arrow broken)
         ax.plot(deltas, pmaxs, color='steelblue', linewidth=3,
-                marker='o', markersize=7, label=r'$p_{\max}(\delta)$')
+                label=r'$p_{\max}(\delta)$')
 
         # p_min horizontal line — red dashed
         ax.axhline(r.p_min, color='red', linewidth=2, linestyle='--',
@@ -57,6 +58,7 @@ class PlotNoiseRobustness(Grapher):
         plt.tight_layout()
 
         os.makedirs(_FILES_DIR, exist_ok=True)
-        path = os.path.join(_FILES_DIR, f'{r.n}q_{r.noise_type}_noise_robustness.png')
+        fname = self._custom_name if self._custom_name else f'{r.n}q_{r.noise_type}_noise_robustness'
+        path = os.path.join(_FILES_DIR, f'{fname}.png')
         plt.savefig(path, dpi=150, bbox_inches='tight')
         self._show_fullscreen(fig)

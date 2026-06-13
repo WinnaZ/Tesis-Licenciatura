@@ -157,18 +157,23 @@ class QuantumZoeShell(cmd.Cmd):
         cprint([(Colors.GREEN, f'Saved: {key}')])
 
     def do_graph(self, line):
-        """graph <name> [variable]  — plot a graph; uses last run result if variable omitted"""
+        """graph <name> [variable] [o=filename]  — plot a graph; uses last run result if variable omitted"""
         parts = line.split()
         if not parts:
-            print(f'Usage: graph <name> [variable]\nGraphs: {", ".join(GRAPHS)}')
+            print(f'Usage: graph <name> [variable] [o=filename]\nGraphs: {", ".join(GRAPHS)}')
             return
         name = parts[0]
         entry = GRAPHS.get(name)
         if entry is None:
             cprint([(Colors.RED, f'Unknown graph "{name}". Try: {", ".join(GRAPHS)}')])
             return
-        if len(parts) >= 2:
-            var = parts[1]
+
+        positional = [p for p in parts[1:] if '=' not in p]
+        kwargs_raw = {k: v for p in parts[1:] if '=' in p for k, v in [p.split('=', 1)]}
+        output_name = kwargs_raw.get('o') or None
+
+        if positional:
+            var = positional[0]
         else:
             graph_var = f'{name}_history'
             last = _namespace.get('_last_algo')
@@ -183,7 +188,7 @@ class QuantumZoeShell(cmd.Cmd):
             cprint([(Colors.RED, f'Unknown variable "{var}".')])
             return
         try:
-            entry(_namespace[var], source_name=var).plot()
+            entry(_namespace[var], source_name=var, o=output_name).plot()
         except NotImplementedError as e:
             cprint([(Colors.RED, f'{type(e).__name__}: {e}')])
         except Exception:

@@ -14,10 +14,10 @@ class Grapher(ABC):
     via __init__, implement plot(), and can use _show_fullscreen as a shared utility.
     """
 
-    def __init__(self, run_history: RunHistory, source_name: str = '', name: str | None = None):
+    def __init__(self, run_history: RunHistory, source_name: str = '', o: str | None = None):
         self.run_history = run_history
         self._source_prefix = source_name.rsplit('_', 1)[0] if '_' in source_name else source_name
-        self._custom_name = name
+        self._custom_name = o
 
     @abstractmethod
     def plot(self) -> None: ...
