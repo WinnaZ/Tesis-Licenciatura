@@ -6,7 +6,7 @@ from graphs.grapher import Grapher
 from models.run_history import MultiRunHistory
 
 _FILES_DIR = os.path.join(os.path.dirname(__file__), 'results')
-_COLORS = ['tealblue', 'darkorange', 'forestgreen', 'magenta', 'mediumpurple', 'saddlebrown']
+_COLORS = ['teal', 'darkorange', 'forestgreen', 'magenta', 'mediumpurple', 'saddlebrown']
 
 
 class PlotNoiseRobustness(Grapher):
@@ -32,7 +32,7 @@ class PlotNoiseRobustness(Grapher):
 
         fig, ax = plt.subplots(figsize=(14, 9))
 
-        ax.plot(deltas, pmaxs, color='tealblue', linewidth=3,
+        ax.plot(deltas, pmaxs, color='teal', linewidth=3,
                 label=r'$p_{\max}(\delta)$')
 
         ax.axhline(r.p_min, color='red', linewidth=2, linestyle='--',
