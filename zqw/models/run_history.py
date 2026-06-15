@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from models.saveable import Saveable
 from models.state import State
 
 Substep = State | None
@@ -18,7 +19,7 @@ class Step:
         return next(s for s in reversed(self.substeps) if s is not None)
 
 
-class RunHistory:
+class RunHistory(Saveable):
     def __init__(self, n_qubits: int, n_steps: int):
         self.n_qubits = n_qubits
         self.n_steps = n_steps
@@ -46,7 +47,7 @@ class RunHistory:
         raise NotImplementedError(f"{type(self).__name__} does not support delta_values")
 
 
-class MultiRunHistory:
+class MultiRunHistory(Saveable):
     def __init__(self, n: int, noise_type: str, p_min: float, delta_values: list[float]):
         self.n = n                                   # number of qubits
         self.noise_type = noise_type                 # snake_case name of the noise channel

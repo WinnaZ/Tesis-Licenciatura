@@ -1,5 +1,6 @@
 import cmd
 import os
+import pickle
 
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import FileHistory
@@ -7,7 +8,7 @@ from prompt_toolkit.shortcuts.prompt import CompleteStyle
 
 from shell_aesthetics import intro as _intro, Colors, cprint, prompt as _PROMPT, style as _STYLE
 import context
-from context import ALGORITHMS, GRAPHS, EXPERIMENTS, namespace as _namespace, CommandLexer, CmdCompleter
+from context import ALGORITHMS, GRAPHS, EXPERIMENTS, SAVES_DIR, namespace as _namespace, CommandLexer, CmdCompleter
 
 _HISTORY = os.path.expanduser('~/.zoe_quantum_history')
 
@@ -19,6 +20,21 @@ class QuantumZoeShell(cmd.Cmd):
     def __init__(self):
         super().__init__()
         self._session = None
+        self._load_saved_db()
+
+    def _load_saved_db(self):
+        if not SAVES_DIR.exists():
+            return
+        loaded = []
+        for pkl in sorted(SAVES_DIR.glob('*.pkl')):
+            try:
+                with open(pkl, 'rb') as f:
+                    _namespace[pkl.stem] = pickle.load(f)
+                loaded.append(pkl.stem)
+            except Exception as e:
+                cprint([(Colors.RED, f'  [warn] could not load {pkl.name}: {e}')])
+        if loaded:
+            cprint([(Colors.FOREST_GREEN, f'  db: loaded {", ".join(loaded)}')])
 
     def cmdloop(self, intro=None):
         self._session = PromptSession(
@@ -204,6 +220,7 @@ class QuantumZoeShell(cmd.Cmd):
     def do_reload(self, _):
         """Reload all modules from disk."""
         context.reload_context()
+        self._load_saved_db()
         cprint([(Colors.FOREST_GREEN, '↺')])
 
     def do_EOF(self, _):

@@ -13,6 +13,7 @@ from graphs.grapher import Grapher
 from experiments.experiment import Experiment
 
 _ROOT = Path(__file__).parent
+SAVES_DIR = _ROOT / '.db'
 
 
 import pkgutil
