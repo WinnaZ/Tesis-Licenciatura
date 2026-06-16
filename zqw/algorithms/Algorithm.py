@@ -6,16 +6,21 @@ from qiskit_ibm_runtime import SamplerV2
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
 from models import RunHistory
+from noise.Noise import Noise
+from noise.IdentityNoise import IdentityNoise
 
 
 class Algorithm(ABC):
     name: str
 
-    def __init__(self, backend=None):
+    def __init__(self, noise: Noise = IdentityNoise(), backend=None):
+        if not isinstance(noise, Noise):
+            raise TypeError(f'noise must be a Noise instance — did you mean {noise.__name__}()?' if isinstance(noise, type) else f'noise must be a Noise instance, got {type(noise).__name__}')
+        self.noise = noise
         self.backend = backend or AerSimulator()
 
-    @abstractmethod
-    def run(self, verbosity: int = 1) -> RunHistory: ...
+    def _record_history(self, n_qubits: int, n_steps: int) -> RunHistory:
+        return RunHistory(n_qubits, n_steps, algorithm_name=self.name, noise_type=type(self.noise).__name__, noise_delta=self.noise.delta)
 
     def _build_circuit(self) -> QuantumCircuit:
         raise NotImplementedError(f'{type(self).__name__} does not support _build_circuit')
@@ -30,3 +35,6 @@ class Algorithm(ABC):
         isa_circuit = pm.run(circuit)
         sampler = SamplerV2(mode=self.backend)
         return sampler.run([isa_circuit], shots=shots).result()
+
+    @abstractmethod
+    def run(self, verbosity: int = 1) -> RunHistory: ...

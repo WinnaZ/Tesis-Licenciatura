@@ -24,8 +24,8 @@ def _load(subdir: str, base: type = None) -> dict[str, type]:
         mod = importlib.import_module(f'{subdir}.{info.name}')
         for _, cls in inspect.getmembers(mod, inspect.isclass):
             if cls.__module__ == mod.__name__:
-                if base is None or (issubclass(cls, base) and cls is not base):
-                    result[getattr(cls, 'name', info.name.lower())] = cls
+                if base is None or (issubclass(cls, base) and cls is not base and 'name' in cls.__dict__):
+                    result[cls.name] = cls
                     break
     return result
 

@@ -27,7 +27,7 @@ class NoiseRobustness(Experiment):
 
     def run(self, verbosity: int = 1) -> MultiRunHistory:
         p_min = p_min_advantage(self.n)
-        result = MultiRunHistory(self.n, self.noise_type, p_min, self.delta_values)
+        result = MultiRunHistory(p_min)
 
         for i, delta in enumerate(self.delta_values):
             noise = self._noise_cls(**{self._noise_param: delta})
@@ -45,11 +45,6 @@ class NoiseRobustness(Experiment):
             arrow_broken = any(m < 0 for m in m_values)
             pmax = float(sum(probs_seq[-1][idx] for idx in self.sol_indices))
             result.register(history, pmax, arrow_broken)
-
-            if result.delta_maj is None and arrow_broken:
-                result.delta_maj = delta
-            if result.delta_adv is None and pmax <= p_min:
-                result.delta_adv = delta
 
             if verbosity >= 1:
                 print_sweep_progress(i, len(self.delta_values), delta, pmax, arrow_broken)

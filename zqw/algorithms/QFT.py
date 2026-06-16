@@ -43,12 +43,11 @@ class QFT(Algorithm):
     """
 
     def __init__(self, n: int, m: int = 0, steps: int | None = None, noise: Noise = IdentityNoise(), backend=None):
-        super().__init__(backend=backend)
+        super().__init__(noise=noise, backend=backend)
         self.n = n
         # Tomamos módulo para que cualquier x fuera de rango quede bien definido
         self.x = int(m) % (2 ** n)
         self.steps = steps if steps is not None else n
-        self.noise = noise
 
     def run(self, verbosity: int = 1) -> RunHistory:
         circuit, history = self.qft_algorithm(verbosity=verbosity)
@@ -60,7 +59,7 @@ class QFT(Algorithm):
 
         # steps pasos de qubit + 1 paso final (solo cuando el circuito es completo)
         n_history_steps = steps + (1 if steps >= n else 0)
-        run_history = RunHistory(n, n_history_steps)
+        run_history = self._record_history(n, n_history_steps)
 
         qbits = QuantumRegister(n)
         circuit = QuantumCircuit(qbits)

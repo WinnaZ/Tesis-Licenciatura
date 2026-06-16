@@ -47,15 +47,12 @@ class Grover(Algorithm):
     """
 
     def __init__(self, n: int, m: int = 1, steps: int | None = None, shots=1, solutions: list[list[int]] | None = None, noise: Noise = IdentityNoise(), backend=None):
-        super().__init__(backend=backend)
+        super().__init__(noise=noise, backend=backend)
         self.n = n
         self.m = m
         self.solutions = solutions if solutions is not None else self._random_solutions(n, m)
         self.steps = steps if steps is not None else self._optimal_iterations(n, m)
         self.shots = shots
-        if not isinstance(noise, Noise):
-            raise TypeError(f'noise must be a Noise instance — did you mean {noise.__name__}()?' if isinstance(noise, type) else f'noise must be a Noise instance, got {type(noise).__name__}')
-        self.noise = noise
 
     def _random_solutions(self, n: int, m: int) -> list[list[int]]:
         return random_solutions(n, m)
@@ -112,7 +109,7 @@ class Grover(Algorithm):
 
     def grover_alorithm(self, verbosity: int = 0) -> RunHistory:
         n = self.n
-        run_history = RunHistory(self.n, self.steps)
+        run_history = self._record_history(self.n, self.steps)
 
         qbits_in = QuantumRegister(n)
         circuit = QuantumCircuit(qbits_in)

@@ -7,6 +7,8 @@ from models import RunHistory
 from models.state import QuantumState
 from utils.printers import print_histograma
 from shell_aesthetics import Colors, cprint
+from noise.Noise import Noise
+from noise.IdentityNoise import IdentityNoise
 
 # Deutsch-Jozsa determines in one oracle query whether f: {0,1}^n → {0,1}
 # is constant or balanced.  Classical worst-case requires 2^(n-1)+1 queries.
@@ -53,8 +55,9 @@ class DeutschJozsa(Algorithm):
         n: int,
         m: str = BALANCED,
         s: list[int] | None = None,
+        noise: Noise = IdentityNoise(),
     ):
-        super().__init__()
+        super().__init__(noise=noise)
         self.n = n
         _aliases = {
             "balanced":   self.BALANCED,
@@ -80,7 +83,7 @@ class DeutschJozsa(Algorithm):
 
     def run(self, verbosity: int = 1) -> RunHistory:
         n = self.n
-        run_history = RunHistory(n, 1)
+        run_history = self._record_history(n, 1)
 
         qbits = QuantumRegister(n)
         circuit = QuantumCircuit(qbits)
@@ -95,6 +98,7 @@ class DeutschJozsa(Algorithm):
 
         # Oracle — encodes phase (−1)^{f(x)} on each |x⟩
         self.oracle(circuit, qbits)
+        self.noise.apply(circuit, qbits)
         after_oracle = QuantumState.from_circuit(circuit, n, label="after oracle")
 
         # Second Hadamard layer — interference collapses state to |0…0⟩ or |s⟩

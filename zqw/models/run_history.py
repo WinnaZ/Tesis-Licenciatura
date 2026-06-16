@@ -20,9 +20,12 @@ class Step:
 
 
 class RunHistory(Saveable):
-    def __init__(self, n_qubits: int, n_steps: int):
+    def __init__(self, n_qubits: int, n_steps: int, algorithm_name: str = '', noise_type: str = '', noise_delta: float = 0.0):
         self.n_qubits = n_qubits
         self.n_steps = n_steps
+        self.algorithm_name = algorithm_name
+        self.noise_type = noise_type
+        self.noise_delta = noise_delta
         self.initial_state: State | None = None
         self.steps: list[Step] = []
 
@@ -47,20 +50,37 @@ class RunHistory(Saveable):
         raise NotImplementedError(f"{type(self).__name__} does not support delta_values")
 
     def __repr__(self) -> str:
-        return f'RunHistory(n={self.n_qubits}, steps={len(self.steps)})'
+        algo = f'{self.algorithm_name}, ' if self.algorithm_name else ''
+        noise = f', {self.noise_type} δ={self.noise_delta:.4f}' if self.noise_type else ''
+        return f'RunHistory({algo}n={self.n_qubits}, steps={len(self.steps)}{noise})'
 
 
 class MultiRunHistory(Saveable):
-    def __init__(self, n: int, noise_type: str, p_min: float, delta_values: list[float]):
-        self.n = n                                   # number of qubits
-        self.noise_type = noise_type                 # snake_case name of the noise channel
-        self.p_min = p_min                           # Gawron criterion: minimum success probability to beat classical search
-        self.delta_values = delta_values             # list of swept noise parameter values
-        self.histories: list[RunHistory] = []        # one RunHistory per delta value, in order
-        self.pmax_values: list[float] = []           # max success probability at each delta
-        self.arrow_broken_values: list[bool] = []    # whether the majorization arrow broke at each delta
-        self.delta_maj: float | None = None          # smallest delta where the majorization arrow first breaks
-        self.delta_adv: float | None = None          # smallest delta where pmax drops below p_min (advantage lost)
+    def __init__(self, p_min: float):
+        self.p_min = p_min
+        self.histories: list[RunHistory] = []
+        self.pmax_values: list[float] = []
+        self.arrow_broken_values: list[bool] = []
+
+    @property
+    def n(self) -> int:
+        return self.histories[0].n_qubits
+
+    @property
+    def noise_type(self) -> str:
+        return self.histories[0].noise_type
+
+    @property
+    def delta_values(self) -> list[float]:
+        return [h.noise_delta for h in self.histories]
+
+    @property
+    def delta_maj(self) -> float | None:
+        return next((h.noise_delta for h, broken in zip(self.histories, self.arrow_broken_values) if broken), None)
+
+    @property
+    def delta_adv(self) -> float | None:
+        return next((h.noise_delta for h, pmax in zip(self.histories, self.pmax_values) if pmax <= self.p_min), None)
 
     def register(self, history: RunHistory, pmax: float, arrow_broken: bool) -> None:
         self.histories.append(history)
