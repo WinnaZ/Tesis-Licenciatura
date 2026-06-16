@@ -138,11 +138,17 @@ class QuantumZoeShell(cmd.Cmd):
                             val = eval(raw, _namespace)
                         except NameError:
                             val = raw
+                        except Exception as e:
+                            cprint([(Colors.RED, f'{type(e).__name__}: {e}')])
+                            return
             except ValueError:
                 try:
                     val = eval(raw, _namespace)
                 except NameError:
                     val = raw
+                except Exception as e:
+                    cprint([(Colors.RED, f'{type(e).__name__}: {e}')])
+                    return
             kwargs[key] = val
         missing = [
             k for k, p in accepted.items()

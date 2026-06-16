@@ -51,8 +51,10 @@ class Grover(Algorithm):
         self.n = n
         self.m = m
         self.solutions = solutions if solutions is not None else self._random_solutions(n, m)
-        self.steps = steps if steps else self._optimal_iterations(n, m)
+        self.steps = steps if steps is not None else self._optimal_iterations(n, m)
         self.shots = shots
+        if not isinstance(noise, Noise):
+            raise TypeError(f'noise must be a Noise instance — did you mean {noise.__name__}()?' if isinstance(noise, type) else f'noise must be a Noise instance, got {type(noise).__name__}')
         self.noise = noise
 
     def _random_solutions(self, n: int, m: int) -> list[list[int]]:
