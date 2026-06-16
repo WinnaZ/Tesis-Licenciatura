@@ -51,6 +51,10 @@ class QuantumState(State):
             return cls(sv.data.real.copy(), label=label)
         return cls(np.sqrt(sv.probabilities()), label=label)
 
+    def __repr__(self) -> str:
+        pmax = float(self.probabilities.max())
+        return f'QuantumState({self.label!r}, n={self.n_qubits}, pmax={pmax:.4f})'
+
     def evolve(self, circuit, label: str = "") -> QuantumState:
         from qiskit.quantum_info import Statevector
         sv = Statevector(self.amplitudes).evolve(circuit)
@@ -76,6 +80,9 @@ class ClassicalState(State):
         self._measured = measured
         self._n_qubits = n_qubits
         self.label = label
+
+    def __repr__(self) -> str:
+        return f'ClassicalState(measured={self._measured}, n={self._n_qubits})'
 
     @property
     def probabilities(self) -> np.ndarray:

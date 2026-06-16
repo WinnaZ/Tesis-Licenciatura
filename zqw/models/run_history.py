@@ -46,6 +46,9 @@ class RunHistory(Saveable):
     def delta_values(self):
         raise NotImplementedError(f"{type(self).__name__} does not support delta_values")
 
+    def __repr__(self) -> str:
+        return f'RunHistory(n={self.n_qubits}, steps={len(self.steps)})'
+
 
 class MultiRunHistory(Saveable):
     def __init__(self, n: int, noise_type: str, p_min: float, delta_values: list[float]):
@@ -69,3 +72,15 @@ class MultiRunHistory(Saveable):
 
     def __iter__(self):
         return iter(self.histories)
+
+    def __repr__(self) -> str:
+        d0, d1 = self.delta_values[0], self.delta_values[-1]
+        n = len(self.delta_values)
+        step = (d1 - d0) / (n - 1) if n > 1 else 0.0
+        maj = f'{self.delta_maj:.4f}' if self.delta_maj is not None else 'None'
+        adv = f'{self.delta_adv:.4f}' if self.delta_adv is not None else 'None'
+        return (
+            f'MultiRunHistory(n={self.n}, {self.noise_type},'
+            f' δ∈[{d0:.2f}, {d1:.2f}] Δ={step:.4f} ×{n},'
+            f' p_min={self.p_min:.3f}, δ_maj={maj}, δ_adv={adv})'
+        )
