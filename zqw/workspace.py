@@ -223,6 +223,17 @@ class QuantumZoeShell(cmd.Cmd):
             doc = (getattr(self, f'do_{name}').__doc__ or '').strip().splitlines()[0]
             cprint([(Colors.GREEN, f'  {name:<20}'), ('', f' {doc}')])
 
+    def do_vars(self, _):
+        """List all variables saved to disk (.db/)."""
+        if not SAVES_DIR.exists() or not any(SAVES_DIR.glob('*.pkl')):
+            cprint([(Colors.RED, '  (no saved variables)')])
+            return
+        for pkl in sorted(SAVES_DIR.glob('*.pkl')):
+            name = pkl.stem
+            obj  = _namespace.get(name)
+            rep  = repr(obj) if obj is not None else '?'
+            cprint([(Colors.GREEN, f'  {name}'), ('', f'  {rep}')])
+
     def do_reload(self, _):
         """Reload all modules from disk."""
         context.reload_context()

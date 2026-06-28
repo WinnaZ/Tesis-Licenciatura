@@ -40,11 +40,11 @@ class PlotNoiseRobustness(Grapher):
 
         if r.delta_maj is not None:
             ax.axvline(r.delta_maj, color='gray', linewidth=2, linestyle=':',
-                       label=rf'$\delta_{{\rm maj}}\approx{r.delta_maj:.4f}$')
+                       label=rf'$\delta_{{\rm maj}}\approx{r.delta_maj:.3f}$')
 
         if r.delta_adv is not None:
             ax.axvline(r.delta_adv, color='red', linewidth=2, linestyle=':',
-                       label=rf'$\delta_{{\rm adv}}\approx{r.delta_adv:.4f}$')
+                       label=rf'$\delta_{{\rm adv}}\approx{r.delta_adv:.3f}$')
 
         if r.delta_maj is not None and r.delta_adv is not None:
             ax.axvspan(r.delta_maj, r.delta_adv, alpha=0.15, color='gray')
@@ -78,8 +78,8 @@ class PlotNoiseRobustness(Grapher):
             pmaxs = np.array(r.pmax_values)
             noise_label = r.noise_type.replace('_', ' ')
 
-            maj_str = rf'$\delta_{{\rm maj}}={r.delta_maj:.4f}$' if r.delta_maj is not None else rf'$\delta_{{\rm maj}}=\varnothing$'
-            adv_str = rf'$\delta_{{\rm adv}}={r.delta_adv:.4f}$' if r.delta_adv is not None else rf'$\delta_{{\rm adv}}=\varnothing$'
+            maj_str = rf'$\delta_{{\rm maj}}={r.delta_maj:.3f}$' if r.delta_maj is not None else rf'$\delta_{{\rm maj}}=\varnothing$'
+            adv_str = rf'$\delta_{{\rm adv}}={r.delta_adv:.3f}$' if r.delta_adv is not None else rf'$\delta_{{\rm adv}}=\varnothing$'
             ax.plot(deltas, pmaxs, color=color, linewidth=3,
                     label=rf'$p_{{\max}}$ {noise_label} ({maj_str}, {adv_str})')
 

@@ -51,7 +51,7 @@ class RunHistory(Saveable):
 
     def __repr__(self) -> str:
         algo = f'{self.algorithm_name}, ' if self.algorithm_name else ''
-        noise = f', {self.noise_type} δ={self.noise_delta:.4f}' if self.noise_type else ''
+        noise = f', {self.noise_type} δ={self.noise_delta:.3f}' if self.noise_type else ''
         return f'RunHistory({algo}n={self.n_qubits}, steps={len(self.steps)}{noise})'
 
 

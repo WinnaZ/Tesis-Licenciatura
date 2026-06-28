@@ -60,7 +60,7 @@ class NoiseRobustness(Experiment):
             result.delta_adv / result.delta_maj
             if result.delta_maj is not None and result.delta_maj != 0 and result.delta_adv is not None else None
         )
-        fmt = lambda v: f'{v:.4f}' if v is not None else 'None'
+        fmt = lambda v: f'{v:.3f}' if v is not None else 'None'
         header = f"{'n':>3}  {'noise_type':<20}  {'p_min':>6}  {'δ_maj':>7}  {'δ_adv':>7}  {'ratio':>6}"
         row = (
             f"{result.n:>3}  {result.noise_type:<20}  {result.p_min:>6.3f}  "
