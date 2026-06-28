@@ -11,7 +11,7 @@ class Depolarization(Noise):
     Z = np.array([[1,  0 ], [0, -1 ]], dtype=complex)
 
     def __init__(self, p: float):
-        self.p = p
+        self.alpha = p
         # K0 = sqrt(1-3p/4) * [[1,  0], [0,  1]]
         # self.K0 = np.sqrt(1 - 3*p/4) * np.eye(2, dtype=complex)
         self.K0 = np.sqrt(1 -p) * np.eye(2, dtype=complex)

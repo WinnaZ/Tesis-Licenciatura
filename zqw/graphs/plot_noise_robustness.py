@@ -78,8 +78,10 @@ class PlotNoiseRobustness(Grapher):
             pmaxs = np.array(r.pmax_values)
             noise_label = r.noise_type.replace('_', ' ')
 
+            maj_str = rf'$\delta_{{\rm maj}}={r.delta_maj:.4f}$' if r.delta_maj is not None else rf'$\delta_{{\rm maj}}=\varnothing$'
+            adv_str = rf'$\delta_{{\rm adv}}={r.delta_adv:.4f}$' if r.delta_adv is not None else rf'$\delta_{{\rm adv}}=\varnothing$'
             ax.plot(deltas, pmaxs, color=color, linewidth=3,
-                    label=rf'$p_{{\max}}$ {noise_label} ($n={r.n}$)')
+                    label=rf'$p_{{\max}}$ {noise_label} ({maj_str}, {adv_str})')
 
             if r.delta_maj is not None:
                 ax.axvline(r.delta_maj, color=color, linewidth=1.5, linestyle=':')
