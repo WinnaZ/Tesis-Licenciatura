@@ -18,7 +18,7 @@ from noise.IdentityNoise import IdentityNoise
 
 
 def optimal_iterations(n: int, m: int = 1) -> int:
-    return round(math.pi / 4 * math.sqrt(2**n / m))
+    return math.floor(math.pi / 4 * math.sqrt(2**n / m))
 
 
 def random_solutions(n: int, m: int) -> list[list[int]]:
