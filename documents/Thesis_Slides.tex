@@ -156,6 +156,7 @@
 \definecolor{qdark}{HTML}{1c1c2e}
 \definecolor{qbg}{HTML}{F0F0F0}
 \definecolor{qgreen}{HTML}{046307}
+\definecolor{qorange}{HTML}{DF5A00}
 
 \setbeamercolor{background canvas}{bg=qbg}
 \setbeamercolor{normal text}{fg=qdark}
@@ -221,9 +222,8 @@
 
 \author[Marino \and Bosyk \and Bellomo]{Zoe Marino \and Gustavo M. Bosyk \and Guido Bellomo}
 
-\institute[UBA / CONICET]{%
+\institute[UBA]{%
   Departamento de Computación, Universidad de Buenos Aires\\
-  Instituto de Ciencias de la Computación, CONICET-UBA\\
   \smallskip
   \textit{zmarino@dc.uba.ar}
 }
@@ -262,7 +262,7 @@
 \section{Majorization}
 
 \begin{frame}
-	\frametitle{Probability Basics}
+	\frametitle{A Familiar Notion of Order}
 
 	Let's think about flipping a coin.
 
@@ -290,7 +290,7 @@
 \begin{frame}
 	\frametitle{A Familiar Notion of Order}
 
-	Given any $\textcolor{qviolet}{a}, \textcolor{qfuchsia}{b} \in [0,1]$,
+	Given any $\textcolor{qorange}{a}, \textcolor{qgreen}{b} \in [0,1]$,
 
 	\begin{center}
 	\begin{tikzpicture}[scale=1]
@@ -304,8 +304,8 @@
 		}
 
 		% Two arbitrary points on the line
-		\filldraw[qviolet] (2,0) circle (2.2pt) node[above=6pt] {$a$};
-		\filldraw[qfuchsia] (9,0) circle (2.2pt) node[above=6pt] {$b$};
+		\filldraw[qorange] (2,0) circle (2.2pt) node[above=6pt] {$a$};
+		\filldraw[qgreen] (9,0) circle (2.2pt) node[above=6pt] {$b$};
 	\end{tikzpicture}
 	\end{center}
 
@@ -315,7 +315,7 @@
 
 	\bigskip
 	\pause
-	Given any $\textcolor{qviolet}{a}$ and $\textcolor{qfuchsia}{b}$, we can determine which one is closer to an extreme, for any two given points. \newline
+	Given any $\textcolor{qorange}{a}$ and $\textcolor{qgreen}{b}$, we can determine which one is closer to an extreme, for any two given points. \newline
 	Therefore, we can establish a \textcolor{qgreen}{total order}.
 \end{frame}
 
@@ -338,14 +338,14 @@
 		}
 
 		% Two example points on the line
-		\filldraw[qviolet] (2,0) circle (2.2pt) node[above=6pt] {$a=0.2$};
-		\filldraw[qfuchsia] (9,0) circle (2.2pt) node[above=6pt] {$b=0.9$};
+		\filldraw[qorange] (2,0) circle (2.2pt) node[above=6pt] {$a=0.2$};
+		\filldraw[qgreen] (9,0) circle (2.2pt) node[above=6pt] {$b=0.9$};
 	\end{tikzpicture}
 	\end{center}
 
 	\bigskip
 
-	We can clearly see that $\textcolor{qfuchsia}{b} > \textcolor{qviolet}{a}$.
+	We can clearly see that $\textcolor{qgreen}{b} > \textcolor{qorange}{a}$.
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -365,15 +365,15 @@
 		}
 
 		% Three example points on the line
-		\filldraw[qviolet] (2,0) circle (2.2pt) node[above=6pt] {$a=0.2$};
-		\filldraw[qgreen] (5,0) circle (2.2pt) node[above=6pt] {$c=0.5$};
-		\filldraw[qfuchsia] (9,0) circle (2.2pt) node[above=6pt] {$b=0.9$};
+		\filldraw[qorange] (2,0) circle (2.2pt) node[above=6pt] {$a=0.2$};
+		\filldraw[qfuchsia] (5,0) circle (2.2pt) node[above=6pt] {$c=0.5$};
+		\filldraw[qgreen] (9,0) circle (2.2pt) node[above=6pt] {$b=0.9$};
 	\end{tikzpicture}
 	\end{center}
 
 	\bigskip
 
-	Since this is a total order, we can then say that given $\textcolor{qgreen}{c} > \textcolor{qviolet}{a}$, if $\textcolor{qfuchsia}{b} > \textcolor{qgreen}{c}$ then $\textcolor{qfuchsia}{b} > \textcolor{qviolet}{a}$.
+	Since this is a total order, we can then say that given $\textcolor{qfuchsia}{c} > \textcolor{qorange}{a}$, if $\textcolor{qgreen}{b} > \textcolor{qfuchsia}{c}$ then $\textcolor{qgreen}{b} > \textcolor{qorange}{a}$.
 
 	\bigskip
 
@@ -397,7 +397,7 @@
 		}
 
 		% The point c on the line
-		\filldraw[qgreen] (5,0) circle (2.2pt) node[above=6pt] {$c=0.5$};
+		\filldraw[qfuchsia] (5,0) circle (2.2pt) node[above=6pt] {$c=0.5$};
 	\end{tikzpicture}
 	\end{center}
 
@@ -407,13 +407,19 @@
 
 	\bigskip
 
-	A \textcolor{qviolet}{pure state} carries no uncertainty about the outcome, while the \textcolor{qgreen}{maximally mixed state} represents complete uncertainty, the point of maximum entropy.
+	\begin{block}{Pure vs. Mixed}
+		A \textcolor{qviolet}{pure state} carries no uncertainty about the outcome, while the \textcolor{qgreen}{maximally mixed state} represents complete uncertainty, the point of maximum entropy.
+	\end{block}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 
+\subsection{A Not So Familiar Notion of Order}
+
 \begin{frame}
 	\frametitle{A Not So Familiar Notion of Order}
+
+	Now given the points $\textcolor{qorange}{a}$ and $\textcolor{qgreen}{b}$:
 
 	\begin{center}
 	\begin{tikzpicture}[scale=0.8]
@@ -421,25 +427,63 @@
 		\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
 
 		% Two points inside the triangle
-		\filldraw[qviolet] (1.8,1.2) circle (2.2pt) node[above right=2pt] {$a$};
-		\filldraw[qfuchsia] (3.2,2.2) circle (2.2pt) node[above right=2pt] {$b$};
+		\filldraw[qorange] (1.8,1.2) circle (2.2pt) node[above right=2pt] {$a$};
+		\filldraw[qgreen] (3.2,2.2) circle (2.2pt) node[above right=2pt] {$b$};
+
+		% Centroid: the maximally mixed state (1/3, 1/3, 1/3)
+		\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
 	\end{tikzpicture}
 	\end{center}
 
 	\begin{center}
-		$\textcolor{qviolet}{a} = (0.5,\ 0.3,\ 0.2) \qquad \textcolor{qfuchsia}{b} = (0.6,\ 0.1,\ 0.3)$
+		$\textcolor{qorange}{a} = (0.5,\ 0.3,\ 0.2) \qquad \textcolor{qgreen}{b} = (0.6,\ 0.1,\ 0.3)$
 	\end{center}
 
 	\bigskip
 	\pause
 	\begin{center}
-		{\Large \alert{Which is more probable?}}
+		{\Large \alert{Which point is closer to a pure state?}}
 	\end{center}
 
 	\bigskip
 	\pause
 	\begin{center}
-		Neither $a \le b$ nor $b \le a$ holds term by term: comparing probability vectors calls for a partial order of its own, \alert{majorization}.
+		We need to establish a way of comparing vectors of probability.
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Majorization}
+
+\begin{frame}
+	\frametitle{Majorization}
+
+	\begin{block}{Majorization}
+		Given $\textcolor{qorange}{a}$ and $\textcolor{qgreen}{b} \in \mathbb{R}^n$, then
+		\begin{center}
+			{\huge $\textcolor{qorange}{a} \succ \textcolor{qgreen}{b} \quad \Longleftrightarrow \quad \displaystyle\sum_{i=0}^{k} \textcolor{qorange}{a_i^{\downarrow}} \ge \sum_{i=0}^{k} \textcolor{qgreen}{b_i^{\downarrow}} \ \ \forall k$}
+		\end{center}
+	\end{block}
+
+	\smallskip
+
+	Sort each vector from largest to smallest entry, then compare partial sums:
+
+	\smallskip
+
+	\begin{center}
+		$k=0:\quad \textcolor{qorange}{a_0} \ge \textcolor{qgreen}{b_0}$
+	\end{center}
+
+	\pause
+	\begin{center}
+		$k=1:\quad \textcolor{qorange}{a_0+a_1} \ge \textcolor{qgreen}{b_0+b_1}$
+	\end{center}
+
+	\pause
+	\begin{center}
+		$k=2:\quad \textcolor{qorange}{a_0+a_1+a_2} \ =\ \textcolor{qgreen}{b_0+b_1+b_2}$, since both vectors sum to $1$
 	\end{center}
 \end{frame}
 
@@ -448,273 +492,193 @@
 \begin{frame}
 	\frametitle{Majorization}
 
+	Let's go back to our triangle example.
+
 	\begin{center}
-		{\huge $a \succ b \quad \Longleftrightarrow \quad \displaystyle\sum_{i=1}^{k} a_i^{\downarrow} \ge \sum_{i=1}^{k} b_i^{\downarrow} \ \ \forall k$}
+	\begin{tikzpicture}[scale=0.8]
+		% A triangular region
+		\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
+
+		% Two points inside the triangle
+		\filldraw[qorange] (1.8,1.2) circle (2.2pt) node[above right=2pt] {$a$};
+		\filldraw[qgreen] (3.2,2.2) circle (2.2pt) node[above right=2pt] {$b$};
+
+		% Centroid: the maximally mixed state (1/3, 1/3, 1/3)
+		\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
+	\end{tikzpicture}
 	\end{center}
 
-	\bigskip
-
-	Sort each vector from largest to smallest entry, then compare running totals:
-
-	\bigskip
-
 	\begin{center}
-		$k=1:\quad \textcolor{qviolet}{a_1} \gtrless \textcolor{qviolet}{b_1}$
+		$\textcolor{qorange}{a} = (0.5,\ 0.3,\ 0.2) \qquad \textcolor{qgreen}{b} = (0.6,\ 0.1,\ 0.3)$
 	\end{center}
 
-	\pause
-	\begin{center}
-		$k=2:\quad \textcolor{qviolet}{a_1+a_2} \gtrless \textcolor{qviolet}{b_1+b_2}$
-	\end{center}
+	\smallskip
 
-	\pause
+	First we need to sort this vectors:
+
 	\begin{center}
-		$k=3:\quad \textcolor{qviolet}{a_1+a_2+a_3} \ =\ \textcolor{qviolet}{b_1+b_2+b_3}$, since both vectors sum to $1$
+		$\textcolor{qorange}{a} = (0.5,\ 0.3,\ 0.2) \qquad \textcolor{qgreen}{b} = (0.6,\ 0.3,\ 0.1)$
 	\end{center}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 
-\section{Text Examples} % Sections are added in order to organize your presentation into discrete blocks, all sections and subsections are automatically output to the table of contents as an overview of the talk but NOT output in the presentation as separate slides
-
-%------------------------------------------------
-
-\subsection{Paragraphs and Lists}
-
 \begin{frame}
-	\frametitle{Paragraphs of Text}
+	\frametitle{Majorization}
 
-	Sed iaculis \alert{dapibus gravida}. Morbi sed tortor erat, nec interdum arcu. Sed id lorem lectus. Quisque viverra augue id sem ornare non aliquam nibh tristique. Aenean in ligula nisl. Nulla sed tellus ipsum. Donec vestibulum ligula non lorem vulputate fermentum accumsan neque mollis.
+	Recall $\textcolor{qorange}{a} = (0.5,\ 0.3,\ 0.2)$ and $\textcolor{qgreen}{b} = (0.6,\ 0.3,\ 0.1)$, sorted.
 
-	\bigskip % Vertical whitespace
+	\begin{columns}[c]
+		\begin{column}{0.58\textwidth}
+			\begin{exampleblock}{Does $a \succ b$?}
+				\begin{itemize}
+					\item[] $k=0:\quad \textcolor{qorange}{0.5} < \textcolor{qgreen}{0.6}$
+				\end{itemize}
+				\begin{center}
+					\alert{$a$ does not majorize $b$.}
+				\end{center}
+			\end{exampleblock}
 
-	% Quote example
-	\begin{quote}
-		Sed diam enim, sagittis nec condimentum sit amet, ullamcorper sit amet libero. Aliquam vel dui orci, a porta odio.\\
-		--- Someone, somewhere\ldots
-	\end{quote}
-
-	\bigskip % Vertical whitespace
-
-	Nullam id suscipit ipsum. Aenean lobortis commodo sem, ut commodo leo gravida vitae. Pellentesque vehicula ante iaculis arcu pretium rutrum eget sit amet purus. Integer ornare nulla quis neque ultrices lobortis.
-\end{frame}
-
-%------------------------------------------------
-
-\begin{frame}
-	\frametitle{Lists}
-	\framesubtitle{Bullet Points and Numbered Lists} % Optional subtitle
-
-	\begin{itemize}
-		\item Lorem ipsum dolor sit amet, consectetur adipiscing elit
-		\item Aliquam blandit faucibus nisi, sit amet dapibus enim tempus
-		\begin{itemize}
-			\item Lorem ipsum dolor sit amet, consectetur adipiscing elit
-			\item Nam cursus est eget velit posuere pellentesque
-		\end{itemize}
-		\item Nulla commodo, erat quis gravida posuere, elit lacus lobortis est, quis porttitor odio mauris at libero
-	\end{itemize}
-
-	\bigskip % Vertical whitespace
-
-	\begin{enumerate}
-		\item Nam cursus est eget velit posuere pellentesque
-		\item Vestibulum faucibus velit a augue condimentum quis convallis nulla gravida
-	\end{enumerate}
-\end{frame}
-
-%------------------------------------------------
-
-\subsection{Blocks}
-
-\begin{frame}
-	\frametitle{Blocks of Highlighted Text}
-
-	\begin{block}{Block Title}
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lectus nisl, ultricies in feugiat rutrum, porttitor sit amet augue.
-	\end{block}
-
-	\begin{exampleblock}{Example Block Title}
-		Aliquam ut tortor mauris. Sed volutpat ante purus, quis accumsan.
-	\end{exampleblock}
-
-	\begin{alertblock}{Alert Block Title}
-		Pellentesque sed tellus purus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-	\end{alertblock}
-
-	\begin{block}{} % Block without title
-		Suspendisse tincidunt sagittis gravida. Curabitur condimentum, enim sed venenatis rutrum, ipsum neque consectetur orci.
-	\end{block}
-\end{frame}
-
-%------------------------------------------------
-
-\subsection{Columns}
-
-\begin{frame}
-	\frametitle{Multiple Columns}
-	\framesubtitle{Subtitle} % Optional subtitle
-
-	\begin{columns}[c] % The "c" option specifies centered vertical alignment while the "t" option is used for top vertical alignment
-		\begin{column}{0.45\textwidth} % Left column width
-			\textbf{Heading}
-			\begin{enumerate}
-				\item Statement
-				\item Explanation
-				\item Example
-			\end{enumerate}
+			\begin{onlyenv}<2->
+			\begin{exampleblock}{Does $b \succ a$?}
+				\begin{itemize}
+					\item[] $k=0:\quad \textcolor{qgreen}{0.6} \ge \textcolor{qorange}{0.5}$
+					\item[] $k=1:\quad \textcolor{qgreen}{0.6+0.3} \ge \textcolor{qorange}{0.3+0.5}$
+					\item[] $k=2:\quad \textcolor{qgreen}{0.6+0.3+0.1} = \textcolor{qorange}{0.5+0.3+0.2}$
+				\end{itemize}
+				\begin{center}
+					\alert{$b \succ a$.}
+				\end{center}
+			\end{exampleblock}
+			\end{onlyenv}
 		\end{column}
-		\begin{column}{0.5\textwidth} % Right column width
-			Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lectus nisl, ultricies in feugiat rutrum, porttitor sit amet augue. Aliquam ut tortor mauris. Sed volutpat ante purus, quis accumsan dolor.
+		\begin{column}{0.4\textwidth}
+			\begin{center}
+			\begin{tikzpicture}[scale=0.7]
+				\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
+				\filldraw[qorange] (1.8,1.2) circle (2.2pt) node[above right=2pt] {$a$};
+				\filldraw[qgreen] (3.2,2.2) circle (2.2pt) node[above right=2pt] {$b$};
+				\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
+			\end{tikzpicture}
+			\end{center}
 		\end{column}
 	\end{columns}
 \end{frame}
 
-%------------------------------------------------
-
-\section{Table and Figure Examples}
-
-\subsection{Table}
+%----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{Table}
-	\framesubtitle{Subtitle} % Optional subtitle
+	\frametitle{Majorization}
 
-	\begin{table}
-		\begin{tabular}{l l l}
-			\toprule
-			\textbf{Treatments} & \textbf{Response 1} & \textbf{Response 2}\\
-			\midrule
-			Treatment 1 & 0.0003262 & 0.562 \\
-			Treatment 2 & 0.0015681 & 0.910 \\
-			Treatment 3 & 0.0009271 & 0.296 \\
-			\bottomrule
-		\end{tabular}
-		\caption{Table caption}
-	\end{table}
+	Does majorization follow the transitivity property?
+
+	\smallskip
+	\pause
+
+	\begin{block}{Transitivity}
+		\begin{center}
+			If $\textcolor{qorange}{a} \succ \textcolor{qgreen}{b}$ and $\textcolor{qgreen}{b} \succ \textcolor{qfuchsia}{c}$, then $\textcolor{qorange}{a} \succ \textcolor{qfuchsia}{c}$.
+		\end{center}
+	\end{block}
+
+	\pause
+	\begin{exampleblock}{Why}
+		\small
+		We know $\sum\limits_{i=0}^{k} \textcolor{qorange}{a_i^\downarrow} \ge \sum\limits_{i=0}^{k} \textcolor{qgreen}{b_i^\downarrow}$ (since $\textcolor{qorange}{a} \succ \textcolor{qgreen}{b}$) and $\sum\limits_{i=0}^{k} \textcolor{qgreen}{b_i^\downarrow} \ge \sum\limits_{i=0}^{k} \textcolor{qfuchsia}{c_i^\downarrow}$ (since $\textcolor{qgreen}{b} \succ \textcolor{qfuchsia}{c}$), for every $k$.
+
+		\smallskip
+
+		Since $\ge$ is transitive on $\mathbb{R}$, this gives $\sum\limits_{i=0}^{k} \textcolor{qorange}{a_i^\downarrow} \ge \sum\limits_{i=0}^{k} \textcolor{qfuchsia}{c_i^\downarrow}$ for every $k$: exactly the definition of $\textcolor{qorange}{a} \succ \textcolor{qfuchsia}{c}$.
+	\end{exampleblock}
+
+	\smallskip
+	\pause
+	\begin{center}
+		\alert{Majorization is transitive.}
+	\end{center}
 \end{frame}
 
-%------------------------------------------------
-
-\subsection{Figure}
+%----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{Figure}
+	\frametitle{Majorization}
 
-	\begin{figure}
-		%\includegraphics[width=0.8\linewidth]{creodocs_logo.pdf} % Missing from repo -- replace with a real figure
-		\caption{Creodocs logo.}
-	\end{figure}
+	It could be that $\textcolor{qgreen}{b}$ does not majorize $\textcolor{qorange}{a}$, and that does not mean $\textcolor{qorange}{a}$ majorizes $\textcolor{qgreen}{b}$.
+
+	\bigskip
+
+	Recall $\textcolor{qorange}{a} = (0.5,\ 0.5,\ 0)$ and $\textcolor{qgreen}{b} = (0.6,\ 0.2,\ 0.2)$, sorted.
+
+	\begin{columns}[c]
+		\begin{column}{0.5\textwidth}
+			\begin{alertblock}{Does $a \succ b$?}
+				\begin{itemize}
+					\item[] $k=0:\quad \textcolor{qorange}{0.5} < \textcolor{qgreen}{0.6}$
+				\end{itemize}
+				\begin{center}
+					$a$ does not majorize $b$.
+				\end{center}
+			\end{alertblock}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\begin{onlyenv}<2->
+			\begin{alertblock}{Does $b \succ a$?}
+				\begin{itemize}
+					\item[] $k=1:\quad \textcolor{qgreen}{0.8} < \textcolor{qorange}{1.0}$
+				\end{itemize}
+				\begin{center}
+					$b$ does not majorize $a$.
+				\end{center}
+			\end{alertblock}
+			\end{onlyenv}
+		\end{column}
+	\end{columns}
+
+	\bigskip
+	\pause
+	\begin{center}
+		$a$ and $b$ are \textcolor{qviolet}{incomparable}, majorization is only a partial order.
+	\end{center}
 \end{frame}
 
-%------------------------------------------------
+%----------------------------------------------------------------------------------------
 
-\section{Mathematics}
+\section{Quantum Circuits}
 
 \begin{frame}
-	\frametitle{Definitions \& Examples}
-
-	\begin{definition}
-		A \alert{prime number} is a number that has exactly two divisors.
-	\end{definition}
-
-	\smallskip % Vertical whitespace
-
-	\begin{example}
-		\begin{itemize}
-			\item 2 is prime (two divisors: 1 and 2).
-			\item 3 is prime (two divisors: 1 and 3).
-			\item 4 is not prime (\alert{three} divisors: 1, 2, and 4).
-		\end{itemize}
-	\end{example}
-
-	\smallskip % Vertical whitespace
-
-	You can also use the \texttt{theorem}, \texttt{lemma}, \texttt{proof} and \texttt{corollary} environments.
+	\frametitle{Quantum Circuits}
 \end{frame}
 
-%------------------------------------------------
+%----------------------------------------------------------------------------------------
+
+\section{Grover's Algorithm}
 
 \begin{frame}
-	\frametitle{Theorem, Corollary \& Proof}
-
-	\begin{theorem}[Mass--energy equivalence]
-		$E = mc^2$
-	\end{theorem}
-
-	\begin{corollary}
-		$x + y = y + x$
-	\end{corollary}
-
-	\begin{proof}
-		$\omega + \phi = \epsilon$
-	\end{proof}
+	\frametitle{Grover's Algorithm}
 \end{frame}
 
-%------------------------------------------------
+%----------------------------------------------------------------------------------------
+
+\section{Noisy Grover}
 
 \begin{frame}
-	\frametitle{Equation}
-
-	\begin{equation}
-		\cos^3 \theta =\frac{1}{4}\cos\theta+\frac{3}{4}\cos 3\theta
-	\end{equation}
+	\frametitle{Noisy Grover}
 \end{frame}
 
-%------------------------------------------------
+%----------------------------------------------------------------------------------------
 
-\begin{frame}[fragile] % Need to use the fragile option when verbatim is used in the slide
-	\frametitle{Verbatim}
-
-	\begin{example}[Theorem Slide Code]
-		\begin{verbatim}
-			\begin{frame}
-				\frametitle{Theorem}
-				\begin{theorem}[Mass--energy equivalence]
-					$E = mc^2$
-				\end{theorem}
-		\end{frame}\end{verbatim} % Must be on the same line
-	\end{example}
-\end{frame}
-
-%------------------------------------------------
+\section{Experiment}
 
 \begin{frame}
-	Slide without title.
+	\frametitle{Experiment}
 \end{frame}
 
-%------------------------------------------------
+%----------------------------------------------------------------------------------------
 
-\section{Referencing}
+\section{Future Work}
 
 \begin{frame}
-	\frametitle{Citing References}
-
-	An example of the \texttt{\textbackslash cite} command to cite within the presentation:
-
-	\bigskip % Vertical whitespace
-
-	This statement requires citation \cite{p1,p2}.
-\end{frame}
-
-%------------------------------------------------
-
-\begin{frame} % Use [allowframebreaks] to allow automatic splitting across slides if the content is too long
-	\frametitle{References}
-
-	\begin{thebibliography}{99} % Beamer does not support BibTeX so references must be inserted manually as below, you may need to use multiple columns and/or reduce the font size further if you have many references
-		\footnotesize % Reduce the font size in the bibliography
-
-		\bibitem[Smith, 2022]{p1}
-			John Smith (2022)
-			\newblock Publication title
-			\newblock \emph{Journal Name} 12(3), 45 -- 678.
-
-		\bibitem[Kennedy, 2023]{p2}
-			Annabelle Kennedy (2023)
-			\newblock Publication title
-			\newblock \emph{Journal Name} 12(3), 45 -- 678.
-	\end{thebibliography}
+	\frametitle{Future Work}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
