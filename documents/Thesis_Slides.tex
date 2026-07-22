@@ -28,6 +28,7 @@
 
 \usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule for better rules in tables
 \usepackage{tikz} % Used to draw the [0,1] ordering line on the motivation slide
+\usepackage{quantikz} % Used to draw quantum circuit diagrams
 
 %----------------------------------------------------------------------------------------
 %	SELECT LAYOUT THEME
@@ -639,6 +640,7 @@
 	\begin{center}
 		$a$ and $b$ are \textcolor{qviolet}{incomparable}, majorization is only a partial order.
 	\end{center}
+
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -647,6 +649,85 @@
 
 \begin{frame}
 	\frametitle{Quantum Circuits}
+
+	\begin{block}{Definition}
+		A \alert{quantum circuit} is a model for quantum computation. It is a sequence of quantum gates applied to qubits, read left to right, ending in a measurement.
+	\end{block}
+
+	\bigskip
+	\pause
+
+	Each horizontal wire represents one qubit, and boxes represent gates acting on it.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Quantum Circuits}
+
+	A very simple example. Prepare a qubit in $|0\rangle$, apply a Hadamard gate, then measure.
+
+	\begin{center}
+	\begin{quantikz}
+		\lstick{$|0\rangle$} & \gate{H} & \meter{}
+	\end{quantikz}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	\begin{exampleblock}{Back to the coin flip}
+		The \textcolor{qviolet}{pure state} $|0\rangle$ becomes an equal superposition, and measuring gives $0$ or $1$ with probability $1/2$ each, exactly our coin flip.
+	\end{exampleblock}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Majorization Arrow}
+
+\begin{frame}
+	\frametitle{Majorization Arrow}
+
+	Consider a quantum algorithm producing states $|\psi_0\rangle, |\psi_1\rangle, \dots, |\psi_M\rangle$, one per step, with sorted probability distributions $p^0, p^1, \dots, p^M$.
+
+	\bigskip
+	\pause
+
+	\begin{block}{Definition}
+		The algorithm exhibits a \alert{majorization arrow} if
+		\begin{center}
+			$p^0 \prec p^1 \prec \cdots \prec p^M$
+		\end{center}
+	\end{block}
+
+	\bigskip
+	\pause
+
+	Each step's distribution is majorized by the next. As the algorithm proceeds, the probabilities grow steadily more peaked toward the solution, never less so.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Majorization Arrow on Quantum Circuits}
+
+	{\small \alert{TODO: check this slide}}
+
+	\bigskip
+
+	We can test the majorization arrow directly on a circuit, checkpointing the state after each gate.
+
+	\begin{center}
+	\begin{quantikz}
+		\lstick{$|0\rangle$} & \gate{H} & \gate{X} & \meter{}
+	\end{quantikz}
+	\end{center}
+
+	\begin{block}{Checking the arrow}
+		\begin{center}
+			$\underbrace{p^0}_{\text{input}} \ \prec \ \underbrace{p^1}_{\text{after }H} \ \prec \ \underbrace{p^2}_{\text{after }X}$
+		\end{center}
+	\end{block}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
