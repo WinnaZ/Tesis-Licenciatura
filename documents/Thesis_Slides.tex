@@ -736,6 +736,96 @@
 
 \begin{frame}
 	\frametitle{Grover's Algorithm}
+
+	Imagine a phone book with $N$ names, completely unsorted, and you need to find the one entry you care about.
+
+	\bigskip
+	\pause
+
+	You can't browse it in order. All you can do is point to an entry and ask "is this the one?" A magic friend, the \alert{black-box oracle}, instantly tells you yes or no.
+
+	\bigskip
+	\pause
+
+	This is the \alert{unstructured search problem}. Given $N$ items with one marked item $x_0$, find $x_0$ using as few queries to the oracle as possible.
+
+	\bigskip
+	\pause
+
+	It's not NP-hard or anything exotic. It's about as easy as a problem gets, classically you just have to check the items one by one.
+
+	\bigskip
+	\pause
+
+	\begin{center}
+		Classically, $O(N)$ queries. \\
+		Grover's algorithm does it in $O(\sqrt{N})$.
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Grover's Algorithm}
+
+	Grover's algorithm relies on two reflections.
+
+	\bigskip
+
+	\begin{block}{Oracle}
+		\begin{center}
+			$U_{x_0} := 1 - 2|x_0\rangle\langle x_0|$
+		\end{center}
+		Flips the sign of the marked state $|x_0\rangle$.
+	\end{block}
+
+	\pause
+	\begin{block}{Diffusion}
+		\begin{center}
+			$U_s := 2|s\rangle\langle s| - 1$
+		\end{center}
+		Reflects about the equal superposition $|s\rangle = \frac{1}{\sqrt{N}}\sum_x |x\rangle$.
+	\end{block}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Grover's Algorithm}
+
+	One Grover iteration is $K := U_s U_{x_0}$.
+
+	\begin{center}
+	\begin{quantikz}
+		\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{U_{x_0}} & \gate{U_s} & \qw & \meter{}
+	\end{quantikz}
+	\end{center}
+
+	\begin{center}
+		\alert{Repeat the oracle and diffusion pair $m$ times.}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	\begin{block}{How many iterations?}
+		\begin{center}
+			$m \approx \dfrac{\pi}{4}\sqrt{N}$
+		\end{center}
+	\end{block}
+
+	\bigskip
+	\pause
+
+	Each application of $K$ rotates the state toward $|x_0\rangle$ by a fixed angle. Too few iterations undershoot, too many overshoot past the target.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Grover's Algorithm}
+
+	{\small \alert{TODO: Demo or Grover amplitude graph insert}}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
