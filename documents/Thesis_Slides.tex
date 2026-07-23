@@ -842,10 +842,99 @@
 
 %----------------------------------------------------------------------------------------
 
+\begin{frame}
+	\frametitle{Grover's Algorithm}
+
+	\begin{block}{Theorem (Latorre \& Mart\'in-Delgado, 2001)}
+		Starting from the symmetric state $|s\rangle$, the probabilities of finding each of the $N$ outcomes are majorized step by step along Grover's algorithm, until the target's probability reaches its maximum.
+	\end{block}
+
+	\bigskip
+	\pause
+
+	At each step, the sorted probabilities look like
+	\begin{center}
+		$\left[p,\ \dfrac{1-p}{N-1},\ \dots,\ \dfrac{1-p}{N-1}\right]$
+	\end{center}
+	where $p$ is the probability of measuring $x_0$.
+
+	\bigskip
+	\pause
+
+	\begin{center}
+		\alert{Grover's algorithm exhibits a majorization arrow.}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
 \section{Noisy Grover}
 
 \begin{frame}
 	\frametitle{Noisy Grover}
+
+	Real quantum computers are extremely noisy. We model this with a \alert{noise channel}.
+
+	\begin{block}{Noise Channel}
+		\begin{center}
+			$\rho \ \longrightarrow \ \mathcal{E}_p(\rho)$
+		\end{center}
+	\end{block}
+
+	\bigskip
+	\pause
+
+	A noise channel $\mathcal{E}_p$ is a map that perturbs the state $\rho$ with strength $p$, degrading it away from its ideal evolution.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Noisy Grover}
+
+	There are a couple of ways of doing this.
+
+	\begin{block}{Per gate}
+		We insert a noise channel after every gate in the circuit.
+		\begin{center}
+		\begin{quantikz}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{\mathcal{E}_p} & \gate{U_{x_0}} & \gate{\mathcal{E}_p} & \gate{U_s} & \gate{\mathcal{E}_p} & \qw & \meter{}
+		\end{quantikz}
+		\end{center}
+	\end{block}
+
+	\pause
+	\begin{block}{Per iteration}
+		We insert a noise channel once after every full iteration of the algorithm, globally.
+		\begin{center}
+		\begin{quantikz}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{U_{x_0}} & \gate{U_s} & \gate{\mathcal{E}_p} & \qw & \meter{}
+		\end{quantikz}
+		\end{center}
+	\end{block}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Noisy Grover}
+
+	We established before that, without noise, the majorization arrow holds for Grover's algorithm.
+	\begin{center}
+		$p^0 \prec p^1 \prec \cdots \prec p^M$
+	\end{center}
+
+	\bigskip
+	\pause
+
+	\begin{center}
+		\alert{Does it still hold when noise is fighting to flatten the distribution at every step?}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	This is the central question of this thesis.
 \end{frame}
 
 %----------------------------------------------------------------------------------------
