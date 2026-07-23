@@ -29,6 +29,9 @@
 \usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule for better rules in tables
 \usepackage{tikz} % Used to draw the [0,1] ordering line on the motivation slide
 \usepackage{quantikz} % Used to draw quantum circuit diagrams
+\usepackage{listings} % Used for syntax-highlighted code blocks
+\usepackage{tcolorbox} % Used to draw a solid background behind code blocks
+\tcbuselibrary{listings,skins,breakable}
 
 %----------------------------------------------------------------------------------------
 %	SELECT LAYOUT THEME
@@ -158,6 +161,37 @@
 \definecolor{qbg}{HTML}{F0F0F0}
 \definecolor{qgreen}{HTML}{046307}
 \definecolor{qorange}{HTML}{DF5A00}
+\definecolor{qcodebg}{HTML}{1c1c2e}
+
+% Code block style, dark theme to look like a markdown fenced code block
+\lstdefinestyle{qcode}{
+	basicstyle=\ttfamily\small\color{white},
+	keywordstyle=\color{qorange}\bfseries,
+	commentstyle=\color{qteal},
+	stringstyle=\color{qfuchsia},
+	numberstyle=\tiny\color{white!50},
+	showstringspaces=false,
+	breaklines=true,
+	frame=none,
+	xleftmargin=0pt,
+	xrightmargin=0pt,
+	aboveskip=0pt,
+	belowskip=0pt,
+}
+\lstset{style=qcode}
+
+% Solid-background colored code block with an attached title bar (single box, no per-line gaps)
+\newtcblisting{qcodebox}[1]{
+	listing only,
+	title={#1},
+	colback=qcodebg,
+	colbacktitle=qteal,
+	coltitle=white,
+	boxrule=0pt,
+	arc=0pt,
+	left=1em, right=1em, top=0.6em, bottom=0.6em,
+	listing options={style=qcode},
+}
 
 \setbeamercolor{background canvas}{bg=qbg}
 \setbeamercolor{normal text}{fg=qdark}
@@ -939,10 +973,195 @@
 
 %----------------------------------------------------------------------------------------
 
-\section{Experiment}
+\section{This Thesis}
 
 \begin{frame}
-	\frametitle{Experiment}
+	\frametitle{This Thesis}
+
+	For each run, we track whether the majorization arrow
+	\begin{center}
+		$p^0 \prec p^1 \prec \cdots \prec p^M$
+	\end{center}
+	holds throughout Grover's evolution, and define two thresholds.
+
+	\bigskip
+	\pause
+
+	\begin{block}{$\delta_{\mathrm{maj}}$}
+		\begin{center}
+			Smallest noise rate at which the majorization arrow breaks.
+		\end{center}
+	\end{block}
+
+	\bigskip
+	\pause
+
+	\begin{block}{$\delta_{\mathrm{adv}}$}
+		\begin{center}
+			Smallest noise rate at which quantum advantage is lost.
+		\end{center}
+	\end{block}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Gate Level Noise}
+
+	This experiment used Qiskit's Aer, evaluating $2$ noise types across a range of problem sizes.
+
+	\bigskip
+
+	Qiskit Aer inserts an error channel after every elementary gate ($H$, $X$, $CX$).
+
+	\begin{exampleblock}{Parameters}
+		\begin{center}
+			Depolarizing \quad and \quad Amplitude Damping \\
+			$n \in \{5, 6, 7\}$ qubits \\
+			$\delta \in [0, 0.004]$, in steps of $10^{-4}$, $5000$ shots per circuit
+		\end{center}
+	\end{exampleblock}
+
+	\bigskip
+	\pause
+
+	\begin{center}
+		{\small This work is a paper coming out at CLEI next month.}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Gate Level Noise}
+
+	\begin{exampleblock}{Result}
+		Across $n \in \{5,6,7\}$ and both noise channels, consistently
+		\begin{center}
+			$\delta_{\mathrm{maj}} < \delta_{\mathrm{adv}}$
+		\end{center}
+	\end{exampleblock}
+
+	\bigskip
+	\pause
+
+	\begin{center}
+		\alert{The majorization arrow breaks before quantum advantage is actually lost.}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	It is an early-warning indicator of algorithmic degradation. The gap $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ widens with system size.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Gate Level Noise}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qteal}{white}{\includegraphics[width=0.65\textwidth]{grover_depolarizing_6qb.png}}}
+
+		\bigskip
+		\small
+		\begin{tabular}{ccccc}
+			\toprule
+			$n$ & $p_{\min}$ & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+			\midrule
+			5 & 0.632 & 0.0014 & 0.0015 & 1.1 \\
+			6 & 0.451 & 0.0003 & 0.0010 & 3.3 \\
+			7 & 0.348 & 0.0001 & 0.0006 & 6.0 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Gate Level Noise}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qteal}{white}{\includegraphics[width=0.65\textwidth]{grover_amplitude_6qb.png}}}
+
+		\bigskip
+		\small
+		\begin{tabular}{ccccc}
+			\toprule
+			$n$ & $p_{\min}$ & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+			\midrule
+			5 & 0.632 & 0.0009 & 0.0011 & 1.2 \\
+			6 & 0.451 & 0.0002 & 0.0007 & 3.5 \\
+			7 & 0.348 & 0.0001 & 0.0004 & 4.0 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{This Thesis}
+
+	Aer's gate-level noise gave solid results, and keeps the door open to running this on an actual quantum computer instead of simulating it. But it only lets me inject noise after each gate.
+
+	\bigskip
+	\pause
+
+	I wanted finer control: noise applied once per Grover iteration, and full visibility into how each of the $6$ channels is built.
+
+	\bigskip
+	\pause
+
+	So I implemented my own noise model directly with Kraus operators.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Iteration Level Noise}
+
+	Noise is built manually with Kraus operators, and inserted once per Grover iteration.
+
+	\begin{exampleblock}{Quantum Noise Channels}
+		\begin{itemize}
+			\item \textbf{Depolarizing}: replaces the qubit state with a uniformly random Pauli error with probability $p$.
+			\item \textbf{Amplitude Damping}: models energy loss, decaying $|1\rangle$ toward $|0\rangle$.
+			\item \textbf{Phase Damping}: destroys phase coherence without any energy loss.
+			\item \textbf{Bit-flip}: applies $X$ with probability $p$, flipping $|0\rangle$ and $|1\rangle$.
+			\item \textbf{Phase-flip}: applies $Z$ with probability $p$, flipping the sign of $|1\rangle$.
+			\item \textbf{Bit-Phase-flip}: applies $Y$ with probability $p$, combining both errors at once.
+		\end{itemize}
+	\end{exampleblock}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}[fragile]
+	\frametitle{Iteration Level Noise}
+
+	This is how $\mathcal{E}_p(\rho)$ is actually realized in code for the depolarizing channel.
+
+	\begin{qcodebox}{Example: Depolarizing}
+K0 = sqrt(1-p)   * I
+K1 = sqrt(p/3)   * X
+K2 = sqrt(p/3)   * Y
+K3 = sqrt(p/3)   * Z
+kraus_channel = Kraus([K0, K1, K2, K3])
+	\end{qcodebox}
+
+	\bigskip
+
+	With probability $1-p$, nothing happens ($K_0$). With probability $p/3$ each, one of the three Pauli errors $X$, $Y$, $Z$ is applied.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Iteration Level Noise}
+
+	{\small \alert{TODO: Insert results across all 6 noise channels and problem sizes}}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
