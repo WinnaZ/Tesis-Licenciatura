@@ -1,4 +1,18 @@
 from graphs.grapher import Grapher
+from models.state import PureQuantumState
+
+
+def _bar_values(state):
+    import numpy as np
+    if isinstance(state, PureQuantumState):
+        vec = state.amplitudes
+        # Real-amplitude circuits (Grover, Deutsch-Jozsa): sign is
+        # meaningful, keep it. Genuinely complex circuits (QFT): no single
+        # meaningful scalar phase for a 1-D bar, so fall back to magnitude.
+        return vec.real if np.allclose(vec.imag, 0) else np.abs(vec)
+    # No amplitude exists for this state (mixed / sampled / classical) —
+    # √probabilities is the closest magnitude-only stand-in for a bar height.
+    return np.sqrt(state.probabilities)
 
 
 class PlotAmplitud(Grapher):
@@ -17,13 +31,13 @@ class PlotAmplitud(Grapher):
         from matplotlib.widgets import Slider
 
         rh = self.run_history
-        frames: list[tuple[str, np.ndarray]] = [(rh.initial_state.label, rh.initial_state.amplitudes)]
+        frames: list[tuple[str, np.ndarray]] = [(rh.initial_state.label, _bar_values(rh.initial_state))]
 
         for i, step in enumerate(rh.steps):
             for substep in step.substeps:
                 if substep is None:
                     continue
-                frames.append((substep.label, substep.amplitudes))
+                frames.append((substep.label, _bar_values(substep)))
 
         step_labels = [label for label, _ in frames]
         vectors = [vec for _, vec in frames]

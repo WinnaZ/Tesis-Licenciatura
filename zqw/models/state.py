@@ -90,7 +90,7 @@ class MixedQuantumState(QuantumState):
 
     @property
     def amplitudes(self) -> np.ndarray:
-        raise NotImplementedError(
+        raise AttributeError(
             f'{type(self).__name__} has no amplitude — only a probability distribution'
         )
 
@@ -127,12 +127,12 @@ class ClassicalState(State):
 class SampledState(State):
     """
     Empirical probability distribution estimated from repeated measurement
-    (shots) — not backed by any exact simulated object. There's no amplitude
-    or coherence information here: it was never available (unlike
-    MixedQuantumState, which has it and chooses not to expose it). And unlike
-    ClassicalState (one definite single-shot outcome), this is a histogram
-    over many shots that only approaches the true probabilities as shots
-    grow — it's a statistical estimate, not an exact state.
+    (shots) — not backed by any exact simulated object, and (like
+    MixedQuantumState) has no amplitude to report. Unlike MixedQuantumState,
+    whose probabilities are exact, these are themselves already an estimate.
+    And unlike ClassicalState (one definite single-shot outcome), this is a
+    histogram over many shots that only approaches the true probabilities as
+    shots grow.
     """
     empirical_probabilities: np.ndarray
     label: str = ""

@@ -47,7 +47,7 @@ class RunHistory(Saveable):
 
     @property
     def delta_values(self):
-        raise NotImplementedError(f"{type(self).__name__} does not support delta_values")
+        raise AttributeError(f"{type(self).__name__} does not support delta_values")
 
     def __repr__(self) -> str:
         algo = f'{self.algorithm_name}, ' if self.algorithm_name else ''
