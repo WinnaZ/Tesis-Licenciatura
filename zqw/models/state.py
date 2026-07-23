@@ -5,6 +5,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 import numpy as np
+from qiskit.circuit import Gate
+from qiskit.quantum_info import DensityMatrix, Statevector
 
 
 class State(ABC):
@@ -23,56 +25,80 @@ class State(ABC):
         return len(self.probabilities)
 
 
-@dataclass
 class QuantumState(State):
+    """
+    Common interface for a quantum state produced by simulation. Never
+    instantiated directly — concrete subclasses are PureQuantumState
+    (Statevector-backed: an amplitude per basis state) and MixedQuantumState
+    (DensityMatrix-backed, once noise makes the state mixed: no single
+    amplitude exists anymore, only a probability distribution). Each
+    subclass overrides evolve() to say, for itself, what it becomes next.
+    """
+
+    def __repr__(self) -> str:
+        pmax = float(self.probabilities.max())
+        return f'{type(self).__name__}({self.label!r}, n={self.n_qubits}, pmax={pmax:.4f})'
+
+    @classmethod
+    def from_circuit(cls, circuit, n_qubits: int, label: str = "") -> QuantumState:
+        is_unitary = all(isinstance(inst.operation, Gate) for inst in circuit.data)
+        if is_unitary:
+            qi_state = Statevector.from_label('0' * n_qubits).evolve(circuit)
+            return PureQuantumState(qi_state.data.copy(), label=label)
+        qi_state = DensityMatrix.from_label('0' * n_qubits).evolve(circuit)
+        return MixedQuantumState(qi_state.data.copy(), label=label)
+
+
+@dataclass
+class PureQuantumState(QuantumState):
     amplitudes: np.ndarray
     label: str = ""
 
     @property
     def probabilities(self) -> np.ndarray:
-        return self.amplitudes ** 2
+        return np.abs(self.amplitudes) ** 2
 
-    @classmethod
-    def from_circuit(cls, circuit, n_qubits: int, label: str = "") -> QuantumState:
-        from qiskit.quantum_info import Statevector, DensityMatrix
-        has_kraus = any(
-            inst.operation.name == 'kraus'
-            for inst in circuit.data
-        )
-        if has_kraus:
-            dm = DensityMatrix.from_label('0' * n_qubits).evolve(circuit)
-            return cls(np.sqrt(dm.probabilities()), label=label)
-        sv = Statevector.from_label('0' * n_qubits).evolve(circuit)
-        # Para circuitos con amplitudes reales (Grover, Deutsch-Jozsa) conservamos
-        # el signo, que es información útil para graficar la evolución de amplitudes.
-        # Para circuitos con amplitudes complejas (QFT y similares) el signo no tiene
-        # sentido: guardamos √prob en su lugar para que probabilities() sea correcto.
-        if np.allclose(sv.data.imag, 0):
-            return cls(sv.data.real.copy(), label=label)
-        return cls(np.sqrt(sv.probabilities()), label=label)
-
-    def __repr__(self) -> str:
-        pmax = float(self.probabilities.max())
-        return f'QuantumState({self.label!r}, n={self.n_qubits}, pmax={pmax:.4f})'
+    def as_mixed(self) -> MixedQuantumState:
+        """Same physical state, represented as a (still-pure) density matrix
+        ρ = |ψ⟩⟨ψ| — a representation change only, no circuit applied yet."""
+        density_matrix = np.outer(self.amplitudes, np.conj(self.amplitudes))
+        return MixedQuantumState(density_matrix, label=self.label)
 
     def evolve(self, circuit, label: str = "") -> QuantumState:
-        from qiskit.quantum_info import Statevector
-        sv = Statevector(self.amplitudes).evolve(circuit)
-        return QuantumState(sv.data.real.copy(), label=label)
-    
-    def normalize(self) -> QuantumState:
-        norm = np.linalg.norm(self.amplitudes)
-        return QuantumState(self.amplitudes / norm, label=self.label) if norm > 0 else self
+        """Advance by `circuit` as a pure state, unless it contains a
+        non-unitary noise channel — then become mixed and let
+        MixedQuantumState.evolve() take it from there."""
+        if all(isinstance(instr.operation, Gate) for instr in circuit.data):
+            qi_state = Statevector(self.amplitudes).evolve(circuit)
+            return PureQuantumState(qi_state.data.copy(), label=label)
+        return self.as_mixed().evolve(circuit, label=label)
 
-    @classmethod
-    def from_primitive_result(cls, result, n_qubits: int, label: str = "") -> QuantumState:
-        counts = result[0].data.meas.get_counts()
-        N = 2 ** n_qubits
-        total = sum(counts.values())
-        probs = np.zeros(N)
-        for bitstring, count in counts.items():
-            probs[int(bitstring, 2)] = count / total
-        return cls(np.sqrt(probs), label=label)
+    def normalize(self) -> PureQuantumState:
+        norm = np.linalg.norm(self.amplitudes)
+        return PureQuantumState(self.amplitudes / norm, label=self.label) if norm > 0 else self
+
+
+@dataclass
+class MixedQuantumState(QuantumState):
+    density_matrix: np.ndarray
+    label: str = ""
+
+    @property
+    def probabilities(self) -> np.ndarray:
+        # Probabilidad del estado base i = parte real del elemento i de la diagonal.
+        return np.real(np.diag(self.density_matrix))
+
+    @property
+    def amplitudes(self) -> np.ndarray:
+        raise NotImplementedError(
+            f'{type(self).__name__} has no amplitude — only a probability distribution'
+        )
+
+    def evolve(self, circuit, label: str = "") -> MixedQuantumState:
+        """Once mixed, always mixed: a DensityMatrix can absorb any further
+        unitary or noise channel, so there's nothing to promote to."""
+        qi_state = DensityMatrix(self.density_matrix).evolve(circuit)
+        return MixedQuantumState(qi_state.data.copy(), label=label)
 
 
 class ClassicalState(State):
@@ -95,3 +121,36 @@ class ClassicalState(State):
         counts = result[0].data.meas.get_counts()
         bitstring = next(iter(counts))
         return cls(int(bitstring, 2), n_qubits, label=label)
+
+
+@dataclass
+class SampledState(State):
+    """
+    Empirical probability distribution estimated from repeated measurement
+    (shots) — not backed by any exact simulated object. There's no amplitude
+    or coherence information here: it was never available (unlike
+    MixedQuantumState, which has it and chooses not to expose it). And unlike
+    ClassicalState (one definite single-shot outcome), this is a histogram
+    over many shots that only approaches the true probabilities as shots
+    grow — it's a statistical estimate, not an exact state.
+    """
+    empirical_probabilities: np.ndarray
+    label: str = ""
+
+    def __repr__(self) -> str:
+        pmax = float(self.probabilities.max())
+        return f'SampledState({self.label!r}, n={self.n_qubits}, pmax={pmax:.4f})'
+
+    @property
+    def probabilities(self) -> np.ndarray:
+        return self.empirical_probabilities
+
+    @classmethod
+    def from_result(cls, result, n_qubits: int, label: str = "") -> SampledState:
+        counts = result[0].data.meas.get_counts()
+        N = 2 ** n_qubits
+        total = sum(counts.values())
+        probs = np.zeros(N)
+        for bitstring, count in counts.items():
+            probs[int(bitstring, 2)] = count / total
+        return cls(probs, label=label)

@@ -1,5 +1,4 @@
 from graphs.grapher import Grapher
-from models import QuantumState, ClassicalState
 
 
 class PlotAmplitud(Grapher):
@@ -24,8 +23,7 @@ class PlotAmplitud(Grapher):
             for substep in step.substeps:
                 if substep is None:
                     continue
-                values = substep.amplitudes if isinstance(substep, QuantumState) else substep.probabilities
-                frames.append((substep.label, values))
+                frames.append((substep.label, substep.amplitudes))
 
         step_labels = [label for label, _ in frames]
         vectors = [vec for _, vec in frames]

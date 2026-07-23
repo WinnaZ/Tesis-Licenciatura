@@ -115,8 +115,10 @@ class Grover(Algorithm):
         circuit = QuantumCircuit(qbits_in)
         circuit.h(qbits_in)
 
-        initial = QuantumState.from_circuit(circuit, n, label="initial")
-        run_history.register_initial(initial)
+        # current_state se evoluciona paso a paso (evolve() de QuantumState),
+        # en vez de re-simular todo el circuito acumulado en cada extraccion.
+        current_state = QuantumState.from_circuit(circuit, n, label="initial")
+        run_history.register_initial(current_state)
 
         marked_label = " | ".join(
             f"|{''.join(str(b) for b in reversed(sol))}⟩"
@@ -129,13 +131,19 @@ class Grover(Algorithm):
 
         for i in range(self.steps):
 
-            self.oracle(circuit, qbits_in, self.solutions)
-            after_oracle = QuantumState.from_circuit(circuit, n, label=f"step {i + 1}")
+            oracle_step = QuantumCircuit(qbits_in)
+            self.oracle(oracle_step, qbits_in, self.solutions)
+            circuit.compose(oracle_step, inplace=True)
+            current_state = current_state.evolve(oracle_step, label=f"step {i + 1}")
+            after_oracle = current_state
 
-            self.diffusion(circuit, qbits_in)
+            diffusion_step = QuantumCircuit(qbits_in)
+            self.diffusion(diffusion_step, qbits_in)
             # Custom Noise!!
-            self.noise.apply(circuit, qbits_in)
-            after_diffusion = QuantumState.from_circuit(circuit, n, label=f"step {i + 1}")
+            self.noise.apply(diffusion_step, qbits_in)
+            circuit.compose(diffusion_step, inplace=True)
+            current_state = current_state.evolve(diffusion_step, label=f"step {i + 1}")
+            after_diffusion = current_state
 
             run_history.register_step(after_oracle, after_diffusion)
             if verbosity >= 1:
