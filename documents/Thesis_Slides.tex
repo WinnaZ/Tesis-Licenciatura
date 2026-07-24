@@ -739,7 +739,7 @@
 
 	\begin{block}{Oracle}
 		\begin{center}
-			$U_{x_0} := 1 - 2|x_0\rangle\langle x_0|$
+			$O := I - 2|x_0\rangle\langle x_0|$
 		\end{center}
 		Flips the sign of the marked state $|x_0\rangle$.
 	\end{block}
@@ -747,9 +747,9 @@
 	\pause
 	\begin{block}{Diffusion}
 		\begin{center}
-			$U_s := 2|s\rangle\langle s| - 1$
+			$D := 2|\psi\rangle\langle\psi| - I$
 		\end{center}
-		Reflects about the equal superposition $|s\rangle = \frac{1}{\sqrt{N}}\sum_x |x\rangle$.
+		Reflects about the equal superposition $|\psi\rangle = \frac{1}{\sqrt{N}}\sum_x |x\rangle$.
 	\end{block}
 
 	\note{
@@ -770,11 +770,11 @@
 \begin{frame}
 	\frametitle{Grover's Algorithm}
 
-	One Grover iteration is $K := U_s U_{x_0}$.
+	One Grover iteration is $G := DO$.
 
 	\begin{center}
 	\begin{quantikz}
-		\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{U_{x_0}} & \gate{U_s} & \qw & \meter{}
+		\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{O} & \gate{D} & \qw & \meter{}
 	\end{quantikz}
 	\end{center}
 
@@ -794,16 +794,21 @@
 	\bigskip
 	\pause
 
-	Each application of $K$ rotates the state toward $|x_0\rangle$ by a fixed angle. Too few iterations undershoot, too many overshoot past the target.
+	Each application of $G$ rotates the state toward $|x_0\rangle$ by a fixed angle. Too few iterations undershoot, too many overshoot past the target.
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 
-\begin{frame}[fragile]
+\begin{frame}
 	\frametitle{Grover's Algorithm}
 
 	\begin{center}
-		\animategraphics[width=0.95\textwidth, autoplay, loop, controls]{2}{Images/grover_4q_amplitud_frames/frame-}{0}{4}
+		{\setlength{\fboxrule}{2pt}
+		\only<1>{\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{Images/grover_4q_amplitud_frames/frame-0.png}}}
+		\only<2>{\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{Images/grover_4q_amplitud_frames/frame-1.png}}}
+		\only<3>{\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{Images/grover_4q_amplitud_frames/frame-2.png}}}
+		\only<4>{\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{Images/grover_4q_amplitud_frames/frame-3.png}}}
+		\only<5>{\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{Images/grover_4q_amplitud_frames/frame-4.png}}}}
 	\end{center}
 
 	\note{
@@ -817,17 +822,22 @@
 	\frametitle{Grover's Algorithm}
 
 	\begin{block}{Theorem (Latorre \& Mart\'in-Delgado, 2001)}
-		Starting from the symmetric state $|s\rangle$, the probabilities of finding each of the $N$ outcomes are majorized step by step along Grover's algorithm, until the target's probability reaches its maximum.
+		Starting from the symmetric state $|\psi\rangle$, the probabilities of finding each of the $N$ outcomes are majorized step by step along Grover's algorithm, until the target's probability reaches its maximum.
 	\end{block}
 
 	\bigskip
-	\pause
 
-	At each step, the sorted probabilities look like
 	\begin{center}
-		$\left[p,\ \dfrac{1-p}{N-1},\ \dots,\ \dfrac{1-p}{N-1}\right]$
+	\begin{quantikz}
+		\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{O} & \gate{D} & \qw & \meter{}
+	\end{quantikz}
 	\end{center}
-	where $p$ is the probability of measuring $x_0$.
+
+	\begin{center}
+	\begin{tikzpicture}
+		\draw[->, ultra thick, qviolet] (0,0) -- (7,0) node[midway, above] {\textcolor{qviolet}{$p^0 \prec p^1 \prec \cdots \prec p^M$}};
+	\end{tikzpicture}
+	\end{center}
 
 	\bigskip
 	\pause
@@ -913,7 +923,7 @@
 		We insert a noise channel after every gate in the circuit.
 		\begin{center}
 		\begin{quantikz}
-			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{\mathcal{E}_p} & \gate{U_{x_0}} & \gate{\mathcal{E}_p} & \gate{U_s} & \gate{\mathcal{E}_p} & \qw & \meter{}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{\mathcal{E}_p} & \gate{O} & \gate{\mathcal{E}_p} & \gate{D} & \gate{\mathcal{E}_p} & \qw & \meter{}
 		\end{quantikz}
 		\end{center}
 	\end{block}
@@ -923,7 +933,7 @@
 		We insert a noise channel once after every full iteration of the algorithm, globally.
 		\begin{center}
 		\begin{quantikz}
-			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{U_{x_0}} & \gate{U_s} & \gate{\mathcal{E}_p} & \qw & \meter{}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{O} & \gate{D} & \gate{\mathcal{E}_p} & \qw & \meter{}
 		\end{quantikz}
 		\end{center}
 	\end{block}
@@ -945,7 +955,7 @@
 		We insert a noise channel after every gate in the circuit.
 		\begin{center}
 		\begin{quantikz}
-			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \gate{U_{x_0}} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \gate{U_s} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \qw & \meter{}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \gate{O} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \gate{D} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \qw & \meter{}
 		\end{quantikz}
 		\end{center}
 	\end{block}}
@@ -954,7 +964,7 @@
 		We insert a noise channel once after every full iteration of the algorithm, globally.
 		\begin{center}
 		\begin{quantikz}
-			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{U_{x_0}} & \gate{U_s} & \gate{\mathcal{E}_p} & \qw & \meter{}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{O} & \gate{D} & \gate{\mathcal{E}_p} & \qw & \meter{}
 		\end{quantikz}
 		\end{center}
 	\end{block}
@@ -1076,7 +1086,7 @@
 		We insert a noise channel after every gate in the circuit.
 		\begin{center}
 		\begin{quantikz}
-			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{\mathcal{E}_p} & \gate{U_{x_0}} & \gate{\mathcal{E}_p} & \gate{U_s} & \gate{\mathcal{E}_p} & \qw & \meter{}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{\mathcal{E}_p} & \gate{O} & \gate{\mathcal{E}_p} & \gate{D} & \gate{\mathcal{E}_p} & \qw & \meter{}
 		\end{quantikz}
 		\end{center}
 	\end{block}
@@ -1086,7 +1096,7 @@
 		We insert a noise channel once after every full iteration of the algorithm, globally.
 		\begin{center}
 		\begin{quantikz}
-			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{U_{x_0}} & \gate{U_s} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \qw & \meter{}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{O} & \gate{D} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \qw & \meter{}
 		\end{quantikz}
 		\end{center}
 	\end{block}}
