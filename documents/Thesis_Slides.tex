@@ -32,6 +32,10 @@
 \usepackage{listings} % Used for syntax-highlighted code blocks
 \usepackage{tcolorbox} % Used to draw a solid background behind code blocks
 \tcbuselibrary{listings,skins,breakable}
+\usepackage{pifont} % Used for check/cross marks
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\usepackage{animate} % Used to embed the Grover amplitude animation
 
 %----------------------------------------------------------------------------------------
 %	SELECT LAYOUT THEME
@@ -356,9 +360,6 @@
 	\end{tikzpicture}
 	\end{center}
 
-	\bigskip
-
-	We want to see which of the two is closer to an extreme, $0$ or $1$, where the outcome is certain.
 
 	\bigskip
 	\pause
@@ -474,8 +475,8 @@
 		\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
 
 		% Two points inside the triangle
-		\filldraw[qorange] (1.8,1.2) circle (2.2pt) node[above right=2pt] {$a$};
-		\filldraw[qgreen] (3.2,2.2) circle (2.2pt) node[above right=2pt] {$b$};
+		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[above right=2pt] {$a$};
+		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$b$};
 
 		% Centroid: the maximally mixed state (1/3, 1/3, 1/3)
 		\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
@@ -483,7 +484,7 @@
 	\end{center}
 
 	\begin{center}
-		$\textcolor{qorange}{a} = (0.5,\ 0.3,\ 0.2) \qquad \textcolor{qgreen}{b} = (0.6,\ 0.1,\ 0.3)$
+		$\textcolor{qorange}{a} = (0.3,\ 0.25,\ 0.45) \qquad \textcolor{qgreen}{b} = (0.15,\ 0.35,\ 0.50)$
 	\end{center}
 
 	\bigskip
@@ -537,7 +538,7 @@
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{Majorization}
+	\frametitle{Majorization Example}
 
 	Let's go back to our triangle example.
 
@@ -547,8 +548,8 @@
 		\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
 
 		% Two points inside the triangle
-		\filldraw[qorange] (1.8,1.2) circle (2.2pt) node[above right=2pt] {$a$};
-		\filldraw[qgreen] (3.2,2.2) circle (2.2pt) node[above right=2pt] {$b$};
+		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[above right=2pt] {$a$};
+		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$b$};
 
 		% Centroid: the maximally mixed state (1/3, 1/3, 1/3)
 		\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
@@ -556,7 +557,7 @@
 	\end{center}
 
 	\begin{center}
-		$\textcolor{qorange}{a} = (0.5,\ 0.3,\ 0.2) \qquad \textcolor{qgreen}{b} = (0.6,\ 0.1,\ 0.3)$
+		$\textcolor{qorange}{a} = (0.3,\ 0.25,\ 0.45) \qquad \textcolor{qgreen}{b} = (0.15,\ 0.35,\ 0.50)$
 	\end{center}
 
 	\smallskip
@@ -564,7 +565,7 @@
 	First we need to sort this vectors:
 
 	\begin{center}
-		$\textcolor{qorange}{a} = (0.5,\ 0.3,\ 0.2) \qquad \textcolor{qgreen}{b} = (0.6,\ 0.3,\ 0.1)$
+		$\textcolor{qorange}{a} = (0.45,\ 0.3,\ 0.25) \qquad \textcolor{qgreen}{b} = (0.50,\ 0.35,\ 0.15)$
 	\end{center}
 \end{frame}
 
@@ -573,13 +574,13 @@
 \begin{frame}
 	\frametitle{Majorization}
 
-	Recall $\textcolor{qorange}{a} = (0.5,\ 0.3,\ 0.2)$ and $\textcolor{qgreen}{b} = (0.6,\ 0.3,\ 0.1)$, sorted.
+	Recall $\textcolor{qorange}{a} = (0.45,\ 0.3,\ 0.25)$ and $\textcolor{qgreen}{b} = (0.50,\ 0.35,\ 0.15)$, sorted.
 
 	\begin{columns}[c]
 		\begin{column}{0.58\textwidth}
 			\begin{exampleblock}{Does $a \succ b$?}
 				\begin{itemize}
-					\item[] $k=0:\quad \textcolor{qorange}{0.5} < \textcolor{qgreen}{0.6}$
+					\item[] $k=0:\quad \textcolor{qorange}{0.45} < \textcolor{qgreen}{0.50}$
 				\end{itemize}
 				\begin{center}
 					\alert{$a$ does not majorize $b$.}
@@ -589,9 +590,9 @@
 			\begin{onlyenv}<2->
 			\begin{exampleblock}{Does $b \succ a$?}
 				\begin{itemize}
-					\item[] $k=0:\quad \textcolor{qgreen}{0.6} \ge \textcolor{qorange}{0.5}$
-					\item[] $k=1:\quad \textcolor{qgreen}{0.6+0.3} \ge \textcolor{qorange}{0.3+0.5}$
-					\item[] $k=2:\quad \textcolor{qgreen}{0.6+0.3+0.1} = \textcolor{qorange}{0.5+0.3+0.2}$
+					\item[] $k=0:\quad \textcolor{qgreen}{0.50} \ge \textcolor{qorange}{0.45}$
+					\item[] $k=1:\quad \textcolor{qgreen}{0.50+0.35} \ge \textcolor{qorange}{0.45+0.3}$
+					\item[] $k=2:\quad \textcolor{qgreen}{0.50+0.35+0.15} = \textcolor{qorange}{0.45+0.3+0.25}$
 				\end{itemize}
 				\begin{center}
 					\alert{$b \succ a$.}
@@ -603,8 +604,8 @@
 			\begin{center}
 			\begin{tikzpicture}[scale=0.7]
 				\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
-				\filldraw[qorange] (1.8,1.2) circle (2.2pt) node[above right=2pt] {$a$};
-				\filldraw[qgreen] (3.2,2.2) circle (2.2pt) node[above right=2pt] {$b$};
+				\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[above right=2pt] {$a$};
+				\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$b$};
 				\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
 			\end{tikzpicture}
 			\end{center}
@@ -614,47 +615,22 @@
 
 %----------------------------------------------------------------------------------------
 
+%----------------------------------------------------------------------------------------
+
+\section{Majorization Arrow}
+
 \begin{frame}
-	\frametitle{Majorization}
+	\frametitle{Majorization Properties}
 
-	Does majorization follow the transitivity property?
-
-	\smallskip
-	\pause
-
-	\begin{block}{Transitivity}
+	\begin{block}{Transitivity \textcolor{qgreen}{\cmark}}
 		\begin{center}
 			If $\textcolor{qorange}{a} \succ \textcolor{qgreen}{b}$ and $\textcolor{qgreen}{b} \succ \textcolor{qfuchsia}{c}$, then $\textcolor{qorange}{a} \succ \textcolor{qfuchsia}{c}$.
 		\end{center}
 	\end{block}
 
-	\pause
-	\begin{exampleblock}{Why}
-		\small
-		We know $\sum\limits_{i=0}^{k} \textcolor{qorange}{a_i^\downarrow} \ge \sum\limits_{i=0}^{k} \textcolor{qgreen}{b_i^\downarrow}$ (since $\textcolor{qorange}{a} \succ \textcolor{qgreen}{b}$) and $\sum\limits_{i=0}^{k} \textcolor{qgreen}{b_i^\downarrow} \ge \sum\limits_{i=0}^{k} \textcolor{qfuchsia}{c_i^\downarrow}$ (since $\textcolor{qgreen}{b} \succ \textcolor{qfuchsia}{c}$), for every $k$.
-
-		\smallskip
-
-		Since $\ge$ is transitive on $\mathbb{R}$, this gives $\sum\limits_{i=0}^{k} \textcolor{qorange}{a_i^\downarrow} \ge \sum\limits_{i=0}^{k} \textcolor{qfuchsia}{c_i^\downarrow}$ for every $k$: exactly the definition of $\textcolor{qorange}{a} \succ \textcolor{qfuchsia}{c}$.
-	\end{exampleblock}
-
 	\smallskip
-	\pause
-	\begin{center}
-		\alert{Majorization is transitive.}
-	\end{center}
-\end{frame}
 
-%----------------------------------------------------------------------------------------
-
-\begin{frame}
-	\frametitle{Majorization}
-
-	It could be that $\textcolor{qgreen}{b}$ does not majorize $\textcolor{qorange}{a}$, and that does not mean $\textcolor{qorange}{a}$ majorizes $\textcolor{qgreen}{b}$.
-
-	\bigskip
-
-	Recall $\textcolor{qorange}{a} = (0.5,\ 0.5,\ 0)$ and $\textcolor{qgreen}{b} = (0.6,\ 0.2,\ 0.2)$, sorted.
+	\textbf{Totality \textcolor{qorange}{\xmark}} \quad Recall $\textcolor{qorange}{a} = (0.5,\ 0.5,\ 0)$ and $\textcolor{qgreen}{b} = (0.6,\ 0.2,\ 0.2)$, sorted.
 
 	\begin{columns}[c]
 		\begin{column}{0.5\textwidth}
@@ -668,7 +644,6 @@
 			\end{alertblock}
 		\end{column}
 		\begin{column}{0.5\textwidth}
-			\begin{onlyenv}<2->
 			\begin{alertblock}{Does $b \succ a$?}
 				\begin{itemize}
 					\item[] $k=1:\quad \textcolor{qgreen}{0.8} < \textcolor{qorange}{1.0}$
@@ -677,7 +652,6 @@
 					$b$ does not majorize $a$.
 				\end{center}
 			\end{alertblock}
-			\end{onlyenv}
 		\end{column}
 	\end{columns}
 
@@ -687,11 +661,14 @@
 		$a$ and $b$ are \textcolor{qviolet}{incomparable}, majorization is only a partial order.
 	\end{center}
 
+	\note{
+		Does majorization follow the transitivity property? Yes, majorization is transitive.
+
+		It could be that $b$ does not majorize $a$, and that does not mean $a$ majorizes $b$, as this example shows.
+	}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
-
-\section{Quantum Circuits}
 
 \begin{frame}
 	\frametitle{Quantum Circuits}
@@ -702,16 +679,6 @@
 
 	\bigskip
 	\pause
-
-	Each horizontal wire represents one qubit, and boxes represent gates acting on it.
-\end{frame}
-
-%----------------------------------------------------------------------------------------
-
-\begin{frame}
-	\frametitle{Quantum Circuits}
-
-	A very simple example. Prepare a qubit in $|0\rangle$, apply a Hadamard gate, then measure.
 
 	\begin{center}
 	\begin{quantikz}
@@ -725,6 +692,12 @@
 	\begin{exampleblock}{Back to the coin flip}
 		The \textcolor{qviolet}{pure state} $|0\rangle$ becomes an equal superposition, and measuring gives $0$ or $1$ with probability $1/2$ each, exactly our coin flip.
 	\end{exampleblock}
+
+	\note{
+		Each horizontal wire represents one qubit, and boxes represent gates acting on it.
+
+		A very simple example: prepare a qubit in $|0\rangle$, apply a Hadamard gate, then measure.
+	}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -746,70 +719,16 @@
 		\end{center}
 	\end{block}
 
-	\bigskip
-	\pause
+	\note{
+		Each step's distribution is majorized by the next. As the algorithm proceeds, the probabilities grow steadily more peaked toward the solution, never less so.
 
-	Each step's distribution is majorized by the next. As the algorithm proceeds, the probabilities grow steadily more peaked toward the solution, never less so.
-\end{frame}
-
-%----------------------------------------------------------------------------------------
-
-\begin{frame}
-	\frametitle{Majorization Arrow on Quantum Circuits}
-
-	{\small \alert{TODO: check this slide}}
-
-	\bigskip
-
-	We can test the majorization arrow directly on a circuit, checkpointing the state after each gate.
-
-	\begin{center}
-	\begin{quantikz}
-		\lstick{$|0\rangle$} & \gate{H} & \gate{X} & \meter{}
-	\end{quantikz}
-	\end{center}
-
-	\begin{block}{Checking the arrow}
-		\begin{center}
-			$\underbrace{p^0}_{\text{input}} \ \prec \ \underbrace{p^1}_{\text{after }H} \ \prec \ \underbrace{p^2}_{\text{after }X}$
-		\end{center}
-	\end{block}
+		Since majorization is transitive, this also means $p^0 \prec p^M$ directly, the whole run is majorized end to end.
+	}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 
 \section{Grover's Algorithm}
-
-\begin{frame}
-	\frametitle{Grover's Algorithm}
-
-	Imagine a phone book with $N$ names, completely unsorted, and you need to find the one entry you care about.
-
-	\bigskip
-	\pause
-
-	You can't browse it in order. All you can do is point to an entry and ask "is this the one?" A magic friend, the \alert{black-box oracle}, instantly tells you yes or no.
-
-	\bigskip
-	\pause
-
-	This is the \alert{unstructured search problem}. Given $N$ items with one marked item $x_0$, find $x_0$ using as few queries to the oracle as possible.
-
-	\bigskip
-	\pause
-
-	It's not NP-hard or anything exotic. It's about as easy as a problem gets, classically you just have to check the items one by one.
-
-	\bigskip
-	\pause
-
-	\begin{center}
-		Classically, $O(N)$ queries. \\
-		Grover's algorithm does it in $O(\sqrt{N})$.
-	\end{center}
-\end{frame}
-
-%----------------------------------------------------------------------------------------
 
 \begin{frame}
 	\frametitle{Grover's Algorithm}
@@ -832,6 +751,18 @@
 		\end{center}
 		Reflects about the equal superposition $|s\rangle = \frac{1}{\sqrt{N}}\sum_x |x\rangle$.
 	\end{block}
+
+	\note{
+		Imagine a phone book with $N$ names, completely unsorted, and you need to find the one entry you care about.
+
+		You can't browse it in order. All you can do is point to an entry and ask "is this the one?" A magic friend, the black-box oracle, instantly tells you yes or no.
+
+		This is the unstructured search problem. Given $N$ items with one marked item $x_0$, find $x_0$ using as few queries to the oracle as possible.
+
+		It's not NP-hard or anything exotic. It's about as easy as a problem gets, classically you just have to check the items one by one.
+
+		Classically, $O(N)$ queries. Grover's algorithm does it in $O(\sqrt{N})$.
+	}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -868,10 +799,16 @@
 
 %----------------------------------------------------------------------------------------
 
-\begin{frame}
+\begin{frame}[fragile]
 	\frametitle{Grover's Algorithm}
 
-	{\small \alert{TODO: Demo or Grover amplitude graph insert}}
+	\begin{center}
+		\animategraphics[width=0.95\textwidth, autoplay, loop, controls]{2}{Images/grover_4q_amplitud_frames/frame-}{0}{4}
+	\end{center}
+
+	\note{
+		In the Latorre \& Mart\'in-Delgado (2001) paper, they prove there is a majorization arrow for a perfect Grover, with no introduction of noise.
+	}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -902,7 +839,7 @@
 
 %----------------------------------------------------------------------------------------
 
-\section{Noisy Grover}
+\section{Noise Robustness}
 
 \begin{frame}
 	\frametitle{Noisy Grover}
@@ -924,9 +861,53 @@
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
+	\frametitle{Noise Robustness}
+
+	For each run, we track whether the majorization arrow
+	\begin{center}
+		$p^0 \prec p^1 \prec \cdots \prec p^M$
+	\end{center}
+	holds throughout Grover's evolution, and define two thresholds:
+
+	\bigskip
+	\pause
+
+	\begin{block}{$\delta_{\mathrm{maj}}$}
+		\begin{center}
+			Smallest noise rate at which the majorization arrow breaks.
+		\end{center}
+	\end{block}
+
+	\bigskip
+	\pause
+
+	\begin{block}{$\delta_{\mathrm{adv}}$}
+		\begin{center}
+			Smallest noise rate at which quantum advantage is lost.
+		\end{center}
+	\end{block}
+
+	\note{
+		Current quantum hardware is NISQ: noisy, intermediate-scale, with no error correction. Any near-term claim of quantum advantage has to survive that noise, not just the ideal, noiseless case.
+
+		If the majorization arrow breaks before quantum advantage is lost, it's an early-warning signal, a cheap way to detect when an algorithm is degrading before its speedup actually disappears.
+
+		And here's the fun part: this arrow isn't just a Grover thing, it shows up across a bunch of algorithm families. So it could double as a compass for designing new, noise-resilient algorithms.
+
+		We established before that, without noise, the majorization arrow holds for Grover's algorithm: $p^0 \prec p^1 \prec \cdots \prec p^M$.
+
+		Does it still hold when noise is fighting to flatten the distribution at every step? This is the central question of this thesis.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
 	\frametitle{Noisy Grover}
 
-	There are a couple of ways of doing this.
+	{\small We ran the same sequence with two different implementations of noise:}
+
+	\bigskip
 
 	\begin{block}{Per gate}
 		We insert a noise channel after every gate in the circuit.
@@ -950,55 +931,31 @@
 
 %----------------------------------------------------------------------------------------
 
+\subsection{Per Gate Noise}
+
 \begin{frame}
 	\frametitle{Noisy Grover}
 
-	We established before that, without noise, the majorization arrow holds for Grover's algorithm.
-	\begin{center}
-		$p^0 \prec p^1 \prec \cdots \prec p^M$
-	\end{center}
+	{\small We ran the same sequence with two different implementations of noise:}
 
 	\bigskip
-	\pause
 
-	\begin{center}
-		\alert{Does it still hold when noise is fighting to flatten the distribution at every step?}
-	\end{center}
-
-	\bigskip
-	\pause
-
-	This is the central question of this thesis.
-\end{frame}
-
-%----------------------------------------------------------------------------------------
-
-\section{This Thesis}
-
-\begin{frame}
-	\frametitle{This Thesis}
-
-	For each run, we track whether the majorization arrow
-	\begin{center}
-		$p^0 \prec p^1 \prec \cdots \prec p^M$
-	\end{center}
-	holds throughout Grover's evolution, and define two thresholds.
-
-	\bigskip
-	\pause
-
-	\begin{block}{$\delta_{\mathrm{maj}}$}
+	{\setbeamercolor{block title}{bg=qgreen, fg=white}
+	\begin{block}{Per gate}
+		We insert a noise channel after every gate in the circuit.
 		\begin{center}
-			Smallest noise rate at which the majorization arrow breaks.
+		\begin{quantikz}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \gate{U_{x_0}} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \gate{U_s} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \qw & \meter{}
+		\end{quantikz}
 		\end{center}
-	\end{block}
+	\end{block}}
 
-	\bigskip
-	\pause
-
-	\begin{block}{$\delta_{\mathrm{adv}}$}
+	\begin{block}{Per iteration}
+		We insert a noise channel once after every full iteration of the algorithm, globally.
 		\begin{center}
-			Smallest noise rate at which quantum advantage is lost.
+		\begin{quantikz}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{U_{x_0}} & \gate{U_s} & \gate{\mathcal{E}_p} & \qw & \meter{}
+		\end{quantikz}
 		\end{center}
 	\end{block}
 \end{frame}
@@ -1006,7 +963,7 @@
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{Gate Level Noise}
+	\frametitle{Per Gate Noise}
 
 	This experiment used Qiskit's Aer, evaluating $2$ noise types across a range of problem sizes.
 
@@ -1014,13 +971,21 @@
 
 	Qiskit Aer inserts an error channel after every elementary gate ($H$, $X$, $CX$).
 
+	{\setbeamercolor{block title example}{bg=qfuchsia, fg=white}
+	\setbeamercolor{block body example}{bg=qfuchsia!8, fg=qdark}
 	\begin{exampleblock}{Parameters}
 		\begin{center}
-			Depolarizing \quad and \quad Amplitude Damping \\
-			$n \in \{5, 6, 7\}$ qubits \\
-			$\delta \in [0, 0.004]$, in steps of $10^{-4}$, $5000$ shots per circuit
+		\small
+		\begin{tabular}{ll}
+			\toprule
+			Noise channels & Depolarizing, Amplitude Damping \\
+			Qubits $n$ & $\{5, 6, 7\}$ \\
+			Noise rate $\delta$ & $[0, 0.004]$, step $10^{-4}$ \\
+			Shots per circuit & $5000$ \\
+			\bottomrule
+		\end{tabular}
 		\end{center}
-	\end{exampleblock}
+	\end{exampleblock}}
 
 	\bigskip
 	\pause
@@ -1033,32 +998,7 @@
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{Gate Level Noise}
-
-	\begin{exampleblock}{Result}
-		Across $n \in \{5,6,7\}$ and both noise channels, consistently
-		\begin{center}
-			$\delta_{\mathrm{maj}} < \delta_{\mathrm{adv}}$
-		\end{center}
-	\end{exampleblock}
-
-	\bigskip
-	\pause
-
-	\begin{center}
-		\alert{The majorization arrow breaks before quantum advantage is actually lost.}
-	\end{center}
-
-	\bigskip
-	\pause
-
-	It is an early-warning indicator of algorithmic degradation. The gap $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ widens with system size.
-\end{frame}
-
-%----------------------------------------------------------------------------------------
-
-\begin{frame}
-	\frametitle{Gate Level Noise}
+	\frametitle{Per Gate Noise}
 
 	\begin{center}
 		{\setlength{\fboxrule}{2pt}\fcolorbox{qteal}{white}{\includegraphics[width=0.65\textwidth]{grover_depolarizing_6qb.png}}}
@@ -1080,7 +1020,7 @@
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{Gate Level Noise}
+	\frametitle{Per Gate Noise}
 
 	\begin{center}
 		{\setlength{\fboxrule}{2pt}\fcolorbox{qteal}{white}{\includegraphics[width=0.65\textwidth]{grover_amplitude_6qb.png}}}
@@ -1102,64 +1042,105 @@
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{This Thesis}
+	\frametitle{Per Gate Noise}
+	
+	Across $n \in \{5,6,7\}$ and both noise channels, consistently:
 
-	Aer's gate-level noise gave solid results, and keeps the door open to running this on an actual quantum computer instead of simulating it. But it only lets me inject noise after each gate.
+	\begin{exampleblock}{Result}
+		\begin{center}
+			$\delta_{\mathrm{maj}} < \delta_{\mathrm{adv}}$
+		\end{center}
+		\begin{center}
+		\alert{The majorization arrow breaks before quantum advantage is actually lost.}
+		\end{center}
+	\end{exampleblock}
 
 	\bigskip
 	\pause
 
-	I wanted finer control: noise applied once per Grover iteration, and full visibility into how each of the $6$ channels is built.
+	It is an early-warning indicator of algorithmic degradation. The gap $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ widens with system size.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Per Iteration Noise}
+
+\begin{frame}
+	\frametitle{Noisy Grover}
+
+	{\small We ran the same sequence with two different implementations of noise:}
 
 	\bigskip
-	\pause
 
-	So I implemented my own noise model directly with Kraus operators.
+	\begin{block}{Per gate}
+		We insert a noise channel after every gate in the circuit.
+		\begin{center}
+		\begin{quantikz}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{\mathcal{E}_p} & \gate{U_{x_0}} & \gate{\mathcal{E}_p} & \gate{U_s} & \gate{\mathcal{E}_p} & \qw & \meter{}
+		\end{quantikz}
+		\end{center}
+	\end{block}
+
+	{\setbeamercolor{block title}{bg=qgreen, fg=white}
+	\begin{block}{Per iteration}
+		We insert a noise channel once after every full iteration of the algorithm, globally.
+		\begin{center}
+		\begin{quantikz}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{U_{x_0}} & \gate{U_s} & \gate[style={fill=qgreen!20}]{\mathcal{E}_p} & \qw & \meter{}
+		\end{quantikz}
+		\end{center}
+	\end{block}}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{Iteration Level Noise}
+	\frametitle{Per Iteration Noise}
 
 	Noise is built manually with Kraus operators, and inserted once per Grover iteration.
 
-	\begin{exampleblock}{Quantum Noise Channels}
-		\begin{itemize}
-			\item \textbf{Depolarizing}: replaces the qubit state with a uniformly random Pauli error with probability $p$.
-			\item \textbf{Amplitude Damping}: models energy loss, decaying $|1\rangle$ toward $|0\rangle$.
-			\item \textbf{Phase Damping}: destroys phase coherence without any energy loss.
-			\item \textbf{Bit-flip}: applies $X$ with probability $p$, flipping $|0\rangle$ and $|1\rangle$.
-			\item \textbf{Phase-flip}: applies $Z$ with probability $p$, flipping the sign of $|1\rangle$.
-			\item \textbf{Bit-Phase-flip}: applies $Y$ with probability $p$, combining both errors at once.
-		\end{itemize}
-	\end{exampleblock}
-\end{frame}
 
-%----------------------------------------------------------------------------------------
+	{\setbeamercolor{block title example}{bg=qfuchsia, fg=white}
+	\setbeamercolor{block body example}{bg=qfuchsia!8, fg=qdark}
+	\begin{exampleblock}{Parameters}
+		\begin{center}
+		\small
+		\begin{tabular}{ll}
+			\toprule
+			Noise channels & Depolarizing, Amplitude Damping, Phase Damping, \\
+			 & Bit-flip, Phase-flip, Bit-Phase-flip \\
+			Qubits $n$ & $\{3, 4, 5, 6, 7, 8\}$ \\
+			Noise rate $\delta$ & $[0, 0.2]$ \\
+			\bottomrule
+		\end{tabular}
+		\end{center}
+	\end{exampleblock}}
 
-\begin{frame}[fragile]
-	\frametitle{Iteration Level Noise}
+	\note{
+		Aer's gate-level noise gave solid results, and keeps the door open to running this on an actual quantum computer instead of simulating it. But it only lets me inject noise after each gate.
 
-	This is how $\mathcal{E}_p(\rho)$ is actually realized in code for the depolarizing channel.
+		I wanted finer control: noise applied once per Grover iteration, and full visibility into how each of the $6$ channels is built.
 
-	\begin{qcodebox}{Example: Depolarizing}
-K0 = sqrt(1-p)   * I
-K1 = sqrt(p/3)   * X
-K2 = sqrt(p/3)   * Y
-K3 = sqrt(p/3)   * Z
-kraus_channel = Kraus([K0, K1, K2, K3])
-	\end{qcodebox}
+		So I implemented my own noise model directly with Kraus operators.
 
-	\bigskip
+		Depolarizing: replaces the qubit state with a uniformly random Pauli error with probability $p$.
 
-	With probability $1-p$, nothing happens ($K_0$). With probability $p/3$ each, one of the three Pauli errors $X$, $Y$, $Z$ is applied.
+		Amplitude Damping: models energy loss, decaying $|1\rangle$ toward $|0\rangle$.
+
+		Phase Damping: destroys phase coherence without any energy loss.
+
+		Bit-flip: applies $X$ with probability $p$, flipping $|0\rangle$ and $|1\rangle$.
+
+		Phase-flip: applies $Z$ with probability $p$, flipping the sign of $|1\rangle$.
+
+		Bit-Phase-flip: applies $Y$ with probability $p$, combining both errors at once.
+	}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{Iteration Level Noise}
+	\frametitle{Per Iteration Noise}
 
 	{\small \alert{TODO: Insert results across all 6 noise channels and problem sizes}}
 \end{frame}
@@ -1170,6 +1151,25 @@ kraus_channel = Kraus([K0, K1, K2, K3])
 
 \begin{frame}
 	\frametitle{Future Work}
+
+	Doing the same analysis for Shor's Algorithm.
+
+	\begin{itemize}
+		\item Does the arrow even exist for Shor's?
+		\item Same two thresholds, new algorithm
+		\item Phase sensitivity angle
+		\item Generalizing the framework
+	\end{itemize}
+
+	\note{
+		Does the arrow even exist for Shor's? Grover's structure gives a natural one arrow step per iteration. Shor's isn't iterative the same way (modular exponentiation $+$ a single QFT), so it's an open question whether an analogous monotone majorization arrow shows up at all, or where to even look for it (per QFT stage? per controlled-$U$ repetition?).
+
+		Same two thresholds, new algorithm: define $\delta_{\mathrm{maj}}$ and $\delta_{\mathrm{adv}}$ for Shor's under the same noise channels, and see if the same early-warning pattern, the arrow breaking before advantage is lost, still holds.
+
+		Phase sensitivity angle: Shor's leans entirely on QFT, which is phase-sensitive. Since phase damping and phase-flip channels were already built, this is a natural fit, worth checking if Shor's is more fragile to those specifically than Grover was.
+
+		Generalizing the framework: reuse the same Kraus-operator noise code across algorithms, positioning this less as one more case study and more as a test of whether majorization-arrow breakdown is a general noise-robustness diagnostic for quantum algorithms.
+	}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
