@@ -1150,9 +1150,179 @@
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
-	\frametitle{Per Iteration Noise}
+	\frametitle{Per Iteration Noise $n = 3$}
 
-	{\small \alert{TODO: Insert results across all 6 noise channels and problem sizes}}
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{nr_3.png}}}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Results $n = 3$}
+
+	\begin{center}
+		{\small $n = 3$, \ $p_{\min} = 0.950$}
+
+		\bigskip
+
+		\begin{tabular}{lccc}
+			\toprule
+			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+			\midrule
+			Depolarizing & 0.087 & 0.000 & 0.0 \\
+			Amplitude Damping & 0.193 & 0.000 & 0.0 \\
+			Phase Damping & $\varnothing$ & 0.000 & --- \\
+			Bit-flip & 0.110 & 0.000 & 0.0 \\
+			Phase-flip & 0.109 & 0.000 & 0.0 \\
+			Bit-Phase-flip & 0.064 & 0.000 & 0.0 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	{\small At $n=3$, advantage never holds, even at $\delta = 0$.}
+
+	\note{
+		$\delta_{\mathrm{maj}}$ is the smallest $\delta$ at which the arrow breaks. For Phase Damping at $n=3$, the arrow never breaks anywhere in the tested range $\delta \in [0, 0.2]$, so there's no breaking point to report: it's undefined ($\varnothing$), not zero.
+
+		$\delta_{\mathrm{adv}}$ is different: it's just checking whether $p_{\max}(\delta) \le p_{\min}$, a fixed comparison against a threshold, so it always has a number. At $n=3$ that comparison is already true at $\delta=0$ for every channel, hence every row shows $\delta_{\mathrm{adv}}=0.000$.
+
+		Phase Damping is a diagonal channel in the computational basis, so it never redistributes populations directly, it only destroys coherence. That's why the sorted-probability ordering (the arrow) survives far longer for it than for the other five channels.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Per Iteration Noise $n = 4$}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{nr_4.png}}}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Results $n = 4$}
+
+	\begin{center}
+		{\small $n = 4$, \ $p_{\min} = 0.776$}
+
+		\bigskip
+
+		\begin{tabular}{lccc}
+			\toprule
+			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+			\midrule
+			Depolarizing & 0.020 & 0.025 & 1.3 \\
+			Amplitude Damping & 0.050 & 0.069 & 1.4 \\
+			Phase Damping & 0.065 & 0.177 & 2.7 \\
+			Bit-flip & 0.027 & 0.025 & 0.9 \\
+			Phase-flip & 0.017 & 0.046 & 2.7 \\
+			Bit-Phase-flip & 0.014 & 0.018 & 1.3 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	{\small For 5 of 6 channels, the arrow breaks before advantage is lost; Bit-flip is a narrow exception.}
+
+	\note{
+		Bit-flip is the one channel here where $\delta_{\mathrm{adv}} < \delta_{\mathrm{maj}}$ (0.025 vs 0.027), meaning advantage is lost just before the arrow breaks, the opposite of the usual early-warning pattern. The gap is small, so this could just be sampling/threshold-grid resolution, worth double-checking with a finer sweep if it matters for the write-up.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Per Iteration Noise $n = 5$}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{nr_5.png}}}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Results $n = 5$}
+
+	\begin{center}
+		{\small $n = 5$, \ $p_{\min} = 0.632$}
+
+		\bigskip
+
+		\begin{tabular}{lccc}
+			\toprule
+			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+			\midrule
+			Depolarizing & 0.031 & 0.032 & 1.0 \\
+			Amplitude Damping & 0.084 & 0.100 & 1.2 \\
+			Phase Damping & 0.165 & $\varnothing$ & --- \\
+			Bit-flip & 0.045 & 0.034 & 0.8 \\
+			Phase-flip & 0.043 & 0.054 & 1.3 \\
+			Bit-Phase-flip & 0.023 & 0.023 & 1.0 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	{\small Bit-flip breaks advantage before the arrow; Bit-Phase-flip breaks both at once.}
+
+	\note{
+		Two exceptions to the early-warning pattern here. Bit-flip has $\delta_{\mathrm{adv}} < \delta_{\mathrm{maj}}$ (0.034 vs 0.045), same direction as the $n=4$ exception. Bit-Phase-flip has $\delta_{\mathrm{adv}} = \delta_{\mathrm{maj}}$ exactly (0.023), the borderline case.
+
+		Phase Damping flips the other way from $n=3$: now $\delta_{\mathrm{maj}}$ is defined (0.165) but $\delta_{\mathrm{adv}}$ is $\varnothing$, meaning advantage never gets lost anywhere in the tested range even though the arrow does eventually break. Consistent with Phase Damping being the most robust channel throughout.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Per Iteration Noise $n = 6$}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{nr_6.png}}}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Results $n = 6$}
+
+	\begin{center}
+		{\small $n = 6$, \ $p_{\min} = 0.451$}
+
+		\bigskip
+
+		\begin{tabular}{lccc}
+			\toprule
+			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+			\midrule
+			Depolarizing & 0.008 & 0.031 & 3.9 \\
+			Amplitude Damping & 0.024 & 0.104 & 4.3 \\
+			Phase Damping & 0.045 & 0.190 & 4.2 \\
+			Bit-flip & 0.012 & 0.036 & 3.0 \\
+			Phase-flip & 0.011 & 0.050 & 4.5 \\
+			Bit-Phase-flip & 0.006 & 0.023 & 3.8 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	{\small Every channel now breaks 3--4.5$\times$ earlier than advantage is lost, and the gap keeps widening with $n$.}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -1189,25 +1359,25 @@
 \begin{frame}
 	\frametitle{Acknowledgements}
 
-	\begin{columns}[t] % The "c" option specifies centered vertical alignment while the "t" option is used for top vertical alignment
-		\begin{column}{0.45\textwidth} % Left column width
-			\textbf{Smith Lab}
+	\begin{columns}[t]
+		\begin{column}{0.45\textwidth}
+			\textbf{Thesis Directors}
 			\begin{itemize}
-				\item Alice Smith
-				\item Devon Brown
+				\item Gustavo M. Bosyk
+				\item Guido Bellomo
 			\end{itemize}
-			\textbf{Cook Lab}
+
+			\medskip
+			\textbf{University}
 			\begin{itemize}
-				\item Margaret
-				\item Jennifer
-				\item Yuan
+				\item Universidad de Buenos Aires
+				\item Departamento de Computación
 			\end{itemize}
 		\end{column}
-		\begin{column}{0.5\textwidth} % Right column width
-			\textbf{Funding}
+		\begin{column}{0.5\textwidth}
+			\textbf{Country}
 			\begin{itemize}
-				\item British Royal Navy
-				\item Norwegian Government
+				\item Argentina, for free and quality public education
 			\end{itemize}
 		\end{column}
 	\end{columns}
