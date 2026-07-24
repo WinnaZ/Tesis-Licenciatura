@@ -1,4 +1,4 @@
-zqw/.db/
+zqw/.*/
 __pycache__/
 files/*
 *.pyc
