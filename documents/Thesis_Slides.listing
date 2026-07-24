@@ -1,0 +1,5 @@
+K0 = sqrt(1-p)   * I
+K1 = sqrt(p/3)   * X
+K2 = sqrt(p/3)   * Y
+K3 = sqrt(p/3)   * Z
+kraus_channel = Kraus([K0, K1, K2, K3])

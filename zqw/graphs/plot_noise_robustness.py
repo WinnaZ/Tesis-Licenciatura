@@ -12,16 +12,24 @@ _COLORS = ['teal', 'darkorange', 'forestgreen', 'magenta', 'mediumpurple', 'sadd
 class PlotNoiseRobustness(Grapher):
     name = 'noise_robustness'
 
-    def __init__(self, result: MultiRunHistory | list[MultiRunHistory], source_name: str = '', o: str | None = None):
+    _BASE_HEIGHT = 9  # figure height (inches) the reference font sizes below were tuned against
+
+    def __init__(self, result: MultiRunHistory | list[MultiRunHistory], source_name: str = '', o: str | None = None,
+                 show_info: bool = True):
         self._results = result if isinstance(result, list) else [result]
         self._multi = isinstance(result, list)
         self._custom_name = o
+        self._show_info = show_info
 
     def plot(self) -> None:
         if self._multi:
             self._plot_multi()
         else:
             self._plot_single()
+
+    def _fs(self, fig, base: float) -> float:
+        """Scale a reference font size (tuned at _BASE_HEIGHT inches) to the actual figure height."""
+        return base * fig.get_size_inches()[1] / self._BASE_HEIGHT
 
     def _plot_single(self) -> None:
         import matplotlib.pyplot as plt
@@ -50,14 +58,15 @@ class PlotNoiseRobustness(Grapher):
             ax.axvspan(r.delta_maj, r.delta_adv, alpha=0.15, color='gray')
 
         noise_label = r.noise_type.replace('_', ' ')
-        ax.set_title(f'Grover ($n={r.n}$) with {noise_label} noise', fontsize=34)
-        ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=28)
-        ax.set_ylabel('maximum success probability', fontsize=28)
-        ax.tick_params(labelsize=30)
+        ax.set_title(f'Grover ($n={r.n}$) with {noise_label} noise', fontsize=self._fs(fig, 34))
+        ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=self._fs(fig, 28))
+        ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
+        ax.tick_params(labelsize=self._fs(fig, 30))
         ax.set_xlim(r.delta_values[0], r.delta_values[-1])
         ax.set_ylim(0, 1.05)
         ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
-        ax.legend(fontsize=26, loc='upper right')
+        if self._show_info:
+            ax.legend(fontsize=self._fs(fig, 26), loc='upper right')
         plt.tight_layout()
 
         os.makedirs(_FILES_DIR, exist_ok=True)
@@ -96,20 +105,21 @@ class PlotNoiseRobustness(Grapher):
                            label=rf'$p_{{\min}}={r.p_min:.3f}$')
                 seen_pmins.add(r.p_min)
 
-        proxy = [
-            Line2D([0], [0], color='gray', linewidth=1.5, linestyle=':', label=r'$\delta_{\rm maj}$'),
-            Line2D([0], [0], color='gray', linewidth=1.5, linestyle='--', label=r'$\delta_{\rm adv}$'),
-        ]
-        handles, labels = ax.get_legend_handles_labels()
-        ax.legend(handles + proxy, labels + [h.get_label() for h in proxy],
-                  fontsize=22, loc='upper right')
+        if self._show_info:
+            proxy = [
+                Line2D([0], [0], color='gray', linewidth=1.5, linestyle=':', label=r'$\delta_{\rm maj}$'),
+                Line2D([0], [0], color='gray', linewidth=1.5, linestyle='--', label=r'$\delta_{\rm adv}$'),
+            ]
+            handles, labels = ax.get_legend_handles_labels()
+            ax.legend(handles + proxy, labels + [h.get_label() for h in proxy],
+                      fontsize=self._fs(fig, 22), loc='upper right')
 
         n_vals = sorted({r.n for r in self._results})
         n_str = ', '.join(str(n) for n in n_vals)
-        ax.set_title(f'Grover ($n={n_str}$) noise robustness comparison', fontsize=34)
-        ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=28)
-        ax.set_ylabel('maximum success probability', fontsize=28)
-        ax.tick_params(labelsize=30)
+        ax.set_title(f'Grover ($n={n_str}$) noise robustness comparison', fontsize=self._fs(fig, 34))
+        ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=self._fs(fig, 28))
+        ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
+        ax.tick_params(labelsize=self._fs(fig, 30))
         ax.set_ylim(0, 1.05)
         ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
         plt.tight_layout()
