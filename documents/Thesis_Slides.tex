@@ -42,6 +42,8 @@
 \newcommand{\xmark}{\ding{55}}
 \usepackage{animate} % Used to embed the Grover amplitude animation
 \usepackage{media9} % Used to embed the whoami terminal video
+\usepackage{ifthen} % Used for the reaction-face reject/approve toggle on the closing slide
+\usepackage{ragged2e} % Used for RaggedRight text in the Acknowledgements cards
 
 %----------------------------------------------------------------------------------------
 %	SELECT LAYOUT THEME
@@ -177,6 +179,52 @@
 \definecolor{nmediumpurple}{HTML}{9370DB} % matches matplotlib 'mediumpurple', used for PhaseDamping in noise robustness graphs
 \definecolor{nsaddlebrown}{HTML}{8B4513} % matches matplotlib 'saddlebrown', used for PhaseFlip in noise robustness graphs
 \definecolor{qgold}{HTML}{B8860B} % matches the coin photos' gold tone, used for the Heads distribution
+
+\newcommand{\cardheight}{2.6cm}
+\newcommand{\ackcard}[2]{%
+	\begin{tcolorbox}[
+		enhanced, breakable,
+		colback=qviolet!8, colframe=qdark,
+		colbacktitle=qviolet, coltitle=white,
+		fonttitle=\bfseries,
+		boxrule=0.5pt, arc=2mm,
+		top=2mm, bottom=2mm, left=3mm, right=3mm,
+		height=\cardheight, valign=center,
+		title={#1},
+		width=\linewidth,
+	]
+		\small\RaggedRight #2
+	\end{tcolorbox}%
+}
+
+\newcommand{\reactionface}[1]{%
+	\begin{tikzpicture}[scale=0.55, line width=1.1pt]
+		\def\mood{#1}
+		\draw (0,1.55) circle (0.55);
+		\ifthenelse{\equal{\mood}{reject}}{
+			\draw[qorange] (0.2067,1.4252) arc (20:160:0.22);
+			\filldraw (-0.2,1.7) circle (0.05);
+			\filldraw (0.2,1.7) circle (0.05);
+		}{
+			\draw[qgreen] (-0.2067,1.2748) arc (200:340:0.22);
+			\filldraw (-0.2,1.7) circle (0.05);
+			\filldraw (0.2,1.7) circle (0.05);
+		}
+		\draw (0,1) -- (0,-0.3);
+		\draw (0,-0.3) -- (-0.35,-1);
+		\draw (0,-0.3) -- (0.35,-1);
+		\ifthenelse{\equal{\mood}{reject}}{
+			\draw[qorange] (0,0.7) -- (-0.55,0.2);
+			\draw[qorange] (0,0.7) -- (0.55,0.2);
+			\draw[qorange] (-0.55,0.2) -- (0.15,0.55);
+			\draw[qorange] (0.55,0.2) -- (-0.15,0.55);
+		}{
+			\draw[qgreen] (0,0.7) -- (-0.5,0.3);
+			\draw[qgreen] (0,0.7) -- (0.65,0.9);
+			\filldraw[qgreen] (0.65,0.9) circle (0.06);
+		}
+	\end{tikzpicture}%
+}
 
 % Code block style, dark theme to look like a markdown fenced code block
 \lstdefinestyle{qcode}{
@@ -1110,7 +1158,7 @@
 			line width=1.2pt,
 			rounded corners=5pt,
 			inner sep=7pt,
-			text width=0.68\paperwidth,
+			text width=0.82\paperwidth,
 			align=center
 			]
 			at (current page.center)
@@ -1168,7 +1216,7 @@
 \begin{frame}
 	\frametitle{Lorenz curves: incomparable distributions}
 
-	\footnotesize
+	\scriptsize
 
 	Consider the probability vectors
 	\begin{equation*}
@@ -1179,7 +1227,7 @@
 
 	\begin{columns}[T,onlytextwidth]
 
-		\column{0.55\textwidth}
+		\column{0.50\textwidth}
 
 		\centering
 
@@ -1255,6 +1303,8 @@
 
 		\column{0.43\textwidth}
 
+		\leftskip=0.6cm
+
 		\uncover<2->{
 			For the largest component,
 			\begin{equation*}
@@ -1276,11 +1326,7 @@
 		\uncover<4->{
 			Thus, the Lorenz curves cross:
 			\begin{equation*}
-				L_e(1)>L_d(1),
-			\end{equation*}
-			while
-			\begin{equation*}
-				L_e(2)<L_d(2).
+				L_e(1)>L_d(1), \quad L_e(2)<L_d(2).
 			\end{equation*}
 		}
 
@@ -1303,7 +1349,7 @@
 			line width=1.2pt,
 			rounded corners=5pt,
 			inner sep=7pt,
-			text width=0.67\paperwidth,
+			text width=0.82\paperwidth,
 			align=center
 			]
 			at (current page.center)
@@ -1551,7 +1597,15 @@
 	\end{tabular}
 	\end{center}
 
-	\only<2->{
+	\pause
+
+	\begin{center}
+	\begin{block}{motivation}
+		Is there a useful property that every algorithm with a quantum advantage over its classical counterpart shares?
+	\end{block}
+	\end{center}
+
+	\only<3->{
 		\begin{tikzpicture}[remember picture,overlay]
 
 			\fill[
@@ -1713,6 +1767,16 @@
 		\end{quantikz}
 		\end{center}
 	\end{block}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Lorenz Curve}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\linewidth]{grover_noiseless_lorenz_curves.png}}}
+	\end{center}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -2075,17 +2139,21 @@
 \begin{frame}
 	\frametitle{Conclusions}
 
-	Across all noise models and system sizes tested, the majorization arrow breaks before quantum advantage is lost: $\delta_{\mathrm{maj}} < \delta_{\mathrm{adv}}$ holds consistently.
+	\begin{block}{Coherence equivalence (Proposition 1)}
+		In the noiseless regime, the majorization arrow is equivalent to a \alert{coherence arrow}: each step consumes coherence through an incoherent operation, giving the arrow a precise resource-theoretic meaning.
+	\end{block}
 
 	\bigskip
 	\pause
 
-	This makes the arrow an early-warning indicator of algorithmic degradation, a cheap diagnostic that flags trouble before the speedup itself disappears.
+	\begin{exampleblock}{Noise robustness}
+		Across all noise models and system sizes tested, $\delta_{\mathrm{maj}} < \delta_{\mathrm{adv}}$ holds consistently: the arrow breaks before quantum advantage is lost, making it an \alert{early-warning indicator} of algorithmic degradation.
+	\end{exampleblock}
 
 	\bigskip
 	\pause
 
-	The gap $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ widens with $n$, so this diagnostic becomes more valuable as system size grows.
+	The gap $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ widens with $n$, and the critical thresholds ($\delta \sim 10^{-4}\text{--}10^{-3}$) fall well within current NISQ device capabilities.
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -2123,28 +2191,63 @@
 \begin{frame}
 	\frametitle{Acknowledgements}
 
-	\begin{columns}[t]
-		\begin{column}{0.45\textwidth}
-			\textbf{Thesis Directors}
-			\begin{itemize}
-				\item Gustavo M. Bosyk
-				\item Guido Bellomo
-			\end{itemize}
+	\vspace{-2mm}
 
-			\medskip
-			\textbf{University}
-			\begin{itemize}
-				\item Universidad de Buenos Aires
-				\item Departamento de Computación
-			\end{itemize}
+	\begin{columns}[t,onlytextwidth]
+		\begin{column}{0.38\textwidth}
+			\ackcard{Thesis Directors}{%
+				\textbf{Gustavo M. Bosyk}\\
+				\textbf{Guido Bellomo}%
+			}
 		\end{column}
-		\begin{column}{0.5\textwidth}
-			\textbf{Country}
-			\begin{itemize}
-				\item Argentina, for free and quality public education
-			\end{itemize}
+		\begin{column}{0.60\textwidth}
+			\begin{tcolorbox}[
+				enhanced, breakable,
+				colback=qviolet!8, colframe=qdark,
+				colbacktitle=qviolet, coltitle=white,
+				fonttitle=\bfseries,
+				boxrule=0.5pt, arc=2mm,
+				top=2mm, bottom=2mm, left=2mm, right=2mm,
+				height=\cardheight, valign=center,
+				title={University},
+				width=\linewidth,
+			]
+				\begin{minipage}[c]{0.24\linewidth}
+					\centering
+					\includegraphics[width=\linewidth]{UBA.png}
+				\end{minipage}%
+				\hspace{2mm}%
+				\begin{minipage}[c]{0.70\linewidth}
+					\small\RaggedRight
+					Universidad de Buenos Aires\\ \n
+					Departamento de Computación
+				\end{minipage}
+			\end{tcolorbox}
 		\end{column}
 	\end{columns}
+
+	\vspace{1mm}
+
+	\begin{tcolorbox}[
+		enhanced, breakable,
+		colback=qdark, colframe=qteal,
+		boxrule=0.6pt, arc=3mm,
+		top=1.5mm, bottom=1.5mm, left=3mm, right=3mm,
+	]
+		\begin{minipage}[c]{0.22\linewidth}
+			\centering
+			\includegraphics[width=0.42\linewidth]{quicc_darkk.png}
+		\end{minipage}%
+		\begin{minipage}[c]{0.76\linewidth}
+			\small \color{white} \RaggedRight
+			Proud member of \textbf{QuICC}, Quantum Information, Computation and Communication group, ICC, Universidad de Buenos Aires.
+		\end{minipage}
+	\end{tcolorbox}
+
+	\smallskip
+	\begin{center}
+		{\footnotesize \emph{Thank you all for the guidance, the discussions, and the coffee.}}
+	\end{center}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -2153,12 +2256,43 @@
 
 \begin{frame}[plain] % The optional argument 'plain' hides the headline and footline
 	\begin{center}
-		{\Huge The End}
-
-		\bigskip\bigskip % Vertical whitespace
-
-		{\LARGE Questions? Comments?}
+		{\color{qteal}\Huge\bfseries Thank You!}\\[1mm]
+		{\large \textit{Questions? Comments?}}
 	\end{center}
+
+	\vspace{3mm}
+
+	\begin{columns}[c]
+		\begin{column}{0.10\textwidth}
+			\centering
+			\reactionface{reject}\\[3mm]
+			\reactionface{approve}
+		\end{column}
+		\begin{column}{0.87\textwidth}
+			\vspace{-2mm}
+			\begin{tcolorbox}[colback=white, colframe=qorange, boxrule=0.6pt,
+				arc=2mm, top=1mm,bottom=1mm,left=2mm,right=2mm, height=1.35cm,valign=center]
+				\small Hoping the noise model just quietly goes away
+			\end{tcolorbox}
+			\vspace{3mm}
+			\begin{tcolorbox}[colback=white, colframe=qgreen, boxrule=0.6pt,
+				arc=2mm, top=1mm,bottom=1mm,left=2mm,right=2mm, height=1.35cm,valign=center]
+				\small Praying to the depolarizing channel before every run
+			\end{tcolorbox}
+		\end{column}
+	\end{columns}
+
+	\vspace{4mm}
+
+	\begin{tcolorbox}[
+		enhanced, colback=white, colframe=qviolet,
+		boxrule=0.5pt, arc=2mm, top=1mm,bottom=1mm,left=3mm,right=3mm,
+	]
+		\centering \footnotesize
+		Zoe Marino \quad$\vert$\quad \texttt{zmarino@dc.uba.ar} \quad$\vert$\quad
+		QuICC, Departamento de Computación, UBA \quad$\vert$\quad
+		\url{https://quicc.dc.uba.ar}
+	\end{tcolorbox}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
