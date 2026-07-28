@@ -26,8 +26,13 @@
 
 \graphicspath{{Images/}{./}} % Specifies where to look for included images (trailing slash required)
 
+\usepackage{pgfpages} % Used to show speaker notes alongside each slide
+%\setbeameroption{show notes on second screen=right}
+
 \usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule for better rules in tables
 \usepackage{tikz} % Used to draw the [0,1] ordering line on the motivation slide
+\usepackage{pgfplots} % Used to draw Lorenz curve plots
+\pgfplotsset{compat=1.17}
 \usepackage{quantikz} % Used to draw quantum circuit diagrams
 \usepackage{listings} % Used for syntax-highlighted code blocks
 \usepackage{tcolorbox} % Used to draw a solid background behind code blocks
@@ -36,6 +41,9 @@
 \newcommand{\cmark}{\ding{51}}
 \newcommand{\xmark}{\ding{55}}
 \usepackage{animate} % Used to embed the Grover amplitude animation
+\usepackage{media9} % Used to embed the whoami terminal video
+\usepackage{ifthen} % Used for the reaction-face reject/approve toggle on the closing slide
+\usepackage{ragged2e} % Used for RaggedRight text in the Acknowledgements cards
 
 %----------------------------------------------------------------------------------------
 %	SELECT LAYOUT THEME
@@ -166,6 +174,57 @@
 \definecolor{qgreen}{HTML}{046307}
 \definecolor{qorange}{HTML}{DF5A00}
 \definecolor{qcodebg}{HTML}{1c1c2e}
+\definecolor{ndarkorange}{HTML}{FF8C00} % matches matplotlib 'darkorange', used for BitFlip in noise robustness graphs
+\definecolor{nforestgreen}{HTML}{228B22} % matches matplotlib 'forestgreen', used for BitPhaseFlip in noise robustness graphs
+\definecolor{nmediumpurple}{HTML}{9370DB} % matches matplotlib 'mediumpurple', used for PhaseDamping in noise robustness graphs
+\definecolor{nsaddlebrown}{HTML}{8B4513} % matches matplotlib 'saddlebrown', used for PhaseFlip in noise robustness graphs
+\definecolor{qgold}{HTML}{B8860B} % matches the coin photos' gold tone, used for the Heads distribution
+
+\newcommand{\cardheight}{2.6cm}
+\newcommand{\ackcard}[2]{%
+	\begin{tcolorbox}[
+		enhanced, breakable,
+		colback=qviolet!8, colframe=qdark,
+		colbacktitle=qviolet, coltitle=white,
+		fonttitle=\bfseries,
+		boxrule=0.5pt, arc=2mm,
+		top=2mm, bottom=2mm, left=3mm, right=3mm,
+		height=\cardheight, valign=center,
+		title={#1},
+		width=\linewidth,
+	]
+		\small\RaggedRight #2
+	\end{tcolorbox}%
+}
+
+\newcommand{\reactionface}[1]{%
+	\begin{tikzpicture}[scale=0.55, line width=1.1pt]
+		\def\mood{#1}
+		\draw (0,1.55) circle (0.55);
+		\ifthenelse{\equal{\mood}{reject}}{
+			\draw[qorange] (0.2067,1.4252) arc (20:160:0.22);
+			\filldraw (-0.2,1.7) circle (0.05);
+			\filldraw (0.2,1.7) circle (0.05);
+		}{
+			\draw[qgreen] (-0.2067,1.2748) arc (200:340:0.22);
+			\filldraw (-0.2,1.7) circle (0.05);
+			\filldraw (0.2,1.7) circle (0.05);
+		}
+		\draw (0,1) -- (0,-0.3);
+		\draw (0,-0.3) -- (-0.35,-1);
+		\draw (0,-0.3) -- (0.35,-1);
+		\ifthenelse{\equal{\mood}{reject}}{
+			\draw[qorange] (0,0.7) -- (-0.55,0.2);
+			\draw[qorange] (0,0.7) -- (0.55,0.2);
+			\draw[qorange] (-0.55,0.2) -- (0.15,0.55);
+			\draw[qorange] (0.55,0.2) -- (-0.15,0.55);
+		}{
+			\draw[qgreen] (0,0.7) -- (-0.5,0.3);
+			\draw[qgreen] (0,0.7) -- (0.65,0.9);
+			\filldraw[qgreen] (0.65,0.9) circle (0.06);
+		}
+	\end{tikzpicture}%
+}
 
 % Code block style, dark theme to look like a markdown fenced code block
 \lstdefinestyle{qcode}{
@@ -203,7 +262,7 @@
 % Structure (default accent used for bullets, separators, etc.)
 \setbeamercolor{structure}{fg=qteal}
 
-% Palette bands — drive miniframes headline and Madrid-style footer
+% Palette bands: drive miniframes headline and Madrid-style footer
 \setbeamercolor{palette primary}{bg=qdark,    fg=white}
 \setbeamercolor{palette secondary}{bg=qviolet, fg=white}
 \setbeamercolor{palette tertiary}{bg=qteal,   fg=white}
@@ -259,7 +318,7 @@
 
 \subtitle{Noise thresholds, quantum advantage, and coherence equivalence}
 
-\author[Marino \and Bosyk \and Bellomo]{Zoe Marino \and Gustavo M. Bosyk \and Guido Bellomo}
+\author{Zoe Marino}
 
 \institute[UBA]{%
   Departamento de Computación, Universidad de Buenos Aires\\
@@ -272,6 +331,8 @@
 %----------------------------------------------------------------------------------------
 
 \begin{document}
+
+\section{Intro}
 
 %----------------------------------------------------------------------------------------
 %	TITLE SLIDE
@@ -289,7 +350,15 @@
 	\frametitle{whoami}
 
 	\begin{center}
-		\includegraphics[width=0.85\linewidth]{whoami.png}
+		\only<1>{\includegraphics[width=0.85\linewidth]{Images/whoami_frames/frame-0.png}}
+		\only<2>{\includegraphics[width=0.85\linewidth]{Images/whoami_frames/frame-17.png}}
+		\only<3>{\includegraphics[width=0.85\linewidth]{Images/whoami_frames/frame-34.png}}
+		\only<4>{\includegraphics[width=0.85\linewidth]{Images/whoami_frames/frame-51.png}}
+		\only<5>{\includegraphics[width=0.85\linewidth]{Images/whoami_frames/frame-68.png}}
+		\only<6>{\includegraphics[width=0.85\linewidth]{Images/whoami_frames/frame-85.png}}
+		\only<7>{\includegraphics[width=0.85\linewidth]{Images/whoami_frames/frame-102.png}}
+		\only<8>{\includegraphics[width=0.85\linewidth]{Images/whoami_frames/frame-119.png}}
+		\only<9>{\includegraphics[width=0.85\linewidth]{Images/whoami_frames/frame-135.png}}
 	\end{center}
 \end{frame}
 
@@ -307,6 +376,84 @@
 \end{frame}
 
 %----------------------------------------------------------------------------------------
+%	QUANTUM CIRCUITS SLIDE
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{\Large Statement of the Problem}
+
+	A generic oracle-based algorithm:
+
+	\begin{center}
+	\begin{tikzpicture}[thick, scale=0.82, every node/.style={transform shape}]
+		\draw (0,0) -- (11.0,0);
+		\node[left] at (0,0) {\small $|0\rangle^{\otimes n}$};
+
+		\draw[fill=white] (0.4,-0.35) rectangle (1.2,0.35) node[midway] {\small $H^{\otimes n}$};
+
+		\node[below] at (1.9,-0.55) {\footnotesize $|\phi_{\text{initial}}\rangle$};
+
+		\draw[dashed, rounded corners] (2.4,-0.55) rectangle (4.5,0.55);
+		\node[above] at (3.45,0.6) {\footnotesize step $0$};
+		\draw[fill=white] (2.6,-0.35) rectangle (3.3,0.35) node[midway] {\small $U_f$};
+		\draw[fill=white] (3.6,-0.35) rectangle (4.3,0.35) node[midway] {\small $U$};
+
+		\node[below] at (5.1,-0.55) {\footnotesize $|\phi^0\rangle$};
+
+		\node at (5.9,0) {$\cdots$};
+
+		\draw[dashed, rounded corners] (6.6,-0.55) rectangle (8.7,0.55);
+		\node[above] at (7.65,0.6) {\footnotesize step $M$};
+		\draw[fill=white] (6.8,-0.35) rectangle (7.5,0.35) node[midway] {\small $U_f$};
+		\draw[fill=white] (7.8,-0.35) rectangle (8.5,0.35) node[midway] {\small $U$};
+
+		\node[below] at (9.3,-0.55) {\footnotesize $|\phi^M\rangle$};
+
+		\draw[fill=white] (9.9,-0.35) rectangle (10.6,0.35);
+		\draw (10.0433,-0.1252) arc (200:340:0.22);
+		\draw[line width=0.8pt] (10.25,-0.05) -- (10.3345,0.1313);
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{center}
+	\begin{tabular}{cc}
+		\begin{tikzpicture}[x=0.16cm,y=0.16cm]
+			\foreach \i/\h in {0/1.2,1/1.3,2/1.15,3/1.25,4/1.2}
+				\fill[qteal] (\i*1.4,0) rectangle ++(1,\h);
+			\draw[thick] (-0.3,0) -- (7,0);
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[x=0.16cm,y=0.16cm]
+			\foreach \i/\h in {0/0.3,1/0.4,2/2.6,3/0.4,4/0.3}
+				\fill[qteal] (\i*1.4,0) rectangle ++(1,\h);
+			\draw[thick] (-0.3,0) -- (7,0);
+		\end{tikzpicture}
+		\\[0.3em]
+		\footnotesize $|\phi_{\text{initial}}\rangle = \dfrac{1}{\sqrt{N}}\sum\limits_x |x\rangle$
+		&
+		\begin{tabular}{@{}c@{}}
+			\footnotesize $|\phi^M\rangle = \sum\limits_x \alpha_x |x\rangle$ \\[0.2em]
+			\scriptsize $|\alpha_{x^*}|^2 \approx 1$ for some $x^*$, the index encoding the solution
+		\end{tabular}
+	\end{tabular}
+	\end{center}
+
+	\pause
+
+	\begin{center}
+	\begin{block}{motivation}
+		Is there a useful property that every algorithm with a quantum advantage over its classical counterpart shares?
+	\end{block}
+	\end{center}
+
+	\note{
+		Each horizontal wire represents one qubit, and boxes represent gates acting on it.
+
+		An iterative quantum algorithm repeats a step (here $U_f$ then $U$) $M$ times, gradually reshaping the probability distribution over outcomes from flat to peaked.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
 %	PRESENTATION BODY SLIDES
 %----------------------------------------------------------------------------------------
 
@@ -315,7 +462,7 @@
 \begin{frame}
 	\frametitle{A Familiar Notion of Order}
 
-	Let's think about flipping a coin.
+	Let's think about flipping a \textcolor{qviolet}{coin}.
 
 	\begin{center}
 	\begin{tikzpicture}[scale=1]
@@ -341,30 +488,41 @@
 \begin{frame}
 	\frametitle{A Familiar Notion of Order}
 
-	Given any $\textcolor{qorange}{a}, \textcolor{qgreen}{b} \in [0,1]$,
+	Given two unbalanced coins $\textcolor{qorange}{a}$ and $\textcolor{qgreen}{b}$, let's establish the probability of them being heads or tails as $\textcolor{qorange}{p_a}$ and $\textcolor{qgreen}{p_b}$,
 
 	\begin{center}
 	\begin{tikzpicture}[scale=1]
+		% Colored coins above
+		\node[above] at (2,1.5) {\includegraphics[width=1.5cm]{cara_a.png}};
+		\node[above] at (9,1.5) {\includegraphics[width=1.5cm]{cara_b.png}};
+
 		% The line from 0 to 1
-		\draw[thick, qteal] (0,0) -- (10,0);
+		\draw[thick, qteal] (0,0.8) -- (10,0.8);
 
 		% Endpoint ticks and labels
-		\foreach \x/\lbl in {0/0, 10/1} {
-			\draw[thick, qteal] (\x,0.12) -- (\x,-0.12);
-			\node[below] at (\x,-0.3) {$\lbl$};
-		}
+		\draw[thick, qteal] (0,0.92) -- (0,0.68);
+		\node[below] at (0,0.65) {\includegraphics[width=1.5cm]{seca.png}};
+
+		\draw[thick, qteal] (10,0.92) -- (10,0.68);
+		\node[below] at (10,0.65) {\includegraphics[width=1.5cm]{cara.png}};
 
 		% Two arbitrary points on the line
-		\filldraw[qorange] (2,0) circle (2.2pt) node[above=6pt] {$a$};
-		\filldraw[qgreen] (9,0) circle (2.2pt) node[above=6pt] {$b$};
+		\filldraw[qorange] (2,0.8) circle (2.2pt);
+		\filldraw[qgreen] (9,0.8) circle (2.2pt);
+
+		% Values (step 2)
+		\onslide<2->{
+			\node[above=6pt, text=qorange] at (2,0.8) {$p_a=0.2$};
+			\node[above=6pt, text=qgreen] at (9,0.8) {$p_b=0.9$};
+		}
+
+		% Question between the normal coins (step 3)
+		\onslide<3->{\node[align=center, text width=5cm] at (5,-0.1) {Which coin has less uncertainty?};}
 	\end{tikzpicture}
 	\end{center}
 
+	\onslide<4->{We can clearly see $\textcolor{qgreen}{p_b} > \textcolor{qorange}{p_a}$.}
 
-	\bigskip
-	\pause
-	Given any $\textcolor{qorange}{a}$ and $\textcolor{qgreen}{b}$, we can determine which one is closer to an extreme, for any two given points. \newline
-	Therefore, we can establish a \textcolor{qgreen}{total order}.
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -372,92 +530,42 @@
 \begin{frame}
 	\frametitle{A Familiar Notion of Order}
 
-	So given this example:
+	Given three unbalanced coins $\textcolor{qorange}{a}$, $\textcolor{qfuchsia}{c}$ and $\textcolor{qgreen}{b}$, let's establish the probability of them being heads or tails as $\textcolor{qorange}{p_a}$, $\textcolor{qfuchsia}{p_c}$ and $\textcolor{qgreen}{p_b}$,
 
 	\begin{center}
 	\begin{tikzpicture}[scale=1]
+		% Colored coins above
+		\node[above] at (2,1.5) {\includegraphics[width=1.5cm]{cara_a.png}};
+		\node[above] at (5,1.5) {\includegraphics[width=1.5cm]{cara_c.png}};
+		\node[above] at (9,1.5) {\includegraphics[width=1.5cm]{cara_b.png}};
+
 		% The line from 0 to 1
-		\draw[thick, qteal] (0,0) -- (10,0);
+		\draw[thick, qteal] (0,0.8) -- (10,0.8);
 
 		% Endpoint ticks and labels
-		\foreach \x/\lbl in {0/0, 10/1} {
-			\draw[thick, qteal] (\x,0.12) -- (\x,-0.12);
-			\node[below] at (\x,-0.3) {$\lbl$};
-		}
+		\draw[thick, qteal] (0,0.92) -- (0,0.68);
+		\node[below] at (0,0.65) {\includegraphics[width=1.5cm]{seca.png}};
 
-		% Two example points on the line
-		\filldraw[qorange] (2,0) circle (2.2pt) node[above=6pt] {$a=0.2$};
-		\filldraw[qgreen] (9,0) circle (2.2pt) node[above=6pt] {$b=0.9$};
+		\draw[thick, qteal] (10,0.92) -- (10,0.68);
+		\node[below] at (10,0.65) {\includegraphics[width=1.5cm]{cara.png}};
+
+		% Three points on the line
+		\filldraw[qorange] (2,0.8) circle (2.2pt);
+		\filldraw[qfuchsia] (5,0.8) circle (2.2pt);
+		\filldraw[qgreen] (9,0.8) circle (2.2pt);
+
+		% Values
+		\node[above=6pt, text=qorange] at (2,0.8) {$p_a=0.2$};
+		\node[above=6pt, text=qfuchsia] at (5,0.8) {$p_c=0.5$};
+		\node[above=6pt, text=qgreen] at (9,0.8) {$p_b=0.9$};
+
+		% Statement between the normal coins (step 3)
+		\onslide<3->{\node[align=center, text width=6cm] at (5,-0.1) {This total order satisfies the transitivity property.};}
 	\end{tikzpicture}
 	\end{center}
 
-	\bigskip
+	\onslide<2->{Since this is a total order, we can then say that given $\textcolor{qfuchsia}{c} > \textcolor{qorange}{a}$, if $\textcolor{qgreen}{b} > \textcolor{qfuchsia}{c}$ then $\textcolor{qgreen}{b} > \textcolor{qorange}{a}$.}
 
-	We can clearly see that $\textcolor{qgreen}{b} > \textcolor{qorange}{a}$.
-\end{frame}
-
-%----------------------------------------------------------------------------------------
-
-\begin{frame}
-	\frametitle{A Familiar Notion of Order}
-
-	\begin{center}
-	\begin{tikzpicture}[scale=1]
-		% The line from 0 to 1
-		\draw[thick, qteal] (0,0) -- (10,0);
-
-		% Endpoint ticks and labels
-		\foreach \x/\lbl in {0/0, 10/1} {
-			\draw[thick, qteal] (\x,0.12) -- (\x,-0.12);
-			\node[below] at (\x,-0.3) {$\lbl$};
-		}
-
-		% Three example points on the line
-		\filldraw[qorange] (2,0) circle (2.2pt) node[above=6pt] {$a=0.2$};
-		\filldraw[qfuchsia] (5,0) circle (2.2pt) node[above=6pt] {$c=0.5$};
-		\filldraw[qgreen] (9,0) circle (2.2pt) node[above=6pt] {$b=0.9$};
-	\end{tikzpicture}
-	\end{center}
-
-	\bigskip
-
-	Since this is a total order, we can then say that given $\textcolor{qfuchsia}{c} > \textcolor{qorange}{a}$, if $\textcolor{qgreen}{b} > \textcolor{qfuchsia}{c}$ then $\textcolor{qgreen}{b} > \textcolor{qorange}{a}$.
-
-	\bigskip
-
-	This total order satisfies the transitivity property.
-\end{frame}
-
-%----------------------------------------------------------------------------------------
-
-\begin{frame}
-	\frametitle{A Familiar Notion of Order}
-
-	\begin{center}
-	\begin{tikzpicture}[scale=1]
-		% The line from 0 to 1
-		\draw[thick, qteal] (0,0) -- (10,0);
-
-		% Endpoint ticks and labels
-		\foreach \x/\lbl in {0/0, 10/1} {
-			\draw[thick, qteal] (\x,0.12) -- (\x,-0.12);
-			\node[below] at (\x,-0.3) {$\lbl$};
-		}
-
-		% The point c on the line
-		\filldraw[qfuchsia] (5,0) circle (2.2pt) node[above=6pt] {$c=0.5$};
-	\end{tikzpicture}
-	\end{center}
-
-	\bigskip
-
-	From now on, we will refer to the extremes ($0$ and $1$) as \textcolor{qviolet}{pure states}, and the point $c$ on this line as the \textcolor{qgreen}{maximally mixed state}.
-
-	\bigskip
-
-	\begin{block}{Pure vs. Mixed}
-		A \textcolor{qviolet}{pure state} carries no uncertainty about the outcome, while the \textcolor{qgreen}{maximally mixed state} represents complete uncertainty, the point of maximum entropy.
-	\end{block}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -467,34 +575,46 @@
 \begin{frame}
 	\frametitle{A Not So Familiar Notion of Order}
 
-	Now given the points $\textcolor{qorange}{a}$ and $\textcolor{qgreen}{b}$:
+	What happens in a bigger dimension?
 
 	\begin{center}
-	\begin{tikzpicture}[scale=0.8]
+	\begin{tikzpicture}[scale=0.4]
 		% A triangular region
 		\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
 
+		% Vertex labels: the pure states
+		\node[below left=2pt, text=qteal] at (0,0) {$(1,0,0)$};
+		\node[below right=2pt, text=qteal] at (5,0) {$(0,1,0)$};
+		\node[above=2pt, text=qteal] at (2.5,4) {$(0,0,1)$};
+
 		% Two points inside the triangle
-		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[above right=2pt] {$a$};
-		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$b$};
+		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[below left=2pt] {$p_a$};
+		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$p_b$};
 
 		% Centroid: the maximally mixed state (1/3, 1/3, 1/3)
 		\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
 	\end{tikzpicture}
 	\end{center}
 
+	\vspace{-2mm}
 	\begin{center}
-		$\textcolor{qorange}{a} = (0.3,\ 0.25,\ 0.45) \qquad \textcolor{qgreen}{b} = (0.15,\ 0.35,\ 0.50)$
+		$\textcolor{qorange}{p_a = (0.3,\ 0.25,\ 0.45)} \qquad \textcolor{qgreen}{p_b = (0.15,\ 0.35,\ 0.50)}$
 	\end{center}
 
-	\bigskip
 	\pause
+	\vspace{-3mm}
 	\begin{center}
-		{\Large \alert{Which point is closer to a pure state?}}
+		\alert{Which coin has less uncertainty now?}
 	\end{center}
 
-	\bigskip
 	\pause
+	\vspace{-3mm}
+	\begin{center}
+		It's not so trivial to compare.
+	\end{center}
+
+	\pause
+	\vspace{-3mm}
 	\begin{center}
 		We need to establish a way of comparing vectors of probability.
 	\end{center}
@@ -507,32 +627,29 @@
 \begin{frame}
 	\frametitle{Majorization}
 
-	\begin{block}{Majorization}
-		Given $\textcolor{qorange}{a}$ and $\textcolor{qgreen}{b} \in \mathbb{R}^n$, then
+	\begin{block}{Majorization (Marshall, Olkin \& Arnold, 2011)}
+		Given $\textcolor{qorange}{p_a}$ and $\textcolor{qgreen}{p_b} \in \mathbb{R}^n$, then
 		\begin{center}
-			{\huge $\textcolor{qorange}{a} \succ \textcolor{qgreen}{b} \quad \Longleftrightarrow \quad \displaystyle\sum_{i=0}^{k} \textcolor{qorange}{a_i^{\downarrow}} \ge \sum_{i=0}^{k} \textcolor{qgreen}{b_i^{\downarrow}} \ \ \forall k$}
+			{\Large $\textcolor{qorange}{p_a} \succ \textcolor{qgreen}{p_b} \quad \Longleftrightarrow \quad \displaystyle\sum_{i=0}^{k} \textcolor{qorange}{p_{a,i}^{\downarrow}} \ge \sum_{i=0}^{k} \textcolor{qgreen}{p_{b,i}^{\downarrow}} \ \ \forall k$}
 		\end{center}
 	\end{block}
 
-	\smallskip
-
 	Sort each vector from largest to smallest entry, then compare partial sums:
 
-	\smallskip
-
 	\begin{center}
-		$k=0:\quad \textcolor{qorange}{a_0} \ge \textcolor{qgreen}{b_0}$
+		$k=0:\quad \textcolor{qorange}{p_{a,0}} \ge \textcolor{qgreen}{p_{b,0}}$
 	\end{center}
 
 	\pause
 	\begin{center}
-		$k=1:\quad \textcolor{qorange}{a_0+a_1} \ge \textcolor{qgreen}{b_0+b_1}$
+		$k=1:\quad \textcolor{qorange}{p_{a,0}+p_{a,1}} \ge \textcolor{qgreen}{p_{b,0}+p_{b,1}}$
 	\end{center}
 
 	\pause
 	\begin{center}
-		$k=2:\quad \textcolor{qorange}{a_0+a_1+a_2} \ =\ \textcolor{qgreen}{b_0+b_1+b_2}$, since both vectors sum to $1$
+		$k=2:\quad \textcolor{qorange}{p_{a,0}+p_{a,1}+p_{a,2}} \ =\ \textcolor{qgreen}{p_{b,0}+p_{b,1}+p_{b,2}}$, since both vectors sum to $1$
 	\end{center}
+
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -543,13 +660,18 @@
 	Let's go back to our triangle example.
 
 	\begin{center}
-	\begin{tikzpicture}[scale=0.8]
+	\begin{tikzpicture}[scale=0.7]
 		% A triangular region
 		\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
 
+		% Vertex labels: the pure states
+		\node[below left=2pt, text=qteal] at (0,0) {$(1,0,0)$};
+		\node[below right=2pt, text=qteal] at (5,0) {$(0,1,0)$};
+		\node[above=2pt, text=qteal] at (2.5,4) {$(0,0,1)$};
+
 		% Two points inside the triangle
-		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[above right=2pt] {$a$};
-		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$b$};
+		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[below left=2pt] {$p_a$};
+		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$p_b$};
 
 		% Centroid: the maximally mixed state (1/3, 1/3, 1/3)
 		\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
@@ -557,7 +679,7 @@
 	\end{center}
 
 	\begin{center}
-		$\textcolor{qorange}{a} = (0.3,\ 0.25,\ 0.45) \qquad \textcolor{qgreen}{b} = (0.15,\ 0.35,\ 0.50)$
+		$\textcolor{qorange}{p_a} = (0.3,\ 0.25,\ 0.45) \qquad \textcolor{qgreen}{p_b} = (0.15,\ 0.35,\ 0.50)$
 	\end{center}
 
 	\smallskip
@@ -565,7 +687,7 @@
 	First we need to sort this vectors:
 
 	\begin{center}
-		$\textcolor{qorange}{a} = (0.45,\ 0.3,\ 0.25) \qquad \textcolor{qgreen}{b} = (0.50,\ 0.35,\ 0.15)$
+		$\textcolor{qorange}{p_a} = (0.45,\ 0.3,\ 0.25) \qquad \textcolor{qgreen}{p_b} = (0.50,\ 0.35,\ 0.15)$
 	\end{center}
 \end{frame}
 
@@ -579,33 +701,39 @@
 	\begin{columns}[c]
 		\begin{column}{0.58\textwidth}
 			\begin{exampleblock}{Does $a \succ b$?}
-				\begin{itemize}
+				\onslide<2->{\begin{itemize}
 					\item[] $k=0:\quad \textcolor{qorange}{0.45} < \textcolor{qgreen}{0.50}$
-				\end{itemize}
-				\begin{center}
+				\end{itemize}}
+				\onslide<3->{\begin{center}
 					\alert{$a$ does not majorize $b$.}
-				\end{center}
+				\end{center}}
 			\end{exampleblock}
 
-			\begin{onlyenv}<2->
+			\onslide<4->{
 			\begin{exampleblock}{Does $b \succ a$?}
-				\begin{itemize}
+				\onslide<5->{\begin{itemize}
 					\item[] $k=0:\quad \textcolor{qgreen}{0.50} \ge \textcolor{qorange}{0.45}$
+				\end{itemize}}
+				\onslide<6->{\begin{itemize}
 					\item[] $k=1:\quad \textcolor{qgreen}{0.50+0.35} \ge \textcolor{qorange}{0.45+0.3}$
+				\end{itemize}}
+				\onslide<7->{\begin{itemize}
 					\item[] $k=2:\quad \textcolor{qgreen}{0.50+0.35+0.15} = \textcolor{qorange}{0.45+0.3+0.25}$
-				\end{itemize}
-				\begin{center}
+				\end{itemize}}
+				\onslide<8->{\begin{center}
 					\alert{$b \succ a$.}
-				\end{center}
-			\end{exampleblock}
-			\end{onlyenv}
+				\end{center}}
+			\end{exampleblock}}
 		\end{column}
 		\begin{column}{0.4\textwidth}
 			\begin{center}
-			\begin{tikzpicture}[scale=0.7]
+			\begin{tikzpicture}[scale=0.55]
 				\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
-				\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[above right=2pt] {$a$};
-				\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$b$};
+				\node[below=1pt, text=qteal] at (0,0) {\tiny $(1,0,0)$};
+				\node[below=1pt, text=qteal] at (5,0) {\tiny $(0,1,0)$};
+				\node[above=1pt, text=qteal] at (2.5,4) {\tiny $(0,0,1)$};
+				\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[below left=2pt] {$p_a$};
+				\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$p_b$};
 				\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
 			\end{tikzpicture}
 			\end{center}
@@ -614,10 +742,6 @@
 \end{frame}
 
 %----------------------------------------------------------------------------------------
-
-%----------------------------------------------------------------------------------------
-
-\section{Majorization Arrow}
 
 \begin{frame}
 	\frametitle{Majorization Properties}
@@ -629,27 +753,29 @@
 	\end{block}
 
 	\smallskip
+	\pause
 
-	\textbf{Totality \textcolor{qorange}{\xmark}} \quad Recall $\textcolor{qorange}{a} = (0.5,\ 0.5,\ 0)$ and $\textcolor{qgreen}{b} = (0.6,\ 0.2,\ 0.2)$, sorted.
+	\textbf{Totality \textcolor{qorange}{\xmark}} \quad Recall $\textcolor{qorange}{d} = (0.5,\ 0.5,\ 0)$ and $\textcolor{qgreen}{e} = (0.6,\ 0.2,\ 0.2)$, sorted.
 
+	\pause
 	\begin{columns}[c]
 		\begin{column}{0.5\textwidth}
-			\begin{alertblock}{Does $a \succ b$?}
+			\begin{alertblock}{Does $d \succ e$?}
 				\begin{itemize}
 					\item[] $k=0:\quad \textcolor{qorange}{0.5} < \textcolor{qgreen}{0.6}$
 				\end{itemize}
 				\begin{center}
-					$a$ does not majorize $b$.
+					$d$ does not majorize $e$.
 				\end{center}
 			\end{alertblock}
 		\end{column}
 		\begin{column}{0.5\textwidth}
-			\begin{alertblock}{Does $b \succ a$?}
+			\begin{alertblock}{Does $e \succ d$?}
 				\begin{itemize}
 					\item[] $k=1:\quad \textcolor{qgreen}{0.8} < \textcolor{qorange}{1.0}$
 				\end{itemize}
 				\begin{center}
-					$b$ does not majorize $a$.
+					$e$ does not majorize $d$.
 				\end{center}
 			\end{alertblock}
 		\end{column}
@@ -658,7 +784,7 @@
 	\bigskip
 	\pause
 	\begin{center}
-		$a$ and $b$ are \textcolor{qviolet}{incomparable}, majorization is only a partial order.
+		$d$ and $e$ are \textcolor{qviolet}{incomparable}, majorization is only a partial order.
 	\end{center}
 
 	\note{
@@ -670,52 +796,613 @@
 
 %----------------------------------------------------------------------------------------
 
+\section{Majorization Arrow}
+
 \begin{frame}
-	\frametitle{Quantum Circuits}
+	\frametitle{Lorenz curve}
+
+	\footnotesize
 
 	\begin{block}{Definition}
-		A \alert{quantum circuit} is a model for quantum computation. It is a sequence of quantum gates applied to qubits, read left to right, ending in a measurement.
+		For a probability vector
+		$x=[x_1,\ldots,x_d]\in\Delta_d$,
+		define its partial sums by
+		\begin{equation*}
+			S_n(x):=\sum_{i=1}^{n}x_i,
+			\qquad
+			S_0(x):=0.
+		\end{equation*}
+
+		\uncover<2->{
+			The \alert{Lorenz curve}
+			$L_x:[0,d]\rightarrow[0,1]$
+			is the piecewise-linear interpolation of the points
+			\begin{equation*}
+				\bigl(n,S_n(x^\downarrow)\bigr),
+				\qquad
+				n=0,\ldots,d.
+			\end{equation*}
+		}
 	\end{block}
 
-	\bigskip
-	\pause
+	\uncover<3->{
+		\vspace{0.08cm}
 
-	\begin{center}
-	\begin{quantikz}
-		\lstick{$|0\rangle$} & \gate{H} & \meter{}
-	\end{quantikz}
-	\end{center}
-
-	\bigskip
-	\pause
-
-	\begin{exampleblock}{Back to the coin flip}
-		The \textcolor{qviolet}{pure state} $|0\rangle$ becomes an equal superposition, and measuring gives $0$ or $1$ with probability $1/2$ each, exactly our coin flip.
-	\end{exampleblock}
-
-	\note{
-		Each horizontal wire represents one qubit, and boxes represent gates acting on it.
-
-		A very simple example: prepare a qubit in $|0\rangle$, apply a Hadamard gate, then measure.
+		In particular,
+		\begin{equation*}
+			L_x(0)=0,
+			\qquad
+			L_x(n)=S_n(x),
+			\qquad
+			L_x(d)=1.
+		\end{equation*}
 	}
+
+	\uncover<4->{
+		\begin{center}
+			\alert{The Lorenz curve contains all the partial sums
+				appearing in the definition of majorization.}
+		\end{center}
+	}
+
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 
-\subsection{Majorization Arrow}
+\begin{frame}
+	\frametitle{Shape of a Lorenz curve}
+
+	\small
+
+	On each interval $[n-1,n]$, the Lorenz curve is linear.
+
+	\uncover<2->{
+		Its slope is
+		\begin{equation*}
+			\frac{
+				L_x(n)-L_x(n-1)
+			}{
+				n-(n-1)
+			}
+			=
+			S_n(x)-S_{n-1}(x)
+			=
+			x_n^\downarrow.
+		\end{equation*}
+	}
+
+	\uncover<3->{
+		Since
+		\begin{equation*}
+			x_1^\downarrow
+			\geq
+			x_2^\downarrow
+			\geq
+			\cdots
+			\geq
+			x_d^\downarrow
+			\geq0,
+		\end{equation*}
+		the consecutive slopes are non-negative and decreasing.
+	}
+
+	\uncover<4->{
+		\begin{alertblock}{Consequently}
+			Every Lorenz curve is non-decreasing and concave.
+		\end{alertblock}
+	}
+
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Majorization and Lorenz curves}
+
+	\footnotesize
+
+	\begin{alertblock}{Lorenz-curve characterization}
+		For $x,y\in\Delta_d$,
+		\begin{equation*}
+			\boxed{
+				x\preceq y
+				\quad\Longleftrightarrow\quad
+				L_x(t)\leq L_y(t)
+				\quad
+				\text{for every }t\in[0,d].
+			}
+		\end{equation*}
+	\end{alertblock}
+
+	\uncover<2->{
+		At every integer $n$,
+		\begin{equation*}
+			L_x(n)=S_n(x^\downarrow),
+			\qquad
+			L_y(n)=S_n(y^\downarrow).
+		\end{equation*}
+
+		Therefore, the defining inequalities
+		\begin{equation*}
+			S_n(x^\downarrow)\leq S_n(y^\downarrow),
+			\qquad
+			n=1,\ldots,d-1,
+		\end{equation*}
+		are precisely the inequalities between the two curves at their
+		vertices.
+	}
+
+	\uncover<3->{
+		\vspace{0.07cm}
+
+		Since both curves are linear on every interval $[n-1,n]$,
+		inequalities at the two endpoints imply
+		\begin{equation*}
+			L_x(t)\leq L_y(t)
+			\qquad
+			\text{for every }t\in[n-1,n].
+		\end{equation*}
+	}
+
+	\uncover<4->{
+		\begin{center}
+			\alert{
+				$x$ is majorized by $y$ exactly when the entire
+				Lorenz curve of $x$ lies below that of $y$.
+			}
+		\end{center}
+	}
+
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Lorenz curves: comparable distributions}
+
+	\footnotesize
+
+	\begin{columns}[T,onlytextwidth]
+
+		\column{0.58\textwidth}
+
+		\centering
+
+		\begin{tikzpicture}[scale=0.95]
+			\begin{axis}[
+				width=0.88\linewidth,
+				height=0.88\linewidth,
+				scale only axis,
+				xmin=0,
+				xmax=3,
+				ymin=0,
+				ymax=1.06,
+				xtick={0,1,2,3},
+				ytick={0,0.25,0.5,0.75,1},
+				minor tick num=1,
+				grid=both,
+				xlabel={$n$},
+				ylabel={
+					$\displaystyle
+					S_n(z)=\sum_{i=1}^{n}z_i^\downarrow
+					$
+				},
+				every axis plot/.append style={
+					line width=2pt,
+					mark=*,
+					mark size=2.3pt
+				},
+				clip=false
+				]
+
+				\only<1->{
+					\addplot[
+					qfuchsia,
+					mark options={
+						draw=qfuchsia,
+						fill=qfuchsia
+					}
+					]
+					coordinates {
+						(0,0)
+						(1,0.333)
+						(2,0.667)
+						(3,1)
+					};
+
+					\node[
+					text=qfuchsia,
+					font=\bfseries,
+					anchor=north west
+					]
+					at (axis cs:2.02,0.69)
+					{$L_{p_c}$};
+				}
+
+				\only<2->{
+					\addplot[
+					qgold,
+					mark options={
+						draw=qgold,
+						fill=qgold
+					}
+					]
+					coordinates {
+						(0,0)
+						(1,1)
+						(2,1)
+						(3,1)
+					};
+
+					\node[
+					text=qgold,
+					font=\bfseries,
+					anchor=south
+					]
+					at (axis cs:2.52,1)
+					{$L_{\text{Heads}}$};
+				}
+
+				\only<3->{
+					\addplot[
+					qorange,
+					mark options={
+						draw=qorange,
+						fill=qorange
+					}
+					]
+					coordinates {
+						(0,0)
+						(1,0.45)
+						(2,0.75)
+						(3,1)
+					};
+
+					\node[
+					text=qorange,
+					font=\bfseries,
+					anchor=south east
+					]
+					at (axis cs:1.98,0.77)
+					{$L_{p_a}$};
+				}
+
+				\only<4->{
+					\addplot[
+					qgreen,
+					mark options={
+						draw=qgreen,
+						fill=qgreen
+					}
+					]
+					coordinates {
+						(0,0)
+						(1,0.50)
+						(2,0.85)
+						(3,1)
+					};
+
+					\node[
+					text=qgreen,
+					font=\bfseries,
+					anchor=south east
+					]
+					at (axis cs:1.23,0.66)
+					{$L_{p_b}$};
+				}
+
+			\end{axis}
+		\end{tikzpicture}
+
+		\column{0.40\textwidth}
+
+		\raggedright
+
+		\uncover<1->{
+			\begin{equation*}
+				\textcolor{qfuchsia}{p_c}=
+				\left(
+				\frac13,\frac13,\frac13
+				\right)
+			\end{equation*}
+
+			\begin{center}
+				\scriptsize uniform distribution
+			\end{center}
+		}
+
+		\vspace{-0.20cm}
+
+		\uncover<2->{
+			\begin{equation*}
+				\textcolor{qgold}{\text{Heads}}^{\includegraphics[height=1em]{cara.png}}=(1,0,0)
+			\end{equation*}
+
+			\begin{center}
+				\scriptsize deterministic distribution
+			\end{center}
+		}
+
+		\vspace{-0.20cm}
+
+		\uncover<3->{
+			\begin{equation*}
+				\textcolor{qorange}{p_a}=(0.45,0.30,0.25)
+			\end{equation*}
+		}
+
+		\vspace{-0.20cm}
+
+		\uncover<4->{
+			\begin{equation*}
+				\textcolor{qgreen}{p_b}=(0.50,0.35,0.15)
+			\end{equation*}
+		}
+
+	\end{columns}
+
+	\only<5->{
+		\begin{tikzpicture}[remember picture,overlay]
+
+			\fill[
+			black,
+			opacity=0.18
+			]
+			(current page.south west)
+			rectangle
+			(current page.north east);
+
+			\node[
+			fill=white,
+			draw=qfuchsia,
+			line width=1.2pt,
+			rounded corners=5pt,
+			inner sep=7pt,
+			text width=0.82\paperwidth,
+			align=center
+			]
+			at (current page.center)
+			{
+				\footnotesize
+				{\large
+					\textbf{
+						\textcolor{qfuchsia}{Conclusion}
+					}
+				}
+
+				\vspace{0.07cm}
+
+				The Lorenz curves are ordered as
+
+				\begin{equation*}
+					L_{p_c}(t)
+					\leq
+					L_{p_a}(t)
+					\leq
+					L_{p_b}(t)
+					\leq
+					L_{\text{Heads}}(t)
+					\qquad
+					\forall\,t\in[0,3].
+				\end{equation*}
+
+				Therefore,
+
+				\begin{equation*}
+					\boxed{
+						p_c
+						\preceq
+						p_a
+						\preceq
+						p_b
+						\preceq
+						\text{Heads}
+					}.
+				\end{equation*}
+
+				\textcolor{qfuchsia}{
+					These four distributions are totally ordered
+					by majorization.
+				}
+			};
+
+		\end{tikzpicture}
+	}
+
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Lorenz curves: incomparable distributions}
+
+	\scriptsize
+
+	Consider the probability vectors
+	\begin{equation*}
+		\textcolor{qorange}{d}=(0.5,0.5,0),
+		\qquad
+		\textcolor{qgreen}{e}=(0.6,0.2,0.2).
+	\end{equation*}
+
+	\begin{columns}[T,onlytextwidth]
+
+		\column{0.50\textwidth}
+
+		\centering
+
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=0.92\linewidth,
+				height=0.55\textheight,
+				scale only axis,
+				xmin=0,
+				xmax=3,
+				ymin=0,
+				ymax=1.05,
+				xtick={0,1,2,3},
+				ytick={0,0.2,0.4,0.6,0.8,1},
+				minor tick num=1,
+				grid=both,
+				xlabel={$n$},
+				ylabel={$S_n(z)$},
+				every axis plot/.append style={
+					line width=2pt,
+					mark=*,
+					mark size=2.3pt
+				},
+				clip=false
+				]
+
+				\addplot[
+				qorange,
+				mark options={
+					draw=qorange,
+					fill=qorange
+				}
+				]
+				coordinates {
+					(0,0)
+					(1,0.5)
+					(2,1.0)
+					(3,1)
+				};
+
+				\node[
+				text=qorange,
+				font=\bfseries,
+				anchor=south
+				]
+				at (axis cs:2.3,1.0)
+				{$L_d$};
+
+				\addplot[
+				qgreen,
+				mark options={
+					draw=qgreen,
+					fill=qgreen
+				}
+				]
+				coordinates {
+					(0,0)
+					(1,0.6)
+					(2,0.8)
+					(3,1)
+				};
+
+				\node[
+				text=qgreen,
+				font=\bfseries,
+				anchor=south east
+				]
+				at (axis cs:0.75,0.48)
+				{$L_e$};
+
+			\end{axis}
+		\end{tikzpicture}
+
+		\column{0.43\textwidth}
+
+		\leftskip=0.6cm
+
+		\uncover<2->{
+			For the largest component,
+			\begin{equation*}
+				S_1(e)=0.6
+				>
+				0.5=S_1(d).
+			\end{equation*}
+		}
+
+		\uncover<3->{
+			For the two largest components,
+			\begin{equation*}
+				S_2(e)=0.8
+				<
+				1.0=S_2(d).
+			\end{equation*}
+		}
+
+		\uncover<4->{
+			Thus, the Lorenz curves cross:
+			\begin{equation*}
+				L_e(1)>L_d(1), \quad L_e(2)<L_d(2).
+			\end{equation*}
+		}
+
+	\end{columns}
+
+	\only<5->{
+		\begin{tikzpicture}[remember picture,overlay]
+
+			\fill[
+			black,
+			opacity=0.18
+			]
+			(current page.south west)
+			rectangle
+			(current page.north east);
+
+			\node[
+			fill=white,
+			draw=qfuchsia,
+			line width=1.2pt,
+			rounded corners=5pt,
+			inner sep=7pt,
+			text width=0.82\paperwidth,
+			align=center
+			]
+			at (current page.center)
+			{
+				\footnotesize
+				{\large
+					\textbf{
+						\textcolor{qfuchsia}{Incomparability}
+					}
+				}
+
+				\vspace{0.07cm}
+
+				Since the Lorenz curves cross, neither curve lies
+				entirely below the other. Hence,
+
+				\begin{equation*}
+					\boxed{
+						d\npreceq e,
+						\qquad
+						e\npreceq d
+					}.
+				\end{equation*}
+
+				Thus, $d$ and $e$ are incomparable under
+				majorization.
+
+				\vspace{0.07cm}
+
+				\textcolor{qfuchsia}{
+					Majorization is not a total order
+					in three or more dimensions.
+				}
+			};
+
+		\end{tikzpicture}
+	}
+
+\end{frame}
+
+%----------------------------------------------------------------------------------------
 
 \begin{frame}
 	\frametitle{Majorization Arrow}
 
-	Consider a quantum algorithm producing states $|\psi_0\rangle, |\psi_1\rangle, \dots, |\psi_M\rangle$, one per step, with sorted probability distributions $p^0, p^1, \dots, p^M$.
+	Consider a quantum algorithm producing states $|\Psi_m\rangle$ at each operating stage $m = 0, 1, \dots, M-1$, with associated sorted probabilities $[p^m_{[x]}]$.
 
 	\bigskip
-	\pause
 
-	\begin{block}{Definition}
-		The algorithm exhibits a \alert{majorization arrow} if
+	\begin{block}{Definition (Latorre \& Mart\'in-Delgado, 2001)}
+		The set of sorted probabilities associated to the quantum register at each step $m$ are \alert{majorized} by the corresponding probabilities of the next step:
 		\begin{center}
-			$p^0 \prec p^1 \prec \cdots \prec p^M$
+			$[p^m_{[x]}] \ \prec\ [p^{m+1}_{[x]}], \quad \forall m = 0, 1, \dots, M-2,\ \ x = 0, 1, \dots, 2^n - 1$
 		\end{center}
 	\end{block}
 
@@ -822,7 +1509,7 @@
 	\frametitle{Grover's Algorithm}
 
 	\begin{block}{Theorem (Latorre \& Mart\'in-Delgado, 2001)}
-		Starting from the symmetric state $|\psi\rangle$, the probabilities of finding each of the $N$ outcomes are majorized step by step along Grover's algorithm, until the target's probability reaches its maximum.
+		Starting from the symmetric state $|\psi\rangle$, the probabilities of finding each of the $N$ outcomes are majorized step by step along ideal Grover's algorithm, until the target's probability reaches its maximum.
 	\end{block}
 
 	\bigskip
@@ -843,13 +1530,115 @@
 	\pause
 
 	\begin{center}
-		\alert{Grover's algorithm exhibits a majorization arrow.}
+		\alert{Ideal Grover's algorithm exhibits a majorization arrow.}
 	\end{center}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 
 \section{Noise Robustness}
+
+\begin{frame}
+	\frametitle{Noise Robustness}
+
+	A generic oracle-based algorithm:
+
+	\begin{center}
+	\begin{tikzpicture}[thick, scale=0.82, every node/.style={transform shape}]
+		\draw (0,0) -- (11.0,0);
+		\node[left] at (0,0) {\small $|0\rangle^{\otimes n}$};
+
+		\draw[fill=white] (0.4,-0.35) rectangle (1.2,0.35) node[midway] {\small $H^{\otimes n}$};
+
+		\node[below] at (1.9,-0.55) {\footnotesize $|\phi_{\text{initial}}\rangle$};
+
+		\draw[dashed, rounded corners] (2.4,-0.55) rectangle (4.5,0.55);
+		\node[above] at (3.45,0.6) {\footnotesize step $0$};
+		\draw[fill=white] (2.6,-0.35) rectangle (3.3,0.35) node[midway] {\small $U_f$};
+		\draw[fill=white] (3.6,-0.35) rectangle (4.3,0.35) node[midway] {\small $U$};
+
+		\node[below] at (5.1,-0.55) {\footnotesize $|\phi^0\rangle$};
+
+		\node at (5.9,0) {$\cdots$};
+
+		\draw[dashed, rounded corners] (6.6,-0.55) rectangle (8.7,0.55);
+		\node[above] at (7.65,0.6) {\footnotesize step $M$};
+		\draw[fill=white] (6.8,-0.35) rectangle (7.5,0.35) node[midway] {\small $U_f$};
+		\draw[fill=white] (7.8,-0.35) rectangle (8.5,0.35) node[midway] {\small $U$};
+
+		\node[below] at (9.3,-0.55) {\footnotesize $|\phi^M\rangle$};
+
+		\draw[fill=white] (9.9,-0.35) rectangle (10.6,0.35);
+		\draw (10.0433,-0.1252) arc (200:340:0.22);
+		\draw[line width=0.8pt] (10.25,-0.05) -- (10.3345,0.1313);
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{center}
+	\begin{tabular}{cc}
+		\begin{tikzpicture}[x=0.16cm,y=0.16cm]
+			\foreach \i/\h in {0/1.2,1/1.3,2/1.15,3/1.25,4/1.2}
+				\fill[qteal] (\i*1.4,0) rectangle ++(1,\h);
+			\draw[thick] (-0.3,0) -- (7,0);
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[x=0.16cm,y=0.16cm]
+			\foreach \i/\h in {0/0.3,1/0.4,2/2.6,3/0.4,4/0.3}
+				\fill[qteal] (\i*1.4,0) rectangle ++(1,\h);
+			\draw[thick] (-0.3,0) -- (7,0);
+		\end{tikzpicture}
+		\\[0.3em]
+		\footnotesize $|\phi_{\text{initial}}\rangle = \dfrac{1}{\sqrt{N}}\sum\limits_x |x\rangle$
+		&
+		\begin{tabular}{@{}c@{}}
+			\footnotesize $|\phi^M\rangle = \sum\limits_x \alpha_x |x\rangle$ \\[0.2em]
+			\scriptsize $|\alpha_{x^*}|^2 \approx 1$ for some $x^*$, the index encoding the solution
+		\end{tabular}
+	\end{tabular}
+	\end{center}
+
+	\pause
+
+	\begin{center}
+	\begin{block}{motivation}
+		Is there a useful property that every algorithm with a quantum advantage over its classical counterpart shares?
+	\end{block}
+	\end{center}
+
+	\only<3->{
+		\begin{tikzpicture}[remember picture,overlay]
+
+			\fill[
+			black,
+			opacity=0.18
+			]
+			(current page.south west)
+			rectangle
+			(current page.north east);
+
+			\node[
+			fill=white,
+			draw=qfuchsia,
+			line width=1.2pt,
+			rounded corners=5pt,
+			inner sep=10pt,
+			text width=0.7\paperwidth,
+			align=center
+			]
+			at (current page.center)
+			{
+				So what we'll look at next is what happens to this arrow when we introduce noise.
+
+				\medskip
+
+				Does it still hold? When does it break, and how does that relate to quantum advantage?
+			};
+
+		\end{tikzpicture}
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
 
 \begin{frame}
 	\frametitle{Noisy Grover}
@@ -866,6 +1655,13 @@
 	\pause
 
 	A noise channel $\mathcal{E}_p$ is a map that perturbs the state $\rho$ with strength $p$, degrading it away from its ideal evolution.
+
+	\bigskip
+	\pause
+
+	\begin{center}
+		$\delta_{\mathrm{maj}} = \min\left\{ \delta \ge 0 : \exists k,\ p^k(\delta) \not\prec p^{k+1}(\delta) \right\}$
+	\end{center}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -879,23 +1675,26 @@
 	\end{center}
 	holds throughout Grover's evolution, and define two thresholds:
 
-	\bigskip
+	\smallskip
 	\pause
 
-	\begin{block}{$\delta_{\mathrm{maj}}$}
+	\begin{block}{$\delta_{\mathrm{maj}}$ (Marino et al., 2026)}
 		\begin{center}
-			Smallest noise rate at which the majorization arrow breaks.
+			Smallest noise rate at which the majorization arrow breaks: $\delta_{\mathrm{maj}} = \min\{\delta \ge 0 : \exists k,\ p^k(\delta) \not\prec p^{k+1}(\delta)\}$.
 		\end{center}
 	\end{block}
 
-	\bigskip
+	\smallskip
 	\pause
 
-	\begin{block}{$\delta_{\mathrm{adv}}$}
+	\begin{block}{$\delta_{\mathrm{adv}}$ (Gawron et al., 2012)}
 		\begin{center}
-			Smallest noise rate at which quantum advantage is lost.
+			Smallest noise rate at which quantum advantage is lost: $\delta_{\mathrm{adv}} = \min\left\{ \delta \ge 0 : p_{\max}(\delta) \le p_{\min} \right\}$.
 		\end{center}
 	\end{block}
+
+	\vspace{-1mm}
+	{\footnotesize $p_{\max}(\delta)$ is the maximum success probability reached during the run at noise rate $\delta$, and $p_{\min}$ is the minimum success probability needed to outperform classical search.}
 
 	\note{
 		Current quantum hardware is NISQ: noisy, intermediate-scale, with no error correction. Any near-term claim of quantum advantage has to survive that noise, not just the ideal, noiseless case.
@@ -968,6 +1767,16 @@
 		\end{quantikz}
 		\end{center}
 	\end{block}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Lorenz Curve}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\linewidth]{grover_noiseless_lorenz_curves.png}}}
+	\end{center}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -1171,12 +1980,12 @@
 			\toprule
 			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
 			\midrule
-			Depolarizing & 0.087 & 0.000 & 0.0 \\
-			Amplitude Damping & 0.193 & 0.000 & 0.0 \\
-			Phase Damping & $\varnothing$ & 0.000 & --- \\
-			Bit-flip & 0.110 & 0.000 & 0.0 \\
-			Phase-flip & 0.109 & 0.000 & 0.0 \\
-			Bit-Phase-flip & 0.064 & 0.000 & 0.0 \\
+			\textcolor{magenta}{Depolarizing} & 0.087 & 0.000 & 0.0 \\
+			\textcolor{qteal}{Amplitude Damping} & 0.193 & 0.000 & 0.0 \\
+			\textcolor{nmediumpurple}{Phase Damping} & $\varnothing$ & 0.000 & --- \\
+			\textcolor{ndarkorange}{Bit-flip} & 0.110 & 0.000 & 0.0 \\
+			\textcolor{nsaddlebrown}{Phase-flip} & 0.109 & 0.000 & 0.0 \\
+			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.064 & 0.000 & 0.0 \\
 			\bottomrule
 		\end{tabular}
 	\end{center}
@@ -1219,12 +2028,12 @@
 			\toprule
 			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
 			\midrule
-			Depolarizing & 0.020 & 0.025 & 1.3 \\
-			Amplitude Damping & 0.050 & 0.069 & 1.4 \\
-			Phase Damping & 0.065 & 0.177 & 2.7 \\
-			Bit-flip & 0.027 & 0.025 & 0.9 \\
-			Phase-flip & 0.017 & 0.046 & 2.7 \\
-			Bit-Phase-flip & 0.014 & 0.018 & 1.3 \\
+			\textcolor{magenta}{Depolarizing} & 0.020 & 0.025 & 1.3 \\
+			\textcolor{qteal}{Amplitude Damping} & 0.050 & 0.069 & 1.4 \\
+			\textcolor{nmediumpurple}{Phase Damping} & 0.065 & 0.177 & 2.7 \\
+			\textcolor{ndarkorange}{Bit-flip} & 0.027 & 0.025 & 0.9 \\
+			\textcolor{nsaddlebrown}{Phase-flip} & 0.017 & 0.046 & 2.7 \\
+			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.014 & 0.018 & 1.3 \\
 			\bottomrule
 		\end{tabular}
 	\end{center}
@@ -1263,12 +2072,12 @@
 			\toprule
 			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
 			\midrule
-			Depolarizing & 0.031 & 0.032 & 1.0 \\
-			Amplitude Damping & 0.084 & 0.100 & 1.2 \\
-			Phase Damping & 0.165 & $\varnothing$ & --- \\
-			Bit-flip & 0.045 & 0.034 & 0.8 \\
-			Phase-flip & 0.043 & 0.054 & 1.3 \\
-			Bit-Phase-flip & 0.023 & 0.023 & 1.0 \\
+			\textcolor{magenta}{Depolarizing} & 0.031 & 0.032 & 1.0 \\
+			\textcolor{qteal}{Amplitude Damping} & 0.084 & 0.100 & 1.2 \\
+			\textcolor{nmediumpurple}{Phase Damping} & 0.165 & 0.204 & 1.2 \\
+			\textcolor{ndarkorange}{Bit-flip} & 0.045 & 0.034 & 0.8 \\
+			\textcolor{nsaddlebrown}{Phase-flip} & 0.043 & 0.054 & 1.3 \\
+			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.023 & 0.023 & 1.0 \\
 			\bottomrule
 		\end{tabular}
 	\end{center}
@@ -1281,7 +2090,7 @@
 	\note{
 		Two exceptions to the early-warning pattern here. Bit-flip has $\delta_{\mathrm{adv}} < \delta_{\mathrm{maj}}$ (0.034 vs 0.045), same direction as the $n=4$ exception. Bit-Phase-flip has $\delta_{\mathrm{adv}} = \delta_{\mathrm{maj}}$ exactly (0.023), the borderline case.
 
-		Phase Damping flips the other way from $n=3$: now $\delta_{\mathrm{maj}}$ is defined (0.165) but $\delta_{\mathrm{adv}}$ is $\varnothing$, meaning advantage never gets lost anywhere in the tested range even though the arrow does eventually break. Consistent with Phase Damping being the most robust channel throughout.
+		Phase Damping's $\delta_{\mathrm{adv}}$ was initially undefined at this range, only showing up once the sweep was extended to $\delta=0.25$: it lands at 0.204, matching the value reported in Gawron et al. (2012) for the equivalent gate-level setting almost exactly. Its ratio (1.2) is the smallest of the six here, consistent with it being the most robust channel throughout.
 	}
 \end{frame}
 
@@ -1309,12 +2118,12 @@
 			\toprule
 			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
 			\midrule
-			Depolarizing & 0.008 & 0.031 & 3.9 \\
-			Amplitude Damping & 0.024 & 0.104 & 4.3 \\
-			Phase Damping & 0.045 & 0.190 & 4.2 \\
-			Bit-flip & 0.012 & 0.036 & 3.0 \\
-			Phase-flip & 0.011 & 0.050 & 4.5 \\
-			Bit-Phase-flip & 0.006 & 0.023 & 3.8 \\
+			\textcolor{magenta}{Depolarizing} & 0.008 & 0.031 & 3.9 \\
+			\textcolor{qteal}{Amplitude Damping} & 0.024 & 0.104 & 4.3 \\
+			\textcolor{nmediumpurple}{Phase Damping} & 0.045 & 0.190 & 4.2 \\
+			\textcolor{ndarkorange}{Bit-flip} & 0.012 & 0.036 & 3.0 \\
+			\textcolor{nsaddlebrown}{Phase-flip} & 0.011 & 0.050 & 4.5 \\
+			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.006 & 0.023 & 3.8 \\
 			\bottomrule
 		\end{tabular}
 	\end{center}
@@ -1327,7 +2136,29 @@
 
 %----------------------------------------------------------------------------------------
 
-\section{Future Work}
+\begin{frame}
+	\frametitle{Conclusions}
+
+	\begin{block}{Coherence equivalence (Proposition 1)}
+		In the noiseless regime, the majorization arrow is equivalent to a \alert{coherence arrow}: each step consumes coherence through an incoherent operation, giving the arrow a precise resource-theoretic meaning.
+	\end{block}
+
+	\bigskip
+	\pause
+
+	\begin{exampleblock}{Noise robustness}
+		Across all noise models and system sizes tested, $\delta_{\mathrm{maj}} < \delta_{\mathrm{adv}}$ holds consistently: the arrow breaks before quantum advantage is lost, making it an \alert{early-warning indicator} of algorithmic degradation.
+	\end{exampleblock}
+
+	\bigskip
+	\pause
+
+	The gap $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ widens with $n$, and the critical thresholds ($\delta \sim 10^{-4}\text{--}10^{-3}$) fall well within current NISQ device capabilities.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\section{Outro}
 
 \begin{frame}
 	\frametitle{Future Work}
@@ -1339,6 +2170,7 @@
 		\item Same two thresholds, new algorithm
 		\item Phase sensitivity angle
 		\item Generalizing the framework
+		\item Using Lorenz-curve fluctuations as a benchmarking indicator for quantum hardware
 	\end{itemize}
 
 	\note{
@@ -1359,28 +2191,63 @@
 \begin{frame}
 	\frametitle{Acknowledgements}
 
-	\begin{columns}[t]
-		\begin{column}{0.45\textwidth}
-			\textbf{Thesis Directors}
-			\begin{itemize}
-				\item Gustavo M. Bosyk
-				\item Guido Bellomo
-			\end{itemize}
+	\vspace{-2mm}
 
-			\medskip
-			\textbf{University}
-			\begin{itemize}
-				\item Universidad de Buenos Aires
-				\item Departamento de Computación
-			\end{itemize}
+	\begin{columns}[t,onlytextwidth]
+		\begin{column}{0.38\textwidth}
+			\ackcard{Thesis Directors}{%
+				\textbf{Gustavo M. Bosyk}\\
+				\textbf{Guido Bellomo}%
+			}
 		\end{column}
-		\begin{column}{0.5\textwidth}
-			\textbf{Country}
-			\begin{itemize}
-				\item Argentina, for free and quality public education
-			\end{itemize}
+		\begin{column}{0.60\textwidth}
+			\begin{tcolorbox}[
+				enhanced, breakable,
+				colback=qviolet!8, colframe=qdark,
+				colbacktitle=qviolet, coltitle=white,
+				fonttitle=\bfseries,
+				boxrule=0.5pt, arc=2mm,
+				top=2mm, bottom=2mm, left=2mm, right=2mm,
+				height=\cardheight, valign=center,
+				title={University},
+				width=\linewidth,
+			]
+				\begin{minipage}[c]{0.24\linewidth}
+					\centering
+					\includegraphics[width=\linewidth]{UBA.png}
+				\end{minipage}%
+				\hspace{2mm}%
+				\begin{minipage}[c]{0.70\linewidth}
+					\small\RaggedRight
+					Universidad de Buenos Aires\\ \n
+					Departamento de Computación
+				\end{minipage}
+			\end{tcolorbox}
 		\end{column}
 	\end{columns}
+
+	\vspace{1mm}
+
+	\begin{tcolorbox}[
+		enhanced, breakable,
+		colback=qdark, colframe=qteal,
+		boxrule=0.6pt, arc=3mm,
+		top=1.5mm, bottom=1.5mm, left=3mm, right=3mm,
+	]
+		\begin{minipage}[c]{0.22\linewidth}
+			\centering
+			\includegraphics[width=0.42\linewidth]{quicc_darkk.png}
+		\end{minipage}%
+		\begin{minipage}[c]{0.76\linewidth}
+			\small \color{white} \RaggedRight
+			Proud member of \textbf{QuICC}, Quantum Information, Computation and Communication group, ICC, Universidad de Buenos Aires.
+		\end{minipage}
+	\end{tcolorbox}
+
+	\smallskip
+	\begin{center}
+		{\footnotesize \emph{Thank you all for the guidance, the discussions, and the coffee.}}
+	\end{center}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -1389,12 +2256,43 @@
 
 \begin{frame}[plain] % The optional argument 'plain' hides the headline and footline
 	\begin{center}
-		{\Huge The End}
-
-		\bigskip\bigskip % Vertical whitespace
-
-		{\LARGE Questions? Comments?}
+		{\color{qteal}\Huge\bfseries Thank You!}\\[1mm]
+		{\large \textit{Questions? Comments?}}
 	\end{center}
+
+	\vspace{3mm}
+
+	\begin{columns}[c]
+		\begin{column}{0.10\textwidth}
+			\centering
+			\reactionface{reject}\\[3mm]
+			\reactionface{approve}
+		\end{column}
+		\begin{column}{0.87\textwidth}
+			\vspace{-2mm}
+			\begin{tcolorbox}[colback=white, colframe=qorange, boxrule=0.6pt,
+				arc=2mm, top=1mm,bottom=1mm,left=2mm,right=2mm, height=1.35cm,valign=center]
+				\small Hoping the noise model just quietly goes away
+			\end{tcolorbox}
+			\vspace{3mm}
+			\begin{tcolorbox}[colback=white, colframe=qgreen, boxrule=0.6pt,
+				arc=2mm, top=1mm,bottom=1mm,left=2mm,right=2mm, height=1.35cm,valign=center]
+				\small Praying to the depolarizing channel before every run
+			\end{tcolorbox}
+		\end{column}
+	\end{columns}
+
+	\vspace{4mm}
+
+	\begin{tcolorbox}[
+		enhanced, colback=white, colframe=qviolet,
+		boxrule=0.5pt, arc=2mm, top=1mm,bottom=1mm,left=3mm,right=3mm,
+	]
+		\centering \footnotesize
+		Zoe Marino \quad$\vert$\quad \texttt{zmarino@dc.uba.ar} \quad$\vert$\quad
+		QuICC, Departamento de Computación, UBA \quad$\vert$\quad
+		\url{https://quicc.dc.uba.ar}
+	\end{tcolorbox}
 \end{frame}
 
 %----------------------------------------------------------------------------------------

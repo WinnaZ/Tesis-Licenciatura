@@ -31,6 +31,25 @@ class PlotNoiseRobustness(Grapher):
         """Scale a reference font size (tuned at _BASE_HEIGHT inches) to the actual figure height."""
         return base * fig.get_size_inches()[1] / self._BASE_HEIGHT
 
+    def _install_responsive_fonts(self, fig, targets: list[tuple[object, float]]) -> None:
+        """Keep font sizes at a constant fraction of figure height as the window is interactively resized.
+
+        Without this, fontsize= is baked in as an absolute point size at creation time (matching
+        whatever size _show_fullscreen maximized to), so shrinking the window afterward leaves the
+        text at its original point size, i.e. relatively huge against the smaller canvas.
+        """
+        def _on_resize(event):
+            h = fig.get_size_inches()[1]
+            scale = h / self._BASE_HEIGHT
+            for artist, base in targets:
+                if artist is None:
+                    continue
+                artists = artist if isinstance(artist, (list, tuple)) else [artist]
+                for a in artists:
+                    a.set_fontsize(base * scale)
+            fig.canvas.draw_idle()
+        fig.canvas.mpl_connect('resize_event', _on_resize)
+
     def _plot_single(self) -> None:
         import matplotlib.pyplot as plt
 
@@ -58,16 +77,25 @@ class PlotNoiseRobustness(Grapher):
             ax.axvspan(r.delta_maj, r.delta_adv, alpha=0.15, color='gray')
 
         noise_label = r.noise_type.replace('_', ' ')
-        ax.set_title(f'Grover ($n={r.n}$) with {noise_label} noise', fontsize=self._fs(fig, 34))
-        ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=self._fs(fig, 28))
-        ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
+        title = ax.set_title(f'Grover ($n={r.n}$) with {noise_label} noise', fontsize=self._fs(fig, 34))
+        xlabel = ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=self._fs(fig, 28))
+        ylabel = ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
         ax.tick_params(labelsize=self._fs(fig, 30))
         ax.set_xlim(r.delta_values[0], r.delta_values[-1])
         ax.set_ylim(0, 1.05)
         ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
+        legend = None
         if self._show_info:
-            ax.legend(fontsize=self._fs(fig, 26), loc='upper right')
+            legend = ax.legend(fontsize=self._fs(fig, 26), loc='lower left')
         plt.tight_layout()
+
+        self._install_responsive_fonts(fig, [
+            (title, 34),
+            (xlabel, 28),
+            (ylabel, 28),
+            (ax.get_xticklabels() + ax.get_yticklabels(), 30),
+            (legend.get_texts() if legend is not None else None, 26),
+        ])
 
         os.makedirs(_FILES_DIR, exist_ok=True)
         fname = self._custom_name if self._custom_name else f'{r.n}q_{r.noise_type}_noise_robustness'
@@ -81,6 +109,8 @@ class PlotNoiseRobustness(Grapher):
 
         fig, ax = plt.subplots(figsize=(14, 9))
 
+        noise_handles = []
+        noise_labels = []
         for i, r in enumerate(self._results):
             color = _COLORS[i % len(_COLORS)]
             deltas = np.array(r.delta_values)
@@ -89,8 +119,10 @@ class PlotNoiseRobustness(Grapher):
 
             maj_str = rf'$\delta_{{\rm maj}}={r.delta_maj:.3f}$' if r.delta_maj is not None else rf'$\delta_{{\rm maj}}=\varnothing$'
             adv_str = rf'$\delta_{{\rm adv}}={r.delta_adv:.3f}$' if r.delta_adv is not None else rf'$\delta_{{\rm adv}}=\varnothing$'
-            ax.plot(deltas, pmaxs, color=color, linewidth=3,
-                    label=rf'$p_{{\max}}$ {noise_label} ({maj_str}, {adv_str})')
+            line, = ax.plot(deltas, pmaxs, color=color, linewidth=3,
+                             label=rf'$p_{{\max}}$ {noise_label} ({maj_str}, {adv_str})')
+            noise_handles.append(line)
+            noise_labels.append(line.get_label())
 
             if r.delta_maj is not None:
                 ax.axvline(r.delta_maj, color=color, linewidth=1.5, linestyle=':')
@@ -98,31 +130,43 @@ class PlotNoiseRobustness(Grapher):
             if r.delta_adv is not None:
                 ax.axvline(r.delta_adv, color=color, linewidth=1.5, linestyle='--')
 
+        pmin_handle, pmin_label = None, None
         seen_pmins = set()
         for r in self._results:
             if r.p_min not in seen_pmins:
-                ax.axhline(r.p_min, color='red', linewidth=2, linestyle='--',
-                           label=rf'$p_{{\min}}={r.p_min:.3f}$')
+                pmin_handle = ax.axhline(r.p_min, color='red', linewidth=2, linestyle='--',
+                                          label=rf'$p_{{\min}}={r.p_min:.3f}$')
+                pmin_label = pmin_handle.get_label()
                 seen_pmins.add(r.p_min)
 
+        legend = None
         if self._show_info:
             proxy = [
                 Line2D([0], [0], color='gray', linewidth=1.5, linestyle=':', label=r'$\delta_{\rm maj}$'),
                 Line2D([0], [0], color='gray', linewidth=1.5, linestyle='--', label=r'$\delta_{\rm adv}$'),
             ]
-            handles, labels = ax.get_legend_handles_labels()
-            ax.legend(handles + proxy, labels + [h.get_label() for h in proxy],
-                      fontsize=self._fs(fig, 22), loc='upper right')
+            top_handles = ([pmin_handle] if pmin_handle is not None else []) + proxy
+            top_labels = ([pmin_label] if pmin_label is not None else []) + [h.get_label() for h in proxy]
+            legend = ax.legend(top_handles + noise_handles, top_labels + noise_labels,
+                                fontsize=self._fs(fig, 18), loc='lower left')
 
         n_vals = sorted({r.n for r in self._results})
         n_str = ', '.join(str(n) for n in n_vals)
-        ax.set_title(f'Grover ($n={n_str}$) noise robustness comparison', fontsize=self._fs(fig, 34))
-        ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=self._fs(fig, 28))
-        ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
+        title = ax.set_title(f'Grover ($n={n_str}$) noise robustness comparison', fontsize=self._fs(fig, 34))
+        xlabel = ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=self._fs(fig, 28))
+        ylabel = ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
         ax.tick_params(labelsize=self._fs(fig, 30))
         ax.set_ylim(0, 1.05)
         ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
         plt.tight_layout()
+
+        self._install_responsive_fonts(fig, [
+            (title, 34),
+            (xlabel, 28),
+            (ylabel, 28),
+            (ax.get_xticklabels() + ax.get_yticklabels(), 30),
+            (legend.get_texts() if legend is not None else None, 18),
+        ])
 
         os.makedirs(_FILES_DIR, exist_ok=True)
         fname = self._custom_name if self._custom_name else 'multi_noise_robustness'
