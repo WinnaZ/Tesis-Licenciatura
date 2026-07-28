@@ -56,41 +56,74 @@ class RunHistory(Saveable):
 
 
 class MultiRunHistory(Saveable):
+    """
+    Per-δ sweep summary. Deliberately does NOT retain the full RunHistory
+    (and its per-step density matrices) for each δ — at delta_step=1e-4
+    over a wide range that's thousands of runs, and a full trajectory is
+    ~23MiB/run for n=8, so keeping all of them exhausts RAM long before the
+    sweep finishes. Instead register() takes the already-derived per-step
+    quantities (probabilities, majorization values, purity, entropy), whose
+    total size across the whole sweep is negligible in comparison, and lets
+    the source RunHistory get garbage-collected right after.
+
+    Objects pickled before this change only have `.histories` (a
+    list[RunHistory]) instead of the `_n`/`_noise_type`/`_delta_values`
+    attributes below — the `hasattr(self, '_n')` checks keep those old
+    saves loadable and plottable without migrating them.
+    """
     def __init__(self, p_min: float):
         self.p_min = p_min
-        self.histories: list[RunHistory] = []
+        self._n: int | None = None
+        self._noise_type: str = ''
+        self._delta_values: list[float] = []
         self.pmax_values: list[float] = []
         self.arrow_broken_values: list[bool] = []
+        self.m_values: list[list[float]] = []
+        self.purity: list[list[float]] = []
+        self.entropy: list[list[float]] = []
+        self.probs_seq: list[list] = []
 
     @property
     def n(self) -> int:
-        return self.histories[0].n_qubits
+        return self._n if hasattr(self, '_n') else self.histories[0].n_qubits
 
     @property
     def noise_type(self) -> str:
-        return self.histories[0].noise_type
+        return self._noise_type if hasattr(self, '_n') else self.histories[0].noise_type
 
     @property
     def delta_values(self) -> list[float]:
-        return [h.noise_delta for h in self.histories]
+        return self._delta_values if hasattr(self, '_n') else [h.noise_delta for h in self.histories]
 
     @property
     def delta_maj(self) -> float | None:
-        return next((h.noise_delta for h, broken in zip(self.histories, self.arrow_broken_values) if broken), None)
+        return next((d for d, broken in zip(self.delta_values, self.arrow_broken_values) if broken), None)
 
     @property
     def delta_adv(self) -> float | None:
-        return next((h.noise_delta for h, pmax in zip(self.histories, self.pmax_values) if pmax <= self.p_min), None)
+        return next((d for d, pmax in zip(self.delta_values, self.pmax_values) if pmax <= self.p_min), None)
 
-    def register(self, history: RunHistory, pmax: float, arrow_broken: bool) -> None:
-        self.histories.append(history)
+    def register(
+        self, n_qubits: int, noise_type: str, delta: float, pmax: float, arrow_broken: bool,
+        m_values: list[float], purity: list[float], entropy: list[float], probs_seq: list,
+    ) -> None:
+        if self._n is None:
+            self._n = n_qubits
+            self._noise_type = noise_type
+        self._delta_values.append(delta)
         self.pmax_values.append(pmax)
         self.arrow_broken_values.append(arrow_broken)
+        self.m_values.append(m_values)
+        self.purity.append(purity)
+        self.entropy.append(entropy)
+        self.probs_seq.append(probs_seq)
 
     def __len__(self) -> int:
-        return len(self.histories)
+        return len(self.pmax_values) if hasattr(self, '_n') else len(self.histories)
 
     def __iter__(self):
+        if hasattr(self, '_n'):
+            return iter(zip(self.delta_values, self.pmax_values, self.arrow_broken_values))
         return iter(self.histories)
 
     def __repr__(self) -> str:

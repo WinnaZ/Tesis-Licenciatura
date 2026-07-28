@@ -35,16 +35,24 @@ class NoiseRobustness(Experiment):
                 n=self.n, steps=self.optimal_steps,
                 solutions=self.solutions, noise=noise,
             ).grover_alorithm()
-            probs_seq = [history.initial_state.probabilities] + [
-                step.final_state.probabilities for step in history.steps
-            ]
+            states = [history.initial_state] + [step.final_state for step in history.steps]
+            probs_seq = [s.probabilities for s in states]
             m_values = [
                 majorization_persistence(probs_seq[k - 1], probs_seq[k])
                 for k in range(1, len(probs_seq))
             ]
             arrow_broken = any(m < 0 for m in m_values)
             pmax = float(sum(probs_seq[-1][idx] for idx in self.sol_indices))
-            result.register(history, pmax, arrow_broken)
+            result.register(
+                self.n, self.noise_type, delta, pmax, arrow_broken,
+                m_values=m_values,
+                purity=[s.purity for s in states],
+                entropy=[s.entropy for s in states],
+                probs_seq=probs_seq,
+            )
+            # `history` (and its per-step density matrices) falls out of scope
+            # here and is garbage-collected before the next δ — nothing above
+            # keeps a reference to it.
 
             if verbosity >= 1:
                 print_sweep_progress(i, len(self.delta_values), delta, pmax, arrow_broken)

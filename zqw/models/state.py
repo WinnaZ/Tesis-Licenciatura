@@ -39,6 +39,16 @@ class QuantumState(State):
         pmax = float(self.probabilities.max())
         return f'{type(self).__name__}({self.label!r}, n={self.n_qubits}, pmax={pmax:.4f})'
 
+    @property
+    @abstractmethod
+    def purity(self) -> float:
+        """Tr(ρ²): 1.0 for a pure state, 1/N at the maximally mixed limit."""
+
+    @property
+    @abstractmethod
+    def entropy(self) -> float:
+        """Von Neumann entropy S(ρ) = -Tr(ρ log2 ρ), in bits."""
+
     @classmethod
     def from_circuit(cls, circuit, n_qubits: int, label: str = "") -> QuantumState:
         is_unitary = all(isinstance(inst.operation, Gate) for inst in circuit.data)
@@ -57,6 +67,14 @@ class PureQuantumState(QuantumState):
     @property
     def probabilities(self) -> np.ndarray:
         return np.abs(self.amplitudes) ** 2
+
+    @property
+    def purity(self) -> float:
+        return 1.0
+
+    @property
+    def entropy(self) -> float:
+        return 0.0
 
     def as_mixed(self) -> MixedQuantumState:
         """Same physical state, represented as a (still-pure) density matrix
@@ -93,6 +111,16 @@ class MixedQuantumState(QuantumState):
         raise AttributeError(
             f'{type(self).__name__} has no amplitude — only a probability distribution'
         )
+
+    @property
+    def purity(self) -> float:
+        return float(np.real(np.trace(self.density_matrix @ self.density_matrix)))
+
+    @property
+    def entropy(self) -> float:
+        eigvals = np.linalg.eigvalsh(self.density_matrix)
+        eigvals = eigvals[eigvals > 1e-12]
+        return float(-np.sum(eigvals * np.log2(eigvals)))
 
     def evolve(self, circuit, label: str = "") -> MixedQuantumState:
         """Once mixed, always mixed: a DensityMatrix can absorb any further
