@@ -20,21 +20,14 @@ class QuantumZoeShell(cmd.Cmd):
     def __init__(self):
         super().__init__()
         self._session = None
-        self._load_saved_db()
+        self._list_saved_db()
 
-    def _load_saved_db(self):
+    def _list_saved_db(self):
         if not SAVES_DIR.exists():
             return
-        loaded = []
-        for pkl in sorted(SAVES_DIR.glob('*.pkl')):
-            try:
-                with open(pkl, 'rb') as f:
-                    _namespace[pkl.stem] = pickle.load(f)
-                loaded.append(pkl.stem)
-            except Exception as e:
-                cprint([(Colors.RED, f'  [warn] could not load {pkl.name}: {e}')])
-        if loaded:
-            cprint([(Colors.FOREST_GREEN, f'  db: loaded {", ".join(loaded)}')])
+        names = sorted(p.stem for p in SAVES_DIR.glob('*.pkl'))
+        if names:
+            cprint([(Colors.FOREST_GREEN, f'  db: {", ".join(names)}'), ('', ' (use `load <name>` to load)')])
 
     def cmdloop(self, intro=None):
         self._session = PromptSession(
@@ -92,6 +85,15 @@ class QuantumZoeShell(cmd.Cmd):
         if len(line[:begidx].split()) == 1:
             return [k for k in {**ALGORITHMS, **EXPERIMENTS} if k.startswith(text)]
         return [k for k in _namespace if k.startswith(text) and not k.startswith('_')]
+
+    def complete_load(self, text, *_):
+        names = sorted(p.stem for p in SAVES_DIR.glob('*.pkl')) if SAVES_DIR.exists() else []
+        return [n for n in ('all', *names) if n.startswith(text)]
+
+    def complete_unload(self, text, *_):
+        available = {p.stem for p in SAVES_DIR.glob('*.pkl')} if SAVES_DIR.exists() else set()
+        names = sorted(k for k in _namespace if k in available)
+        return [n for n in ('all', *names) if n.startswith(text)]
 
     # commands
 
@@ -224,6 +226,52 @@ class QuantumZoeShell(cmd.Cmd):
         except Exception:
             import traceback; traceback.print_exc()
 
+    def do_load(self, line):
+        """load <name> [<name2> ...] | load all  — load saved variable(s) from .db/ into the namespace"""
+        names = line.split()
+        if not names:
+            cprint([(Colors.RED, 'Usage: load <name> [<name2> ...] | load all')])
+            return
+        if not SAVES_DIR.exists():
+            cprint([(Colors.RED, '  (no .db directory)')])
+            return
+        available = {p.stem: p for p in SAVES_DIR.glob('*.pkl')}
+        if names == ['all']:
+            names = sorted(available)
+        loaded = []
+        for name in names:
+            pkl = available.get(name)
+            if pkl is None:
+                cprint([(Colors.RED, f'  [warn] no saved variable named "{name}"')])
+                continue
+            try:
+                with open(pkl, 'rb') as f:
+                    _namespace[name] = pickle.load(f)
+                loaded.append(name)
+            except Exception as e:
+                cprint([(Colors.RED, f'  [warn] could not load {pkl.name}: {e}')])
+        if loaded:
+            cprint([(Colors.FOREST_GREEN, f'  loaded: {", ".join(loaded)}')])
+
+    def do_unload(self, line):
+        """unload <name> [<name2> ...] | unload all  — remove loaded variable(s) from the namespace (kept on disk)"""
+        names = line.split()
+        if not names:
+            cprint([(Colors.RED, 'Usage: unload <name> [<name2> ...] | unload all')])
+            return
+        if names == ['all']:
+            available = {p.stem for p in SAVES_DIR.glob('*.pkl')} if SAVES_DIR.exists() else set()
+            names = [n for n in _namespace if n in available]
+        unloaded = []
+        for name in names:
+            if name in _namespace:
+                del _namespace[name]
+                unloaded.append(name)
+            else:
+                cprint([(Colors.RED, f'  [warn] "{name}" is not loaded')])
+        if unloaded:
+            cprint([(Colors.FOREST_GREEN, f'  unloaded: {", ".join(unloaded)}')])
+
     def do_ls(self, _):
         """List all available commands."""
         names = [n[3:] for n in dir(self) if n.startswith('do_') and n != 'do_EOF']
@@ -245,7 +293,7 @@ class QuantumZoeShell(cmd.Cmd):
     def do_reload(self, _):
         """Reload all modules from disk."""
         context.reload_context()
-        self._load_saved_db()
+        self._list_saved_db()
         cprint([(Colors.FOREST_GREEN, '↺')])
 
     def do_EOF(self, _):
