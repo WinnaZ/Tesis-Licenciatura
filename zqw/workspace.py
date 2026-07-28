@@ -23,11 +23,11 @@ class QuantumZoeShell(cmd.Cmd):
         self._list_saved_db()
 
     def _list_saved_db(self):
-        if not SAVES_DIR.exists():
+        if not SAVES_DIR.exists() or not any(SAVES_DIR.glob('*.pkl')):
+            cprint([(Colors.RED, '  (no saved variables)')])
             return
         names = sorted(p.stem for p in SAVES_DIR.glob('*.pkl'))
-        if names:
-            cprint([(Colors.FOREST_GREEN, f'  db: {", ".join(names)}'), ('', ' (use `load <name>` to load)')])
+        cprint([(Colors.FOREST_GREEN, f'  db: {", ".join(names)}'), ('', ' (use `load <name>` to load)')])
 
     def cmdloop(self, intro=None):
         self._session = PromptSession(
@@ -293,8 +293,11 @@ class QuantumZoeShell(cmd.Cmd):
     def do_reload(self, _):
         """Reload all modules from disk."""
         context.reload_context()
-        self._list_saved_db()
         cprint([(Colors.FOREST_GREEN, '↺')])
+
+    def do_lsload(self, _):
+        """List variables available to load from disk (.db/)."""
+        self._list_saved_db()
 
     def do_EOF(self, _):
         print('\nByeeee!')
