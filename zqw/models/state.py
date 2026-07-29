@@ -104,7 +104,11 @@ class MixedQuantumState(QuantumState):
     @property
     def probabilities(self) -> np.ndarray:
         # Probabilidad del estado base i = parte real del elemento i de la diagonal.
-        return np.real(np.diag(self.density_matrix))
+        # .copy() is load-bearing: np.diag()/np.real() both return views into
+        # density_matrix, so without it, anything that retains this array
+        # (e.g. MultiRunHistory.probs_seq across a whole δ sweep) keeps the
+        # full O(4^n) density matrix alive in memory too.
+        return np.real(np.diag(self.density_matrix)).copy()
 
     @property
     def amplitudes(self) -> np.ndarray:
