@@ -7,6 +7,10 @@ from models.run_history import MultiRunHistory
 
 _FILES_DIR = os.path.join(os.path.dirname(__file__), 'results')
 _COLORS = ['teal', 'darkorange', 'forestgreen', 'magenta', 'mediumpurple', 'saddlebrown']
+_LOC_ALIASES = {
+    'top-right': 'upper right',
+    'bottom-left': 'lower left',
+}
 
 
 class PlotNoiseRobustness(Grapher):
@@ -15,11 +19,14 @@ class PlotNoiseRobustness(Grapher):
     _BASE_HEIGHT = 9  # figure height (inches) the reference font sizes below were tuned against
 
     def __init__(self, result: MultiRunHistory | list[MultiRunHistory], source_name: str = '', o: str | None = None,
-                 show_info: bool = True):
+                 show_info: bool = True, p: str = 'bottom-left'):
         self._results = result if isinstance(result, list) else [result]
         self._multi = isinstance(result, list)
         self._custom_name = o
         self._show_info = show_info
+        if p not in _LOC_ALIASES:
+            raise ValueError(f'p must be one of {sorted(_LOC_ALIASES)}, got {p!r}')
+        self._loc = _LOC_ALIASES[p]
 
     def plot(self) -> None:
         if self._multi:
@@ -62,16 +69,19 @@ class PlotNoiseRobustness(Grapher):
         ax.plot(deltas, pmaxs, color='teal', linewidth=3,
                 label=r'$p_{\max}(\delta)$')
 
+        pmin_label = rf'$p_{{\min}}={r.p_min:.3f}$' if self._show_info else r'$p_{\min}$'
         ax.axhline(r.p_min, color='red', linewidth=2, linestyle='--',
-                   label=rf'$p_{{\min}}={r.p_min:.3f}$')
+                   label=pmin_label)
 
         if r.delta_maj is not None:
+            maj_label = rf'$\delta_{{\rm maj}}\approx{r.delta_maj:.3f}$' if self._show_info else r'$\delta_{\rm maj}$'
             ax.axvline(r.delta_maj, color='gray', linewidth=2, linestyle=':',
-                       label=rf'$\delta_{{\rm maj}}\approx{r.delta_maj:.3f}$')
+                       label=maj_label)
 
         if r.delta_adv is not None:
+            adv_label = rf'$\delta_{{\rm adv}}\approx{r.delta_adv:.3f}$' if self._show_info else r'$\delta_{\rm adv}$'
             ax.axvline(r.delta_adv, color='red', linewidth=2, linestyle=':',
-                       label=rf'$\delta_{{\rm adv}}\approx{r.delta_adv:.3f}$')
+                       label=adv_label)
 
         if r.delta_maj is not None and r.delta_adv is not None:
             ax.axvspan(r.delta_maj, r.delta_adv, alpha=0.15, color='gray')
@@ -84,9 +94,7 @@ class PlotNoiseRobustness(Grapher):
         ax.set_xlim(r.delta_values[0], r.delta_values[-1])
         ax.set_ylim(0, 1.05)
         ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
-        legend = None
-        if self._show_info:
-            legend = ax.legend(fontsize=self._fs(fig, 26), loc='lower left')
+        legend = ax.legend(fontsize=self._fs(fig, 26), loc=self._loc)
         plt.tight_layout()
 
         self._install_responsive_fonts(fig, [
@@ -94,7 +102,7 @@ class PlotNoiseRobustness(Grapher):
             (xlabel, 28),
             (ylabel, 28),
             (ax.get_xticklabels() + ax.get_yticklabels(), 30),
-            (legend.get_texts() if legend is not None else None, 26),
+            (legend.get_texts(), 26),
         ])
 
         os.makedirs(_FILES_DIR, exist_ok=True)
@@ -117,10 +125,14 @@ class PlotNoiseRobustness(Grapher):
             pmaxs = np.array(r.pmax_values)
             noise_label = r.noise_type.replace('_', ' ')
 
-            maj_str = rf'$\delta_{{\rm maj}}={r.delta_maj:.3f}$' if r.delta_maj is not None else rf'$\delta_{{\rm maj}}=\varnothing$'
-            adv_str = rf'$\delta_{{\rm adv}}={r.delta_adv:.3f}$' if r.delta_adv is not None else rf'$\delta_{{\rm adv}}=\varnothing$'
+            if self._show_info:
+                maj_str = rf'$\delta_{{\rm maj}}={r.delta_maj:.3f}$' if r.delta_maj is not None else rf'$\delta_{{\rm maj}}=\varnothing$'
+                adv_str = rf'$\delta_{{\rm adv}}={r.delta_adv:.3f}$' if r.delta_adv is not None else rf'$\delta_{{\rm adv}}=\varnothing$'
+                line_label = rf'$p_{{\max}}$ {noise_label} ({maj_str}, {adv_str})'
+            else:
+                line_label = rf'$p_{{\max}}$ {noise_label}'
             line, = ax.plot(deltas, pmaxs, color=color, linewidth=3,
-                             label=rf'$p_{{\max}}$ {noise_label} ({maj_str}, {adv_str})')
+                             label=line_label)
             noise_handles.append(line)
             noise_labels.append(line.get_label())
 
@@ -134,21 +146,20 @@ class PlotNoiseRobustness(Grapher):
         seen_pmins = set()
         for r in self._results:
             if r.p_min not in seen_pmins:
+                pmin_text = rf'$p_{{\min}}={r.p_min:.3f}$' if self._show_info else r'$p_{\min}$'
                 pmin_handle = ax.axhline(r.p_min, color='red', linewidth=2, linestyle='--',
-                                          label=rf'$p_{{\min}}={r.p_min:.3f}$')
+                                          label=pmin_text)
                 pmin_label = pmin_handle.get_label()
                 seen_pmins.add(r.p_min)
 
-        legend = None
-        if self._show_info:
-            proxy = [
-                Line2D([0], [0], color='gray', linewidth=1.5, linestyle=':', label=r'$\delta_{\rm maj}$'),
-                Line2D([0], [0], color='gray', linewidth=1.5, linestyle='--', label=r'$\delta_{\rm adv}$'),
-            ]
-            top_handles = ([pmin_handle] if pmin_handle is not None else []) + proxy
-            top_labels = ([pmin_label] if pmin_label is not None else []) + [h.get_label() for h in proxy]
-            legend = ax.legend(top_handles + noise_handles, top_labels + noise_labels,
-                                fontsize=self._fs(fig, 18), loc='lower left')
+        proxy = [
+            Line2D([0], [0], color='gray', linewidth=1.5, linestyle=':', label=r'$\delta_{\rm maj}$'),
+            Line2D([0], [0], color='gray', linewidth=1.5, linestyle='--', label=r'$\delta_{\rm adv}$'),
+        ]
+        top_handles = ([pmin_handle] if pmin_handle is not None else []) + proxy
+        top_labels = ([pmin_label] if pmin_label is not None else []) + [h.get_label() for h in proxy]
+        legend = ax.legend(top_handles + noise_handles, top_labels + noise_labels,
+                            fontsize=self._fs(fig, 18), loc=self._loc)
 
         n_vals = sorted({r.n for r in self._results})
         n_str = ', '.join(str(n) for n in n_vals)
@@ -165,7 +176,7 @@ class PlotNoiseRobustness(Grapher):
             (xlabel, 28),
             (ylabel, 28),
             (ax.get_xticklabels() + ax.get_yticklabels(), 30),
-            (legend.get_texts() if legend is not None else None, 18),
+            (legend.get_texts(), 18),
         ])
 
         os.makedirs(_FILES_DIR, exist_ok=True)

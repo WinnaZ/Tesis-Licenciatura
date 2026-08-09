@@ -181,11 +181,11 @@ class QuantumZoeShell(cmd.Cmd):
         cprint([(Colors.GREEN, f'Saved: {key}')])
 
     def do_graph(self, line):
-        """graph <name> [variable] [o=filename] [--no-info]  — plot a graph; uses last run result if variable omitted"""
+        """graph <name> [variable] [o=filename] [p=top-right|bottom-left] [--no-info]  — plot a graph; --no-info keeps the legend box but strips its numeric values; uses last run result if variable omitted"""
         import inspect
         parts = line.split()
         if not parts:
-            print(f'Usage: graph <name> [variable] [o=filename] [--no-info]\nGraphs: {", ".join(GRAPHS)}')
+            print(f'Usage: graph <name> [variable] [o=filename] [p=top-right|bottom-left] [--no-info]\nGraphs: {", ".join(GRAPHS)}')
             return
         name = parts[0]
         entry = GRAPHS.get(name)
@@ -216,9 +216,13 @@ class QuantumZoeShell(cmd.Cmd):
         if var not in _namespace:
             cprint([(Colors.RED, f'Unknown variable "{var}".')])
             return
+        params = inspect.signature(entry.__init__).parameters
         extra_kwargs = {}
-        if 'show_info' in inspect.signature(entry.__init__).parameters:
+        if 'show_info' in params:
             extra_kwargs['show_info'] = not no_info
+        for key, value in kwargs_raw.items():
+            if key != 'o' and key in params:
+                extra_kwargs[key] = value
         try:
             entry(_namespace[var], source_name=var, o=output_name, **extra_kwargs).plot()
         except NotImplementedError as e:
