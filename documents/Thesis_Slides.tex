@@ -314,9 +314,9 @@
 %	PRESENTATION INFORMATION
 %----------------------------------------------------------------------------------------
 
-\title[Majorization Arrow in Noisy Grover]{Majorization Arrow and Coherence\\ in Noisy Grover Search}
+\title[Majorization Arrow in Noisy Grover]{Majorization Arrow\\ in Noisy Grover Search}
 
-\subtitle{Noise thresholds, quantum advantage, and coherence equivalence}
+\subtitle{Noise thresholds and quantum advantage}
 
 \author{Zoe Marino}
 
@@ -326,7 +326,7 @@
   \textit{zmarino@dc.uba.ar}
 }
 
-\date[July 2026]{July 2026}
+\date[July 2026]{Quantum Information and Computation @ Kepler (Quick)\\[4pt]July 2026}
 
 %----------------------------------------------------------------------------------------
 
@@ -381,7 +381,13 @@
 
 \begin{frame}
 	\frametitle{\Large Statement of the Problem}
+	\begin{center}
+	\begin{block}{motivation}
+		Is there a useful property that every algorithm with a quantum advantage over its classical counterpart shares?
+	\end{block}
+	\end{center}
 
+	\pause
 	A generic oracle-based algorithm:
 
 	\begin{center}
@@ -414,7 +420,7 @@
 		\draw[line width=0.8pt] (10.25,-0.05) -- (10.3345,0.1313);
 	\end{tikzpicture}
 	\end{center}
-
+	\pause
 	\begin{center}
 	\begin{tabular}{cc}
 		\begin{tikzpicture}[x=0.16cm,y=0.16cm]
@@ -440,12 +446,7 @@
 
 	\pause
 
-	\begin{center}
-	\begin{block}{motivation}
-		Is there a useful property that every algorithm with a quantum advantage over its classical counterpart shares?
-	\end{block}
-	\end{center}
-
+	
 	\note{
 		Each horizontal wire represents one qubit, and boxes represent gates acting on it.
 
@@ -476,7 +477,7 @@
 		\node[below] at (10,-0.3) {Heads};
 		\node[below] at (10,-1) {\includegraphics[width=1.5cm]{cara.png}};
 
-		\filldraw[qviolet] (5,0) circle (2.2pt) node[above=6pt] {$1/2$};
+		\filldraw[qviolet] (5,0) circle (2.2pt) node[above=6pt] {$(1/2,\ 1/2)$};
 	\end{tikzpicture}
 	\end{center}
 
@@ -493,7 +494,7 @@
 	\begin{center}
 	\begin{tikzpicture}[scale=1]
 		% Colored coins above
-		\node[above] at (2,1.5) {\includegraphics[width=1.5cm]{cara_a.png}};
+		\node[above] at (6,1.5) {\includegraphics[width=1.5cm]{cara_a.png}};
 		\node[above] at (9,1.5) {\includegraphics[width=1.5cm]{cara_b.png}};
 
 		% The line from 0 to 1
@@ -507,13 +508,13 @@
 		\node[below] at (10,0.65) {\includegraphics[width=1.5cm]{cara.png}};
 
 		% Two arbitrary points on the line
-		\filldraw[qorange] (2,0.8) circle (2.2pt);
+		\filldraw[qorange] (6,0.8) circle (2.2pt);
 		\filldraw[qgreen] (9,0.8) circle (2.2pt);
 
 		% Values (step 2)
 		\onslide<2->{
-			\node[above=6pt, text=qorange] at (2,0.8) {$p_a=0.2$};
-			\node[above=6pt, text=qgreen] at (9,0.8) {$p_b=0.9$};
+			\node[above=6pt, text=qorange] at (6,0.8) {$p_a=(0.4,\ 0.6)$};
+			\node[above=6pt, text=qgreen] at (9,0.8) {$p_b=(0.1,\ 0.9)$};
 		}
 
 		% Question between the normal coins (step 3)
@@ -526,47 +527,6 @@
 \end{frame}
 
 %----------------------------------------------------------------------------------------
-
-\begin{frame}
-	\frametitle{A Familiar Notion of Order}
-
-	Given three unbalanced coins $\textcolor{qorange}{a}$, $\textcolor{qfuchsia}{c}$ and $\textcolor{qgreen}{b}$, let's establish the probability of them being heads or tails as $\textcolor{qorange}{p_a}$, $\textcolor{qfuchsia}{p_c}$ and $\textcolor{qgreen}{p_b}$,
-
-	\begin{center}
-	\begin{tikzpicture}[scale=1]
-		% Colored coins above
-		\node[above] at (2,1.5) {\includegraphics[width=1.5cm]{cara_a.png}};
-		\node[above] at (5,1.5) {\includegraphics[width=1.5cm]{cara_c.png}};
-		\node[above] at (9,1.5) {\includegraphics[width=1.5cm]{cara_b.png}};
-
-		% The line from 0 to 1
-		\draw[thick, qteal] (0,0.8) -- (10,0.8);
-
-		% Endpoint ticks and labels
-		\draw[thick, qteal] (0,0.92) -- (0,0.68);
-		\node[below] at (0,0.65) {\includegraphics[width=1.5cm]{seca.png}};
-
-		\draw[thick, qteal] (10,0.92) -- (10,0.68);
-		\node[below] at (10,0.65) {\includegraphics[width=1.5cm]{cara.png}};
-
-		% Three points on the line
-		\filldraw[qorange] (2,0.8) circle (2.2pt);
-		\filldraw[qfuchsia] (5,0.8) circle (2.2pt);
-		\filldraw[qgreen] (9,0.8) circle (2.2pt);
-
-		% Values
-		\node[above=6pt, text=qorange] at (2,0.8) {$p_a=0.2$};
-		\node[above=6pt, text=qfuchsia] at (5,0.8) {$p_c=0.5$};
-		\node[above=6pt, text=qgreen] at (9,0.8) {$p_b=0.9$};
-
-		% Statement between the normal coins (step 3)
-		\onslide<3->{\node[align=center, text width=6cm] at (5,-0.1) {This total order satisfies the transitivity property.};}
-	\end{tikzpicture}
-	\end{center}
-
-	\onslide<2->{Since this is a total order, we can then say that given $\textcolor{qfuchsia}{c} > \textcolor{qorange}{a}$, if $\textcolor{qgreen}{b} > \textcolor{qfuchsia}{c}$ then $\textcolor{qgreen}{b} > \textcolor{qorange}{a}$.}
-
-\end{frame}
 
 %----------------------------------------------------------------------------------------
 
@@ -588,8 +548,8 @@
 		\node[above=2pt, text=qteal] at (2.5,4) {$(0,0,1)$};
 
 		% Two points inside the triangle
-		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[below left=2pt] {$p_a$};
-		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$p_b$};
+		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[above=4pt] {$p_a$};
+		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=4pt] {$p_b$};
 
 		% Centroid: the maximally mixed state (1/3, 1/3, 1/3)
 		\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
@@ -630,24 +590,24 @@
 	\begin{block}{Majorization (Marshall, Olkin \& Arnold, 2011)}
 		Given $\textcolor{qorange}{p_a}$ and $\textcolor{qgreen}{p_b} \in \mathbb{R}^n$, then
 		\begin{center}
-			{\Large $\textcolor{qorange}{p_a} \succ \textcolor{qgreen}{p_b} \quad \Longleftrightarrow \quad \displaystyle\sum_{i=0}^{k} \textcolor{qorange}{p_{a,i}^{\downarrow}} \ge \sum_{i=0}^{k} \textcolor{qgreen}{p_{b,i}^{\downarrow}} \ \ \forall k$}
+			{\Large $\textcolor{qorange}{p_a} \succ \textcolor{qgreen}{p_b} \quad \Longleftrightarrow \quad \displaystyle\sum_{i=0}^{k} \textcolor{qorange}{p_a\mkern-2mu\raisebox{-0.8ex}{$\scriptstyle\overset{\downarrow}{[i]}$}} \ge \sum_{i=0}^{k} \textcolor{qgreen}{p_b\mkern-2mu\raisebox{-0.8ex}{$\scriptstyle\overset{\downarrow}{[i]}$}} \ \ \forall k$}
 		\end{center}
 	\end{block}
 
-	Sort each vector from largest to smallest entry, then compare partial sums:
+	\small Sort each vector from largest to smallest entry, then compare partial sums:\normalsize
 
 	\begin{center}
-		$k=0:\quad \textcolor{qorange}{p_{a,0}} \ge \textcolor{qgreen}{p_{b,0}}$
+		$k=0:\quad \textcolor{qorange}{p_a[0]} \ge \textcolor{qgreen}{p_b[0]}$
 	\end{center}
 
 	\pause
 	\begin{center}
-		$k=1:\quad \textcolor{qorange}{p_{a,0}+p_{a,1}} \ge \textcolor{qgreen}{p_{b,0}+p_{b,1}}$
+		$k=1:\quad \textcolor{qorange}{p_a[0]+p_a[1]} \ge \textcolor{qgreen}{p_b[0]+p_b[1]}$
 	\end{center}
 
 	\pause
 	\begin{center}
-		$k=2:\quad \textcolor{qorange}{p_{a,0}+p_{a,1}+p_{a,2}} \ =\ \textcolor{qgreen}{p_{b,0}+p_{b,1}+p_{b,2}}$, since both vectors sum to $1$
+		$k=2:\quad \textcolor{qorange}{p_a[0]+p_a[1]+p_a[2]} \ =\ \textcolor{qgreen}{p_b[0]+p_b[1]+p_b[2]}$, since both vectors sum to $1$
 	\end{center}
 
 \end{frame}
@@ -670,7 +630,7 @@
 		\node[above=2pt, text=qteal] at (2.5,4) {$(0,0,1)$};
 
 		% Two points inside the triangle
-		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[below left=2pt] {$p_a$};
+		\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[above left=4pt] {$p_a$};
 		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$p_b$};
 
 		% Centroid: the maximally mixed state (1/3, 1/3, 1/3)
@@ -687,7 +647,7 @@
 	First we need to sort this vectors:
 
 	\begin{center}
-		$\textcolor{qorange}{p_a} = (0.45,\ 0.3,\ 0.25) \qquad \textcolor{qgreen}{p_b} = (0.50,\ 0.35,\ 0.15)$
+		$\textcolor{qorange}{p_a^\downarrow} = (0.45,\ 0.3,\ 0.25) \qquad \textcolor{qgreen}{p_b^\downarrow} = (0.50,\ 0.35,\ 0.15)$
 	\end{center}
 \end{frame}
 
@@ -699,10 +659,10 @@
 	Recall $\textcolor{qorange}{a} = (0.45,\ 0.3,\ 0.25)$ and $\textcolor{qgreen}{b} = (0.50,\ 0.35,\ 0.15)$, sorted.
 
 	\begin{columns}[c]
-		\begin{column}{0.58\textwidth}
+		\begin{column}{0.73\textwidth}
 			\begin{exampleblock}{Does $a \succ b$?}
 				\onslide<2->{\begin{itemize}
-					\item[] $k=0:\quad \textcolor{qorange}{0.45} < \textcolor{qgreen}{0.50}$
+					\item[] $k=0:\quad \textcolor{qorange}{0.45} \ge \textcolor{qgreen}{0.50}$ ? \quad \textcolor{qorange}{\xmark}
 				\end{itemize}}
 				\onslide<3->{\begin{center}
 					\alert{$a$ does not majorize $b$.}
@@ -712,27 +672,27 @@
 			\onslide<4->{
 			\begin{exampleblock}{Does $b \succ a$?}
 				\onslide<5->{\begin{itemize}
-					\item[] $k=0:\quad \textcolor{qgreen}{0.50} \ge \textcolor{qorange}{0.45}$
+					\item[] $k=0:\quad \textcolor{qgreen}{0.50} \ge \textcolor{qorange}{0.45}$ ? \quad \textcolor{qgreen}{\cmark}
 				\end{itemize}}
 				\onslide<6->{\begin{itemize}
-					\item[] $k=1:\quad \textcolor{qgreen}{0.50+0.35} \ge \textcolor{qorange}{0.45+0.3}$
+					\item[] $k=1:\quad \textcolor{qgreen}{0.50+0.35} \ge \textcolor{qorange}{0.45+0.3}$ ? \quad \textcolor{qgreen}{\cmark}
 				\end{itemize}}
 				\onslide<7->{\begin{itemize}
-					\item[] $k=2:\quad \textcolor{qgreen}{0.50+0.35+0.15} = \textcolor{qorange}{0.45+0.3+0.25}$
+					\item[] $k=2:\quad \textcolor{qgreen}{0.50+0.35+0.15} = \textcolor{qorange}{0.45+0.3+0.25}$ ? \quad \textcolor{qgreen}{\cmark}
 				\end{itemize}}
 				\onslide<8->{\begin{center}
 					\alert{$b \succ a$.}
 				\end{center}}
 			\end{exampleblock}}
 		\end{column}
-		\begin{column}{0.4\textwidth}
+		\begin{column}{0.25\textwidth}
 			\begin{center}
 			\begin{tikzpicture}[scale=0.55]
 				\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
 				\node[below=1pt, text=qteal] at (0,0) {\tiny $(1,0,0)$};
 				\node[below=1pt, text=qteal] at (5,0) {\tiny $(0,1,0)$};
 				\node[above=1pt, text=qteal] at (2.5,4) {\tiny $(0,0,1)$};
-				\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[below left=2pt] {$p_a$};
+				\filldraw[qorange] (2.4,1.8) circle (2.2pt) node[above left=4pt] {$p_a$};
 				\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[above right=2pt] {$p_b$};
 				\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
 			\end{tikzpicture}
@@ -805,17 +765,16 @@
 
 	\begin{block}{Definition}
 		For a probability vector
-		$x=[x_1,\ldots,x_d]\in\Delta_d$,
+		$x=[x_1,\ldots,x_d]$,
 		define its partial sums by
 		\begin{equation*}
-			S_n(x):=\sum_{i=1}^{n}x_i,
+			S_0(x):=0,
 			\qquad
-			S_0(x):=0.
+			S_n(x):=\sum_{i=1}^{n}x_i.
 		\end{equation*}
 
 		\uncover<2->{
 			The \alert{Lorenz curve}
-			$L_x:[0,d]\rightarrow[0,1]$
 			is the piecewise-linear interpolation of the points
 			\begin{equation*}
 				\bigl(n,S_n(x^\downarrow)\bigr),
@@ -832,7 +791,7 @@
 		\begin{equation*}
 			L_x(0)=0,
 			\qquad
-			L_x(n)=S_n(x),
+			L_x(n)=S_n(x^\downarrow),
 			\qquad
 			L_x(d)=1.
 		\end{equation*}
@@ -849,51 +808,6 @@
 
 %----------------------------------------------------------------------------------------
 
-\begin{frame}
-	\frametitle{Shape of a Lorenz curve}
-
-	\small
-
-	On each interval $[n-1,n]$, the Lorenz curve is linear.
-
-	\uncover<2->{
-		Its slope is
-		\begin{equation*}
-			\frac{
-				L_x(n)-L_x(n-1)
-			}{
-				n-(n-1)
-			}
-			=
-			S_n(x)-S_{n-1}(x)
-			=
-			x_n^\downarrow.
-		\end{equation*}
-	}
-
-	\uncover<3->{
-		Since
-		\begin{equation*}
-			x_1^\downarrow
-			\geq
-			x_2^\downarrow
-			\geq
-			\cdots
-			\geq
-			x_d^\downarrow
-			\geq0,
-		\end{equation*}
-		the consecutive slopes are non-negative and decreasing.
-	}
-
-	\uncover<4->{
-		\begin{alertblock}{Consequently}
-			Every Lorenz curve is non-decreasing and concave.
-		\end{alertblock}
-	}
-
-\end{frame}
-
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
@@ -907,42 +821,13 @@
 			\boxed{
 				x\preceq y
 				\quad\Longleftrightarrow\quad
-				L_x(t)\leq L_y(t)
+				L_x(i)\leq L_y(i)
 				\quad
-				\text{for every }t\in[0,d].
+				\text{for every }i\in[0,d].
 			}
 		\end{equation*}
 	\end{alertblock}
 
-	\uncover<2->{
-		At every integer $n$,
-		\begin{equation*}
-			L_x(n)=S_n(x^\downarrow),
-			\qquad
-			L_y(n)=S_n(y^\downarrow).
-		\end{equation*}
-
-		Therefore, the defining inequalities
-		\begin{equation*}
-			S_n(x^\downarrow)\leq S_n(y^\downarrow),
-			\qquad
-			n=1,\ldots,d-1,
-		\end{equation*}
-		are precisely the inequalities between the two curves at their
-		vertices.
-	}
-
-	\uncover<3->{
-		\vspace{0.07cm}
-
-		Since both curves are linear on every interval $[n-1,n]$,
-		inequalities at the two endpoints imply
-		\begin{equation*}
-			L_x(t)\leq L_y(t)
-			\qquad
-			\text{for every }t\in[n-1,n].
-		\end{equation*}
-	}
 
 	\uncover<4->{
 		\begin{center}
@@ -1274,7 +1159,7 @@
 				anchor=south
 				]
 				at (axis cs:2.3,1.0)
-				{$L_d$};
+				{$L_{p_d}$};
 
 				\addplot[
 				qgreen,
@@ -1296,7 +1181,7 @@
 				anchor=south east
 				]
 				at (axis cs:0.75,0.48)
-				{$L_e$};
+				{$L_{p_e}$};
 
 			\end{axis}
 		\end{tikzpicture}
@@ -1326,7 +1211,7 @@
 		\uncover<4->{
 			Thus, the Lorenz curves cross:
 			\begin{equation*}
-				L_e(1)>L_d(1), \quad L_e(2)<L_d(2).
+				L_{p_e}(1)>L_{p_d}(1), \quad L_{p_e}(2)<L_{p_d}(2).
 			\end{equation*}
 		}
 
@@ -1395,14 +1280,14 @@
 \begin{frame}
 	\frametitle{Majorization Arrow}
 
-	Consider a quantum algorithm producing states $|\Psi_m\rangle$ at each operating stage $m = 0, 1, \dots, M-1$, with associated sorted probabilities $[p^m_{[x]}]$.
+	Consider a quantum algorithm producing states $|\Psi_m\rangle$ at each step  $m = 0, 1, \dots, M-1$, with associated sorted probabilities $p^m_{[x]}\downarrow$.
 
 	\bigskip
 
 	\begin{block}{Definition (Latorre \& Mart\'in-Delgado, 2001)}
 		The set of sorted probabilities associated to the quantum register at each step $m$ are \alert{majorized} by the corresponding probabilities of the next step:
 		\begin{center}
-			$[p^m_{[x]}] \ \prec\ [p^{m+1}_{[x]}], \quad \forall m = 0, 1, \dots, M-2,\ \ x = 0, 1, \dots, 2^n - 1$
+			$\displaystyle\sum_{x=0}^{k} p^{m}_{[x\downarrow]} \ \ge\ \sum_{x=0}^{k} p^{m+1}_{[x\downarrow]}, \quad \forall k = 0, 1, \dots, 2^n - 1,\ \ \forall m = 0, 1, \dots, M-2$
 		\end{center}
 	\end{block}
 
@@ -1419,24 +1304,53 @@
 
 \begin{frame}
 	\frametitle{Grover's Algorithm}
+	
+	Grover's algorithm is a quantum algorithm for unstructured search.
+	Using $n$ qubits, we can represent a search space of size $N := 2^n$.
 
-	Grover's algorithm relies on two reflections.
+	\bigskip
+	\pause
+
+	\begin{block}{Classically}
+		\begin{center}
+			$O(N)$ steps, \alert{guaranteed} to find the marked item.\\[1mm]
+		\end{center}
+	\end{block}
+
+	\begin{block}{Grover}
+		\begin{center}
+			$O(\sqrt{N})$ steps, with \alert{high probability} of success.
+		\end{center}
+	\end{block}
+
+	\bigskip
+	\pause
+
+	{\renewcommand{\thefootnote}{}\footnote{For example, searching $N = 1{,}000{,}000$ items takes up to a million classical checks, but only about a thousand Grover queries.}}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Grover's Algorithm}
+
+	Grover's algorithm is composed of two main procedures:
 
 	\bigskip
 
 	\begin{block}{Oracle}
+		The marking of the element is done by the negation of the amplitud of the sought state $|x_sol\rangle$.
 		\begin{center}
-			$O := I - 2|x_0\rangle\langle x_0|$
+			$O := I - 2|x_sol\rangle\langle x_sol|$
 		\end{center}
-		Flips the sign of the marked state $|x_0\rangle$.
 	\end{block}
 
 	\pause
 	\begin{block}{Diffusion}
+		Reflects about the equal superposition $|\psi\rangle = \frac{1}{\sqrt{N}}\sum_x |x\rangle$.
 		\begin{center}
 			$D := 2|\psi\rangle\langle\psi| - I$
 		\end{center}
-		Reflects about the equal superposition $|\psi\rangle = \frac{1}{\sqrt{N}}\sum_x |x\rangle$.
 	\end{block}
 
 	\note{
@@ -1457,11 +1371,11 @@
 \begin{frame}
 	\frametitle{Grover's Algorithm}
 
-	One Grover iteration is $G := DO$.
+	This a simplified representation of the circuit for Grover:
 
 	\begin{center}
 	\begin{quantikz}
-		\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{O} & \gate{D} & \qw & \meter{}
+		\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{O}\gategroup[steps=2,style={dotted,rounded corners}]{$\times M$} & \gate{D} & \qw & \meter{}
 	\end{quantikz}
 	\end{center}
 
@@ -1481,7 +1395,7 @@
 	\bigskip
 	\pause
 
-	Each application of $G$ rotates the state toward $|x_0\rangle$ by a fixed angle. Too few iterations undershoot, too many overshoot past the target.
+	\renewcommand{\thefootnote}{}\footnote{ Each iteration rotates the state toward $|x_sol\rangle$ by a fixed angle. Too few iterations undershoot, too many overshoot past the target.}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -1506,17 +1420,27 @@
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
+	\frametitle{Lorenz Curve}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\linewidth]{grover_noiseless_lorenz_curves.png}}}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
 	\frametitle{Grover's Algorithm}
 
 	\begin{block}{Theorem (Latorre \& Mart\'in-Delgado, 2001)}
-		Starting from the symmetric state $|\psi\rangle$, the probabilities of finding each of the $N$ outcomes are majorized step by step along ideal Grover's algorithm, until the target's probability reaches its maximum.
+		Starting from the symmetric state $|\psi\rangle$, the probabilities of finding each of the $N$ outcomes are majorized step by step along \alert{ideal} Grover's algorithm, until the target's probability reaches its maximum.
 	\end{block}
 
 	\bigskip
 
 	\begin{center}
 	\begin{quantikz}
-		\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{O} & \gate{D} & \qw & \meter{}
+		\lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{O}\gategroup[steps=2,style={dotted,rounded corners}]{$\times M$} & \gate{D} & \qw & \meter{}
 	\end{quantikz}
 	\end{center}
 
@@ -1535,8 +1459,6 @@
 \end{frame}
 
 %----------------------------------------------------------------------------------------
-
-\section{Noise Robustness}
 
 \begin{frame}
 	\frametitle{Noise Robustness}
@@ -1604,7 +1526,7 @@
 		Is there a useful property that every algorithm with a quantum advantage over its classical counterpart shares?
 	\end{block}
 	\end{center}
-
+	\pause
 	\only<3->{
 		\begin{tikzpicture}[remember picture,overlay]
 
@@ -1643,74 +1565,26 @@
 \begin{frame}
 	\frametitle{Noisy Grover}
 
-	Real quantum computers are extremely noisy. We model this with a \alert{noise channel}.
+	Real quantum computers are noisy. We model this with a \alert{noise channel}.
 
-	\begin{block}{Noise Channel}
+	\begin{block}{Noise Channel (Gawron et al., 2012)}
 		\begin{center}
-			$\rho \ \longrightarrow \ \mathcal{E}_p(\rho)$
+			A noise channel $\mathcal{E}_p$ is a \alert{completely positive trace-preserving (CPTP) map}, written in Kraus form:
+			\[
+				\mathcal{E}(\rho) = \sum_k E_k \rho E_k^\dagger, \qquad \sum_k E_k^\dagger E_k = I.
+			\]
 		\end{center}
 	\end{block}
 
 	\bigskip
 	\pause
+	
 
-	A noise channel $\mathcal{E}_p$ is a map that perturbs the state $\rho$ with strength $p$, degrading it away from its ideal evolution.
+	{\renewcommand{\thefootnote}{}\footnote{CPTP means $\mathcal{E}_p$ always maps a valid quantum state to another valid quantum state, it \alert{preserves the trace and positivity of $\rho$}. It still perturbs the state with strength $p$ (encoded in the $E_k$), degrading it away from its ideal evolution.}}
 
 	\bigskip
-	\pause
 
-	\begin{center}
-		$\delta_{\mathrm{maj}} = \min\left\{ \delta \ge 0 : \exists k,\ p^k(\delta) \not\prec p^{k+1}(\delta) \right\}$
-	\end{center}
 \end{frame}
-
-%----------------------------------------------------------------------------------------
-
-\begin{frame}
-	\frametitle{Noise Robustness}
-
-	For each run, we track whether the majorization arrow
-	\begin{center}
-		$p^0 \prec p^1 \prec \cdots \prec p^M$
-	\end{center}
-	holds throughout Grover's evolution, and define two thresholds:
-
-	\smallskip
-	\pause
-
-	\begin{block}{$\delta_{\mathrm{maj}}$ (Marino et al., 2026)}
-		\begin{center}
-			Smallest noise rate at which the majorization arrow breaks: $\delta_{\mathrm{maj}} = \min\{\delta \ge 0 : \exists k,\ p^k(\delta) \not\prec p^{k+1}(\delta)\}$.
-		\end{center}
-	\end{block}
-
-	\smallskip
-	\pause
-
-	\begin{block}{$\delta_{\mathrm{adv}}$ (Gawron et al., 2012)}
-		\begin{center}
-			Smallest noise rate at which quantum advantage is lost: $\delta_{\mathrm{adv}} = \min\left\{ \delta \ge 0 : p_{\max}(\delta) \le p_{\min} \right\}$.
-		\end{center}
-	\end{block}
-
-	\vspace{-1mm}
-	{\footnotesize $p_{\max}(\delta)$ is the maximum success probability reached during the run at noise rate $\delta$, and $p_{\min}$ is the minimum success probability needed to outperform classical search.}
-
-	\note{
-		Current quantum hardware is NISQ: noisy, intermediate-scale, with no error correction. Any near-term claim of quantum advantage has to survive that noise, not just the ideal, noiseless case.
-
-		If the majorization arrow breaks before quantum advantage is lost, it's an early-warning signal, a cheap way to detect when an algorithm is degrading before its speedup actually disappears.
-
-		And here's the fun part: this arrow isn't just a Grover thing, it shows up across a bunch of algorithm families. So it could double as a compass for designing new, noise-resilient algorithms.
-
-		We established before that, without noise, the majorization arrow holds for Grover's algorithm: $p^0 \prec p^1 \prec \cdots \prec p^M$.
-
-		Does it still hold when noise is fighting to flatten the distribution at every step? This is the central question of this thesis.
-	}
-\end{frame}
-
-%----------------------------------------------------------------------------------------
-
 \begin{frame}
 	\frametitle{Noisy Grover}
 
@@ -1740,6 +1614,56 @@
 
 %----------------------------------------------------------------------------------------
 
+\section{Noise Robustness}
+
+\begin{frame}
+	\frametitle{Noise Robustness}
+
+	For each run, we track whether the majorization arrow
+	\begin{center}
+		$p^0 \prec p^1 \prec \cdots \prec p^M$
+	\end{center}
+	holds throughout Grover's evolution, and define two thresholds:
+
+	\smallskip
+	\pause
+
+	\begin{block}{$\delta_{\mathrm{maj}}$ (Marino et al., 2026)}
+		\begin{center}
+			Smallest noise rate at which the majorization arrow breaks: $\delta_{\mathrm{maj}} = \min\{\delta \ge 0 : \exists k,\ p^k \not\prec p^{k+1}\}$.
+		\end{center}
+	\end{block}
+
+	\smallskip
+	\pause
+
+	\begin{block}{$\delta_{\mathrm{adv}}$ (Gawron et al., 2012)}
+		\begin{center}
+			Smallest noise rate at which quantum advantage is lost: $\delta_{\mathrm{adv}} = \min\left\{ \delta \ge 0 : p_{\max}(\delta) \le p_{\min} \right\}$.
+		\end{center}
+	\end{block}
+
+	\vspace{-1mm}
+	{\footnotesize $p_{\max}(\delta)$ is the maximum success probability reached during the run at noise rate $\delta$
+	$p_{\min}$ is the minimum success probability needed to outperform classical search.}
+
+	\note{
+		Current quantum hardware is NISQ: noisy, intermediate-scale, with no error correction. Any near-term claim of quantum advantage has to survive that noise, not just the ideal, noiseless case.
+
+		If the majorization arrow breaks before quantum advantage is lost, it's an early-warning signal, a cheap way to detect when an algorithm is degrading before its speedup actually disappears.
+
+		And here's the fun part: this arrow isn't just a Grover thing, it shows up across a bunch of algorithm families. So it could double as a compass for designing new, noise-resilient algorithms.
+
+		We established before that, without noise, the majorization arrow holds for Grover's algorithm: $p^0 \prec p^1 \prec \cdots \prec p^M$.
+
+		Does it still hold when noise is fighting to flatten the distribution at every step? This is the central question of this thesis.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------------------
 \subsection{Per Gate Noise}
 
 \begin{frame}
@@ -1767,16 +1691,6 @@
 		\end{quantikz}
 		\end{center}
 	\end{block}
-\end{frame}
-
-%----------------------------------------------------------------------------------------
-
-\begin{frame}
-	\frametitle{Lorenz Curve}
-
-	\begin{center}
-		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\linewidth]{grover_noiseless_lorenz_curves.png}}}
-	\end{center}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
@@ -1862,7 +1776,60 @@
 
 \begin{frame}
 	\frametitle{Per Gate Noise}
-	
+
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.5\textwidth}
+			\centering
+			\textbf{Depolarizing}
+
+			\smallskip
+			\resizebox{\linewidth}{!}{
+			\begin{tabular}{ccccc}
+				\toprule
+				$n$ & $p_{\min}$ & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+				\midrule
+				5 & 0.632 & 0.0014 & 0.0015 & 1.1 \\
+				6 & 0.451 & 0.0003 & 0.0010 & 3.3 \\
+				7 & 0.348 & 0.0001 & 0.0006 & 6.0 \\
+				\bottomrule
+			\end{tabular}
+			}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\centering
+			\textbf{Amplitude Damping}
+
+			\smallskip
+			\resizebox{\linewidth}{!}{
+			\begin{tabular}{ccccc}
+				\toprule
+				$n$ & $p_{\min}$ & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+				\midrule
+				5 & 0.632 & 0.0009 & 0.0011 & 1.2 \\
+				6 & 0.451 & 0.0002 & 0.0007 & 3.5 \\
+				7 & 0.348 & 0.0001 & 0.0004 & 4.0 \\
+				\bottomrule
+			\end{tabular}
+			}
+		\end{column}
+	\end{columns}
+
+	\bigskip
+
+	\begin{center}
+		\alert{Critical noise thresholds for depolarizing (Dep) and amplitude damping (AD) channels.}
+	\end{center}
+
+	\note{
+		Table I from Marino, Bosyk \& Bellomo (2026), \emph{Majorization Arrow and Coherence in Noisy Grover Search}.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Per Gate Noise}
+
 	Across $n \in \{5,6,7\}$ and both noise channels, consistently:
 
 	\begin{exampleblock}{Result}
@@ -1929,7 +1896,7 @@
 			Noise channels & Depolarizing, Amplitude Damping, Phase Damping, \\
 			 & Bit-flip, Phase-flip, Bit-Phase-flip \\
 			Qubits $n$ & $\{3, 4, 5, 6, 7, 8\}$ \\
-			Noise rate $\delta$ & $[0, 0.2]$ \\
+			Noise rate $\delta$ & $[0, 0.25]$ \\
 			\bottomrule
 		\end{tabular}
 		\end{center}
@@ -2028,12 +1995,12 @@
 			\toprule
 			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
 			\midrule
-			\textcolor{magenta}{Depolarizing} & 0.020 & 0.025 & 1.3 \\
+			\textcolor{magenta}{Depolarizing} & 0.020 & 0.025 & 1.2 \\
 			\textcolor{qteal}{Amplitude Damping} & 0.050 & 0.069 & 1.4 \\
 			\textcolor{nmediumpurple}{Phase Damping} & 0.065 & 0.177 & 2.7 \\
 			\textcolor{ndarkorange}{Bit-flip} & 0.027 & 0.025 & 0.9 \\
-			\textcolor{nsaddlebrown}{Phase-flip} & 0.017 & 0.046 & 2.7 \\
-			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.014 & 0.018 & 1.3 \\
+			\textcolor{nsaddlebrown}{Phase-flip} & 0.017 & 0.046 & 2.8 \\
+			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.014 & 0.018 & 1.2 \\
 			\bottomrule
 		\end{tabular}
 	\end{center}
@@ -2075,7 +2042,7 @@
 			\textcolor{magenta}{Depolarizing} & 0.031 & 0.032 & 1.0 \\
 			\textcolor{qteal}{Amplitude Damping} & 0.084 & 0.100 & 1.2 \\
 			\textcolor{nmediumpurple}{Phase Damping} & 0.165 & 0.204 & 1.2 \\
-			\textcolor{ndarkorange}{Bit-flip} & 0.045 & 0.034 & 0.8 \\
+			\textcolor{ndarkorange}{Bit-flip} & 0.045 & 0.034 & 0.7 \\
 			\textcolor{nsaddlebrown}{Phase-flip} & 0.043 & 0.054 & 1.3 \\
 			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.023 & 0.023 & 1.0 \\
 			\bottomrule
@@ -2118,12 +2085,12 @@
 			\toprule
 			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
 			\midrule
-			\textcolor{magenta}{Depolarizing} & 0.008 & 0.031 & 3.9 \\
+			\textcolor{magenta}{Depolarizing} & 0.008 & 0.031 & 3.7 \\
 			\textcolor{qteal}{Amplitude Damping} & 0.024 & 0.104 & 4.3 \\
 			\textcolor{nmediumpurple}{Phase Damping} & 0.045 & 0.190 & 4.2 \\
-			\textcolor{ndarkorange}{Bit-flip} & 0.012 & 0.036 & 3.0 \\
-			\textcolor{nsaddlebrown}{Phase-flip} & 0.011 & 0.050 & 4.5 \\
-			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.006 & 0.023 & 3.8 \\
+			\textcolor{ndarkorange}{Bit-flip} & 0.012 & 0.036 & 3.1 \\
+			\textcolor{nsaddlebrown}{Phase-flip} & 0.011 & 0.050 & 4.4 \\
+			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.006 & 0.023 & 3.9 \\
 			\bottomrule
 		\end{tabular}
 	\end{center}
@@ -2131,20 +2098,93 @@
 	\bigskip
 	\pause
 
-	{\small Every channel now breaks 3--4.5$\times$ earlier than advantage is lost, and the gap keeps widening with $n$.}
+	{\small Every channel now breaks 3.1--4.4$\times$ earlier than advantage is lost, and the gap keeps widening with $n$.}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Per Iteration Noise $n = 7$}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{nr_7.png}}}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Results $n = 7$}
+
+	\begin{center}
+		{\small $n = 7$, \ $p_{\min} = 0.348$}
+
+		\bigskip
+
+		\begin{tabular}{lccc}
+			\toprule
+			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+			\midrule
+			\textcolor{magenta}{Depolarizing} & 0.012 & 0.026 & 2.2 \\
+			\textcolor{qteal}{Amplitude Damping} & 0.019 & 0.094 & 4.9 \\
+			\textcolor{nmediumpurple}{Phase Damping} & 0.067 & 0.158 & 2.4 \\
+			\textcolor{ndarkorange}{Bit-flip} & 0.017 & 0.032 & 1.8 \\
+			\textcolor{nsaddlebrown}{Phase-flip} & 0.017 & 0.041 & 2.4 \\
+			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.008 & 0.020 & 2.4 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	{\small The gap narrows for some channels relative to $n=6$, but the arrow still breaks 1.8--4.9$\times$ earlier than advantage is lost.}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Per Iteration Noise $n = 8$}
+
+	\begin{center}
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{\includegraphics[width=0.85\textwidth]{nr_8.png}}}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Results $n = 8$}
+
+	\begin{center}
+		{\small $n = 8$, \ $p_{\min} = 0.259$}
+
+		\bigskip
+
+		\begin{tabular}{lccc}
+			\toprule
+			Noise & $\delta_{\mathrm{maj}}$ & $\delta_{\mathrm{adv}}$ & $\delta_{\mathrm{adv}}/\delta_{\mathrm{maj}}$ \\
+			\midrule
+			\textcolor{magenta}{Depolarizing} & 0.003 & 0.020 & 6.0 \\
+			\textcolor{qteal}{Amplitude Damping} & 0.008 & 0.075 & 9.1 \\
+			\textcolor{nmediumpurple}{Phase Damping} & 0.018 & 0.122 & 6.7 \\
+			\textcolor{ndarkorange}{Bit-flip} & 0.005 & 0.026 & 5.6 \\
+			\textcolor{nsaddlebrown}{Phase-flip} & 0.005 & 0.031 & 6.8 \\
+			\textcolor{nforestgreen}{Bit-Phase-flip} & 0.002 & 0.015 & 6.5 \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+
+	\bigskip
+	\pause
+
+	{\small At the largest system size tested, the gap widens to 5.6--9.1$\times$, the widest margin across all $n$.}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 
 \begin{frame}
 	\frametitle{Conclusions}
-
-	\begin{block}{Coherence equivalence (Proposition 1)}
-		In the noiseless regime, the majorization arrow is equivalent to a \alert{coherence arrow}: each step consumes coherence through an incoherent operation, giving the arrow a precise resource-theoretic meaning.
-	\end{block}
-
-	\bigskip
-	\pause
 
 	\begin{exampleblock}{Noise robustness}
 		Across all noise models and system sizes tested, $\delta_{\mathrm{maj}} < \delta_{\mathrm{adv}}$ holds consistently: the arrow breaks before quantum advantage is lost, making it an \alert{early-warning indicator} of algorithmic degradation.
@@ -2219,7 +2259,7 @@
 				\hspace{2mm}%
 				\begin{minipage}[c]{0.70\linewidth}
 					\small\RaggedRight
-					Universidad de Buenos Aires\\ \n
+					Universidad de Buenos Aires\\
 					Departamento de Computación
 				\end{minipage}
 			\end{tcolorbox}
