@@ -1,13 +1,3 @@
-"""Average the Lorenz-curve statistics of Vallejos, de Melo & Carlo
-(Phys. Rev. A 104, 012602) over many random realizations of an algorithm.
-
-Algorithm-agnostic, like `shots`: it takes any constructed `Algorithm` that
-implements `reseed()` (currently `RandomCircuit`), runs it `realizations` times
-with independent seeds, and folds each trajectory's per-step Lorenz curves into
-running mean / std accumulators.
-"""
-from __future__ import annotations
-
 import numpy as np
 
 from experiments.experiment import Experiment
@@ -15,34 +5,57 @@ from models.majorization_stats import MajorizationStats
 from utils.majorization import lorenz_curve
 from utils.printers import print_progress_bar
 
+# Promedia las curvas de Lorenz sobre muchas realizaciones de un circuito
+# aleatorio, como en Vallejos, de Melo y Carlo (Phys. Rev. A 104, 012602).
+#
+# Una sola realizacion es muy ruidosa: de un paso al siguiente las curvas de
+# Lorenz se cruzan seguido (ninguna mayoriza a la otra). Si promediamos muchas
+# realizaciones los cruces desaparecen y queda una mayorizacion decreciente
+# prolija (Fig. 1 del paper). La desviacion estandar de las curvas es lo que
+# separa a los gate sets universales de los que no lo son (Fig. 3).
+#
+# Igual que shots, no depende de un algoritmo en particular: sirve para
+# cualquiera que tenga reseed(). Por ahora el unico es RandomCircuit.
 
-class _Welford:
-    """Vectorised running mean / M2 over realizations (Welford's algorithm)."""
+
+class RunningStats:
+    # Media y desviacion estandar calculadas sobre la marcha (algoritmo de Welford),
+    # asi no hay que guardar en memoria las curvas de todas las realizaciones.
+    # Anda con arrays: cada punto k de la curva lleva su propia media.
 
     def __init__(self):
         self.count = 0
-        self.mean: np.ndarray | None = None
-        self.M2: np.ndarray | None = None
+        self.mean = None
+        self.sq_dev = None   # acumula (x - media vieja) * (x - media nueva)
 
-    def update(self, x: np.ndarray) -> None:
+    def update(self, x):
         x = np.asarray(x, dtype=float)
         if self.mean is None:
             self.mean = np.zeros_like(x)
-            self.M2 = np.zeros_like(x)
+            self.sq_dev = np.zeros_like(x)
         self.count += 1
         delta = x - self.mean
         self.mean += delta / self.count
-        self.M2 += delta * (x - self.mean)
+        self.sq_dev += delta * (x - self.mean)
 
     @property
-    def sd(self) -> np.ndarray:
+    def sd(self):
         if self.count < 2:
             return np.zeros_like(self.mean)
-        return np.sqrt(self.M2 / (self.count - 1))
+        # dividimos por n-1 porque es la desviacion muestral
+        return np.sqrt(self.sq_dev / (self.count - 1))
 
 
 class MajorizationEnsemble(Experiment):
     name = 'majorization_ensemble'
+    """
+    Corre `algo` muchas veces con seeds distintas y promedia sus curvas de Lorenz.
+
+    algo:         algoritmo ya construido que tenga reseed(), ej. RandomCircuit(n=6, gate_set='CliffordT')
+    realizations: cuantas realizaciones promediar
+    seed:         seed madre, de ahi salen las seeds de cada realizacion
+    keep:         cuantas corridas completas guardar en el resultado (el promedio usa todas igual)
+    """
 
     def __init__(self, algo, realizations: int = 500, seed: int = None, keep: int = 25):
         self.algo = algo
@@ -53,42 +66,42 @@ class MajorizationEnsemble(Experiment):
     def run(self, verbosity: int = 1) -> MajorizationStats:
         result = MajorizationStats(repr(self.algo), keep=self.keep)
         result.realizations = self.realizations
-        children = np.random.SeedSequence(self.seed).spawn(self.realizations)
+        result.label = self._legend_label()
 
-        lor: list[_Welford] | None = None
-        crossings: np.ndarray | None = None   # per recorded gap: # realizations where the two curves cross
-        pmax_w = _Welford()
+        # una seed independiente para cada realizacion, todas sacadas de self.seed
+        seeds = np.random.SeedSequence(self.seed).spawn(self.realizations)
+
+        curve_stats = None   # un RunningStats por cada estado guardado
+        crossings = None     # para cada par de pasos seguidos: en cuantas realizaciones se cruzan las curvas
+        pmax_stats = RunningStats()
 
         for r in range(self.realizations):
-            run = self.algo.reseed(children[r]).run(verbosity=0)
-            probs = [s.probabilities for s in run.states]
+            run = self.algo.reseed(seeds[r]).run(verbosity=0)
+            probs = [state.probabilities for state in run.states]
             curves = [lorenz_curve(p) for p in probs]
 
-            if lor is None:
-                S = len(curves)
-                lor = [_Welford() for _ in range(S)]
-                crossings = np.zeros(S - 1)
-                N = len(probs[0])
+            # recien despues de la primera corrida sabemos cuantos pasos hay
+            if curve_stats is None:
+                n_steps = len(curves)
+                dim = len(probs[0])   # 2^n
+                curve_stats = [RunningStats() for _ in range(n_steps)]
+                crossings = np.zeros(n_steps - 1)
                 result._n_qubits = run.n_qubits
-                result.k_grid = np.arange(N + 1) / N
-                re = int(getattr(self.algo, 'record_every', 1))
-                result.recorded_gate_counts = [0] + [
-                    min((j + 1) * re, getattr(self.algo, 'steps', (j + 1) * re))
-                    for j in range(S - 1)
-                ]
+                result.k_grid = np.arange(dim + 1) / dim
+                result.recorded_gate_counts = self._gate_counts(n_steps)
 
-            for j, c in enumerate(curves):
-                lor[j].update(c)
-            # Vallejos et al. Fig. 1(a): within one realization a step is often a
-            # *crossing* (the two Lorenz curves are not majorization-ordered
-            # either way). d = curve[j] - curve[j-1]; crossing iff min(d) < 0 and
-            # max(d) > 0. These vanish under averaging (Fig. 1b), leaving clean
-            # decreasing majorization.
-            for j in range(1, len(curves)):
-                d = curves[j] - curves[j - 1]
-                if d.min() < -1e-9 and d.max() > 1e-9:
+            for j, curve in enumerate(curves):
+                curve_stats[j].update(curve)
+
+            # Dos curvas se cruzan si la resta cambia de signo: para algun k una
+            # queda arriba y para otro k queda abajo, o sea ninguna mayoriza a la otra.
+            # El 1e-9 es para no contar como cruce un error de redondeo.
+            for j in range(1, n_steps):
+                diff = curves[j] - curves[j - 1]
+                if diff.min() < -1e-9 and diff.max() > 1e-9:
                     crossings[j - 1] += 1
-            pmax_w.update(np.array([float(probs[-1].max())]))
+
+            pmax_stats.update(probs[-1].max())
 
             if r < self.keep:
                 result.add(run)
@@ -96,30 +109,40 @@ class MajorizationEnsemble(Experiment):
             if verbosity >= 1:
                 print_progress_bar(r + 1, self.realizations, label='realizations')
 
-        result.avg_lorenz = np.stack([w.mean for w in lor])
-        result.sd_lorenz = np.stack([w.sd for w in lor])
-        # decreasing majorization *on average*: does averaged curve j-1 sit above
-        # averaged curve j at every partial sum? >= 0 (within noise) means yes.
-        A = result.avg_lorenz
-        result.avg_persistence = np.array(
-            [float(np.min(A[j - 1] - A[j])) for j in range(1, len(A))]
-        )
+        result.avg_lorenz = np.stack([stats.mean for stats in curve_stats])
+        result.sd_lorenz = np.stack([stats.sd for stats in curve_stats])
+
+        # Mayorizacion decreciente en promedio: la curva promedio del paso j-1 tiene
+        # que estar arriba (o igual) de la del paso j para todo k. Guardamos la peor
+        # diferencia de cada par; si da >= 0 (salvo ruido) se cumple.
+        avg = result.avg_lorenz
+        result.avg_persistence = np.array([float(np.min(avg[j - 1] - avg[j])) for j in range(1, len(avg))])
         result.crossing_rate = crossings / self.realizations
-        result.final_avg_pmax = float(pmax_w.mean[0])
-        result.final_sd_pmax = float(pmax_w.sd[0])
+        result.final_avg_pmax = float(pmax_stats.mean)
+        result.final_sd_pmax = float(pmax_stats.sd)
 
         if verbosity >= 1:
             print()
             self._print_summary(result)
         return result
 
+    def _legend_label(self) -> str:
+        gate_set = getattr(self.algo, 'gate_set', None)
+        if gate_set is None:
+            return type(self.algo).__name__
+        # (RS) cuando arranca de un producto de qubits random en vez de |0...0⟩
+        if getattr(self.algo, 'initial_state', 'zero') == 'random_product':
+            return f'{gate_set.name} (RS)'
+        return gate_set.name
+
+    def _gate_counts(self, n_steps: int) -> list[int]:
+        # cuantas compuertas lleva el circuito en cada estado guardado: 0, re, 2re, ...
+        # y el ultimo se corta en steps si steps no es multiplo de record_every
+        record_every = int(getattr(self.algo, 'record_every', 1))
+        steps = getattr(self.algo, 'steps', record_every * (n_steps - 1))
+        return [min(j * record_every, steps) for j in range(n_steps)]
+
     def _print_summary(self, result: MajorizationStats) -> None:
-        print(f'  {result.algo_label}')
-        print(f'  realizations={result.realizations}  recorded steps={len(result.recorded_gate_counts)}'
-              f'  kept={len(result.runs)}')
-        print(f'  final max p  = {result.final_avg_pmax:.4f} ± {result.final_sd_pmax:.4f}')
-        print(f'  max sigma[F(k)] (asymptotic) = {float(result.sd_lorenz.max()):.4f}')
-        worst = float(result.avg_persistence.min())
-        print(f'  decreasing majorization on average: worst partial-sum gap = {worst:+.4f}'
-              f'  ({"holds" if worst > -5e-3 else "wobbles"})')
-        print(f'  per-realization crossing rate (mean over steps) = {float(result.crossing_rate.mean()):.3f}')
+        print(f'  {result.algo_label}, {result.realizations} realizations')
+        print(f'  max sigma[F(k)] = {float(result.sd_lorenz.max()):.4f}')
+        print(f'  worst gap between averaged curves = {float(result.avg_persistence.min()):+.4f}')

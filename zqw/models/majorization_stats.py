@@ -21,7 +21,8 @@ class MajorizationStats(MultiRunHistory):
 
     def __init__(self, algo_label: str = '', keep: int = 25):
         super().__init__(p_min=None, lighten=True)
-        self.algo_label = algo_label
+        self.algo_label = algo_label   # full repr(algo), for __repr__ / summary
+        self.label = algo_label        # short tag for plot legends (set by the experiment)
         self.keep = keep
         self._n_qubits: int | None = None
         self.realizations: int = 0

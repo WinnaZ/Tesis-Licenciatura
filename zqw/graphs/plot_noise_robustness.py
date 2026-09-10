@@ -16,8 +16,6 @@ _LOC_ALIASES = {
 class PlotNoiseRobustness(Grapher):
     name = 'noise_robustness'
 
-    _BASE_HEIGHT = 9  # figure height (inches) the reference font sizes below were tuned against
-
     def __init__(self, result: MultiRunHistory | list[MultiRunHistory], source_name: str = '', o: str | None = None,
                  show_info: bool = True, p: str = 'bottom-left'):
         self._results = result if isinstance(result, list) else [result]
@@ -33,29 +31,6 @@ class PlotNoiseRobustness(Grapher):
             self._plot_multi()
         else:
             self._plot_single()
-
-    def _fs(self, fig, base: float) -> float:
-        """Scale a reference font size (tuned at _BASE_HEIGHT inches) to the actual figure height."""
-        return base * fig.get_size_inches()[1] / self._BASE_HEIGHT
-
-    def _install_responsive_fonts(self, fig, targets: list[tuple[object, float]]) -> None:
-        """Keep font sizes at a constant fraction of figure height as the window is interactively resized.
-
-        Without this, fontsize= is baked in as an absolute point size at creation time (matching
-        whatever size _show_fullscreen maximized to), so shrinking the window afterward leaves the
-        text at its original point size, i.e. relatively huge against the smaller canvas.
-        """
-        def _on_resize(event):
-            h = fig.get_size_inches()[1]
-            scale = h / self._BASE_HEIGHT
-            for artist, base in targets:
-                if artist is None:
-                    continue
-                artists = artist if isinstance(artist, (list, tuple)) else [artist]
-                for a in artists:
-                    a.set_fontsize(base * scale)
-            fig.canvas.draw_idle()
-        fig.canvas.mpl_connect('resize_event', _on_resize)
 
     def _plot_single(self) -> None:
         import matplotlib.pyplot as plt
