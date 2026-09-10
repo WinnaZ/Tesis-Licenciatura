@@ -6,7 +6,7 @@ from algorithms.Grover import Grover, optimal_iterations
 from experiments.experiment import Experiment
 from models.run_history import MultiRunHistory
 
-from utils.majorization import majorization_persistence, p_min_advantage
+from utils.majorization import p_min_advantage
 from utils.printers import print_sweep_progress
 
 
@@ -26,8 +26,8 @@ class NoiseRobustness(Experiment):
         self.sol_indices  = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
 
     def run(self, verbosity: int = 1) -> MultiRunHistory:
-        p_min = p_min_advantage(self.n)
-        result = MultiRunHistory(p_min)
+        result = MultiRunHistory(p_min_advantage(self.n))
+        result.marked_indices = self.sol_indices
 
         for i, delta in enumerate(self.delta_values):
             noise = self._noise_cls(**{self._noise_param: delta})
@@ -35,27 +35,14 @@ class NoiseRobustness(Experiment):
                 n=self.n, steps=self.optimal_steps,
                 solutions=self.solutions, noise=noise,
             ).grover_alorithm()
-            states = [history.initial_state] + [step.final_state for step in history.steps]
-            probs_seq = [s.probabilities for s in states]
-            m_values = [
-                majorization_persistence(probs_seq[k - 1], probs_seq[k])
-                for k in range(1, len(probs_seq))
-            ]
-            arrow_broken = any(m < 0 for m in m_values)
-            pmax = float(sum(probs_seq[-1][idx] for idx in self.sol_indices))
-            result.register(
-                self.n, self.noise_type, delta, pmax, arrow_broken,
-                m_values=m_values,
-                purity=[s.purity for s in states],
-                entropy=[s.entropy for s in states],
-                probs_seq=probs_seq,
-            )
-            # `history` (and its per-step density matrices) falls out of scope
-            # here and is garbage-collected before the next δ — nothing above
-            # keeps a reference to it.
+            # add() stores a lightened copy (density matrices dropped); `history`
+            # and its full per-step ρ then fall out of scope and are collected
+            # before the next δ.
+            result.add(history)
 
             if verbosity >= 1:
-                print_sweep_progress(i, len(self.delta_values), delta, pmax, arrow_broken)
+                print_sweep_progress(i, len(self.delta_values), delta,
+                                     result.pmax_values[-1], result.arrow_broken_values[-1])
 
         if verbosity >= 1:
             print()

@@ -2,8 +2,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import numpy as np
+
 from models.saveable import Saveable
-from models.state import State
+from models.state import State, MixedQuantumState
+from utils.majorization import majorization_persistence
 
 Substep = State | None
 
@@ -55,85 +58,185 @@ class RunHistory(Saveable):
         return f'RunHistory({algo}n={self.n_qubits}, steps={len(self.steps)}{noise})'
 
 
+def _lighten(run: RunHistory) -> RunHistory:
+    """A copy of `run` with every state passed through State.lightweight(), i.e.
+    density matrices dropped. Used when a run is folded into a MultiRunHistory, so
+    a whole sweep never holds more than one full trajectory at a time."""
+    lite = RunHistory(run.n_qubits, run.n_steps, run.algorithm_name,
+                      run.noise_type, run.noise_delta)
+    lite.initial_state = run.initial_state.lightweight() if run.initial_state is not None else None
+    for step in run.steps:
+        lite.steps.append(Step(
+            step.index,
+            [s.lightweight() if s is not None else None for s in step.substeps],
+            list(step.labels),
+        ))
+    return lite
+
+
 class MultiRunHistory(Saveable):
-    """
-    Per-δ sweep summary. Deliberately does NOT retain the full RunHistory
-    (and its per-step density matrices) for each δ — at delta_step=1e-4
-    over a wide range that's thousands of runs, and a full trajectory is
-    ~23MiB/run for n=8, so keeping all of them exhausts RAM long before the
-    sweep finishes. Instead register() takes the already-derived per-step
-    quantities (probabilities, majorization values, purity, entropy), whose
-    total size across the whole sweep is negligible in comparison, and lets
-    the source RunHistory get garbage-collected right after.
+    """A batch of RunHistory objects (one per swept point), plus the derived
+    quantities a sweep cares about, all computed lazily from the runs rather
+    than stored alongside them.
 
-    Objects pickled before this change only have `.histories` (a
-    list[RunHistory]) instead of the `_n`/`_noise_type`/`_delta_values`
-    attributes below — the `hasattr(self, '_n')` checks keep those old
-    saves loadable and plottable without migrating them.
+    Every run added is lightened first (see `_lighten`), so retaining the whole
+    batch costs a probability vector per step, not a 2ⁿ×2ⁿ density matrix.
+
+    Old pickles: `__setstate__` upgrades both the ancient `.histories`
+    (list[RunHistory]) format and the lean `_delta_values`/`probs_seq`/... format
+    into `self.runs`, keeping the lean format's stored scalars verbatim so plots
+    reproduce byte-for-byte.
     """
-    def __init__(self, p_min: float):
+
+    def __init__(self, p_min: float | None = None, lighten: bool = True):
         self.p_min = p_min
-        self._n: int | None = None
-        self._noise_type: str = ''
-        self._delta_values: list[float] = []
-        self.pmax_values: list[float] = []
-        self.arrow_broken_values: list[bool] = []
-        self.m_values: list[list[float]] = []
-        self.purity: list[list[float]] = []
-        self.entropy: list[list[float]] = []
-        self.probs_seq: list[list] = []
+        self.lighten = lighten
+        self.runs: list[RunHistory] = []
+        self.marked_indices: list[int] | None = None   # set by noise_robustness for pmax
+        self._derived_cache: dict[int, dict] = {}       # id(run) -> {probs_seq, m_values}
 
+    def add(self, run: RunHistory) -> None:
+        self.runs.append(_lighten(run) if self.lighten else run)
+
+    def __getstate__(self) -> dict:
+        return {k: v for k, v in self.__dict__.items() if k != '_derived_cache'}
+
+    def __len__(self) -> int:
+        return len(self.runs)
+
+    def __iter__(self):
+        return iter(self.runs)
+
+    def __getitem__(self, i):
+        return self.runs[i]
+
+    # --- identity ---
     @property
     def n(self) -> int:
-        return self._n if hasattr(self, '_n') else self.histories[0].n_qubits
+        return self.runs[0].n_qubits
+
+    @property
+    def n_qubits(self) -> int:
+        return self.runs[0].n_qubits
 
     @property
     def noise_type(self) -> str:
-        return self._noise_type if hasattr(self, '_n') else self.histories[0].noise_type
+        return self.runs[0].noise_type
 
     @property
     def delta_values(self) -> list[float]:
-        return self._delta_values if hasattr(self, '_n') else [h.noise_delta for h in self.histories]
+        return [r.noise_delta for r in self.runs]
 
+    # --- per-run quantities (were stored; now derived once and memoized) ---
+    def _states(self, run: RunHistory) -> list[State]:
+        return [run.initial_state, *(s.final_state for s in run.steps)]
+
+    def _derived(self, run: RunHistory) -> dict:
+        # A run never changes after add(), so its probs/majorization sequence is
+        # computed once. Without this, a whole-list property called per swept
+        # point (as noise_robustness does for its progress line) is O(N²).
+        cache = self.__dict__.setdefault('_derived_cache', {})
+        d = cache.get(id(run))
+        if d is None:
+            ps = [s.probabilities for s in self._states(run)]
+            d = {
+                'probs_seq': ps,
+                'm_values': [majorization_persistence(ps[k - 1], ps[k])
+                             for k in range(1, len(ps))],
+            }
+            cache[id(run)] = d
+        return d
+
+    def _probs_seq(self, run: RunHistory) -> list[np.ndarray]:
+        return self._derived(run)['probs_seq']
+
+    def _m_values(self, run: RunHistory) -> list[float]:
+        return self._derived(run)['m_values']
+
+    def pmax_of(self, run: RunHistory) -> float:
+        final = self._probs_seq(run)[-1]
+        idx = self.marked_indices
+        return float(sum(final[i] for i in idx)) if idx else float(final.max())
+
+    def arrow_broken_of(self, run: RunHistory) -> bool:
+        return any(m < 0 for m in self._m_values(run))
+
+    @property
+    def pmax_values(self) -> list[float]:
+        if getattr(self, '_legacy_pmax', None) is not None:
+            return self._legacy_pmax
+        return [self.pmax_of(r) for r in self.runs]
+
+    @property
+    def arrow_broken_values(self) -> list[bool]:
+        if getattr(self, '_legacy_broken', None) is not None:
+            return self._legacy_broken
+        return [self.arrow_broken_of(r) for r in self.runs]
+
+    @property
+    def m_values(self) -> list[list[float]]:
+        return [self._m_values(r) for r in self.runs]
+
+    @property
+    def purity(self) -> list[list[float | None]]:
+        return [[s.purity for s in self._states(r)] for r in self.runs]
+
+    @property
+    def entropy(self) -> list[list[float | None]]:
+        return [[s.entropy for s in self._states(r)] for r in self.runs]
+
+    # --- sweep summary (unchanged semantics) ---
     @property
     def delta_maj(self) -> float | None:
         return next((d for d, broken in zip(self.delta_values, self.arrow_broken_values) if broken), None)
 
     @property
     def delta_adv(self) -> float | None:
+        if self.p_min is None:
+            return None
         return next((d for d, pmax in zip(self.delta_values, self.pmax_values) if pmax <= self.p_min), None)
 
-    def register(
-        self, n_qubits: int, noise_type: str, delta: float, pmax: float, arrow_broken: bool,
-        m_values: list[float], purity: list[float], entropy: list[float], probs_seq: list,
-    ) -> None:
-        if self._n is None:
-            self._n = n_qubits
-            self._noise_type = noise_type
-        self._delta_values.append(delta)
-        self.pmax_values.append(pmax)
-        self.arrow_broken_values.append(arrow_broken)
-        self.m_values.append(m_values)
-        self.purity.append(purity)
-        self.entropy.append(entropy)
-        self.probs_seq.append(probs_seq)
-
-    def __len__(self) -> int:
-        return len(self.pmax_values) if hasattr(self, '_n') else len(self.histories)
-
-    def __iter__(self):
-        if hasattr(self, '_n'):
-            return iter(zip(self.delta_values, self.pmax_values, self.arrow_broken_values))
-        return iter(self.histories)
+    def __setstate__(self, state: dict) -> None:
+        self.__dict__.update(state)
+        self.__dict__.setdefault('lighten', True)
+        self.__dict__.setdefault('marked_indices', None)
+        if hasattr(self, 'runs'):
+            return
+        self.runs = []
+        if 'histories' in state:                       # ancient: already a list[RunHistory]
+            self.runs = [_lighten(h) for h in state['histories']]
+        elif '_delta_values' in state:                 # lean: rehydrate populations-only runs
+            self._legacy_pmax = state.get('pmax_values')
+            self._legacy_broken = state.get('arrow_broken_values')
+            n = state.get('_n')
+            noise_type = state.get('_noise_type', '')
+            for i, delta in enumerate(state['_delta_values']):
+                ps = state['probs_seq'][i]
+                pur = state.get('purity', [[None] * len(ps)] * len(state['_delta_values']))[i]
+                ent = state.get('entropy', [[None] * len(ps)] * len(state['_delta_values']))[i]
+                run = RunHistory(n, len(ps) - 1, algorithm_name='grover',
+                                 noise_type=noise_type, noise_delta=delta)
+                run.initial_state = MixedQuantumState(
+                    None, 'initial', _probs=np.asarray(ps[0]), _purity=pur[0], _entropy=ent[0])
+                for k in range(1, len(ps)):
+                    run.steps.append(Step(k, [MixedQuantumState(
+                        None, f'step {k}', _probs=np.asarray(ps[k]),
+                        _purity=pur[k], _entropy=ent[k])], []))
+                self.runs.append(run)
+        # `pmax_values` / `arrow_broken_values` survive as `_legacy_*` (read by the
+        # properties for byte-identical old plots); everything else is now derived.
+        for k in ('_n', '_noise_type', '_delta_values', 'probs_seq', 'm_values',
+                  'purity', 'entropy', 'pmax_values', 'arrow_broken_values', 'histories'):
+            self.__dict__.pop(k, None)
 
     def __repr__(self) -> str:
-        d0, d1 = self.delta_values[0], self.delta_values[-1]
-        n = len(self.delta_values)
-        step = (d1 - d0) / (n - 1) if n > 1 else 0.0
+        if not self.runs:
+            return 'MultiRunHistory(empty)'
+        d = self.delta_values
         maj = f'{self.delta_maj:.4f}' if self.delta_maj is not None else 'None'
         adv = f'{self.delta_adv:.4f}' if self.delta_adv is not None else 'None'
         return (
             f'MultiRunHistory(n={self.n}, {self.noise_type},'
-            f' δ∈[{d0:.2f}, {d1:.2f}] Δ={step:.4f} ×{n},'
-            f' p_min={self.p_min:.3f}, δ_maj={maj}, δ_adv={adv})'
+            f' δ∈[{d[0]:.3f}, {d[-1]:.3f}] ×{len(d)},'
+            f' p_min={self.p_min}, δ_maj={maj}, δ_adv={adv})'
         )

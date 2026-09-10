@@ -1,5 +1,5 @@
 from models.saveable import Saveable
-from models.state import State, QuantumState, PureQuantumState, MixedQuantumState, ClassicalState, SampledState
+from models.state import State, QuantumState, PureQuantumState, MixedQuantumState
 from models.run_history import Step, RunHistory, Substep, MultiRunHistory
 
 __all__ = [
@@ -8,8 +8,6 @@ __all__ = [
     "QuantumState",
     "PureQuantumState",
     "MixedQuantumState",
-    "ClassicalState",
-    "SampledState",
     "Step",
     "RunHistory",
     "Substep",
