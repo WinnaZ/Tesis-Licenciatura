@@ -41,8 +41,9 @@ class NoiseRobustness(Experiment):
             result.add(history)
 
             if verbosity >= 1:
+                last = result.runs[-1]
                 print_sweep_progress(i, len(self.delta_values), delta,
-                                     result.pmax_values[-1], result.arrow_broken_values[-1])
+                                     result.pmax_of(last), result.arrow_broken_of(last))
 
         if verbosity >= 1:
             print()

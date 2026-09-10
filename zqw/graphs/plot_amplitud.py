@@ -10,7 +10,7 @@ def _bar_values(state):
         # meaningful, keep it. Genuinely complex circuits (QFT): no single
         # meaningful scalar phase for a 1-D bar, so fall back to magnitude.
         return vec.real if np.allclose(vec.imag, 0) else np.abs(vec)
-    # No amplitude exists for this state (mixed / sampled / classical) —
+    # No amplitude exists for this state (a mixed / populations-only state):
     # √probabilities is the closest magnitude-only stand-in for a bar height.
     return np.sqrt(state.probabilities)
 

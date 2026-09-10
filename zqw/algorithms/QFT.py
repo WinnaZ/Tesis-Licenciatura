@@ -120,7 +120,7 @@ class QFT(Algorithm):
         # definición estándar de la QFT. Los SWAPs corrigen eso: el qubit más
         # significativo del resultado queda en qbits[n-1] como se espera.
         # Solo se aplican cuando el circuito es completo (steps >= n).
-        # (En muchos algoritmos — como la estimación de fase — se omiten estos
+        # (En muchos algoritmos, como la estimación de fase, se omiten estos
         # SWAPs porque la inversión se puede absorber en el circuito siguiente.)
         if steps >= n:
             for i in range(n // 2):

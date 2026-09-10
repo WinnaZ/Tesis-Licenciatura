@@ -88,7 +88,7 @@ class DeutschJozsa(Algorithm):
         qbits = QuantumRegister(n)
         circuit = QuantumCircuit(qbits)
 
-        # First Hadamard layer — uniform superposition over all 2^n inputs
+        # First Hadamard layer: uniform superposition over all 2^n inputs
         circuit.h(qbits)
         initial = QuantumState.from_circuit(circuit, n, label="initial")
         run_history.register_initial(initial)
@@ -96,12 +96,12 @@ class DeutschJozsa(Algorithm):
         if verbosity >= 1:
             cprint([(Colors.TEAL, f"n={n}  oracle: {self._oracle_label()}\n")])
 
-        # Oracle — encodes phase (−1)^{f(x)} on each |x⟩
+        # Oracle: encodes phase (−1)^{f(x)} on each |x⟩
         self.oracle(circuit, qbits)
         self.noise.apply(circuit, qbits)
         after_oracle = QuantumState.from_circuit(circuit, n, label="after oracle")
 
-        # Second Hadamard layer — interference collapses state to |0…0⟩ or |s⟩
+        # Second Hadamard layer: interference collapses state to |0…0⟩ or |s⟩
         circuit.h(qbits)
         final = QuantumState.from_circuit(circuit, n, label="final")
 

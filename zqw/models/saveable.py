@@ -7,7 +7,7 @@ _SAVES_DIR = Path(__file__).parent.parent / '.db'
 
 
 def _lookup_name(obj) -> tuple[str, dict]:
-    from context import namespace  # lazy import — both modules are loaded by call time
+    from context import namespace  # lazy import, both modules are loaded by call time
     names = [k for k, v in namespace.items() if v is obj and not k.startswith('_')]
     return (names[-1] if names else 'unnamed'), namespace
 

@@ -98,7 +98,7 @@ class QuantumZoeShell(cmd.Cmd):
     # commands
 
     def do_run(self, line):
-        """run <name> key=value [key=value ...] [-v]  — run an algorithm or experiment"""
+        """run <name> key=value [key=value ...] [-v]  : run an algorithm or experiment"""
         import inspect
         parts = line.split()
         if len(parts) < 1:
@@ -181,7 +181,7 @@ class QuantumZoeShell(cmd.Cmd):
         cprint([(Colors.GREEN, f'Saved: {key}')])
 
     def do_graph(self, line):
-        """graph <name> [variable] [o=filename] [p=top-right|bottom-left] [--no-info]  — plot a graph; --no-info keeps the legend box but strips its numeric values; uses last run result if variable omitted"""
+        """graph <name> [variable] [o=filename] [p=top-right|bottom-left] [--no-info]  : plot a graph; --no-info keeps the legend box but strips its numeric values; uses last run result if variable omitted"""
         import inspect
         parts = line.split()
         if not parts:
@@ -231,7 +231,7 @@ class QuantumZoeShell(cmd.Cmd):
             import traceback; traceback.print_exc()
 
     def do_load(self, line):
-        """load <name> [<name2> ...] | load all  — load saved variable(s) from .db/ into the namespace"""
+        """load <name> [<name2> ...] | load all  : load saved variable(s) from .db/ into the namespace"""
         names = line.split()
         if not names:
             cprint([(Colors.RED, 'Usage: load <name> [<name2> ...] | load all')])
@@ -258,7 +258,7 @@ class QuantumZoeShell(cmd.Cmd):
             cprint([(Colors.FOREST_GREEN, f'  loaded: {", ".join(loaded)}')])
 
     def do_unload(self, line):
-        """unload <name> [<name2> ...] | unload all  — remove loaded variable(s) from the namespace (kept on disk)"""
+        """unload <name> [<name2> ...] | unload all  : remove loaded variable(s) from the namespace (kept on disk)"""
         names = line.split()
         if not names:
             cprint([(Colors.RED, 'Usage: unload <name> [<name2> ...] | unload all')])

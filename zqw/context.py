@@ -110,7 +110,7 @@ class CommandLexer(Lexer):
 
 
 def _attr_completions(expr: str, ns: dict):
-    """Yield (attr_name, start_position) using jedi.Interpreter — same backend as IPython."""
+    """Yield (attr_name, start_position) using jedi.Interpreter, same backend as IPython."""
     if '=' in expr:
         _, _, expr = expr.partition('=')
     attr_prefix = expr.rsplit('.', 1)[-1] if '.' in expr else expr
