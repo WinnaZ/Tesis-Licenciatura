@@ -49,6 +49,11 @@ class RunHistory(Saveable):
         return self.steps[-1].final_state if self.steps else self.initial_state
 
     @property
+    def states(self) -> list[State]:
+        """The trajectory: initial state followed by each step's final state."""
+        return [self.initial_state, *(s.final_state for s in self.steps)]
+
+    @property
     def delta_values(self):
         raise AttributeError(f"{type(self).__name__} does not support delta_values")
 
@@ -128,9 +133,6 @@ class MultiRunHistory(Saveable):
         return [r.noise_delta for r in self.runs]
 
     # --- per-run quantities (were stored; now derived once and memoized) ---
-    def _states(self, run: RunHistory) -> list[State]:
-        return [run.initial_state, *(s.final_state for s in run.steps)]
-
     def _derived(self, run: RunHistory) -> dict:
         # A run never changes after add(), so its probs/majorization sequence is
         # computed once. Without this, a whole-list property called per swept
@@ -138,7 +140,7 @@ class MultiRunHistory(Saveable):
         cache = self.__dict__.setdefault('_derived_cache', {})
         d = cache.get(id(run))
         if d is None:
-            ps = [s.probabilities for s in self._states(run)]
+            ps = [s.probabilities for s in run.states]
             d = {
                 'probs_seq': ps,
                 'm_values': [majorization_persistence(ps[k - 1], ps[k])
@@ -179,11 +181,11 @@ class MultiRunHistory(Saveable):
 
     @property
     def purity(self) -> list[list[float | None]]:
-        return [[s.purity for s in self._states(r)] for r in self.runs]
+        return [[s.purity for s in r.states] for r in self.runs]
 
     @property
     def entropy(self) -> list[list[float | None]]:
-        return [[s.entropy for s in self._states(r)] for r in self.runs]
+        return [[s.entropy for s in r.states] for r in self.runs]
 
     # --- sweep summary (unchanged semantics) ---
     @property
