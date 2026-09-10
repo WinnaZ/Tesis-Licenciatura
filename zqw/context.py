@@ -56,7 +56,11 @@ _build_namespace()
 
 
 def reload_context():
-    _skip = {'graphs.grapher', 'experiments.experiment', 'experiments.__init__', 'noise.Noise'}
+    # Base classes must NOT be reloaded: _load()'s issubclass() checks compare
+    # against the references imported at the top of this module, so reloading a
+    # base (new class object) would make every subclass fail the check.
+    _skip = {'algorithms.Algorithm', 'graphs.grapher', 'graphs._lorenz_common',
+             'experiments.experiment', 'experiments.__init__', 'noise.Noise'}
     for name, mod in list(sys.modules.items()):
         if name.startswith(('algorithms.', 'graphs.', 'experiments.', 'noise.')) and name not in _skip:
             importlib.reload(mod)
