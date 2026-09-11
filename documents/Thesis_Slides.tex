@@ -106,8 +106,8 @@
 
 % Beamer comes with several font themes to easily change the fonts used in various parts of the presentation. Review the comments beside each one to decide if you would like to use it. Note that additional options can be specified for several of these font themes, consult the beamer documentation for more information.
 
-\usefonttheme{default} % Typeset using the default sans serif font
-%\usefonttheme{serif} % Typeset using the default serif font (make sure a sans font isn't being set as the default font if you use this option!)
+%\usefonttheme{default} % Typeset using the default sans serif font
+\usefonttheme{serif} % Typeset using the default serif font (matches the thesis body font, scholax)
 %\usefonttheme{structurebold} % Typeset important structure text (titles, headlines, footlines, sidebar, etc) in bold
 %\usefonttheme{structureitalicserif} % Typeset important structure text (titles, headlines, footlines, sidebar, etc) in italic serif
 %\usefonttheme{structuresmallcapsserif} % Typeset important structure text (titles, headlines, footlines, sidebar, etc) in small caps serif
@@ -115,10 +115,11 @@
 %------------------------------------------------
 
 %\usepackage{mathptmx} % Use the Times font for serif text
-\usepackage{palatino} % Use the Palatino font for serif text
+%\usepackage{palatino} % Use the Palatino font for serif text
+\usepackage[p,osf]{scholax} % Use Scholax for serif text -- same family as the thesis body font
 
 %\usepackage{helvet} % Use the Helvetica font for sans serif text
-\usepackage[default]{opensans} % Use the Open Sans font for sans serif text
+\usepackage{opensans} % Open Sans available for \textsf, but not forced as the default family (usefonttheme{serif} above owns that)
 %\usepackage[default]{FiraSans} % Use the Fira Sans font for sans serif text
 %\usepackage[default]{lato} % Use the Lato font for sans serif text
 
