@@ -1,0 +1,118 @@
+% !TEX program = lualatex
+% !BIB program = biber
+% =============================================================================
+%  Tesis de Licenciatura -- Zoe Marino -- Universidad de Buenos Aires
+%
+%  This is a plain, single-file LaTeX setup: no template framework, no DSL.
+%  Everything that affects how the document looks lives right here, top to
+%  bottom. The actual writing lives in chapters/*.tex (plain \input files).
+%
+%  Build: VS Code (LaTeX Workshop) picks up the two magic comments above and
+%  runs lualatex, biber, lualatex, lualatex. By hand, run the same sequence.
+% =============================================================================
+
+\documentclass[11pt, a4paper]{report}
+
+% ---- Fonts (requires LuaLaTeX or XeLaTeX, not pdfLaTeX) --------------------
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Schola}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+\usepackage{amsmath, amssymb}
+\usepackage[scaled=1.075,ncf,vvarbb]{newtxmath} % math font paired with Schola
+
+% ---- Language ---------------------------------------------------------------
+\usepackage[spanish]{babel}
+
+% ---- Page geometry -----------------------------------------------------------
+\usepackage[margin=2.7cm]{geometry}
+
+% ---- Colors (matches Thesis_Slides.tex) -------------------------------------
+\usepackage{xcolor}
+\definecolor{qteal}{HTML}{008080}
+\definecolor{qviolet}{HTML}{800080}
+\definecolor{qfuchsia}{HTML}{D61F92}
+\definecolor{qdark}{HTML}{1c1c2e}
+
+% Grover's oracle function, highlighted in fuchsia (math mode)
+\newcommand{\fx}{\textcolor{qfuchsia}{f(x)}}
+
+% ---- Chapter / section styling -----------------------------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{qteal}\Huge}
+  {\chaptertitlename\ \thechapter}{16pt}{}
+\titleformat{\section}
+  {\normalfont\bfseries\color{qviolet}\Large}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\color{qfuchsia}\large}{\thesubsection}{1em}{}
+
+% ---- Figures ------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{subcaption}
+\graphicspath{{images/}}
+
+% ---- Cover watermark (only used inside the titlepage below) ------------------
+\usepackage{tikz}
+
+% ---- Bibliography -------------------------------------------------------------
+\usepackage[backend=biber, style=numeric, sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+
+% ---- Links (load last) ---------------------------------------------------------
+\usepackage[colorlinks=true, linkcolor=qteal, citecolor=qviolet, urlcolor=qfuchsia]{hyperref}
+
+% =============================================================================
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% COVER
+% -----------------------------------------------------------------------------
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node at (current page.center) {\includegraphics[width=150mm]{uba-logo-watermark}};
+  \end{tikzpicture}
+
+  \centering
+  \vspace*{1.5cm}
+  \includegraphics[height=23mm]{uba-logo}\\[2.2cm]
+
+  % TODO: confirm final title wording
+  {\color{qdark}\bfseries\fontsize{20}{24}\selectfont
+    Majorization Arrow\\ in Noisy Grover Search}\\[0.6cm]
+  {\color{qteal}\large Noise thresholds and quantum advantage}\\[2cm]
+
+  {\large Zoe Marino}\\[0.3cm]
+  {\itshape zmarino@dc.uba.ar}\\[1.5cm]
+
+  Tesis de Licenciatura presentada para optar al título de\\
+  Licenciada en Ciencias de la Computación\\[1.5cm]
+
+  % TODO: confirm director's name
+  {\bfseries Directora/Director:} [Nombre del Director/a]\\[2.5cm]
+
+  \vfill
+  Departamento de Computación\\
+  Facultad de Ciencias Exactas y Naturales\\
+  Universidad de Buenos Aires\\[0.5cm]
+  \today
+\end{titlepage}
+
+\tableofcontents
+
+% -----------------------------------------------------------------------------
+% CHAPTERS
+% -----------------------------------------------------------------------------
+\input{chapters/chapter-introduccion}
+\input{chapters/chapter-marco-teorico}
+\input{chapters/chapter-flecha-mayorizacion}
+\input{chapters/chapter-robustez-ruido}
+\input{chapters/chapter-cagliari}
+\input{chapters/chapter-conclusiones}
+
+% -----------------------------------------------------------------------------
+% BIBLIOGRAPHY
+% -----------------------------------------------------------------------------
+\printbibliography[title=Bibliografía]
+
+\end{document}
