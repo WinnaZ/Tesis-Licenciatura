@@ -4,13 +4,17 @@ files/*
 *.pyc
 
 # LaTeX artifacts
-documents/*.aux
-documents/*.fdb_latexmk
-documents/*.fls
-documents/*.log
-documents/*.nav
-documents/*.out
-documents/*.snm
-documents/*.synctex.gz
-documents/*.toc
-documents/*.vrb
+documents/**/*.aux
+documents/**/*.bbl
+documents/**/*.bcf
+documents/**/*.blg
+documents/**/*.fdb_latexmk
+documents/**/*.fls
+documents/**/*.log
+documents/**/*.nav
+documents/**/*.out
+documents/**/*.run.xml
+documents/**/*.snm
+documents/**/*.synctex.gz
+documents/**/*.toc
+documents/**/*.vrb
