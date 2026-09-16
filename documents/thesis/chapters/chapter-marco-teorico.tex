@@ -4,7 +4,251 @@
 \section{Mayorización}
 \label{sec:mayorizacion}
 
-% TODO: escribir.
+\subsection{Una noción de orden conocida}
+\label{sec:orden-conocido}
+
+Pensemos en tirar una moneda. Si la moneda está balanceada, va a caer cara o seca con la misma probabilidad, así que su distribución de probabilidad es $\textcolor{qviolet}{(1/2,\ 1/2)}$. Si dibujamos todas las distribuciones posibles como puntos en un segmento que va de ``siempre seca'' a ``siempre cara'', esta moneda queda justo en el medio (Figura~\ref{fig:moneda-balanceada}). Esta es la distribución de máxima incertidumbre, porque no tenemos ninguna forma de saber qué va a salir.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \draw[thick, qteal] (0,0) -- (10,0);
+    \draw[thick, qteal] (0,0.12) -- (0,-0.12);
+    \node[left=4pt] (seca) at (0,0) {\includegraphics[width=1.1cm]{seca}};
+    \node[below=-2pt] at (seca.south) {\small Seca};
+    \draw[thick, qteal] (10,0.12) -- (10,-0.12);
+    \node[right=4pt] (cara) at (10,0) {\includegraphics[width=1.1cm]{cara}};
+    \node[below=-2pt] at (cara.south) {\small Cara};
+    \filldraw[qviolet] (5,0) circle (2.2pt) node[above=6pt] {$(1/2,\ 1/2)$};
+  \end{tikzpicture}
+  \caption{Moneda balanceada, justo en el medio entre ``siempre seca'' y ``siempre cara''.}
+  \label{fig:moneda-balanceada}
+\end{figure}
+
+Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor{qgreen}{b}$, y llamemos $\pa$ y $\pb$ a sus probabilidades de caer seca o cara, que van a ser
+\[
+\pa = (0.4,\ 0.6), \qquad \pb = (0.1,\ 0.9).
+\]
+¿Cuál de las dos monedas tiene menos incertidumbre? Acá es fácil ver que $\pb$ está mucho más cerca de uno de los extremos, o sea, de un resultado seguro, así que la moneda $\textcolor{qgreen}{b}$ es la más predecible (Figura~\ref{fig:monedas-desbalanceadas}). Con dos resultados posibles alcanza con mirar un solo número, la probabilidad más grande, para ordenar las distribuciones.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node[above] at (6,0.2) {\includegraphics[width=1.0cm]{cara_a}};
+    \node[above] at (9,0.2) {\includegraphics[width=1.0cm]{cara_b}};
+    \draw[thick, qteal] (0,0) -- (10,0);
+    \draw[thick, qteal] (0,0.12) -- (0,-0.12);
+    \node[left=4pt] (seca) at (0,0) {\includegraphics[width=1.1cm]{seca}};
+    \node[below=-2pt] at (seca.south) {\small Seca};
+    \draw[thick, qteal] (10,0.12) -- (10,-0.12);
+    \node[right=4pt] (cara) at (10,0) {\includegraphics[width=1.1cm]{cara}};
+    \node[below=-2pt] at (cara.south) {\small Cara};
+    \filldraw[qorange] (6,0) circle (2.2pt) node[below=6pt, text=qorange] {$p_a$};
+    \filldraw[qgreen] (9,0) circle (2.2pt) node[below=6pt, text=qgreen] {$p_b$};
+  \end{tikzpicture}
+  \caption{Monedas desbalanceadas $\textcolor{qorange}{a}$ y $\textcolor{qgreen}{b}$.}
+  \label{fig:monedas-desbalanceadas}
+\end{figure}
+
+\subsection{Una noción de orden no tan conocida}
+\label{sec:orden-no-tan-conocido}
+
+¿Y qué pasa si tenemos más de dos resultados? Con tres resultados, las distribuciones de probabilidad ya no viven en un segmento sino en un triángulo, donde cada vértice es un resultado seguro y el centro es la distribución uniforme $\textcolor{qfuchsia}{(1/3,\ 1/3,\ 1/3)}$ (Figura~\ref{fig:simplex}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.1]
+    \draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
+    \node[below left=2pt, text=qteal] at (0,0) {$(1,0,0)$};
+    \node[below right=2pt, text=qteal] at (5,0) {$(0,1,0)$};
+    \node[above=2pt, text=qteal] at (2.5,4) {$(0,0,1)$};
+    \filldraw[qorange] (2.375,1.8) circle (2.2pt) node[above left=2pt, text=qorange] {$p_a$};
+    \filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[right=3pt, text=qgreen] {$p_b$};
+    \filldraw[qfuchsia] (2.5,1.333) circle (2.2pt) node[below=3pt, text=qfuchsia] {$u_3$};
+  \end{tikzpicture}
+  \caption{Distribuciones $\pa$, $\pb$ y $\unif{3}$ en el simplex $\Delta_3$.}
+  \label{fig:simplex}
+\end{figure}
+
+En general, al conjunto de todas las distribuciones de probabilidad sobre $d$ resultados lo llamamos \emph{simplex} y lo escribimos
+\[
+\Delta_d = \left\{ x = (x_1, \dots, x_d) \in \mathbb{R}^d : x_i \geq 0,\ \sum_{i=1}^{d} x_i = 1 \right\}.
+\]
+
+Tomemos por ejemplo
+\[
+\pa = (0.3,\ 0.25,\ 0.45), \qquad \pb = (0.15,\ 0.35,\ 0.50).
+\]
+¿Cuál de las dos tiene menos incertidumbre ahora? Ya no es tan trivial compararlas. Si miramos solo la probabilidad más grande, $\pb$ parece más concentrada, pero nada nos asegura que eso siga valiendo cuando miramos el resto de las componentes. Entonces necesitamos una forma de comparar vectores de probabilidad completos, y ahí es donde entra la mayorización.
+
+Lo primero a notar es que el nombre que le damos a cada resultado no debería cambiar cuánta incertidumbre tiene una distribución. Por eso, antes de comparar, ordenamos los vectores. Dado $x = (x_1, \dots, x_d)$, llamamos $x^\downarrow = (x_1^\downarrow, \dots, x_d^\downarrow)$ al mismo vector con sus componentes ordenadas de mayor a menor, es decir, $x_1^\downarrow \geq x_2^\downarrow \geq \dots \geq x_d^\downarrow$.
+
+Entonces, formalmente, la mayorización se define así.
+
+\begin{definicion}[Mayorización \cite{marshall2011inequalities}]
+\label{def:mayorizacion}
+Dados $x, y \in \Delta_d$, decimos que $x$ está \emph{mayorizado} por $y$, y lo escribimos $x \prec y$, si
+\[
+\sum_{i=1}^{k} x_i^\downarrow \leq \sum_{i=1}^{k} y_i^\downarrow \qquad \forall\, k = 1, \dots, d-1.
+\]
+\end{definicion}
+
+Para $k = d$ no hace falta pedir nada, porque las dos sumas dan $1$. De forma equivalente, decimos que $y$ mayoriza a $x$ y escribimos $y \succ x$.
+
+Lo que dice esta definición es que los $k$ resultados más probables de $y$ siempre juntan al menos tanta probabilidad como los $k$ más probables de $x$, para cualquier $k$. O sea, la probabilidad de $y$ está más concentrada que la de $x$, y por lo tanto $y$ tiene menos incertidumbre.
+
+Volvamos al ejemplo del triángulo. Primero ordenamos los vectores y nos queda
+\[
+\textcolor{qorange}{p_a^\downarrow} = (0.45,\ 0.3,\ 0.25), \qquad \textcolor{qgreen}{p_b^\downarrow} = (0.50,\ 0.35,\ 0.15).
+\]
+¿Vale $\pb \prec \pa$? Ya en $k = 1$ falla, porque
+\[
+\textcolor{qgreen}{0.50} > \textcolor{qorange}{0.45},
+\]
+así que no.
+
+¿Y $\pa \prec \pb$? Chequeamos las sumas parciales una por una,
+\begin{alignat*}{2}
+&k = 1 \qquad & \textcolor{qorange}{0.45} &\leq \textcolor{qgreen}{0.50}, \\
+&k = 2 \qquad & \textcolor{qorange}{0.45 + 0.3 = 0.75} &\leq \textcolor{qgreen}{0.85 = 0.50 + 0.35}, \\
+&k = 3 \qquad & \textcolor{qorange}{0.45 + 0.3 + 0.25} &= \textcolor{qgreen}{0.50 + 0.35 + 0.15}.
+\end{alignat*}
+Entonces $\pa \prec \pb$, y la respuesta a nuestra pregunta es que $\pb$ es la distribución con menos incertidumbre.
+
+Hay dos distribuciones que quedan en los extremos de este orden, la uniforme y la determinista,
+\[
+\unif{d} = (1/d, \dots, 1/d), \qquad \edet = (1, 0, \dots, 0).
+\]
+La uniforme está mayorizada por cualquier otra distribución, y la determinista mayoriza a cualquier otra, o sea
+\[
+\unif{d} \prec x \prec \edet \qquad \forall\, x \in \Delta_d.
+\]
+Es decir, la uniforme es la de máxima incertidumbre y la determinista la de mínima, que es lo mismo que veíamos con las monedas.
+
+La mayorización es transitiva. Si $x \prec y$ y $y \prec z$, entonces $x \prec z$. Pero no es un orden total, o sea, no siempre podemos comparar dos distribuciones. Por ejemplo, tomemos
+\[
+\pd = (0.5,\ 0.5,\ 0), \qquad \pe = (0.6,\ 0.2,\ 0.2),
+\]
+que ya están ordenados. ¿Vale $\pe \prec \pd$? Ya en $k = 1$ falla, porque
+\[
+\textcolor{qgreen}{0.6} > \textcolor{qorange}{0.5},
+\]
+así que no.
+
+¿Y $\pd \prec \pe$? Chequeamos las sumas parciales una por una,
+\begin{alignat*}{2}
+&k = 1 \qquad & \textcolor{qorange}{0.5} &\leq \textcolor{qgreen}{0.6}, \\
+&k = 2 \qquad & \textcolor{qorange}{0.5 + 0.5 = 1} &> \textcolor{qgreen}{0.8 = 0.6 + 0.2},
+\end{alignat*}
+así que en $k = 2$ falla y tampoco vale. Entonces $\pd$ y $\pe$ son \textcolor{qviolet}{\emph{incomparables}}, y por eso decimos que la mayorización es solo un orden parcial (para ser precisos, si pensamos a dos vectores que son una permutación uno del otro como la misma distribución).
+
+\subsection{Curvas de Lorenz}
+\label{sec:curvas-lorenz}
+
+Una forma de ver la mayorización de un vistazo son las curvas de Lorenz. Para un vector de probabilidad $x \in \Delta_d$ definimos sus sumas parciales
+\[
+S_0(x) = 0, \qquad S_n(x) = \sum_{i=1}^{n} x_i,
+\]
+y la curva de Lorenz $L_x : [0, d] \to [0, 1]$ es la interpolación lineal de los puntos $\big(n, S_n(x^\downarrow)\big)$, con $n = 0, \dots, d$. En particular, $L_x(0) = 0$ y $L_x(d) = 1$. Como la pendiente de cada tramo es justamente $x_n^\downarrow$, y las componentes están ordenadas de mayor a menor, las pendientes van bajando, así que toda curva de Lorenz es no decreciente y cóncava.
+
+Lo interesante es que la curva de Lorenz tiene todas las sumas parciales que aparecen en la definición de mayorización. Entonces comparar dos distribuciones es lo mismo que comparar sus curvas, y vale que
+\[
+x \prec y \iff L_x(t) \leq L_y(t) \qquad \forall\, t \in [0, d].
+\]
+O sea, $x$ está mayorizado por $y$ exactamente cuando la curva de Lorenz de $x$ queda toda por debajo de la de $y$. Alcanza con mirar los puntos enteros, porque entre dos enteros las dos curvas son rectas.
+
+En la Figura~\ref{fig:lorenz-comparables} están las curvas de $\pa$ y $\pb$ del ejemplo del triángulo, junto con las de las dos distribuciones extremas para $d = 3$, $\unif{3}$ y $\edet = (1, 0, 0)$. Las curvas quedan una arriba de la otra,
+\[
+\textcolor{qfuchsia}{L_{u_3}}(t) \leq \textcolor{qorange}{L_{p_a}}(t) \leq \textcolor{qgreen}{L_{p_b}}(t) \leq \textcolor{qgold}{L_{e_1}}(t) \qquad \forall\, t \in [0, 3],
+\]
+así que estas cuatro distribuciones sí están totalmente ordenadas por mayorización, con $\unif{3} \prec \pa \prec \pb \prec \edet$.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.5\textwidth, height=0.5\textwidth,
+      xmin=0, xmax=3, ymin=0, ymax=1.06,
+      xtick={0,1,2,3}, ytick={0,0.25,0.5,0.75,1},
+      grid=both, minor tick num=1,
+      xlabel={$n$}, ylabel={$S_n(z^\downarrow)$},
+      every axis plot/.append style={line width=1.5pt, mark=*, mark size=1.8pt},
+      clip=false,
+      legend pos=south east, legend cell align=left,
+    ]
+      \addplot[qgold, mark options={fill=qgold}] coordinates {(0,0) (1,1) (2,1) (3,1)};
+      \addlegendentry{$L_{e_1}$}
+      \addplot[qgreen, mark options={fill=qgreen}] coordinates {(0,0) (1,0.50) (2,0.85) (3,1)};
+      \addlegendentry{$L_{p_b}$}
+      \addplot[qorange, mark options={fill=qorange}] coordinates {(0,0) (1,0.45) (2,0.75) (3,1)};
+      \addlegendentry{$L_{p_a}$}
+      \addplot[qfuchsia, mark options={fill=qfuchsia}] coordinates {(0,0) (1,0.333) (2,0.667) (3,1)};
+      \addlegendentry{$L_{u_3}$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Curvas de Lorenz de $\unif{3}$, $\pa$, $\pb$ y $\edet$, que quedan una arriba de la otra.}
+  \label{fig:lorenz-comparables}
+\end{figure}
+
+En cambio, las curvas de $\pd$ y $\pe$ se cruzan (Figura~\ref{fig:lorenz-incomparables}). Si miramos sus sumas parciales una por una,
+\begin{alignat*}{2}
+&n = 1 \qquad & S_1(\pe) = \textcolor{qgreen}{0.6} &> \textcolor{qorange}{0.5} = S_1(\pd), \\
+&n = 2 \qquad & S_2(\pe) = \textcolor{qgreen}{0.8} &< \textcolor{qorange}{1} = S_2(\pd),
+\end{alignat*}
+la curva de $\pe$ arranca por arriba de la de $\pd$, pero después queda por debajo. Como ninguna curva queda toda por debajo de la otra, ninguna de las dos distribuciones mayoriza a la otra, que es justo lo que vimos antes. Esto muestra de forma visual por qué, a partir de $d = 3$, la mayorización deja de ser un orden total.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.5\textwidth, height=0.5\textwidth,
+      xmin=0, xmax=3, ymin=0, ymax=1.06,
+      xtick={0,1,2,3}, ytick={0,0.2,0.4,0.6,0.8,1},
+      grid=both, minor tick num=1,
+      xlabel={$n$}, ylabel={$S_n(z^\downarrow)$},
+      every axis plot/.append style={line width=1.5pt, mark=*, mark size=1.8pt},
+      clip=false,
+      legend pos=south east, legend cell align=left,
+    ]
+      \addplot[qorange, mark options={fill=qorange}] coordinates {(0,0) (1,0.5) (2,1) (3,1)};
+      \addlegendentry{$L_{p_d}$}
+      \addplot[qgreen, mark options={fill=qgreen}] coordinates {(0,0) (1,0.6) (2,0.8) (3,1)};
+      \addlegendentry{$L_{p_e}$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Curvas de Lorenz de $\pd$ y $\pe$, que se cruzan.}
+  \label{fig:lorenz-incomparables}
+\end{figure}
+
+\subsection{Mayorización como mezcla}
+\label{sec:mayorizacion-mezcla}
+
+Hasta ahora definimos la mayorización con sumas parciales, pero hay una forma más operacional de pensarla, donde $x \prec y$ quiere decir que podemos llegar a $x$ ``mezclando'' las componentes de $y$. Para formalizar esto usamos las matrices doblemente estocásticas, que son las matrices $D$ con entradas no negativas donde cada fila y cada columna suman $1$. Estas matrices llevan distribuciones de probabilidad a distribuciones de probabilidad, y además dejan fija a la uniforme, es decir, $D \unif{d} = \unif{d}$.
+
+El teorema de Hardy, Littlewood y Pólya dice que
+\[
+x \prec y \iff x = D y \ \text{para alguna matriz doblemente estocástica } D
+\]
+\cite{marshall2011inequalities}. Y por el teorema de Birkhoff, toda matriz doblemente estocástica es una combinación convexa de matrices de permutación, $D = \sum_k q_k P_k$ con $q_k \geq 0$ y $\sum_k q_k = 1$. Entonces aplicar $D$ es lo mismo que permutar las componentes de $y$ al azar, y tiene sentido que el resultado quede más mezclado. Por ejemplo, si mezclamos en partes iguales las dos primeras componentes de $y = (0.7,\ 0.2,\ 0.1)$, obtenemos
+\[
+x = \begin{pmatrix} 1/2 & 1/2 & 0 \\ 1/2 & 1/2 & 0 \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} 0.7 \\ 0.2 \\ 0.1 \end{pmatrix} = \begin{pmatrix} 0.45 \\ 0.45 \\ 0.1 \end{pmatrix},
+\]
+y efectivamente $x \prec y$.
+
+\subsection{Mayorización y entropía}
+\label{sec:mayorizacion-entropia}
+
+Una función $\Phi : \Delta_d \to \mathbb{R}$ se llama \emph{Schur-cóncava} si es monótona con respecto a la mayorización, o sea, si
+\[
+x \prec y \implies \Phi(x) \geq \Phi(y).
+\]
+Un criterio útil es que toda función simétrica y cóncava es Schur-cóncava. El ejemplo más conocido es la entropía de Shannon,
+\[
+H(x) = -\sum_{i=1}^{d} x_i \log x_i,
+\]
+así que si $x \prec y$, entonces $H(x) \geq H(y)$. En los extremos tenemos $H(\edet) = 0$ y $H(\unif{d}) = \log d$, y por lo tanto $0 \leq H(x) \leq \log d$ para cualquier $x \in \Delta_d$.
+
+Un detalle importante es que la vuelta no vale, es decir, que $H(x) \geq H(y)$ no implica que $x \prec y$. La mayorización es una condición mucho más fuerte que la entropía, porque en vez de comparar un solo número pide que se cumpla todo un conjunto de desigualdades \cite{orus2004systematic}. Por ejemplo, $\pd$ y $\pe$ tienen entropías distintas, pero como vimos no son comparables por mayorización.
 
 \section{Circuitos y Algoritmos Cuánticos}
 \label{sec:circuitos-algoritmos}
@@ -178,7 +422,6 @@ Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a
 
 \subsection{Definir la ventaja cuántica de Grover (Gawron)}
 \label{sec:ventaja-grover-gawron}
-
 
 % TODO: escribir.
 

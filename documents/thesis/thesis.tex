@@ -19,10 +19,11 @@
 \setsansfont{TeX Gyre Heros}
 \setmonofont{TeX Gyre Cursor}
 \usepackage{amsmath, amssymb}
+\usepackage{amsthm} % before newtxmath, as newtx asks
 \usepackage[scaled=1.075,ncf,vvarbb]{newtxmath} % math font paired with Schola
 
 % ---- Language ---------------------------------------------------------------
-\usepackage[spanish]{babel}
+\usepackage[spanish, es-nodecimaldot]{babel} % keep 0.45, not 0,45 (vectors use commas)
 
 % ---- Page geometry -----------------------------------------------------------
 \usepackage[margin=2.7cm]{geometry}
@@ -33,9 +34,29 @@
 \definecolor{qviolet}{HTML}{800080}
 \definecolor{qfuchsia}{HTML}{D61F92}
 \definecolor{qdark}{HTML}{1c1c2e}
+\definecolor{qgreen}{HTML}{046307}
+\definecolor{qorange}{HTML}{DF5A00}
+\definecolor{qgold}{HTML}{B8860B}
 
 % Grover's oracle function, highlighted in fuchsia (math mode)
 \newcommand{\fx}{\textcolor{qfuchsia}{f(x)}}
+
+% Majorization examples: each distribution keeps its color in text and figures,
+% same scheme as Thesis_Slides.tex (math mode)
+\newcommand{\pa}{\textcolor{qorange}{p_a}}
+\newcommand{\pb}{\textcolor{qgreen}{p_b}}
+\newcommand{\pd}{\textcolor{qorange}{p_d}}
+\newcommand{\pe}{\textcolor{qgreen}{p_e}}
+\newcommand{\unif}[1]{\textcolor{qfuchsia}{u_{#1}}}
+\newcommand{\edet}{\textcolor{qgold}{e_1}}
+
+% ---- Definitions and theorems (numbered per chapter: Definición 2.1) -----------
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}[chapter]
+\usepackage[skins, breakable]{tcolorbox}
+\tcolorboxenvironment{definicion}{enhanced, breakable, colback=qteal!4, colframe=qteal,
+  boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before skip=10pt, after skip=10pt}
 
 % ---- Chapter / section styling -----------------------------------------------
 \usepackage{titlesec}
@@ -50,10 +71,15 @@
 % ---- Figures ------------------------------------------------------------------
 \usepackage{graphicx}
 \usepackage{subcaption}
+\usepackage{float} % [H]: keep a figure right where the text talks about it
 \graphicspath{{images/}}
 
 % ---- Cover watermark (only used inside the titlepage below) ------------------
 \usepackage{tikz}
+
+% ---- Plots (Lorenz curves) ---------------------------------------------------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 
 % ---- Bibliography -------------------------------------------------------------
 \usepackage[backend=biber, style=numeric, sorting=nyt]{biblatex}
