@@ -435,7 +435,97 @@ donde todas las sumas son módulo $2$. Al final los dos qubits quedaron intercam
 
 Los circuitos cuánticos son el lenguaje estándar para describir algoritmos cuánticos.
 
-% TODO: algoritmos cuánticos.
+\subsection{Algoritmos cuánticos}
+\label{sec:algoritmos-cuanticos}
+
+Empecemos por la definición clásica de algoritmo, que es la que da Cormen et al.
+
+\begin{definicion}[{Algoritmo \cite[p.~5]{cormen2022introduction}}]
+\label{def:algoritmo}
+Un \emph{algoritmo} es cualquier procedimiento computacional bien definido que toma algún valor, o conjunto de valores, como entrada y produce algún valor, o conjunto de valores, como salida en una cantidad finita de tiempo. Es decir, un algoritmo es una secuencia de pasos computacionales que transforman la entrada en la salida.
+\end{definicion}
+
+Un algoritmo cuántico es la misma idea llevada al modelo de circuitos, donde los pasos computacionales son compuertas cuánticas y la salida la obtenemos al medir.
+
+\begin{definicion}[Algoritmo cuántico \cite{nielsen2010quantum}]
+\label{def:algoritmo-cuantico}
+Un \emph{algoritmo cuántico} es un circuito que prepara $n$ qubits en un estado de la base computacional, les aplica una secuencia de compuertas cuánticas y al final los mide en la base computacional, de forma que el resultado de la medición resuelve el problema con alta probabilidad.
+\end{definicion}
+
+La diferencia más grande con la definición clásica es el \textbf{determinismo}. Un algoritmo clásico es \emph{determinista}, o sea, para una misma entrada siempre da la misma salida, mientras que un algoritmo cuántico no lo es, porque la medición es probabilística. Si la probabilidad de éxito es alta, alcanza con correr el algoritmo unas pocas veces para encontrar la respuesta.
+
+¿Y de dónde sale la ventaja frente a una computadora clásica? Veámoslo con el algoritmo de Deutsch-Jozsa: \\ Tenemos una función $f : \{0,1\}^n \to \{0,1\}$ y nos prometen que  o es \emph{constante} (vale lo mismo en todas las entradas), o \emph{balanceada}(vale $1$ en exactamente la mitad de las entradas y $0$ en la otra mitad). Queremos determinar en que caso cae nuestra $\textcolor{qfuchsia}{f}$.
+
+Una \textbf{computadora clásica} tiene que ir evaluando $f$ de a una entrada. En el peor caso, las primeras $\frac{2^n}{2}$ evaluaciones dan todas lo mismo y recién la siguiente nos dice cuál es, así que necesitamos $\frac{2^n}{2} + 1$ evaluaciones. Por ejemplo, con $n = 2$ y la función balanceada que vale $1$ en $\textcolor{qorange}{10}$ y en $\textcolor{qgreen}{11}$, necesitamos tres evaluaciones.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \draw[->, thick, gray] (0,0) -- (12.4,0) node[right] {\small tiempo};
+    \foreach \p/\x/\c/\v in {1.6/00/qteal/0, 4.8/01/qviolet/0, 8.0/10/qorange/1}
+      \node[draw, rounded corners, fill=white, inner sep=4pt] at (\p,0) {$f(\textcolor{\c}{\x}) = \textcolor{qfuchsia}{\v}$};
+    \node[fill=white, inner sep=4pt] at (10.8,0) {balanceada};
+  \end{tikzpicture}
+  \caption{Versión clásica, que evalúa $f$ en una entrada por vez hasta poder decidir.}
+  \label{fig:dj-clasico}
+\end{figure}
+
+En cambio en una \textbf{computadora cuántica} alcanza con una sola evaluación.
+
+\noindent Usamos la compuerta:
+\begin{align*}
+\Uf\, |x\rangle|y\rangle &= |x\rangle|y \oplus \fx\rangle
+\intertext{pero preparamos el qubit extra en:}
+H|1\rangle &= \frac{|0\rangle - |1\rangle}{\sqrt{2}}
+\intertext{Así, $\Uf$ no escribe $\fx$ en ese qubit, sino que le cambia el signo a los términos donde $\fx = 1$,}
+\Uf\, |x\rangle \frac{|0\rangle - |1\rangle}{\sqrt{2}} &= (-1)^{\fx}\, |x\rangle \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
+\end{align*}
+
+\begin{figure}[H]
+  \centering
+  \begin{quantikz}[column sep=0.7cm]
+    \lstick{$|0\rangle^{\otimes n}$} & \gate[style={minimum width=1.1cm}]{H^{\otimes n}}\slice[style={draw=qnavy}, label style={text=qnavy}]{$t_0$} & \gate[2]{\Uf}\slice[style={draw=qcrimson}, label style={text=qcrimson}]{$t_1$} & \gate[style={minimum width=1.1cm}]{H^{\otimes n}}\slice[style={draw=qolive}, label style={text=qolive}]{$t_2$} & \meter{} & \cw \\
+    \lstick{$|1\rangle\phantom{^{\otimes n}}$} & \gate[style={minimum width=1.1cm}]{H} & & \qw & \qw & \qw
+  \end{quantikz}
+  \caption{Versión cuántica, el algoritmo de Deutsch-Jozsa, que evalúa $f$ una sola vez.}
+  \label{fig:dj-cuantico}
+\end{figure}
+
+\noindent El circuito completo aplica $H^{\otimes n}$, después $\Uf$ una sola vez, de nuevo $H^{\otimes n}$ y mide. Para nuestro ejemplo con $n = 2$, sin escribir el qubit extra porque no cambia, los estados van a ser
+\begin{alignat*}{2}
+&\textcolor{qnavy}{t_0\colon} \qquad & &\tfrac{1}{2}\big(|\textcolor{qteal}{00}\rangle + |\textcolor{qviolet}{01}\rangle + |\textcolor{qorange}{10}\rangle + |\textcolor{qgreen}{11}\rangle\big), \\
+&\textcolor{qcrimson}{t_1\colon} \qquad & &\tfrac{1}{2}\big(|\textcolor{qteal}{00}\rangle + |\textcolor{qviolet}{01}\rangle \textcolor{qfuchsia}{\,-\,} |\textcolor{qorange}{10}\rangle \textcolor{qfuchsia}{\,-\,} |\textcolor{qgreen}{11}\rangle\big), \\
+&\textcolor{qolive}{t_2\colon} \qquad & &|10\rangle,
+\end{alignat*}
+así que al medir obtenemos $10$ con probabilidad $1$. Si en cambio $f$ fuera constante, $\Uf$ le cambiaría el signo a todos los términos o a ninguno, y el último $H^{\otimes 2}$ nos dejaría en $|00\rangle$. Entonces con una sola evaluación de $f$ ya sabemos la respuesta, si medimos $00$ la función es constante y si no, es balanceada.
+
+Lo importante de este ejemplo es que evaluar $f$ en todas las entradas a la vez no alcanza, porque al medir solo vemos un resultado. La ventaja aparece cuando las amplitudes interfieren y toda la probabilidad se concentra en una respuesta que podemos medir.
+
+\begin{figure}[H]
+  \centering
+  \begin{quantikz}
+    \lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{\Uf}\gategroup[steps=2,style={dashed,rounded corners}]{$\times k$} & \gate{U} & \qw & \meter{}
+  \end{quantikz}
+
+  \bigskip
+  \begin{tikzpicture}[x=0.32cm, y=0.32cm]
+    \foreach \i in {0,...,7}
+      \fill[qfuchsia] (\i*1.4,0) rectangle ++(1,1.2);
+    \draw[thick] (-0.3,0) -- (11.2,0);
+    \node[below] at (5.45,-0.3) {$|\phi_0\rangle$, distribución $\unif{2^n}$};
+
+    \begin{scope}[xshift=6cm]
+      \foreach \i/\h in {0/0.35,1/0.35,2/0.35,3/0.35,4/0.35,5/4.6,6/0.35,7/0.35}
+        \fill[qgold] (\i*1.4,0) rectangle ++(1,\h);
+      \draw[thick] (-0.3,0) -- (11.2,0);
+      \node[below] at (5.45,-0.3) {$|\phi_k\rangle$, concentrada en $s$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Esquema de un algoritmo cuántico que repite $k$ veces el paso formado por $\Uf$ y $U$, y cómo cambia la distribución de probabilidad entre el estado inicial y el final.}
+  \label{fig:algoritmo-generico}
+\end{figure}
+
+Mirado desde las distribuciones de probabilidad, el algoritmo arranca en la de máxima incertidumbre, $\unif{2^n}$, y termina muy cerca de una distribución determinista, como $\edet$.
 
 \section{Grover}
 \label{sec:grover}
