@@ -140,16 +140,16 @@ así que no.
 &k = 1 \qquad & \textcolor{qorange}{0.5} &\leq \textcolor{qgreen}{0.6}, \\
 &k = 2 \qquad & \textcolor{qorange}{0.5 + 0.5 = 1} &> \textcolor{qgreen}{0.8 = 0.6 + 0.2},
 \end{alignat*}
-así que en $k = 2$ falla y tampoco vale. Entonces $\pd$ y $\pe$ son \textcolor{qviolet}{\emph{incomparables}}, y por eso decimos que la mayorización es solo un orden parcial (para ser precisos, si pensamos a dos vectores que son una permutación uno del otro como la misma distribución).
+así que en $k = 2$ falla y tampoco vale. Entonces $\pd$ y $\pe$ son \textcolor{qviolet}{\emph{incomparables}}, y por eso decimos que la mayorización es solo un orden parcial.
 
 \subsection{Curvas de Lorenz}
 \label{sec:curvas-lorenz}
 
-Una forma de ver la mayorización de un vistazo son las curvas de Lorenz. Para un vector de probabilidad $x \in \Delta_d$ definimos sus sumas parciales
+Una forma de interpretar la mayorización visualmente son las curvas de Lorenz. Para un vector de probabilidad $x \in \Delta_d$ definimos sus sumas parciales
 \[
 S_0(x) = 0, \qquad S_n(x) = \sum_{i=1}^{n} x_i,
 \]
-y la curva de Lorenz $L_x : [0, d] \to [0, 1]$ es la interpolación lineal de los puntos $\big(n, S_n(x^\downarrow)\big)$, con $n = 0, \dots, d$. En particular, $L_x(0) = 0$ y $L_x(d) = 1$. Como la pendiente de cada tramo es justamente $x_n^\downarrow$, y las componentes están ordenadas de mayor a menor, las pendientes van bajando, así que toda curva de Lorenz es no decreciente y cóncava.
+y la curva de Lorenz $L_x : [0, d] \to [0, 1]$ es la interpolación lineal de los puntos $\big(n, S_n(x^\downarrow)\big)$, con $n = 0, \dots, d$. \\ En particular, $L_x(0) = 0$ y $L_x(d) = 1$. \\ Como la pendiente de cada tramo es justamente $x_n^\downarrow$, y las componentes están ordenadas de mayor a menor, las pendientes van bajando, así que toda curva de Lorenz es no decreciente y cóncava.
 
 Lo interesante es que la curva de Lorenz tiene todas las sumas parciales que aparecen en la definición de mayorización. Entonces comparar dos distribuciones es lo mismo que comparar sus curvas, y vale que
 \[
@@ -223,37 +223,219 @@ la curva de $\pe$ arranca por arriba de la de $\pd$, pero después queda por deb
 \subsection{Mayorización como mezcla}
 \label{sec:mayorizacion-mezcla}
 
-Hasta ahora definimos la mayorización con sumas parciales, pero hay una forma más operacional de pensarla, donde $x \prec y$ quiere decir que podemos llegar a $x$ ``mezclando'' las componentes de $y$. Para formalizar esto usamos las matrices doblemente estocásticas, que son las matrices $D$ con entradas no negativas donde cada fila y cada columna suman $1$. Estas matrices llevan distribuciones de probabilidad a distribuciones de probabilidad, y además dejan fija a la uniforme, es decir, $D \unif{d} = \unif{d}$.
+% Hasta ahora definimos la mayorización con sumas parciales, pero hay una forma más operacional de pensarla, donde $x \prec y$ quiere decir que podemos llegar a $x$ ``mezclando'' las componentes de $y$. Para formalizar esto usamos las matrices doblemente estocásticas, que son las matrices $D$ con entradas no negativas donde cada fila y cada columna suman $1$. Estas matrices llevan distribuciones de probabilidad a distribuciones de probabilidad, y además dejan fija a la uniforme, es decir, $D \unif{d} = \unif{d}$.
 
-El teorema de Hardy, Littlewood y Pólya dice que
-\[
-x \prec y \iff x = D y \ \text{para alguna matriz doblemente estocástica } D
-\]
-\cite{marshall2011inequalities}. Y por el teorema de Birkhoff, toda matriz doblemente estocástica es una combinación convexa de matrices de permutación, $D = \sum_k q_k P_k$ con $q_k \geq 0$ y $\sum_k q_k = 1$. Entonces aplicar $D$ es lo mismo que permutar las componentes de $y$ al azar, y tiene sentido que el resultado quede más mezclado. Por ejemplo, si mezclamos en partes iguales las dos primeras componentes de $y = (0.7,\ 0.2,\ 0.1)$, obtenemos
-\[
-x = \begin{pmatrix} 1/2 & 1/2 & 0 \\ 1/2 & 1/2 & 0 \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} 0.7 \\ 0.2 \\ 0.1 \end{pmatrix} = \begin{pmatrix} 0.45 \\ 0.45 \\ 0.1 \end{pmatrix},
-\]
-y efectivamente $x \prec y$.
+% El teorema de Hardy, Littlewood y Pólya dice que
+% \[
+% x \prec y \iff x = D y \ \text{para alguna matriz doblemente estocástica } D
+% \]
+% \cite{marshall2011inequalities}. Y por el teorema de Birkhoff, toda matriz doblemente estocástica es una combinación convexa de matrices de permutación, $D = \sum_k q_k P_k$ con $q_k \geq 0$ y $\sum_k q_k = 1$. Entonces aplicar $D$ es lo mismo que permutar las componentes de $y$ al azar, y tiene sentido que el resultado quede más mezclado. Por ejemplo, si mezclamos en partes iguales las dos primeras componentes de $y = (0.7,\ 0.2,\ 0.1)$, obtenemos
+% \[
+% x = \begin{pmatrix} 1/2 & 1/2 & 0 \\ 1/2 & 1/2 & 0 \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} 0.7 \\ 0.2 \\ 0.1 \end{pmatrix} = \begin{pmatrix} 0.45 \\ 0.45 \\ 0.1 \end{pmatrix},
+% \]
+% y efectivamente $x \prec y$.
 
 \subsection{Mayorización y entropía}
 \label{sec:mayorizacion-entropia}
 
-Una función $\Phi : \Delta_d \to \mathbb{R}$ se llama \emph{Schur-cóncava} si es monótona con respecto a la mayorización, o sea, si
-\[
-x \prec y \implies \Phi(x) \geq \Phi(y).
-\]
-Un criterio útil es que toda función simétrica y cóncava es Schur-cóncava. El ejemplo más conocido es la entropía de Shannon,
-\[
-H(x) = -\sum_{i=1}^{d} x_i \log x_i,
-\]
-así que si $x \prec y$, entonces $H(x) \geq H(y)$. En los extremos tenemos $H(\edet) = 0$ y $H(\unif{d}) = \log d$, y por lo tanto $0 \leq H(x) \leq \log d$ para cualquier $x \in \Delta_d$.
+% Una función $\Phi : \Delta_d \to \mathbb{R}$ se llama \emph{Schur-cóncava} si es monótona con respecto a la mayorización, o sea, si
+% \[
+% x \prec y \implies \Phi(x) \geq \Phi(y).
+% \]
+% Un criterio útil es que toda función simétrica y cóncava es Schur-cóncava. El ejemplo más conocido es la entropía de Shannon,
+% \[
+% H(x) = -\sum_{i=1}^{d} x_i \log x_i,
+% \]
+% así que si $x \prec y$, entonces $H(x) \geq H(y)$. En los extremos tenemos $H(\edet) = 0$ y $H(\unif{d}) = \log d$, y por lo tanto $0 \leq H(x) \leq \log d$ para cualquier $x \in \Delta_d$.
 
-Un detalle importante es que la vuelta no vale, es decir, que $H(x) \geq H(y)$ no implica que $x \prec y$. La mayorización es una condición mucho más fuerte que la entropía, porque en vez de comparar un solo número pide que se cumpla todo un conjunto de desigualdades \cite{orus2004systematic}. Por ejemplo, $\pd$ y $\pe$ tienen entropías distintas, pero como vimos no son comparables por mayorización.
+% Un detalle importante es que la vuelta no vale, es decir, que $H(x) \geq H(y)$ no implica que $x \prec y$. La mayorización es una condición mucho más fuerte que la entropía, porque en vez de comparar un solo número pide que se cumpla todo un conjunto de desigualdades \cite{orus2004systematic}. Por ejemplo, $\pd$ y $\pe$ tienen entropías distintas, pero como vimos no son comparables por mayorización.
 
 \section{Circuitos y Algoritmos Cuánticos}
 \label{sec:circuitos-algoritmos}
-  
-% TODO: escribir.
+
+\subsection{Notación de Dirac}
+\label{sec:notacion-dirac}
+
+A lo largo de esta tesis vamos a usar la notación de Dirac \cite{gawron2012noise}. El símbolo $|\psi\rangle$, que se lee \emph{ket}, representa un vector columna complejo, y $\langle\psi|$, que se lee \emph{bra}, es el vector fila que se obtiene conjugando cada componente de $|\psi\rangle$ y trasponiendo,
+\[
+|\psi\rangle = \begin{pmatrix} \psi_1 \\ \vdots \\ \psi_n \end{pmatrix}, \qquad \langle\psi| = \big(|\psi\rangle^*\big)^T = |\psi\rangle^\dagger = \begin{pmatrix} \psi_1^* & \cdots & \psi_n^* \end{pmatrix}.
+\]
+Si multiplicamos un bra por un ket, o sea, una fila por una columna, obtenemos un número, que es el producto interno
+\[
+\langle\psi|\phi\rangle = \sum_{i=1}^{n} \psi_i^* \phi_i.
+\]
+Si los multiplicamos al revés, columna por fila, obtenemos una matriz, que es el producto externo
+\[
+|\phi\rangle\langle\psi| = \begin{pmatrix} \phi_1 \psi_1^* & \cdots & \phi_1 \psi_n^* \\ \vdots & \ddots & \vdots \\ \phi_n \psi_1^* & \cdots & \phi_n \psi_n^* \end{pmatrix}.
+\]
+
+Lo que va adentro de $|\cdot\rangle$ es solo un símbolo que usamos para identificar al estado, como si fuera el nombre de una variable. Por ejemplo, es común llamar $|0\rangle$ y $|1\rangle$ al primer y al segundo vector de la base canónica,
+\[
+|0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad |1\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix},
+\]
+pero el $0$ y el $1$ son solo nombres, y podríamos llamarlos $|\text{primero}\rangle$ y $|\text{segundo}\rangle$ y sería lo mismo. Usar $0$ y $1$ es cómodo porque más adelante vamos a poder operar con esas etiquetas como si fueran bits.
+
+Por último, $|\phi\psi\rangle$ es una forma corta de escribir el producto tensorial $|\phi\rangle \otimes |\psi\rangle$.
+
+\subsection{Estados cuánticos y medición}
+\label{sec:estados-medicion}
+
+Sabemos que un bit es un objeto que vale $0$ o $1$. En una computadora clásica eso lo interpretamos físicamente, por ejemplo, como si un capacitor de la memoria está cargado o descargado. Un qubit, en cambio, intuitivamente es como si pudiera tener cualquier valor entre $0$ y $1$. Físicamente, un qubit puede ser, por ejemplo, la polarización de un fotón o el estado de un electrón en un átomo \cite{nielsen2010quantum}. Igual, cuando lo medimos siempre vamos a obtener $0$ o $1$, y lo que realmente puede tomar cualquier valor entre $0$ y $1$ es la probabilidad de que salga cada uno.
+
+Entonces, formalmente, un \emph{qubit} es un sistema cuántico cuyo estado es un vector de norma $1$ en $\mathbb{C}^2$,
+\[
+|\psi\rangle = \alpha|0\rangle + \beta|1\rangle, \qquad |\alpha|^2 + |\beta|^2 = 1,
+\]
+donde $\alpha, \beta \in \mathbb{C}$ son las \emph{amplitudes} \cite{nielsen2010quantum}. Si las dos son distintas de cero, decimos que el qubit está en una \emph{superposición} de $|0\rangle$ y $|1\rangle$.
+
+Por ejemplo, volvamos a las monedas de la Sección~\ref{sec:orden-conocido} y pensemos a $|0\rangle$ como seca y a $|1\rangle$ como cara. Las monedas $\textcolor{qorange}{a}$ y $\textcolor{qgreen}{b}$ las podemos escribir como los qubits
+\begin{align*}
+|\textcolor{qorange}{a}\rangle &= \sqrt{0.4}\,|0\rangle + \sqrt{0.6}\,|1\rangle, \\
+|\textcolor{qgreen}{b}\rangle &= \sqrt{0.1}\,|0\rangle + \sqrt{0.9}\,|1\rangle,
+\end{align*}
+que cumplen la condición de norma, porque $0.4 + 0.6 = 1$ y $0.1 + 0.9 = 1$. Al medir $|\textcolor{qorange}{a}\rangle$ vamos a obtener seca con probabilidad $0.4$ y cara con probabilidad $0.6$, que es justamente $\pa = (0.4,\ 0.6)$, y lo mismo pasa con $|\textcolor{qgreen}{b}\rangle$ y $\pb$. La diferencia con una moneda es que las amplitudes pueden ser negativas o complejas, así que por ejemplo $\sqrt{0.4}\,|0\rangle - \sqrt{0.6}\,|1\rangle$ es un qubit distinto de $|\textcolor{qorange}{a}\rangle$ que nos da la misma moneda.
+
+¿Y qué pasa si tenemos más de un qubit? Si tiramos dos monedas hay cuatro resultados posibles, seca-seca, seca-cara, cara-seca y cara-cara. Con dos qubits pasa lo mismo, y siguiendo con seca como $0$ y cara como $1$, los cuatro estados base son $|00\rangle$, $|01\rangle$, $|10\rangle$ y $|11\rangle$. Por lo tanto, con $n$ qubits siempre vamos a tener $2^n$ estados base, uno por cada cadena de $n$ bits,
+\[
+|x\rangle = |x_1 x_2 \dots x_n\rangle = |x_1\rangle \otimes |x_2\rangle \otimes \dots \otimes |x_n\rangle, \qquad x \in \{0,1\}^n,
+\]
+y a este conjunto lo llamamos la \emph{base computacional} de $(\mathbb{C}^2)^{\otimes n} = \mathbb{C}^{2^n}$. Entonces un estado de $n$ qubits va a ser una superposición de todos ellos,
+\[
+|\psi\rangle = \sum_{x \in \{0,1\}^n} \alpha_x |x\rangle, \qquad \sum_{x \in \{0,1\}^n} |\alpha_x|^2 = 1.
+\]
+
+Los estados cuánticos no se pueden observar directamente, lo único que podemos hacer es medirlos \cite{gawron2012noise}. En esta tesis vamos a medir siempre en la base computacional. Si el sistema está en el estado $|\psi\rangle$, la probabilidad de obtener el resultado $x$ es
+\[
+p_x = |\langle x|\psi\rangle|^2 = |\alpha_x|^2,
+\]
+y después de la medición el estado pasa a ser $|x\rangle$. Por ejemplo, el qubit
+\[
+|+\rangle = \frac{|0\rangle + |1\rangle}{\sqrt{2}}
+\]
+nos da $0$ o $1$ con probabilidad $1/2$ cada uno, así que su distribución es $\textcolor{qviolet}{(1/2,\ 1/2)}$, la misma que la moneda balanceada de la Sección~\ref{sec:orden-conocido}.
+
+Esto es lo que conecta a los estados cuánticos con la mayorización. Cada estado $|\psi\rangle$ de $n$ qubits tiene asociado un vector de probabilidad
+\[
+p(\psi) = \big(|\langle x|\psi\rangle|^2\big)_{x \in \{0,1\}^n} \in \Delta_{2^n},
+\]
+y a esos vectores los vamos a poder comparar con mayorización, igual que hicimos con las monedas. Más adelante, cuando hablemos de ruido, vamos a necesitar una forma más general de describir estados, las matrices densidad (Sección~\ref{sec:ruido-cuantico}).
+
+\subsection{Compuertas cuánticas}
+\label{sec:compuertas}
+
+Mientras no medimos, un estado cuántico evoluciona de forma lineal, así que cualquier transformación sobre $n$ qubits la podemos escribir como una matriz de $2^n \times 2^n$ que actúa sobre el vector de amplitudes. Para que el resultado siga siendo un estado válido, o sea, para que las probabilidades sigan sumando $1$, esa matriz tiene que ser unitaria.
+
+\begin{definicion}[Compuerta cuántica \cite{nielsen2010quantum}]
+\label{def:compuerta}
+Una \emph{compuerta cuántica} sobre $n$ qubits es una matriz $U$ de $2^n \times 2^n$ que es \emph{unitaria}, es decir,
+\[
+U^\dagger U = I.
+\]
+\end{definicion}
+
+Además, toda matriz unitaria tiene inversa, $U^{-1} = U^\dagger$, así que una compuerta cuántica siempre se puede revertir, a diferencia de compuertas clásicas como el AND, donde a partir de la salida no podemos saber cuál fue la entrada.
+
+Las compuertas de un qubit que más vamos a usar son las tres compuertas de Pauli $X$, $Y$ y $Z$, y la de Hadamard $H$,
+\begin{gather*}
+X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \\
+Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},
+\end{gather*}
+y sobre la base computacional actúan así,
+\begin{alignat*}{4}
+X|0\rangle &= |1\rangle, \qquad & Y|0\rangle &= i|1\rangle, \qquad & Z|0\rangle &= |0\rangle, \qquad & H|0\rangle &= \frac{|0\rangle + |1\rangle}{\sqrt{2}}, \\
+X|1\rangle &= |0\rangle, \qquad & Y|1\rangle &= -i|0\rangle, \qquad & Z|1\rangle &= -|1\rangle, \qquad & H|1\rangle &= \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
+\end{alignat*}
+O sea, $X$ es el NOT cuántico, $Z$ le cambia el signo a $|1\rangle$, $Y$ hace las dos cosas a la vez, porque $Y = iXZ$, y $H$ lleva cada estado base a una superposición de los dos. Como $H^2 = I$, aplicar $H$ dos veces no hace nada.
+
+Si aplicamos $H$ a cada uno de los $n$ qubits, lo que escribimos $H^{\otimes n}$, y arrancamos de $|0\rangle^{\otimes n} = |0 \dots 0\rangle$, obtenemos la superposición de todos los estados base con la misma amplitud,
+\[
+H^{\otimes n}|0\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}} \sum_{x \in \{0,1\}^n} |x\rangle.
+\]
+Su vector de probabilidad es justamente la distribución uniforme $\unif{2^n}$. Este es el estado que llamamos de máxima incertidumbre.
+
+La compuerta de dos qubits más importante es la \emph{controlled-NOT}, o CNOT. Tiene un qubit de \emph{control} y un qubit \emph{objetivo}. Si el control está en $0$ no hace nada, y si está en $1$ le aplica $X$ al objetivo. Sobre los estados base queda
+\begin{align*}
+|00\rangle &\longrightarrow |00\rangle, \\
+|01\rangle &\longrightarrow |01\rangle, \\
+|10\rangle &\longrightarrow |11\rangle, \\
+|11\rangle &\longrightarrow |10\rangle,
+\end{align*}
+que se puede resumir como $|a, b\rangle \longrightarrow |a,\ a \oplus b\rangle$, donde $\oplus$ es la suma módulo $2$.
+
+Esto se generaliza a cualquier compuerta $U$. La compuerta \emph{controlled-}$U$ aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = X$ (Figura~\ref{fig:compuertas-controladas}). También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \begin{quantikz}
+      \lstick{control} & \ctrl{1} & \qw \\
+      \lstick{objetivo} & \gate{U} & \qw
+    \end{quantikz}
+    \caption{Controlled-$U$.}
+  \end{subfigure}
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \begin{quantikz}
+      \lstick{control} & \ctrl{1} & \qw \\
+      \lstick{objetivo} & \targ{} & \qw
+    \end{quantikz}
+    \caption{CNOT, con $U = X$.}
+  \end{subfigure}
+  \caption{Compuertas controladas.}
+  \label{fig:compuertas-controladas}
+\end{figure}
+
+\subsection{Circuitos cuánticos}
+\label{sec:circuitos}
+
+Con qubits y compuertas ya podemos armar circuitos.
+
+\begin{definicion}[Circuito cuántico]
+\label{def:circuito}
+Un \emph{circuito cuántico} es una secuencia de compuertas cuánticas aplicadas sobre qubits, que se lee de izquierda a derecha y termina con una medición.
+\end{definicion}
+
+Cada línea horizontal del circuito representa un qubit, y cada caja es una compuerta que actúa sobre los qubits por los que pasa. Por convención, el estado de entrada es un estado de la base computacional, casi siempre $|0 \dots 0\rangle$ \cite{nielsen2010quantum}. La medición la dibujamos con el símbolo de un medidor, y como su resultado ya es un bit clásico, a partir de ahí el cable se dibuja con una línea doble.
+
+Veamos un ejemplo muy simple. Preparamos un qubit en $|0\rangle$, le aplicamos $H$ y medimos (Figura~\ref{fig:circuito-moneda}).
+
+\begin{figure}[H]
+  \centering
+  \begin{quantikz}
+    \lstick{$|0\rangle$} & \gate{H} & \meter{} & \cw
+  \end{quantikz}
+  \caption{Circuito que tira una moneda balanceada.}
+  \label{fig:circuito-moneda}
+\end{figure}
+
+Después de $H$ el qubit queda en $|+\rangle$, así que al medir obtenemos $0$ o $1$ con probabilidad $1/2$ cada uno. O sea, este circuito es exactamente tirar la moneda balanceada, con distribución $\textcolor{qviolet}{(1/2,\ 1/2)}$.
+
+Hay algunas cosas que en los circuitos clásicos están permitidas y en los cuánticos no. No hay loops, o sea, el circuito es acíclico. Tampoco podemos juntar dos cables en uno, lo que en circuitos clásicos se llama FANIN, porque esa operación no es reversible y por lo tanto no es unitaria. Y tampoco podemos hacer lo contrario, copiar un qubit en varios cables (FANOUT), porque la mecánica cuántica no permite copiar un qubit en un estado desconocido (culpa del \emph{teorema de no clonación}, la ley anti Ctrl+C de la mecánica cuántica).
+
+Un ejemplo un poco más interesante es el circuito de la Figura~\ref{fig:circuito-swap}, que con tres CNOT intercambia los estados de dos qubits.
+
+\begin{figure}[H]
+  \centering
+  \begin{quantikz}
+    \lstick{$|\textcolor{qorange}{a}\rangle$} & \ctrl{1} & \targ{} & \ctrl{1} & \rstick{$|\textcolor{qgreen}{b}\rangle$} \\
+    \lstick{$|\textcolor{qgreen}{b}\rangle$} & \targ{} & \ctrl{-1} & \targ{} & \rstick{$|\textcolor{qorange}{a}\rangle$}
+  \end{quantikz}
+  \caption{Circuito que intercambia dos qubits usando tres CNOT.}
+  \label{fig:circuito-swap}
+\end{figure}
+
+Para ver que funciona, sigamos qué le pasa a un estado base $|\textcolor{qorange}{a}, \textcolor{qgreen}{b}\rangle$ después de cada CNOT,
+\begin{alignat*}{2}
+&\text{CNOT } 1 \qquad & |\textcolor{qorange}{a},\ \textcolor{qgreen}{b}\rangle &\longrightarrow |\textcolor{qorange}{a},\ \textcolor{qorange}{a} \oplus \textcolor{qgreen}{b}\rangle, \\
+&\text{CNOT } 2 \qquad & |\textcolor{qorange}{a},\ \textcolor{qorange}{a} \oplus \textcolor{qgreen}{b}\rangle &\longrightarrow |\textcolor{qorange}{a} \oplus (\textcolor{qorange}{a} \oplus \textcolor{qgreen}{b}),\ \textcolor{qorange}{a} \oplus \textcolor{qgreen}{b}\rangle = |\textcolor{qgreen}{b},\ \textcolor{qorange}{a} \oplus \textcolor{qgreen}{b}\rangle, \\
+&\text{CNOT } 3 \qquad & |\textcolor{qgreen}{b},\ \textcolor{qorange}{a} \oplus \textcolor{qgreen}{b}\rangle &\longrightarrow |\textcolor{qgreen}{b},\ (\textcolor{qorange}{a} \oplus \textcolor{qgreen}{b}) \oplus \textcolor{qgreen}{b}\rangle = |\textcolor{qgreen}{b},\ \textcolor{qorange}{a}\rangle,
+\end{alignat*}
+donde todas las sumas son módulo $2$. Al final los dos qubits quedaron intercambiados.
+
+Los circuitos cuánticos son el lenguaje estándar para describir algoritmos cuánticos.
+
+% TODO: algoritmos cuánticos.
 
 \section{Grover}
 \label{sec:grover}

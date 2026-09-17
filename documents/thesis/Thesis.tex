@@ -37,9 +37,14 @@
 \definecolor{qgreen}{HTML}{046307}
 \definecolor{qorange}{HTML}{DF5A00}
 \definecolor{qgold}{HTML}{B8860B}
+% time slices t0, t1, t2 in circuits (distinct from the state colors)
+\definecolor{qnavy}{HTML}{1F4E9B}
+\definecolor{qcrimson}{HTML}{9E1B32}
+\definecolor{qolive}{HTML}{9A8C00}
 
 % Grover's oracle function, highlighted in fuchsia (math mode)
 \newcommand{\fx}{\textcolor{qfuchsia}{f(x)}}
+\newcommand{\Uf}{U_{\textcolor{qfuchsia}{f}}} % oracle gate, f in fuchsia like f(x)
 
 % Majorization examples: each distribution keeps its color in text and figures,
 % same scheme as Thesis_Slides.tex (math mode)
@@ -71,15 +76,21 @@
 % ---- Figures ------------------------------------------------------------------
 \usepackage{graphicx}
 \usepackage{subcaption}
+\captionsetup{font=footnotesize}  % figure captions smaller than body text
+\captionsetup[sub]{font=scriptsize}
 \usepackage{float} % [H]: keep a figure right where the text talks about it
 \graphicspath{{images/}}
 
 % ---- Cover watermark (only used inside the titlepage below) ------------------
 \usepackage{tikz}
+\usetikzlibrary{babel} % keeps babel-spanish active chars (< >) from breaking TikZ arrows
 
 % ---- Plots (Lorenz curves) ---------------------------------------------------
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
+
+% ---- Quantum circuits ----------------------------------------------------------
+\usepackage{quantikz}
 
 % ---- Bibliography -------------------------------------------------------------
 \usepackage[backend=biber, style=numeric, sorting=nyt]{biblatex}
