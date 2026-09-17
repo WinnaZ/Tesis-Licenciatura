@@ -411,7 +411,7 @@ Veamos un ejemplo muy simple. Preparamos un qubit en $|0\rangle$, le aplicamos $
 
 Después de $H$ el qubit queda en $|+\rangle$, así que al medir obtenemos $0$ o $1$ con probabilidad $1/2$ cada uno. O sea, este circuito es exactamente tirar la moneda balanceada, con distribución $\textcolor{qviolet}{(1/2,\ 1/2)}$.
 
-Hay algunas cosas que en los circuitos clásicos están permitidas y en los cuánticos no. No hay loops, o sea, el circuito es acíclico. Tampoco podemos juntar dos cables en uno, lo que en circuitos clásicos se llama FANIN, porque esa operación no es reversible y por lo tanto no es unitaria. Y tampoco podemos hacer lo contrario, copiar un qubit en varios cables (FANOUT), porque la mecánica cuántica no permite copiar un qubit en un estado desconocido (culpa del \emph{teorema de no clonación}, la ley anti Ctrl+C de la mecánica cuántica).
+Hay algunas cosas que en los circuitos clásicos están permitidas y en los cuánticos no. No hay loops, o sea, el circuito es acíclico. Tampoco podemos juntar dos cables en uno, lo que en circuitos clásicos se llama FANIN, porque esa operación no es reversible y por lo tanto no es unitaria. Y tampoco podemos hacer lo contrario, copiar un qubit en varios cables (FANOUT), porque la mecánica cuántica no permite copiar un qubit en un estado desconocido (gracias al \emph{teorema de no clonación}).
 
 Un ejemplo un poco más interesante es el circuito de la Figura~\ref{fig:circuito-swap}, que con tres CNOT intercambia los estados de dos qubits.
 
@@ -454,7 +454,12 @@ Un \emph{algoritmo cuántico} es un circuito que prepara $n$ qubits en un estado
 
 La diferencia más grande con la definición clásica es el \textbf{determinismo}. Un algoritmo clásico es \emph{determinista}, o sea, para una misma entrada siempre da la misma salida, mientras que un algoritmo cuántico no lo es, porque la medición es probabilística. Si la probabilidad de éxito es alta, alcanza con correr el algoritmo unas pocas veces para encontrar la respuesta.
 
-¿Y de dónde sale la ventaja frente a una computadora clásica? Veámoslo con el algoritmo de Deutsch-Jozsa: \\ Tenemos una función $f : \{0,1\}^n \to \{0,1\}$ y nos prometen que  o es \emph{constante} (vale lo mismo en todas las entradas), o \emph{balanceada}(vale $1$ en exactamente la mitad de las entradas y $0$ en la otra mitad). Queremos determinar en que caso cae nuestra $\textcolor{qfuchsia}{f}$.
+¿Y de dónde sale la ventaja frente a una computadora clásica? Veámoslo con un ejemplo.
+
+\subsubsection{El algoritmo de Deutsch-Jozsa}
+\label{sec:deutsch-jozsa}
+
+Tenemos una función $f : \{0,1\}^n \to \{0,1\}$ y nos prometen que  o es \emph{constante} (vale lo mismo en todas las entradas), o \emph{balanceada}(vale $1$ en exactamente la mitad de las entradas y $0$ en la otra mitad). Queremos determinar en que caso cae nuestra $\textcolor{qfuchsia}{f}$.
 
 Una \textbf{computadora clásica} tiene que ir evaluando $f$ de a una entrada. En el peor caso, las primeras $\frac{2^n}{2}$ evaluaciones dan todas lo mismo y recién la siguiente nos dice cuál es, así que necesitamos $\frac{2^n}{2} + 1$ evaluaciones. Por ejemplo, con $n = 2$ y la función balanceada que vale $1$ en $\textcolor{qorange}{10}$ y en $\textcolor{qgreen}{11}$, necesitamos tres evaluaciones.
 
@@ -530,81 +535,91 @@ Mirado desde las distribuciones de probabilidad, el algoritmo arranca en la de m
 \section{Grover}
 \label{sec:grover}
 
-Grover es el nombre que le damos al algoritmo cuántico de búsqueda. Este algoritmo es particularmente relevante porque muchos otros problemas algorítmicos pueden ser reducidos a él.
+El algoritmo de Grover lleva el apellido de su creador, Lov K. Grover, que lo publicó en 1996 \cite{grover1996fast}. Grover resuelve un problema muy general, la búsqueda en un conjunto sin ninguna estructura. Con $n$ qubits, ese espacio de búsqueda son los $N = 2^n$ estados de la base computacional, entre los cuales hay un conjunto $S$ de $M = |S|$ soluciones, siendo $1 \leq M \leq N$. Clásicamente, para buscar entre esos $N$ elementos necesitamos $O(N)$ consultas, porque en el peor caso hay que revisar los elementos uno por uno, mientras que Grover usa solo $O(\sqrt{N})$. Es un algoritmo particularmente relevante porque muchos otros problemas algorítmicos pueden ser reducidos a una búsqueda.
 
-Una primera explicación intuitiva de Grover: en cada paso se van aumentando las probabilidades de los estados que estamos buscando, y luego de una cantidad definida óptima de pasos, el o los elementos que queríamos encontrar van a tener una probabilidad tan grande que el estado cuántico colapsa a uno de ellos.
+Una primera explicación intuitiva de Grover es que en cada paso se van aumentando las probabilidades de los estados que estamos buscando, y luego de una cantidad definida óptima de pasos, el o los elementos que queríamos encontrar van a tener una probabilidad tan grande que el estado cuántico colapsa a uno de ellos. Como vimos en la Sección~\ref{sec:algoritmos-cuanticos}, los algoritmos cuánticos son probabilísticos, pero Grover devuelve la respuesta correcta con una probabilidad muy alta.
 
-Un disclaimer importante es que este algoritmo es probabilístico, pero devuelve la respuesta correcta con una probabilidad muy alta.
-
-El espacio de búsqueda de Grover, dados $n$ qubits, va a ser sobre los $2^n$ estados que podemos computar con $n$ qubits. Llamemos a eso $N$.
-
-El dominio del algoritmo de Grover abarca el espacio de búsqueda $N$ y $M$ respuestas, siendo $1 \leq M \leq N$.
-
-Entonces, formalmente, el problema que estamos queriendo resolver es:
+Entonces, formalmente, el problema que estamos queriendo resolver es encontrar alguna solución de $S$ usando la función $f : \{0,1\}^n \to \{0,1\}$,
 \[
 \fx =
 \begin{cases}
-  1 & \text{si } x = s \\
-  0 & \text{si } x \neq s
-\end{cases}
-\quad \forall\, s \in S,
+  1 & \text{si } x \in S \\
+  0 & \text{si } x \notin S
+\end{cases}.
 \]
-donde $S$ es el conjunto de soluciones.
 
-Entonces, para esto, Grover tiene dos componentes principales.
+Para resolver este problema, Grover usa dos componentes principales, el oráculo y el difusor.
 
-\paragraph{El oráculo}
+\subsubsection{El oráculo}
+\label{sec:oraculo}
 
-Esta es la función que tiene la habilidad de reconocer las soluciones al problema. Sabemos que ser capaz de reconocer una solución es un problema distinto de querer encontrar o construir dicha solución. Tanto es así que esta es una forma fácil de definir las clases de complejidad $P$ y $NP$.
+Esta es la función que tiene la habilidad de \textbf{reconocer} las soluciones al problema. Reconocer una solución no es lo mismo que encontrarla, y esa diferencia es, de manera informal, la que separa a las clases de complejidad $\mathrm{P}$ y $\mathrm{NP}$. $\mathrm{P}$ son los problemas que se pueden resolver en tiempo polinomial, y $\mathrm{NP}$ los problemas cuyas soluciones se pueden verificar en tiempo polinomial.
 
-Dicha función es la que efectivamente marca nuestros estados solución; Grover hace esto negando la amplitud de dichos estados.
+Dicha función es la que efectivamente marca nuestros estados solución; Grover hace esto negando la amplitud de estos estados.
 
-A nivel circuito, el oráculo es un operador unitario $O$ que se define en base a su acción en la base computacional:
+A nivel circuito, el oráculo es la compuerta $\Uf$ de la Sección~\ref{sec:algoritmos-cuanticos}, que en Grover vamos a llamar $O$, y se define en base a su acción en la base computacional.
 
-Sea $|x\rangle$ el índice del estado a evaluar, y $|q\rangle$ el estado en el que "guardamos" el resultado de esta operación, que va a tener un $0$ si $x$ no era solución y un $1$ si lo era:
+Sea $\textcolor{qlightgreen}{|x\rangle}$ el estado de la base computacional que representa al elemento $x$ que queremos evaluar, y $|q\rangle$ un qubit extra donde ``guardamos'' el resultado. El oráculo invierte $|q\rangle$ si $x$ es solución y lo deja igual si no lo es, así que si $|q\rangle$ empieza en $|0\rangle$, termina valiendo $\fx$,
 \[
-|x\rangle|q\rangle \longrightarrow |x\rangle|q \oplus \fx\rangle.
+\textcolor{qlightgreen}{|x\rangle}|q\rangle \longrightarrow \textcolor{qlightgreen}{|x\rangle}|q \oplus \fx\rangle.
 \]
 
-Si entonces primero preparamos $|q\rangle$ aplicándole la compuerta de Hadamard:
+Si entonces primero preparamos $|q\rangle$ aplicándole la compuerta de Hadamard,
 \[
 |q\rangle = H|1\rangle = \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
 \]
-Esto nos lleva al estado cuántico de máxima superposición. Esto entonces es equivalente a:
+Esto es el estado $|-\rangle$, igual que en Deutsch-Jozsa, y entonces la acción del oráculo queda
 \[
-O|x\rangle \frac{|0\rangle - |1\rangle}{\sqrt{2}} = (-1)^{\fx}|x\rangle \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
+O\textcolor{qlightgreen}{|x\rangle} \frac{|0\rangle - |1\rangle}{\sqrt{2}} = (-1)^{\fx}\textcolor{qlightgreen}{|x\rangle} \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
 \]
-Luego, eliminando nuestro $|q\rangle$, obtenemos:
+Luego, eliminando nuestro $|q\rangle$, obtenemos
 \[
-O|x\rangle = -(-1)^{\fx}|x\rangle.
+O\textcolor{qlightgreen}{|x\rangle} = -(-1)^{\fx}\textcolor{qlightgreen}{|x\rangle}.
 \]
 
 Lo que explican las cuentas de arriba es cómo el oráculo cambia el signo de las amplitudes de los estados que nuestra $\fx$ indica como soluciones.
 
-\paragraph{El difusor}
+\subsubsection{El difusor}
+\label{sec:difusor}
 
-La idea intuitiva del difusor es la de una inversión sobre la media. Luego de aplicar el oráculo, las soluciones quedan marcadas con amplitud negativa, pero esto por sí solo no cambia la probabilidad de medirlas, ya que $|{-\alpha}|^2 = |\alpha|^2$. Lo que hace el difusor es tomar cada amplitud y reflejarla respecto del promedio $\mu$ de todas las amplitudes:
+La idea intuitiva del difusor es que hace una \emph{inversión sobre la media}. Luego de aplicar el oráculo, las soluciones quedan marcadas con amplitud negativa, pero esto por sí solo no cambia la probabilidad de medirlas, ya que $|{-\alpha}|^2 = |\alpha|^2$. Para arreglar eso, el difusor toma cada amplitud y la refleja respecto del promedio $\mu$ de todas las amplitudes, o sea
 \[
 \alpha \longrightarrow 2\mu - \alpha.
 \]
 Las amplitudes de los estados que no son solución estaban cerca del promedio, por lo que casi no cambian, mientras que las de las soluciones, al haber quedado por debajo del promedio, terminan muy por encima de él. Así, el cambio de signo que hizo el oráculo se transforma en un aumento de la probabilidad de medir las soluciones.
 
-Entonces, lo que va a hacer el difusor es reflejar cualquier estado respecto del estado máximamente superpuesto, que mirado amplitud por amplitud es lo mismo que la inversión sobre la media que describimos arriba:
+Entonces, lo que va a hacer el difusor es reflejar cualquier estado respecto de la superposición uniforme de la Sección~\ref{sec:compuertas},
 \[
-|\psi\rangle = \frac{1}{\sqrt{2^n}} \sum_{x=0}^{2^n-1} |x\rangle.
+|\psi\rangle = H^{\otimes n}|0\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}} \sum_{x \in \{0,1\}^n} \textcolor{qlightgreen}{|x\rangle},
 \]
-El operador se ve así:
+que mirado amplitud por amplitud es lo mismo que la inversión sobre la media que describimos arriba.
+El operador se escribe como
 \[
-D = -H^{\otimes n}\left(2|0\rangle\langle 0| - \mathbb{I}\right)H^{\otimes n} = 2|\psi\rangle\langle\psi| - \mathbb{I}.
+D = H^{\otimes n}\left(\mathbb{I} - 2|0\rangle\langle 0|\right)H^{\otimes n} = \mathbb{I} - 2|\psi\rangle\langle\psi|,
 \]
+que es la inversión sobre la media, $2|\psi\rangle\langle\psi| - \mathbb{I}$, con un signo global de más. Ese signo no cambia ninguna probabilidad, pero por eso en el ejemplo de abajo las amplitudes quedan negativas después de aplicar el difusor.
 
-Para ver esto en acción, tomemos un ejemplo con $4$ qubits, o sea $N = 16$ estados, y dos soluciones: $|0110\rangle$ y $|1111\rangle$. En la Figura~\ref{fig:grover-4q-amplitud} están las amplitudes en cada paso, con las soluciones en naranja.
+Entonces el circuito de Grover aplica $H^{\otimes n}$ y después repite $k$ veces el oráculo y el difusor, que es el esquema de la Figura~\ref{fig:algoritmo-generico} con $\Uf = O$ y $U = D$.
 
-Arrancamos con todas las amplitudes en $1/4$. El oráculo les cambia el signo a las dos soluciones, que quedan en $-1/4$, pero la probabilidad de medirlas sigue siendo la misma que al principio. Recién cuando aplicamos el difusor se nota la diferencia: las soluciones pasan a $-5/8$ y el resto a $-1/8$, y la probabilidad de medir una solución sube de $1/8$ a $25/32$.
+\begin{figure}[H]
+  \centering
+  \begin{quantikz}[row sep={0.95cm,between origins}, column sep=0.9cm]
+    \lstick{$|0\rangle_1$} & \gate{H} & \gate[4,style={minimum width=1.1cm}]{O}\gategroup[4,steps=2,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \gate[4,style={minimum width=1.1cm}]{D} & \meter{} & \cw \\
+    \lstick{$|0\rangle_2$} & \gate{H} & & & \meter{} & \cw \\
+    \setwiretype{n} \lstick{$\vdots\ $} & \vdots & & & \vdots & \\
+    \lstick{$|0\rangle_n$} & \gate{H} & & & \meter{} & \cw
+  \end{quantikz}
+  \caption{Circuito de Grover, que repite $k$ veces el oráculo $O$ seguido del difusor $D$.}
+  \label{fig:grover-circuito}
+\end{figure}
 
-En la segunda iteración pasa lo mismo: el oráculo vuelve a cambiar el signo de las soluciones y el difusor las lleva a $11/16$, dejando al resto en $-1/16$. Con solo dos iteraciones ya tenemos casi un $95\%$ de probabilidad de medir una de las soluciones.
+Para ver esto en acción, tomemos un ejemplo con $4$ qubits, o sea $N = 16$ estados, y dos soluciones, $|\textcolor{qorange}{0110}\rangle$ y $|\textcolor{qorange}{1111}\rangle$. En la Figura~\ref{fig:grover-4q-amplitud} están las amplitudes en cada paso, con las soluciones en naranja.
 
-\begin{figure}[htbp]
+Arrancamos con todas las amplitudes en $1/4$. El oráculo les cambia el signo a las dos soluciones, que quedan en $-1/4$, pero la probabilidad de medirlas sigue siendo la misma que al principio. Recién cuando aplicamos el difusor se nota la diferencia, porque las soluciones pasan a $-5/8$ y el resto a $-1/8$, y la probabilidad de medir una solución sube de $1/8$ a $25/32$.
+
+En la segunda iteración pasa lo mismo. El oráculo vuelve a cambiar el signo de las soluciones y el difusor las lleva a $11/16$, dejando al resto en $-1/16$. Con solo dos iteraciones ya tenemos casi un $95\%$ de probabilidad de medir una de las soluciones.
+
+\begin{figure}[H]
   \centering
   \begin{subfigure}{0.495\textwidth}
     \centering
@@ -612,8 +627,13 @@ En la segunda iteración pasa lo mismo: el oráculo vuelve a cambiar el signo de
     \caption{Estado inicial.}
     \label{fig:grover-4q-inicial}
   \end{subfigure}
+  \caption{Amplitudes de Grover con 4 qubits; en naranja las soluciones $|\textcolor{qorange}{0110}\rangle$ y $|\textcolor{qorange}{1111}\rangle$.}
+  \label{fig:grover-4q-amplitud}
+\end{figure}
 
-  \medskip
+\begin{figure}[H]
+  \ContinuedFloat
+  \centering
   \begin{subfigure}{0.495\textwidth}
     \centering
     \includegraphics[width=\linewidth]{grover_4q_amplitud_1}
@@ -626,8 +646,11 @@ En la segunda iteración pasa lo mismo: el oráculo vuelve a cambiar el signo de
     \caption{Iteración 1: difusor.}
     \label{fig:grover-4q-difusor-1}
   \end{subfigure}
+\end{figure}
 
-  \medskip
+\begin{figure}[H]
+  \ContinuedFloat
+  \centering
   \begin{subfigure}{0.495\textwidth}
     \centering
     \includegraphics[width=\linewidth]{grover_4q_amplitud_3}
@@ -640,8 +663,6 @@ En la segunda iteración pasa lo mismo: el oráculo vuelve a cambiar el signo de
     \caption{Iteración 2: difusor.}
     \label{fig:grover-4q-difusor-2}
   \end{subfigure}
-  \caption{Amplitudes de Grover con 4 qubits; en naranja las soluciones $|0110\rangle$ y $|1111\rangle$.}
-  \label{fig:grover-4q-amplitud}
 \end{figure}
 
 ¿Y por qué solo dos iteraciones? El algoritmo de Grover tiene una cantidad óptima de iteraciones. Si llamamos $\theta$ al ángulo que cumple
@@ -652,15 +673,15 @@ después de $k$ iteraciones la probabilidad de medir una solución es
 \[
 P(k) = \sin^2\big((2k+1)\theta\big),
 \]
-que es máxima cuando $(2k+1)\theta$ se acerca a $\pi/2$. De ahí sale, aproximadamente, la cantidad óptima de iteraciones:
+que es máxima cuando $(2k+1)\theta$ se acerca a $\pi/2$. De ahí sale, aproximadamente, la cantidad óptima de iteraciones,
 \[
 k_{\text{opt}} = \left\lfloor \frac{\pi}{4}\sqrt{\frac{N}{M}} \right\rfloor.
 \]
 En nuestro ejemplo, con $N = 16$ y $M = 2$, esto da $k_{\text{opt}} = \left\lfloor \frac{\pi}{4}\sqrt{8} \right\rfloor = 2$.
 
-Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a bajar: con $3$ iteraciones cae a $169/512$, más o menos un $33\%$, y con $4$ a poco más del $1\%$. Esto pasa porque cada iteración rota el estado un ángulo $2\theta$ hacia las soluciones, y si seguimos iterando el estado se pasa de largo y se empieza a alejar de ellas. Por eso $P(k)$ es periódica, y no alcanza con iterar muchas veces: hay que frenar en el momento justo. En la Figura~\ref{fig:grover-4q-amplitud-pasado} se ve este comportamiento para nuestro ejemplo.
+Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a bajar. Con $3$ iteraciones cae a $169/512$, más o menos un $33\%$, y con $4$ a poco más del $1\%$. Esto pasa porque cada iteración rota el estado un ángulo $2\theta$ hacia las soluciones, y si seguimos iterando el estado se pasa de largo y se empieza a alejar de ellas. Por eso $P(k)$ es periódica, y no alcanza con iterar muchas veces, sino que hay que frenar en el momento justo. En la Figura~\ref{fig:grover-4q-amplitud-pasado} se ve este comportamiento para nuestro ejemplo.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}{0.495\textwidth}
     \centering
@@ -674,8 +695,13 @@ Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a
     \caption{Iteración 3: difusor.}
     \label{fig:grover-4q-difusor-3}
   \end{subfigure}
+  \caption{Amplitudes de Grover con 4 qubits al pasarnos de la cantidad óptima de iteraciones; en naranja las soluciones $|\textcolor{qorange}{0110}\rangle$ y $|\textcolor{qorange}{1111}\rangle$.}
+  \label{fig:grover-4q-amplitud-pasado}
+\end{figure}
 
-  \medskip
+\begin{figure}[H]
+  \ContinuedFloat
+  \centering
   \begin{subfigure}{0.495\textwidth}
     \centering
     \includegraphics[width=\linewidth]{grover_4q_amplitud_7}
@@ -688,8 +714,6 @@ Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a
     \caption{Iteración 4: difusor.}
     \label{fig:grover-4q-difusor-4}
   \end{subfigure}
-  \caption{Amplitudes de Grover con 4 qubits al pasarnos de la cantidad óptima de iteraciones; en naranja las soluciones $|0110\rangle$ y $|1111\rangle$.}
-  \label{fig:grover-4q-amplitud-pasado}
 \end{figure}
 
 \subsection{Definir la ventaja cuántica de Grover (Gawron)}
