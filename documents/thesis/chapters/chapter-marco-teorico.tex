@@ -29,7 +29,7 @@ Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor
 \[
 \pa = (0.4,\ 0.6), \qquad \pb = (0.1,\ 0.9).
 \]
-¿Cuál de las dos monedas tiene menos incertidumbre? Acá es fácil ver que $\pb$ está mucho más cerca de uno de los extremos, o sea, de un resultado seguro, así que la moneda $\textcolor{qgreen}{b}$ es la más predecible (Figura~\ref{fig:monedas-desbalanceadas}). Con dos resultados posibles alcanza con mirar un solo número, la probabilidad más grande, para ordenar las distribuciones.
+¿Cuál de las dos monedas tiene menos incertidumbre?
 
 \begin{figure}[H]
   \centering
@@ -49,6 +49,8 @@ Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor
   \caption{Monedas desbalanceadas $\textcolor{qorange}{a}$ y $\textcolor{qgreen}{b}$.}
   \label{fig:monedas-desbalanceadas}
 \end{figure}
+
+Acá es fácil ver que $\pb$ está mucho más cerca de uno de los extremos, o sea, de un resultado seguro, así que la moneda $\textcolor{qgreen}{b}$ es la más predecible. Con dos resultados posibles alcanza con mirar un solo número, la probabilidad más grande, para ordenar las distribuciones.
 
 \subsection{Una noción de orden no tan conocida}
 \label{sec:orden-no-tan-conocido}
@@ -70,7 +72,7 @@ Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor
   \label{fig:simplex}
 \end{figure}
 
-En general, al conjunto de todas las distribuciones de probabilidad sobre $d$ resultados lo llamamos \emph{simplex} y lo escribimos
+Al conjunto de todas las distribuciones de probabilidad sobre $d$ resultados lo llamamos \emph{simplex} y lo escribimos
 \[
 \Delta_d = \left\{ x = (x_1, \dots, x_d) \in \mathbb{R}^d : x_i \geq 0,\ \sum_{i=1}^{d} x_i = 1 \right\}.
 \]
@@ -87,9 +89,9 @@ Entonces, formalmente, la mayorización se define así.
 
 \begin{definicion}[Mayorización \cite{marshall2011inequalities}]
 \label{def:mayorizacion}
-Dados $x, y \in \Delta_d$, decimos que $x$ está \emph{mayorizado} por $y$, y lo escribimos $x \prec y$, si
+Dados $x, y \in \Delta_d$, decimos que $x$ está \emph{mayorizado} por $y$, y lo escribimos $x \prec y$, según
 \[
-\sum_{i=1}^{k} x_i^\downarrow \leq \sum_{i=1}^{k} y_i^\downarrow \qquad \forall\, k = 1, \dots, d-1.
+x \prec y \iff \sum_{i=1}^{k} x_i^\downarrow \leq \sum_{i=1}^{k} y_i^\downarrow \qquad \forall\, k = 1, \dots, d-1.
 \]
 \end{definicion}
 
@@ -101,11 +103,11 @@ Volvamos al ejemplo del triángulo. Primero ordenamos los vectores y nos queda
 \[
 \textcolor{qorange}{p_a^\downarrow} = (0.45,\ 0.3,\ 0.25), \qquad \textcolor{qgreen}{p_b^\downarrow} = (0.50,\ 0.35,\ 0.15).
 \]
-¿Vale $\pb \prec \pa$? Ya en $k = 1$ falla, porque
-\[
-\textcolor{qgreen}{0.50} > \textcolor{qorange}{0.45},
-\]
-así que no.
+¿Vale $\pb \prec \pa$? Miramos la primera suma parcial,
+\begin{alignat*}{2}
+&k = 1 \qquad & \textcolor{qgreen}{0.50} &> \textcolor{qorange}{0.45},
+\end{alignat*}
+y ya en $k = 1$ falla, así que no.
 
 ¿Y $\pa \prec \pb$? Chequeamos las sumas parciales una por una,
 \begin{alignat*}{2}
@@ -129,11 +131,11 @@ La mayorización es transitiva. Si $x \prec y$ y $y \prec z$, entonces $x \prec 
 \[
 \pd = (0.5,\ 0.5,\ 0), \qquad \pe = (0.6,\ 0.2,\ 0.2),
 \]
-que ya están ordenados. ¿Vale $\pe \prec \pd$? Ya en $k = 1$ falla, porque
-\[
-\textcolor{qgreen}{0.6} > \textcolor{qorange}{0.5},
-\]
-así que no.
+que ya están ordenados. ¿Vale $\pe \prec \pd$? Miramos la primera suma parcial,
+\begin{alignat*}{2}
+&k = 1 \qquad & \textcolor{qgreen}{0.6} &> \textcolor{qorange}{0.5},
+\end{alignat*}
+y ya en $k = 1$ falla, así que no.
 
 ¿Y $\pd \prec \pe$? Chequeamos las sumas parciales una por una,
 \begin{alignat*}{2}
@@ -772,10 +774,53 @@ Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a
   \end{subfigure}
 \end{figure}
 
-\subsection{Definir la ventaja cuántica de Grover (Gawron)}
+\subsection{Ventaja cuántica}
 \label{sec:ventaja-grover-gawron}
 
-% TODO: escribir.
+Para decir que un algoritmo cuántico es mejor que uno clásico primero tenemos que ponernos de acuerdo en cómo medimos el costo. En un problema de búsqueda lo que se cuenta es la cantidad de veces que consultamos a la función $\textcolor{qfuchsia}{f}$, o sea, las llamadas al oráculo, porque es la única forma que tenemos de reconocer una solución \cite{nielsen2010quantum}.
+
+Además, como vimos en la Sección~\ref{sec:algoritmos-cuanticos}, los algoritmos cuánticos son probabilísticos, así que una corrida puede fallar, y en ese caso la volvemos a correr. Si una corrida encuentra la respuesta con probabilidad $p$, después de $R$ corridas la encontramos con probabilidad $1 - (1-p)^R$. Entonces, para tener la respuesta con una confianza $C$, lo tenemos que correr hasta que $1 - (1-p)^R \geq C$, o sea,
+\[
+R = \left\lceil \frac{\ln(1-C)}{\ln(1-p)} \right\rceil
+\]
+veces. La idea de ventaja cuántica es que, para tener la respuesta con esa misma confianza, al algoritmo cuántico lo tengamos que correr pocas veces, tan pocas que en total consulte al oráculo menos que el clásico.
+
+\begin{definicion}[Ventaja cuántica \cite{gawron2012noise}]
+\label{def:ventaja-cuantica}
+Sea $q$ la cantidad de consultas de una corrida del algoritmo cuántico y $Q$ la cantidad de consultas que necesita el algoritmo clásico. Dada una confianza $C \in (0, 1)$, decimos que el algoritmo cuántico tiene \emph{ventaja cuántica} si las $R$ corridas que necesita para encontrar la respuesta con confianza $C$ no cuestan más que el algoritmo clásico, es decir, si
+\[
+R\, q \leq Q.
+\]
+\end{definicion}
+
+Otra forma de verlo es que en el costo del algoritmo clásico entran $r = \lfloor Q/q \rfloor$ corridas del cuántico, y hay ventaja si con esas $r$ corridas alcanza, o sea, si $1 - (1-p)^r \geq C$. Despejando $p$, esto pasa cuando la probabilidad de éxito de una sola corrida es al menos
+\[
+p_{\min} = 1 - (1-C)^{1/r}.
+\]
+
+Veamos qué da esto para Grover con una sola solución, $M = 1$. Un algoritmo clásico no tiene otra opción que ir probando los elementos de a uno, y como la solución puede estar en cualquier lugar con la misma probabilidad, en promedio la encuentra después de revisar la mitad, así que
+\[
+Q = \frac{N}{2}.
+\]
+Grover, en cambio, hace una consulta por iteración, así que una corrida le cuesta
+\[
+q = k_{\text{opt}} \approx \frac{\pi}{4}\sqrt{N},
+\]
+y ningún algoritmo cuántico puede resolver este problema con menos del orden de $\sqrt{N}$ consultas, así que Grover es óptimo \cite{nielsen2010quantum}. Entonces en el costo del clásico entran
+\[
+r = \left\lfloor \frac{N/2}{\frac{\pi}{4}\sqrt{N}} \right\rfloor = \left\lfloor \frac{2\sqrt{N}}{\pi} \right\rfloor
+\]
+corridas de Grover.
+
+Por ejemplo, con $N = 16$ entran $r = 2$ corridas. Si pedimos una confianza $C = 0.95$, cada una tiene que tener éxito con probabilidad al menos
+\[
+p_{\min} = 1 - 0.05^{1/2} \approx 0.78.
+\]
+Después de $k_{\text{opt}} = 3$ iteraciones la probabilidad de éxito de Grover es
+\[
+\sin^2(7\theta) \approx 0.96,
+\]
+que es más que $0.78$, así que Grover tiene ventaja cuántica.
 
 \section{Coherencia Cuántica}
 \label{sec:coherencia-cuantica}

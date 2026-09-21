@@ -23,7 +23,7 @@
 \usepackage[scaled=1.075,ncf,vvarbb]{newtxmath} % math font paired with Schola
 
 % ---- Language ---------------------------------------------------------------
-\usepackage[spanish, es-nodecimaldot]{babel} % keep 0.45, not 0,45 (vectors use commas)
+\usepackage[spanish, es-nodecimaldot, es-tabla]{babel} % keep 0.45, not 0,45 (vectors use commas); "Tabla", not "Cuadro"
 
 % ---- Page geometry -----------------------------------------------------------
 \usepackage[margin=2.7cm]{geometry}
@@ -122,6 +122,7 @@
 \captionsetup{font=footnotesize}  % figure captions smaller than body text
 \captionsetup[sub]{font=scriptsize}
 \usepackage{float} % [H]: keep a figure right where the text talks about it
+\usepackage{booktabs} % \toprule, \midrule, \bottomrule in tables
 \usepackage{needspace}
 \graphicspath{{images/}}
 
