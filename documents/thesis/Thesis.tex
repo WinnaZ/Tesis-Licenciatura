@@ -38,13 +38,32 @@
 \definecolor{qorange}{HTML}{DF5A00}
 \definecolor{qgold}{HTML}{B8860B}
 \definecolor{qlightgreen}{HTML}{4C9A2A} % |x> in Grover, lighter than qgreen (p_b, coin b)
+\definecolor{qlightviolet}{HTML}{9966CC} % |psi_i> in a mixture, lighter than qviolet (pure |psi>)
 % time slices t0, t1, t2 in circuits (distinct from the state colors)
 \definecolor{qnavy}{HTML}{1F4E9B}
 \definecolor{qcrimson}{HTML}{9E1B32}
 \definecolor{qolive}{HTML}{9A8C00}
 
-% Grover's oracle function, highlighted in fuchsia (math mode)
-\newcommand{\fx}{\textcolor{qfuchsia}{f(x)}}
+% Pauli gates in the colors of the GeoGebra 3D axes (X red, Y green, Z blue), which are also
+% the colors of the Bloch sphere axes, and Hadamard in yellow; same color for the letter and
+% its matrix
+\definecolor{qpaulix}{HTML}{C8321F} % GeoGebra x axis red
+\definecolor{qpauliy}{HTML}{2A6E12} % GeoGebra y axis green
+\definecolor{qpauliz}{HTML}{1F1FD0} % GeoGebra z axis blue
+\definecolor{qhadamard}{HTML}{D4A000} % yellow for H, as dark as it can go and still read yellow
+\newcommand{\PX}{\textcolor{qpaulix}{X}}
+\newcommand{\PY}{\textcolor{qpauliy}{Y}}
+\newcommand{\PZ}{\textcolor{qpauliz}{Z}}
+\newcommand{\PXm}{\textcolor{qpaulix}{\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}}}
+\newcommand{\PYm}{\textcolor{qpauliy}{\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}}}
+\newcommand{\PZm}{\textcolor{qpauliz}{\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}}}
+\newcommand{\PH}{\textcolor{qhadamard}{H}}
+\newcommand{\PHm}{\textcolor{qhadamard}{\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}}}
+
+% The oracle function f in fuchsia (math mode): the f and its parentheses always fuchsia, the
+% argument in its own color (black unless it is colored). \fof{arg} is f(arg), \fx is f(x)
+\newcommand{\fof}[1]{\textcolor{qfuchsia}{f(}#1\textcolor{qfuchsia}{)}}
+\newcommand{\fx}{\fof{x}}
 \newcommand{\Uf}{U_{\textcolor{qfuchsia}{f}}} % oracle gate, f in fuchsia like f(x)
 
 % Majorization examples: each distribution keeps its color in text and figures,
@@ -56,13 +75,31 @@
 \newcommand{\unif}[1]{\textcolor{qfuchsia}{u_{#1}}}
 \newcommand{\edet}{\textcolor{qgold}{e_1}}
 
-% ---- Definitions and theorems (numbered per chapter: Definición 2.1) -----------
-\theoremstyle{definition}
-\newtheorem{definicion}{Definición}[chapter]
+% Classical noise: the evolution matrix E (and its stages E_1, E_2) in crimson (math mode)
+\newcommand{\Eruido}[1][]{\textcolor{qcrimson}{E_{#1}}}
+% Quantum channel (N&C notation); its Kraus operators E_k are the quantum version of E,
+% so they get the crimson: \kraus{k} is E_k, \kraus[\dagger]{k} is E_k^dagger (math mode)
+\newcommand{\canal}{\mathcal{E}}
+\newcommand{\kraus}[2][]{\textcolor{qcrimson}{E_{#2}^{#1}}}
+
+% ---- Definitions (numbered per chapter: Definición 2.1) ------------------------
+% \begin{definicion}[name] ... \end{definicion}: a teal box with a title bar that says
+% "Definición 2.1 name [ref]", with only the name in bold (a \cite at the end of the name
+% switches back to normal weight). A \label inside refers to its number. Citations in the
+% title keep the usual citation color
 \usepackage[skins, breakable]{tcolorbox}
-\tcolorboxenvironment{definicion}{enhanced, breakable, colback=qteal!4, colframe=qteal,
-  boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
-  before skip=10pt, after skip=10pt}
+\newcounter{definicion}[chapter]
+\renewcommand{\thedefinicion}{\thechapter.\arabic{definicion}}
+\newenvironment{definicion}[1][]{%
+  \refstepcounter{definicion}%
+  \begin{tcolorbox}[enhanced, breakable, colback=qteal!4, colframe=qteal,
+      colbacktitle=qteal, coltitle=white,
+      boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+      before skip=10pt, after skip=10pt,
+      title={%
+        \let\definicioncite\cite\def\cite{\mdseries\definicioncite}%
+        Definición~\thedefinicion\if\relax\detokenize{#1}\relax\else\ \textbf{#1}\fi}]%
+}{\end{tcolorbox}}
 
 % ---- Chapter / section styling -----------------------------------------------
 \usepackage{titlesec}
@@ -70,9 +107,12 @@
   {\normalfont\bfseries\color{qteal}\Huge}
   {\chaptertitlename\ \thechapter}{16pt}{}
 \titleformat{\section}
-  {\normalfont\bfseries\color{qviolet}\Large}{\thesection}{1em}{}
+  {\normalfont\bfseries\color{qviolet}\fontsize{16pt}{19pt}\selectfont}{\thesection}{1em}{}
+% every section (2.1, 2.2, ...) starts on a new page, except the first one of each chapter,
+% which stays under the chapter title (the counter is still 0 when \sectionbreak runs)
+\newcommand{\sectionbreak}{\ifnum\value{section}>0 \clearpage\fi}
 \titleformat{\subsection}
-  {\normalfont\bfseries\color{qfuchsia}\large}{\thesubsection}{1em}{}
+  {\normalfont\bfseries\color{qfuchsia}\fontsize{14pt}{17pt}\selectfont}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}
   {\normalfont\bfseries\color{qviolet}\normalsize}{\thesubsubsection}{1em}{}
 
@@ -82,6 +122,7 @@
 \captionsetup{font=footnotesize}  % figure captions smaller than body text
 \captionsetup[sub]{font=scriptsize}
 \usepackage{float} % [H]: keep a figure right where the text talks about it
+\usepackage{needspace}
 \graphicspath{{images/}}
 
 % ---- Cover watermark (only used inside the titlepage below) ------------------
@@ -91,6 +132,148 @@
 % ---- Plots (Lorenz curves) ---------------------------------------------------
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
+
+% ---- Bloch sphere (noise models) ---------------------------------------------
+% Noise channel colors, same as Thesis_Slides.tex and zqw's noise robustness graphs
+\definecolor{nbitflip}{HTML}{FF8C00}      % matplotlib 'darkorange'
+\definecolor{nphaseflip}{HTML}{8B4513}    % matplotlib 'saddlebrown'
+\definecolor{nbitphaseflip}{HTML}{228B22} % matplotlib 'forestgreen'
+\definecolor{ndepolarizing}{HTML}{DB7093} % matplotlib 'palevioletred' (the slides and zqw still use 'magenta')
+\definecolor{nampdamping}{HTML}{008080}   % matplotlib 'teal'
+\definecolor{nphasedamping}{HTML}{9370DB} % matplotlib 'mediumpurple'
+% \begin{ruido}[space]{color}{name}: each noise model, with its name as a bold colored title a
+% bit bigger than the text, and the content not indented. space goes before the title (51.4pt by
+% default, the gap between depolarizing and amplitude damping on their page; \fill pushes the
+% block to the bottom of the page). The first needspace keeps the
+% whole block (title, explanation and \ruidofigura) together, breaking the page before the space
+% so it gets dropped there, and the second one checks again after the space. \ruidocolor keeps
+% the color for \canalbox
+\newenvironment{ruido}[3][51.4pt]{%
+  \def\ruidocolor{#2}%
+  \par\needspace{9cm}\vspace{#1}\needspace{9cm}%
+  \noindent{\fontsize{11.75pt}{14pt}\selectfont\bfseries\color{#2}#3}%
+  \par\nopagebreak\vspace{4pt}\noindent\ignorespaces}{\par}
+% \canalbox{math}: the formula of each channel, in a box titled "Canal" with the color of the
+% noise, muted with some gray (the \mbox keeps the centered line from stretching its spaces).
+% \krausbox{rows}: its Kraus operators, in a grey box titled "Operadores de Kraus", with the
+% rows written as in an aligned environment.
+% Both take the full width of the column they are in
+\tcbset{caja ruido/.style={enhanced, halign=center, fonttitle=\bfseries\small,
+  colback=gray!6, colframe=gray!55, colbacktitle=gray!55, coltitle=white,
+  boxrule=0.6pt, arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt,
+  before skip=0pt, after skip=0pt}}
+\newcommand{\canalbox}[1]{%
+  \begin{tcolorbox}[caja ruido, title=Canal, colframe=\ruidocolor!35!gray,
+      colback=\ruidocolor!3, colbacktitle=\ruidocolor!35!gray]
+    \mbox{$\displaystyle #1$}
+  \end{tcolorbox}}
+\newcommand{\krausbox}[1]{%
+  \begin{tcolorbox}[caja ruido, title=Operadores de Kraus, left=5pt, right=5pt]
+    $\displaystyle\begin{aligned}#1\end{aligned}$
+  \end{tcolorbox}}
+% \ruidofigura{ellipsoid}{caption}{label}{channel formula}{Kraus rows}: the row under the
+% explanation of each noise. The Bloch sphere and its caption on the left, and on the right
+% the channel box and, a bit below, the Kraus box, both centered next to the figure
+\newcommand{\ruidofigura}[5]{%
+  \par\medskip\noindent
+  \begin{minipage}[c]{0.43\linewidth}
+    \centering
+    \bloch[8.4cm]{#1}
+    \captionof{figure}{#2}\label{#3}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.55\linewidth}
+    \canalbox{#4}
+    \par\vspace{14pt}
+    \krausbox{#5}
+  \end{minipage}\par}
+% Bloch axes in the Pauli colors, since r_x = tr(rho X) and so on
+\newcommand{\ejex}{\textcolor{qpaulix}{x}}
+\newcommand{\ejey}{\textcolor{qpauliy}{y}}
+\newcommand{\ejez}{\textcolor{qpauliz}{z}}
+\usetikzlibrary{arrows.meta}
+
+% The sphere is always seen from the same place, view={115}{20} (azimuth 115, elevation 20),
+% with x coming out toward the reader, y to the right and z up. (vx, vy, vz) is the unit
+% vector that points from the sphere toward the reader.
+\def\blochvx{0.85165}
+\def\blochvy{0.39713}
+\def\blochvz{0.34202}
+\tikzset{bloch label/.style={font=\footnotesize, inner sep=1.5pt}}
+
+% \bloch[size]{content}
+%   size     width of the picture, 7.4cm by default
+%   content  what goes inside the sphere, like an \elipsoide or a state vector, drawn
+%            with pgfplots coordinates (axis cs:x,y,z)
+% It is drawn from back to front, so the content sits between the back and the front of
+% the sphere. Every curve needs samples y=0, otherwise pgfplots samples it as a 2D grid,
+% which draws it dozens of times and makes the build very slow.
+\newcommand{\bloch}[2][7.4cm]{%
+  \begin{tikzpicture}
+  \begin{axis}[view={115}{20}, axis equal image, hide axis, width=#1, height=#1,
+      xmin=-1, xmax=1, ymin=-1, ymax=1, zmin=-1, zmax=1, clip=false]
+    % back half of the equator, dashed (the angles that face away from the reader)
+    \addplot3[gray!60, dashed, thin, domain=115:295, samples=40, samples y=0]
+      ({cos(x)}, {sin(x)}, 0);
+    % the axes, sticking out of the sphere a little
+    \draw[qpaulix, thin] (axis cs:-1.08,0,0) -- (axis cs:1.08,0,0);
+    \draw[qpauliy, thin] (axis cs:0,-1.08,0) -- (axis cs:0,1.08,0);
+    \draw[qpauliz, thin] (axis cs:0,0,-1.07) -- (axis cs:0,0,1.07);
+    #2
+    % front half of the equator
+    \addplot3[gray!75, thin, domain=-65:115, samples=40, samples y=0]
+      ({cos(x)}, {sin(x)}, 0);
+    % outline of the sphere: the great circle perpendicular to v, cos(t) e + sin(t) f, with
+    % e = (-0.42262, 0.90631, 0) horizontal on the page and f = (-0.30998, -0.14454, 0.93969)
+    \addplot3[gray!85, domain=0:360, samples=90, samples y=0]
+      ({-0.42262*cos(x) - 0.30998*sin(x)}, {0.90631*cos(x) - 0.14454*sin(x)}, {0.93969*sin(x)});
+    % labels
+    \node[bloch label, qpaulix, left] at (axis cs:1.08,0,0) {$x$};
+    \node[bloch label, qpauliy, above left] at (axis cs:0,1.08,0) {$y$};
+    \node[bloch label, qpauliz, right] at (axis cs:0,0,0.97) {$z$};
+    \node[bloch label, above, inner sep=2pt] at (axis cs:0,0,1.1) {$|0\rangle$};
+    \node[bloch label, below, inner sep=2pt] at (axis cs:0,0,-1.1) {$|1\rangle$};
+  \end{axis}
+  \end{tikzpicture}}
+
+% \elipsoide[z0]{a}{b}{c}{color}
+%   a, b, c  semi-axes along x, y and z (1 is the radius of the sphere)
+%   z0       height of the center, 0 by default (only amplitude damping moves it)
+%   color    the color of the channel
+% Only the half of the ellipsoid that faces the reader is drawn, so its patches never
+% overlap and don't need to be sorted by depth. The idea is that the ellipsoid is the unit
+% sphere stretched by D = diag(a, b, c), and the half we see is the stretch of the half
+% sphere around w = D^{-1} v. That half sphere we can write with two angles,
+%   u(t, s) = cos(t) w + sin(t) (cos(s) e + sin(s) f),   t in [0, 90], s in [0, 360],
+% where e and f complete w to an orthonormal basis, and then we draw D u + (0, 0, z0).
+% In the pgfplots formulas t and s are called x and y.
+\newcommand{\elipsoide}[5][0]{%
+  % w = D^{-1} v, normalized
+  \pgfmathsetmacro{\wX}{\blochvx/#2}%
+  \pgfmathsetmacro{\wY}{\blochvy/#3}%
+  \pgfmathsetmacro{\wZ}{\blochvz/#4}%
+  \pgfmathsetmacro{\wN}{sqrt(\wX*\wX + \wY*\wY + \wZ*\wZ)}%
+  \pgfmathsetmacro{\wX}{\wX/\wN}%
+  \pgfmathsetmacro{\wY}{\wY/\wN}%
+  \pgfmathsetmacro{\wZ}{\wZ/\wN}%
+  % e is horizontal and perpendicular to w, and f = w x e
+  \pgfmathsetmacro{\wR}{sqrt(\wX*\wX + \wY*\wY)}%
+  \pgfmathsetmacro{\eX}{-\wY/\wR}%
+  \pgfmathsetmacro{\eY}{\wX/\wR}%
+  \pgfmathsetmacro{\fX}{-\wZ*\wX/\wR}%
+  \pgfmathsetmacro{\fY}{-\wZ*\wY/\wR}%
+  \pgfmathsetmacro{\fZ}{\wR}%
+  % the coordinates of u, with the numbers already written in by \edef, because pgfplots
+  % evaluates plain numbers much faster than macros inside a formula
+  \edef\uX{(cos(x)*(\wX) + sin(x)*cos(y)*(\eX) + sin(x)*sin(y)*(\fX))}%
+  \edef\uY{(cos(x)*(\wY) + sin(x)*cos(y)*(\eY) + sin(x)*sin(y)*(\fY))}%
+  \edef\uZ{(cos(x)*(\wZ) + sin(x)*sin(y)*(\fZ))}%
+  % the surface, shaded from light to dark as u turns toward (0.5, 0.3, 0.8)
+  \edef\elipsoidesurf{\noexpand\addplot3[surf, shader=interp, fill opacity=0.85,
+    colormap={canal}{color=(#5!25) color=(#5!90!black)},
+    domain=0:90, y domain=0:360, samples=12, samples y=37,
+    point meta={0.5*\uX + 0.3*\uY + 0.8*\uZ}]
+    ({#2*\uX}, {#3*\uY}, {#1 + #4*\uZ});}%
+  \elipsoidesurf}
 
 % ---- Quantum circuits ----------------------------------------------------------
 \usepackage{quantikz}

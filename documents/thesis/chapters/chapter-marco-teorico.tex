@@ -314,11 +314,65 @@ y después de la medición el estado pasa a ser $|x\rangle$. Por ejemplo, el qub
 \]
 nos da $0$ o $1$ con probabilidad $1/2$ cada uno, así que su distribución es $\textcolor{qviolet}{(1/2,\ 1/2)}$, la misma que la moneda balanceada de la Sección~\ref{sec:orden-conocido}.
 
-Esto es lo que conecta a los estados cuánticos con la mayorización. Cada estado $|\psi\rangle$ de $n$ qubits tiene asociado un vector de probabilidad
+Para un solo qubit hay una forma muy útil de dibujar los estados. Todo estado de un qubit se puede escribir como
+\[
+\textcolor{qviolet}{|\psi\rangle} = \cos\frac{\theta}{2}\,|0\rangle + e^{i\varphi} \sin\frac{\theta}{2}\,|1\rangle,
+\]
+con $\theta \in [0, \pi]$ y $\varphi \in [0, 2\pi)$, salvo una fase global que no cambia ninguna probabilidad. Entonces cada estado queda determinado por dos ángulos, y lo podemos dibujar como un punto sobre una esfera de radio $1$, la \emph{esfera de Bloch} (Figura~\ref{fig:bloch}), donde $\theta$ es el ángulo desde el polo norte y $\varphi$ el ángulo alrededor del eje $\ejez$. En el polo norte está $|0\rangle$, en el polo sur está $|1\rangle$, y sobre el ecuador están las superposiciones que dan $0$ o $1$ con probabilidad $1/2$, como $|+\rangle$ sobre el eje $\ejex$.
+
+\begin{figure}[H]
+  \centering
+  \bloch[8.6cm]{%
+    \draw[gray!80, dashed, thin] (axis cs:0,0,0) -- (axis cs:0.354,0.612,0) -- (axis cs:0.354,0.612,0.707);
+    \addplot3[qdark, thin, domain=0:60, samples=20, samples y=0] ({0.3*cos(x)}, {0.3*sin(x)}, 0);
+    \addplot3[qdark, thin, domain=0:45, samples=20, samples y=0] ({0.15*sin(x)}, {0.26*sin(x)}, {0.3*cos(x)});
+    \node[font=\footnotesize] at (axis cs:0.39,0.23,0) {$\varphi$};
+    \node[font=\footnotesize] at (axis cs:0.09,0.16,0.44) {$\theta$};
+    \draw[qviolet, semithick, -{Stealth[length=4.5pt]}] (axis cs:0,0,0) -- (axis cs:0.354,0.612,0.707);
+    \node[qviolet, above right, font=\footnotesize, inner sep=1pt] at (axis cs:0.354,0.612,0.707) {$|\psi\rangle$};
+    \fill[qdark] (axis cs:1,0,0) circle (1.2pt);
+    \fill[qdark] (axis cs:0,0,0) circle (1.2pt);
+    \node[above left, font=\footnotesize, inner sep=2pt] at (axis cs:0,0,0) {$I/2$};
+    \node[below right, font=\footnotesize, inner sep=1.5pt] at (axis cs:1,0,0) {$|+\rangle$};
+  }
+  \caption{Esfera de Bloch. Los estados puros están sobre la superficie y los mixtos adentro.}
+  \label{fig:bloch}
+\end{figure}
+
+La medición es lo que conecta a los estados cuánticos con la mayorización. Cada estado $|\psi\rangle$ de $n$ qubits tiene asociado un vector de probabilidad
 \[
 p(\psi) = \big(|\langle x|\psi\rangle|^2\big)_{x \in \{0,1\}^n} \in \Delta_{2^n},
 \]
-y a esos vectores los vamos a poder comparar con mayorización, igual que hicimos con las monedas. Más adelante, cuando hablemos de ruido, vamos a necesitar una forma más general de describir estados, las matrices densidad (Sección~\ref{sec:ruido-cuantico}).
+y a esos vectores los vamos a poder comparar con mayorización, igual que hicimos con las monedas.
+
+\subsection{Matrices de densidad}
+\label{sec:matrices-densidad}
+
+\begin{definicion}[Matriz de densidad \cite{gawron2012noise}]
+\label{def:matriz-densidad}
+Una \emph{matriz de densidad} es una matriz $\rho$ hermítica ($\rho = \rho^\dagger$), semidefinida positiva ($\rho \geq 0$) y de traza uno ($\operatorname{tr}\rho = 1$).
+\end{definicion}
+
+Hasta ahora describimos el estado de un sistema con un vector $\textcolor{qviolet}{|\psi\rangle}$, y eso funciona cuando sabemos exactamente en qué estado está. Pero puede pasar que no sepamos en qué estado está el sistema, y solo sepamos que está en $\textcolor{qlightviolet}{|\psi_1\rangle}$ con probabilidad $q_1$, en $\textcolor{qlightviolet}{|\psi_2\rangle}$ con probabilidad $q_2$, y así. Para describir esa mezcla usamos la matriz
+\[
+\rho = \sum_i q_i\, \textcolor{qlightviolet}{|\psi_i\rangle\langle\psi_i|}.
+\]
+
+Si sabemos exactamente en qué estado $\textcolor{qviolet}{|\psi\rangle}$ está el sistema, decimos que está en un \emph{estado puro}, y su matriz de densidad es simplemente $\rho = \textcolor{qviolet}{|\psi\rangle\langle\psi|}$. Si no, decimos que está en un \emph{estado mixto}, o sea, en una mezcla de los estados puros $\textcolor{qlightviolet}{|\psi_i\rangle}$ \cite{nielsen2010quantum}. Para saber si un estado es puro o mixto hay un criterio simple, que es mirar su \emph{pureza} $\operatorname{tr}(\rho^2)$, porque un estado puro cumple $\operatorname{tr}(\rho^2) = 1$ y uno mixto cumple $\operatorname{tr}(\rho^2) < 1$.
+
+La probabilidad de medir $x$ ahora es el \textcolor{qorange}{elemento diagonal} $p_x = \textcolor{qorange}{\langle x|\rho|x\rangle}$, así que la distribución que vamos a comparar con mayorización es la diagonal de $\rho$,
+\[
+p(\rho) = \big(\textcolor{qorange}{\langle x|\rho|x\rangle}\big)_{x \in \{0,1\}^n} \in \Delta_{2^n}.
+\]
+Para un estado puro esto coincide con lo que vimos antes, porque $\langle x|\textcolor{qviolet}{\psi\rangle\langle\psi}|x\rangle = |\langle x|\textcolor{qviolet}{\psi\rangle}|^2$.
+
+Por ejemplo, volvamos a la moneda balanceada. El qubit $|+\rangle$ y una moneda clásica que da $0$ o $1$ con probabilidad $1/2$ tienen la misma distribución, $\textcolor{qviolet}{(1/2,\ 1/2)}$, pero sus matrices de densidad son distintas,
+\[
+|+\rangle\langle+| = \begin{pmatrix} \textcolor{qorange}{\tfrac{1}{2}} & \textcolor{qgreen}{\tfrac{1}{2}} \\[4pt] \textcolor{qgreen}{\tfrac{1}{2}} & \textcolor{qorange}{\tfrac{1}{2}} \end{pmatrix}, \qquad \frac{1}{2}|0\rangle\langle 0| + \frac{1}{2}|1\rangle\langle 1| = \begin{pmatrix} \textcolor{qorange}{\tfrac{1}{2}} & \textcolor{qgreen}{0} \\[4pt] \textcolor{qgreen}{0} & \textcolor{qorange}{\tfrac{1}{2}} \end{pmatrix} = \frac{I}{2}.
+\]
+Las dos tienen la misma \textcolor{qorange}{diagonal}, pero $|+\rangle\langle+|$ tiene \textcolor{qgreen}{elementos fuera de la diagonal}, que son los que guardan la superposición. Al estado $I/2$ lo llamamos \emph{máximamente mixto}, y es el que tiene menor pureza, $\operatorname{tr}\big((I/2)^2\big) = 1/2$.
+
+La esfera de Bloch también sirve para los estados mixtos. Los estados puros son los puntos de la superficie, los mixtos están adentro, y mientras más mixto es un estado, más cerca del centro queda. En el centro está el estado máximamente mixto $I/2$ (Figura~\ref{fig:bloch}).
 
 \subsection{Compuertas cuánticas}
 \label{sec:compuertas}
@@ -333,27 +387,29 @@ U^\dagger U = I.
 \]
 \end{definicion}
 
-Además, toda matriz unitaria tiene inversa, $U^{-1} = U^\dagger$, así que una compuerta cuántica siempre se puede revertir, a diferencia de compuertas clásicas como el AND, donde a partir de la salida no podemos saber cuál fue la entrada.
+Además, toda matriz unitaria tiene inversa, $U^{-1} = U^\dagger$, así que una compuerta cuántica siempre se puede revertir, a diferencia de compuertas clásicas como el AND, donde a partir de la salida no podemos saber cuál fue la entrada. Y sobre una matriz de densidad, una compuerta actúa como $\rho \longrightarrow U\rho\, U^\dagger$.
 
-Las compuertas de un qubit que más vamos a usar son las tres compuertas de Pauli $X$, $Y$ y $Z$, y la de Hadamard $H$,
+Las compuertas de un qubit que más vamos a usar son las tres compuertas de Pauli $\PX$, $\PY$ y $\PZ$, y la de Hadamard $\PH$,
 \begin{gather*}
-X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \\
-Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},
+\PX = \PXm, \qquad \PY = \PYm, \\
+\PZ = \PZm, \qquad \PH = \PHm,
 \end{gather*}
 y sobre la base computacional actúan así,
 \begin{alignat*}{4}
-X|0\rangle &= |1\rangle, \qquad & Y|0\rangle &= i|1\rangle, \qquad & Z|0\rangle &= |0\rangle, \qquad & H|0\rangle &= \frac{|0\rangle + |1\rangle}{\sqrt{2}}, \\
-X|1\rangle &= |0\rangle, \qquad & Y|1\rangle &= -i|0\rangle, \qquad & Z|1\rangle &= -|1\rangle, \qquad & H|1\rangle &= \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
+\PX|0\rangle &= |1\rangle, \qquad & \PY|0\rangle &= i|1\rangle, \qquad & \PZ|0\rangle &= |0\rangle, \qquad & \PH|0\rangle &= \frac{|0\rangle + |1\rangle}{\sqrt{2}}, \\
+\PX|1\rangle &= |0\rangle, \qquad & \PY|1\rangle &= -i|0\rangle, \qquad & \PZ|1\rangle &= -|1\rangle, \qquad & \PH|1\rangle &= \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
 \end{alignat*}
-O sea, $X$ es el NOT cuántico, $Z$ le cambia el signo a $|1\rangle$, $Y$ hace las dos cosas a la vez, porque $Y = iXZ$, y $H$ lleva cada estado base a una superposición de los dos. Como $H^2 = I$, aplicar $H$ dos veces no hace nada.
+O sea, $\PX$ es el NOT cuántico, $\PZ$ le cambia el signo a $|1\rangle$, $\PY$ hace las dos cosas a la vez, porque $\PY = i\PX\PZ$, y $\PH$ lleva cada estado base a una superposición de los dos. Como $\PH^2 = I$, aplicar $\PH$ dos veces no hace nada.
 
-Si aplicamos $H$ a cada uno de los $n$ qubits, lo que escribimos $H^{\otimes n}$, y arrancamos de $|0\rangle^{\otimes n} = |0 \dots 0\rangle$, obtenemos la superposición de todos los estados base con la misma amplitud,
+Las compuertas de un qubit son rotaciones de la esfera de Bloch (Figura~\ref{fig:bloch}). $\PX$, $\PY$ y $\PZ$ la giran media vuelta alrededor de los ejes $\ejex$, $\ejey$ y $\ejez$, y por eso cada compuerta tiene el mismo color que su eje. Por ejemplo, $\PX$ lleva el polo norte al polo sur, o sea, $|0\rangle$ a $|1\rangle$, y $\PZ$ deja quietos los polos pero le cambia el signo a $|1\rangle$, así que lleva $|+\rangle$ al punto opuesto del ecuador, $(|0\rangle - |1\rangle)/\sqrt{2}$. Y $\PH$ gira media vuelta alrededor del eje que está justo entre $\ejex$ y $\ejez$, así que intercambia $|0\rangle$ con $|+\rangle$.
+
+Si aplicamos $\PH$ a cada uno de los $n$ qubits, lo que escribimos $\PH^{\otimes n}$, y arrancamos de $|0\rangle^{\otimes n} = |0 \dots 0\rangle$, obtenemos la superposición de todos los estados base con la misma amplitud,
 \[
-H^{\otimes n}|0\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}} \sum_{x \in \{0,1\}^n} |x\rangle.
+\PH^{\otimes n}|0\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}} \sum_{x \in \{0,1\}^n} |x\rangle.
 \]
 Su vector de probabilidad es justamente la distribución uniforme $\unif{2^n}$. Este es el estado que llamamos de máxima incertidumbre.
 
-La compuerta de dos qubits más importante es la \emph{controlled-NOT}, o CNOT. Tiene un qubit de \emph{control} y un qubit \emph{objetivo}. Si el control está en $0$ no hace nada, y si está en $1$ le aplica $X$ al objetivo. Sobre los estados base queda
+La compuerta de dos qubits más importante es la \emph{controlled-NOT}, o CNOT. Tiene un qubit de \emph{control} y un qubit \emph{objetivo}. Si el control está en $0$ no hace nada, y si está en $1$ le aplica $\PX$ al objetivo. Sobre los estados base queda
 \begin{align*}
 |00\rangle &\longrightarrow |00\rangle, \\
 |01\rangle &\longrightarrow |01\rangle, \\
@@ -362,7 +418,7 @@ La compuerta de dos qubits más importante es la \emph{controlled-NOT}, o CNOT. 
 \end{align*}
 que se puede resumir como $|a, b\rangle \longrightarrow |a,\ a \oplus b\rangle$, donde $\oplus$ es la suma módulo $2$.
 
-Esto se generaliza a cualquier compuerta $U$. La compuerta \emph{controlled-}$U$ aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = X$ (Figura~\ref{fig:compuertas-controladas}). También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
+Esto se generaliza a cualquier compuerta $U$. La compuerta \emph{controlled-}$U$ aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = \PX$ (Figura~\ref{fig:compuertas-controladas}). También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
 
 \begin{figure}[H]
   \centering
@@ -378,9 +434,9 @@ Esto se generaliza a cualquier compuerta $U$. La compuerta \emph{controlled-}$U$
     \centering
     \begin{quantikz}
       \lstick{control} & \ctrl{1} & \qw \\
-      \lstick{objetivo} & \targ{} & \qw
+      \lstick{objetivo} & \targ[style={draw=qpaulix}]{} & \qw
     \end{quantikz}
-    \caption{CNOT, con $U = X$.}
+    \caption{CNOT, con $U = \PX$.}
   \end{subfigure}
   \caption{Compuertas controladas.}
   \label{fig:compuertas-controladas}
@@ -398,18 +454,18 @@ Un \emph{circuito cuántico} es una secuencia de compuertas cuánticas aplicadas
 
 Cada línea horizontal del circuito representa un qubit, y cada caja es una compuerta que actúa sobre los qubits por los que pasa. Por convención, el estado de entrada es un estado de la base computacional, casi siempre $|0 \dots 0\rangle$ \cite{nielsen2010quantum}. La medición la dibujamos con el símbolo de un medidor, y como su resultado ya es un bit clásico, a partir de ahí el cable se dibuja con una línea doble.
 
-Veamos un ejemplo muy simple. Preparamos un qubit en $|0\rangle$, le aplicamos $H$ y medimos (Figura~\ref{fig:circuito-moneda}).
+Veamos un ejemplo muy simple. Preparamos un qubit en $|0\rangle$, le aplicamos $\PH$ y medimos (Figura~\ref{fig:circuito-moneda}).
 
 \begin{figure}[H]
   \centering
   \begin{quantikz}
-    \lstick{$|0\rangle$} & \gate{H} & \meter{} & \cw
+    \lstick{$|0\rangle$} & \gate{\PH} & \meter{} & \cw
   \end{quantikz}
   \caption{Circuito que tira una moneda balanceada.}
   \label{fig:circuito-moneda}
 \end{figure}
 
-Después de $H$ el qubit queda en $|+\rangle$, así que al medir obtenemos $0$ o $1$ con probabilidad $1/2$ cada uno. O sea, este circuito es exactamente tirar la moneda balanceada, con distribución $\textcolor{qviolet}{(1/2,\ 1/2)}$.
+Después de $\PH$ el qubit queda en $|+\rangle$, así que al medir obtenemos $0$ o $1$ con probabilidad $1/2$ cada uno. O sea, este circuito es exactamente tirar la moneda balanceada, con distribución $\textcolor{qviolet}{(1/2,\ 1/2)}$.
 
 Hay algunas cosas que en los circuitos clásicos están permitidas y en los cuánticos no. No hay loops, o sea, el circuito es acíclico. Tampoco podemos juntar dos cables en uno, lo que en circuitos clásicos se llama FANIN, porque esa operación no es reversible y por lo tanto no es unitaria. Y tampoco podemos hacer lo contrario, copiar un qubit en varios cables (FANOUT), porque la mecánica cuántica no permite copiar un qubit en un estado desconocido (gracias al \emph{teorema de no clonación}).
 
@@ -418,8 +474,8 @@ Un ejemplo un poco más interesante es el circuito de la Figura~\ref{fig:circuit
 \begin{figure}[H]
   \centering
   \begin{quantikz}
-    \lstick{$|\textcolor{qorange}{a}\rangle$} & \ctrl{1} & \targ{} & \ctrl{1} & \rstick{$|\textcolor{qgreen}{b}\rangle$} \\
-    \lstick{$|\textcolor{qgreen}{b}\rangle$} & \targ{} & \ctrl{-1} & \targ{} & \rstick{$|\textcolor{qorange}{a}\rangle$}
+    \lstick{$|\textcolor{qorange}{a}\rangle$} & \ctrl{1} & \targ[style={draw=qpaulix}]{} & \ctrl{1} & \rstick{$|\textcolor{qgreen}{b}\rangle$} \\
+    \lstick{$|\textcolor{qgreen}{b}\rangle$} & \targ[style={draw=qpaulix}]{} & \ctrl{-1} & \targ[style={draw=qpaulix}]{} & \rstick{$|\textcolor{qorange}{a}\rangle$}
   \end{quantikz}
   \caption{Circuito que intercambia dos qubits usando tres CNOT.}
   \label{fig:circuito-swap}
@@ -459,19 +515,19 @@ La diferencia más grande con la definición clásica es el \textbf{determinismo
 \subsubsection{El algoritmo de Deutsch-Jozsa}
 \label{sec:deutsch-jozsa}
 
-Tenemos una función $f : \{0,1\}^n \to \{0,1\}$ y nos prometen que  o es \emph{constante} (vale lo mismo en todas las entradas), o \emph{balanceada}(vale $1$ en exactamente la mitad de las entradas y $0$ en la otra mitad). Queremos determinar en que caso cae nuestra $\textcolor{qfuchsia}{f}$.
+Tenemos una función $\textcolor{qfuchsia}{f} : \{0,1\}^n \to \{0,1\}$ y nos prometen que  o es \emph{constante} (vale lo mismo en todas las entradas), o \emph{balanceada}(vale $1$ en exactamente la mitad de las entradas y $0$ en la otra mitad). Queremos determinar en que caso cae nuestra $\textcolor{qfuchsia}{f}$.
 
-Una \textbf{computadora clásica} tiene que ir evaluando $f$ de a una entrada. En el peor caso, las primeras $\frac{2^n}{2}$ evaluaciones dan todas lo mismo y recién la siguiente nos dice cuál es, así que necesitamos $\frac{2^n}{2} + 1$ evaluaciones. Por ejemplo, con $n = 2$ y la función balanceada que vale $1$ en $\textcolor{qorange}{10}$ y en $\textcolor{qgreen}{11}$, necesitamos tres evaluaciones.
+Una \textbf{computadora clásica} tiene que ir evaluando $\textcolor{qfuchsia}{f}$ de a una entrada. En el peor caso, las primeras $\frac{2^n}{2}$ evaluaciones dan todas lo mismo y recién la siguiente nos dice cuál es, así que necesitamos $\frac{2^n}{2} + 1$ evaluaciones. Por ejemplo, con $n = 2$ y la función balanceada que vale $1$ en $\textcolor{qorange}{10}$ y en $\textcolor{qgreen}{11}$, necesitamos tres evaluaciones.
 
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \draw[->, thick, gray] (0,0) -- (12.4,0) node[right] {\small tiempo};
     \foreach \p/\x/\c/\v in {1.6/00/qteal/0, 4.8/01/qviolet/0, 8.0/10/qorange/1}
-      \node[draw, rounded corners, fill=white, inner sep=4pt] at (\p,0) {$f(\textcolor{\c}{\x}) = \textcolor{qfuchsia}{\v}$};
+      \node[draw, rounded corners, fill=white, inner sep=4pt] at (\p,0) {$\fof{\textcolor{\c}{\x}} = \textcolor{qfuchsia}{\v}$};
     \node[fill=white, inner sep=4pt] at (10.8,0) {balanceada};
   \end{tikzpicture}
-  \caption{Versión clásica, que evalúa $f$ en una entrada por vez hasta poder decidir.}
+  \caption{Versión clásica, que evalúa $\textcolor{qfuchsia}{f}$ en una entrada por vez hasta poder decidir.}
   \label{fig:dj-clasico}
 \end{figure}
 
@@ -481,7 +537,7 @@ En cambio en una \textbf{computadora cuántica} alcanza con una sola evaluación
 \begin{align*}
 \Uf\, |x\rangle|y\rangle &= |x\rangle|y \oplus \fx\rangle
 \intertext{pero preparamos el qubit extra en:}
-H|1\rangle &= \frac{|0\rangle - |1\rangle}{\sqrt{2}}
+\PH|1\rangle &= \frac{|0\rangle - |1\rangle}{\sqrt{2}}
 \intertext{Así, $\Uf$ no escribe $\fx$ en ese qubit, sino que le cambia el signo a los términos donde $\fx = 1$,}
 \Uf\, |x\rangle \frac{|0\rangle - |1\rangle}{\sqrt{2}} &= (-1)^{\fx}\, |x\rangle \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
 \end{align*}
@@ -489,27 +545,27 @@ H|1\rangle &= \frac{|0\rangle - |1\rangle}{\sqrt{2}}
 \begin{figure}[H]
   \centering
   \begin{quantikz}[column sep=0.7cm]
-    \lstick{$|0\rangle^{\otimes n}$} & \gate[style={minimum width=1.1cm}]{H^{\otimes n}}\slice[style={draw=qnavy}, label style={text=qnavy}]{$t_0$} & \gate[2]{\Uf}\slice[style={draw=qcrimson}, label style={text=qcrimson}]{$t_1$} & \gate[style={minimum width=1.1cm}]{H^{\otimes n}}\slice[style={draw=qolive}, label style={text=qolive}]{$t_2$} & \meter{} & \cw \\
-    \lstick{$|1\rangle\phantom{^{\otimes n}}$} & \gate[style={minimum width=1.1cm}]{H} & & \qw & \qw & \qw
+    \lstick{$|0\rangle^{\otimes n}$} & \gate[style={minimum width=1.1cm}]{\PH^{\otimes n}}\slice[style={draw=qnavy}, label style={text=qnavy}]{$t_0$} & \gate[2]{\Uf}\slice[style={draw=qcrimson}, label style={text=qcrimson}]{$t_1$} & \gate[style={minimum width=1.1cm}]{\PH^{\otimes n}}\slice[style={draw=qolive}, label style={text=qolive}]{$t_2$} & \meter{} & \cw \\
+    \lstick{$|1\rangle\phantom{^{\otimes n}}$} & \gate[style={minimum width=1.1cm}]{\PH} & & \qw & \qw & \qw
   \end{quantikz}
-  \caption{Versión cuántica, el algoritmo de Deutsch-Jozsa, que evalúa $f$ una sola vez.}
+  \caption{Versión cuántica, el algoritmo de Deutsch-Jozsa, que evalúa $\textcolor{qfuchsia}{f}$ una sola vez.}
   \label{fig:dj-cuantico}
 \end{figure}
 
-\noindent El circuito completo aplica $H^{\otimes n}$, después $\Uf$ una sola vez, de nuevo $H^{\otimes n}$ y mide. Para nuestro ejemplo con $n = 2$, sin escribir el qubit extra porque no cambia, los estados van a ser
+\noindent El circuito completo aplica $\PH^{\otimes n}$, después $\Uf$ una sola vez, de nuevo $\PH^{\otimes n}$ y mide. Para nuestro ejemplo con $n = 2$, sin escribir el qubit extra porque no cambia, los estados van a ser
 \begin{alignat*}{2}
 &\textcolor{qnavy}{t_0\colon} \qquad & &\tfrac{1}{2}\big(|\textcolor{qteal}{00}\rangle + |\textcolor{qviolet}{01}\rangle + |\textcolor{qorange}{10}\rangle + |\textcolor{qgreen}{11}\rangle\big), \\
 &\textcolor{qcrimson}{t_1\colon} \qquad & &\tfrac{1}{2}\big(|\textcolor{qteal}{00}\rangle + |\textcolor{qviolet}{01}\rangle \textcolor{qfuchsia}{\,-\,} |\textcolor{qorange}{10}\rangle \textcolor{qfuchsia}{\,-\,} |\textcolor{qgreen}{11}\rangle\big), \\
 &\textcolor{qolive}{t_2\colon} \qquad & &|10\rangle,
 \end{alignat*}
-así que al medir obtenemos $10$ con probabilidad $1$. Si en cambio $f$ fuera constante, $\Uf$ le cambiaría el signo a todos los términos o a ninguno, y el último $H^{\otimes 2}$ nos dejaría en $|00\rangle$. Entonces con una sola evaluación de $f$ ya sabemos la respuesta, si medimos $00$ la función es constante y si no, es balanceada.
+así que al medir obtenemos $10$ con probabilidad $1$. Si en cambio $\textcolor{qfuchsia}{f}$ fuera constante, $\Uf$ le cambiaría el signo a todos los términos o a ninguno, y el último $\PH^{\otimes 2}$ nos dejaría en $|00\rangle$. Entonces con una sola evaluación de $\textcolor{qfuchsia}{f}$ ya sabemos la respuesta, si medimos $00$ la función es constante y si no, es balanceada.
 
-Lo importante de este ejemplo es que evaluar $f$ en todas las entradas a la vez no alcanza, porque al medir solo vemos un resultado. La ventaja aparece cuando las amplitudes interfieren y toda la probabilidad se concentra en una respuesta que podemos medir.
+Lo importante de este ejemplo es que evaluar $\textcolor{qfuchsia}{f}$ en todas las entradas a la vez no alcanza, porque al medir solo vemos un resultado. La ventaja aparece cuando las amplitudes interfieren y toda la probabilidad se concentra en una respuesta que podemos medir.
 
 \begin{figure}[H]
   \centering
   \begin{quantikz}
-    \lstick{$|0\rangle^{\otimes n}$} & \gate{H^{\otimes n}} & \gate{\Uf}\gategroup[steps=2,style={dashed,rounded corners}]{$\times k$} & \gate{U} & \qw & \meter{}
+    \lstick{$|0\rangle^{\otimes n}$} & \gate{\PH^{\otimes n}} & \gate{\Uf}\gategroup[steps=2,style={dashed,rounded corners}]{$\times k$} & \gate{U} & \qw & \meter{}
   \end{quantikz}
 
   \bigskip
@@ -539,7 +595,7 @@ El algoritmo de Grover lleva el apellido de su creador, Lov K. Grover, que lo pu
 
 Una primera explicación intuitiva de Grover es que en cada paso se van aumentando las probabilidades de los estados que estamos buscando, y luego de una cantidad definida óptima de pasos, el o los elementos que queríamos encontrar van a tener una probabilidad tan grande que el estado cuántico colapsa a uno de ellos. Como vimos en la Sección~\ref{sec:algoritmos-cuanticos}, los algoritmos cuánticos son probabilísticos, pero Grover devuelve la respuesta correcta con una probabilidad muy alta.
 
-Entonces, formalmente, el problema que estamos queriendo resolver es encontrar alguna solución de $S$ usando la función $f : \{0,1\}^n \to \{0,1\}$,
+Entonces, formalmente, el problema que estamos queriendo resolver es encontrar alguna solución de $S$ usando la función $\textcolor{qfuchsia}{f} : \{0,1\}^n \to \{0,1\}$,
 \[
 \fx =
 \begin{cases}
@@ -566,7 +622,7 @@ Sea $\textcolor{qlightgreen}{|x\rangle}$ el estado de la base computacional que 
 
 Si entonces primero preparamos $|q\rangle$ aplicándole la compuerta de Hadamard,
 \[
-|q\rangle = H|1\rangle = \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
+|q\rangle = \PH|1\rangle = \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
 \]
 Esto es el estado $|-\rangle$, igual que en Deutsch-Jozsa, y entonces la acción del oráculo queda
 \[
@@ -590,24 +646,24 @@ Las amplitudes de los estados que no son solución estaban cerca del promedio, p
 
 Entonces, lo que va a hacer el difusor es reflejar cualquier estado respecto de la superposición uniforme de la Sección~\ref{sec:compuertas},
 \[
-|\psi\rangle = H^{\otimes n}|0\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}} \sum_{x \in \{0,1\}^n} \textcolor{qlightgreen}{|x\rangle},
+|\psi\rangle = \PH^{\otimes n}|0\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}} \sum_{x \in \{0,1\}^n} \textcolor{qlightgreen}{|x\rangle},
 \]
 que mirado amplitud por amplitud es lo mismo que la inversión sobre la media que describimos arriba.
 El operador se escribe como
 \[
-D = H^{\otimes n}\left(\mathbb{I} - 2|0\rangle\langle 0|\right)H^{\otimes n} = \mathbb{I} - 2|\psi\rangle\langle\psi|,
+D = \PH^{\otimes n}\left(\mathbb{I} - 2|0\rangle\langle 0|\right)\PH^{\otimes n} = \mathbb{I} - 2|\psi\rangle\langle\psi|,
 \]
 que es la inversión sobre la media, $2|\psi\rangle\langle\psi| - \mathbb{I}$, con un signo global de más. Ese signo no cambia ninguna probabilidad, pero por eso en el ejemplo de abajo las amplitudes quedan negativas después de aplicar el difusor.
 
-Entonces el circuito de Grover aplica $H^{\otimes n}$ y después repite $k$ veces el oráculo y el difusor, que es el esquema de la Figura~\ref{fig:algoritmo-generico} con $\Uf = O$ y $U = D$.
+Entonces el circuito de Grover aplica $\PH^{\otimes n}$ y después repite $k$ veces el oráculo y el difusor, que es el esquema de la Figura~\ref{fig:algoritmo-generico} con $\Uf = O$ y $U = D$.
 
 \begin{figure}[H]
   \centering
   \begin{quantikz}[row sep={0.95cm,between origins}, column sep=0.9cm]
-    \lstick{$|0\rangle_1$} & \gate{H} & \gate[4,style={minimum width=1.1cm}]{O}\gategroup[4,steps=2,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \gate[4,style={minimum width=1.1cm}]{D} & \meter{} & \cw \\
-    \lstick{$|0\rangle_2$} & \gate{H} & & & \meter{} & \cw \\
+    \lstick{$|0\rangle_1$} & \gate{\PH} & \gate[4,style={minimum width=1.1cm}]{O}\gategroup[4,steps=2,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \gate[4,style={minimum width=1.1cm}]{D} & \meter{} & \cw \\
+    \lstick{$|0\rangle_2$} & \gate{\PH} & & & \meter{} & \cw \\
     \setwiretype{n} \lstick{$\vdots\ $} & \vdots & & & \vdots & \\
-    \lstick{$|0\rangle_n$} & \gate{H} & & & \meter{} & \cw
+    \lstick{$|0\rangle_n$} & \gate{\PH} & & & \meter{} & \cw
   \end{quantikz}
   \caption{Circuito de Grover, que repite $k$ veces el oráculo $O$ seguido del difusor $D$.}
   \label{fig:grover-circuito}
@@ -729,4 +785,110 @@ Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a
 \section{Ruido Cuántico}
 \label{sec:ruido-cuantico}
 
-% TODO: escribir.
+\subsection{Ruido clásico}
+\label{sec:ruido-clasico}
+
+Llamamos \emph{ruido} a las perturbaciones no deseadas que se superponen a una señal útil y que tienden a ocultar la información que lleva \cite{ieee1977dictionary}. En una computadora clasica, eso es cualquier cosa que corrompa la información mientras se procesa, se transmite o se guarda.
+
+Por ejemplo, pensemos en un bit guardado en un disco rígido. Con el tiempo, los campos magnéticos del entorno pueden hacer que el bit se invierta, así que lo podemos modelar diciendo que el bit se invierte con probabilidad $p$ y se queda igual con probabilidad $1 - p$ \cite{nielsen2010quantum}. Si $(p_0, p_1)$ son las probabilidades de que el bit valga $0$ o $1$ antes del ruido, después del ruido pasan a ser
+\[
+\begin{pmatrix} q_0 \\ q_1 \end{pmatrix} = \textcolor{qcrimson}{\underbrace{\begin{pmatrix} 1-p & p \\ p & 1-p \end{pmatrix}}_{E}} \begin{pmatrix} p_0 \\ p_1 \end{pmatrix}.
+\]
+Las entradas de $\Eruido$ son las probabilidades de pasar de cada valor a cada otro, así que son no negativas y sus columnas suman $1$. Por ejemplo, si el bit valía $0$ seguro, con distribución $\edet = (1,\ 0)$, después del ruido pasa a $(1-p,\ p)$, que tiene más incertidumbre.
+
+En la práctica, en una computadora clásica este ruido es muy poco frecuente. Un estudio sobre los servidores de Google midió entre $25\,000$ y $70\,000$ errores de memoria por cada mil millones de horas de uso y por megabit \cite{schroeder2009dram}, lo que da una probabilidad de que un bit dado se invierta en un año de entre $2 \cdot 10^{-7}$ y $6 \cdot 10^{-7}$, o sea, de alrededor de $0.00002\%$ a $0.00006\%$. Aun así, como una computadora tiene miles de millones de bits, estos errores terminan pasando, y por eso las memorias y los discos usan bits de paridad y códigos de corrección de errores para detectarlos y corregirlos \cite{silberschatz2009operating}.
+
+Lo importante de este ejemplo es de dónde sale el ruido, que es la interacción del sistema con un entorno que no controlamos. Eso vale tanto para los sistemas clásicos como para los cuánticos, y la matriz $\Eruido$ va a tener su versión cuántica en los canales cuánticos.
+
+\subsection{Ruido cuántico}
+\label{sec:ruido-cuantico-intro}
+
+Con los sistemas cuánticos pasa lo mismo, pero es todavía más difícil de evitar. Los sistemas microscópicos son difíciles de controlar y de aislar del entorno, y esa interacción introduce ruido, así que cualquier computadora cuántica va a tener ruido \cite{gawron2012noise}. Por ejemplo, si un qubit está representado por la posición de un electrón, ese electrón interactúa con otras partículas cargadas, que actúan como una fuente de ruido que no controlamos.
+
+Y en una computadora cuántica el ruido es mucho más frecuente que en una clásica. Hoy, las mejores computadoras cuánticas cometen del orden de un error cada $300$ a $1000$ operaciones, o sea, entre un $0.1\%$ y un $0.3\%$ por operación, cuando quince años antes era un error cada $10$ operaciones \cite{brandao2026qec}. Para poder correr aplicaciones útiles haría falta llegar a un error cada $10^{12}$ operaciones, así que todavía hay que bajar la tasa de error unos nueve órdenes de magnitud.
+
+Además, en un sistema cuántico el ruido no solo puede cambiar las probabilidades de medir cada resultado, como en el disco rígido, sino también las amplitudes, y con ellas la superposición. Para describirlo vamos a usar las matrices de densidad de la Sección~\ref{sec:matrices-densidad}.
+
+\subsection{Canales cuánticos}
+\label{sec:canales-cuanticos}
+
+Así como en el caso clásico el ruido era una matriz $\Eruido$ que actúa sobre el vector de probabilidades, en el caso cuántico lo modelamos con \emph{canales cuánticos} $\canal$, que son las transformaciones más generales que llevan matrices de densidad a matrices de densidad.
+
+\begin{definicion}[Canal cuántico \cite{gawron2012noise}]
+\label{def:canal-cuantico}
+Un \emph{canal cuántico} es una transformación lineal $\canal$ que es completamente positiva y preserva la traza. Todo canal cuántico se puede escribir en la \emph{forma de Kraus},
+\[
+\canal(\rho) = \sum_k \kraus{k}\, \rho\, \kraus[\dagger]{k}, \qquad \sum_k \kraus[\dagger]{k} \kraus{k} = I.
+\]
+\end{definicion}
+
+La idea es que cada operador $\kraus{k}$ es un error posible, y el canal aplica alguno de ellos al azar. Una compuerta $U$ es el caso particular de un canal con un solo operador de Kraus, $\kraus{0} = U$.
+
+\newpage % so depolarizing and amplitude damping share the first page of the noise models
+\subsection{Modelos de ruido}
+\label{sec:modelos-ruido}
+
+En esta tesis vamos a usar canales de un qubit que dependen de un parámetro $\delta \in [0, 1]$, la intensidad del ruido \cite{gawron2012noise}. Para $n$ qubits aplicamos el mismo canal sobre cada qubit por separado.
+
+Para ver qué le hace cada canal a un qubit vamos a volver a la esfera de Bloch (Figura~\ref{fig:bloch}). Un canal de ruido deforma la esfera, y cada modelo la deforma de una forma distinta. Para cada uno vamos a dibujar la esfera y, adentro, en qué se convierte con $\delta = 0.3$.
+
+\begin{ruido}[20pt]{ndepolarizing}{Depolarizing}
+Le aplica cualquiera de las tres compuertas de Pauli, cada una con probabilidad $\delta/3$. Como para un qubit vale que $\PX\rho\PX + \PY\rho\PY + \PZ\rho\PZ = 2I - \rho$, el canal mezcla el estado con el máximamente mixto. En la esfera la achica entera hacia el centro por un factor $1 - 4\delta/3$.
+\ruidofigura{\elipsoide{0.6}{0.6}{0.6}{ndepolarizing}}
+  {Depolarizing con $\delta = 0.3$.}{fig:bloch-depolarizing}
+  {\canal(\rho) = \Big(1 - \frac{4\delta}{3}\Big)\rho + \frac{4\delta}{3}\,\frac{I}{2}}
+  {%
+    \kraus{0} &= \sqrt{1-\delta} \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, & \kraus{1} &= \sqrt{\delta/3}\, \PXm, \\[4pt]
+    \kraus{2} &= \sqrt{\delta/3}\, \PYm, & \kraus{3} &= \sqrt{\delta/3}\, \PZm
+  }
+\end{ruido}
+
+\begin{ruido}[\fill]{nampdamping}{Amplitude damping}
+Modela la pérdida de energía de un qubit, que decae de $|1\rangle$ a $|0\rangle$ con probabilidad $\delta$ y deja $|0\rangle$ igual. O sea, le pasa probabilidad de $|1\rangle$ a $|0\rangle$ y achica los \textcolor{qgreen}{elementos fuera de la diagonal}. En la esfera empuja todos los estados hacia el polo norte, donde está $|0\rangle$.
+\ruidofigura{\elipsoide[0.3]{0.837}{0.837}{0.7}{nampdamping}}
+  {Amplitude damping con $\delta = 0.3$.}{fig:bloch-ampdamping}
+  {\canal\begin{pmatrix} \textcolor{qorange}{\rho_{00}} & \textcolor{qgreen}{\rho_{01}} \\ \textcolor{qgreen}{\rho_{10}} & \textcolor{qorange}{\rho_{11}} \end{pmatrix} = \begin{pmatrix} \textcolor{qorange}{\rho_{00} + \delta\rho_{11}} & \textcolor{qgreen}{\sqrt{1-\delta}\,\rho_{01}} \\ \textcolor{qgreen}{\sqrt{1-\delta}\,\rho_{10}} & \textcolor{qorange}{(1-\delta)\,\rho_{11}} \end{pmatrix}}
+  {%
+    \kraus{0} &= \begin{pmatrix} 1 & 0 \\ 0 & \sqrt{1-\delta} \end{pmatrix}, & \kraus{1} &= \begin{pmatrix} 0 & \sqrt{\delta} \\ 0 & 0 \end{pmatrix}
+  }
+\end{ruido}
+
+\begin{ruido}{nphasedamping}{Phase damping}
+Borra la superposición sin que haya pérdida de energía. No cambia la \textcolor{qorange}{diagonal}, que son las probabilidades de $|0\rangle$ y $|1\rangle$, pero va achicando los \textcolor{qgreen}{elementos fuera de la diagonal}. En la esfera deja quieto el eje $\ejez$ y achica el plano $\ejex$-$\ejey$ por un factor $\sqrt{1-\delta}$.
+\ruidofigura{\elipsoide{0.837}{0.837}{1}{nphasedamping}}
+  {Phase damping con $\delta = 0.3$.}{fig:bloch-phasedamping}
+  {\canal\begin{pmatrix} \textcolor{qorange}{\rho_{00}} & \textcolor{qgreen}{\rho_{01}} \\ \textcolor{qgreen}{\rho_{10}} & \textcolor{qorange}{\rho_{11}} \end{pmatrix} = \begin{pmatrix} \textcolor{qorange}{\rho_{00}} & \textcolor{qgreen}{\sqrt{1-\delta}\,\rho_{01}} \\ \textcolor{qgreen}{\sqrt{1-\delta}\,\rho_{10}} & \textcolor{qorange}{\rho_{11}} \end{pmatrix}}
+  {%
+    \kraus{0} &= \begin{pmatrix} 1 & 0 \\ 0 & \sqrt{1-\delta} \end{pmatrix}, & \kraus{1} &= \begin{pmatrix} 0 & 0 \\ 0 & \sqrt{\delta} \end{pmatrix}
+  }
+\end{ruido}
+
+\begin{ruido}{nbitflip}{Bit flip}
+Con probabilidad $\delta$ le aplica $\PX$ al qubit, o sea, le invierte el valor. En la esfera deja quietos los estados sobre el eje $\ejex$ y achica el plano $\ejey$-$\ejez$ por un factor $1 - 2\delta$.
+\ruidofigura{\elipsoide{1}{0.4}{0.4}{nbitflip}}
+  {Bit flip con $\delta = 0.3$.}{fig:bloch-bitflip}
+  {\canal(\rho) = (1 - \delta)\,\rho + \delta\, \PX\rho\PX}
+  {%
+    \kraus{0} &= \sqrt{1-\delta} \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, & \kraus{1} &= \sqrt{\delta}\, \PXm
+  }
+\end{ruido}
+
+\begin{ruido}{nphaseflip}{Phase flip}
+Con probabilidad $\delta$ le aplica $\PZ$, que le cambia el signo a $|1\rangle$. En la esfera deja quietos los estados sobre el eje $\ejez$ y achica el plano $\ejex$-$\ejey$ por un factor $1 - 2\delta$, así que tiene la misma forma que el phase damping, pero con otro factor.
+\ruidofigura{\elipsoide{0.4}{0.4}{1}{nphaseflip}}
+  {Phase flip con $\delta = 0.3$.}{fig:bloch-phaseflip}
+  {\canal(\rho) = (1 - \delta)\,\rho + \delta\, \PZ\rho\PZ}
+  {%
+    \kraus{0} &= \sqrt{1-\delta} \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, & \kraus{1} &= \sqrt{\delta}\, \PZm
+  }
+\end{ruido}
+
+\begin{ruido}{nbitphaseflip}{Bit-phase flip}
+Con probabilidad $\delta$ le aplica $\PY$, que hace las dos cosas a la vez. En la esfera deja quietos los estados sobre el eje $\ejey$ y achica el plano $\ejex$-$\ejez$ por un factor $1 - 2\delta$.
+\ruidofigura{\elipsoide{0.4}{1}{0.4}{nbitphaseflip}}
+  {Bit-phase flip con $\delta = 0.3$.}{fig:bloch-bitphaseflip}
+  {\canal(\rho) = (1 - \delta)\,\rho + \delta\, \PY\rho\PY}
+  {%
+    \kraus{0} &= \sqrt{1-\delta} \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, & \kraus{1} &= \sqrt{\delta}\, \PYm
+  }
+\end{ruido}
