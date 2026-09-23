@@ -101,6 +101,20 @@
         Definición~\thedefinicion\if\relax\detokenize{#1}\relax\else\ \textbf{#1}\fi}]%
 }{\end{tcolorbox}}
 
+% \begin{teorema}[name] ... \end{teorema}: same box as the definitions, for results we quote
+\newcounter{teorema}[chapter]
+\renewcommand{\theteorema}{\thechapter.\arabic{teorema}}
+\newenvironment{teorema}[1][]{%
+  \refstepcounter{teorema}%
+  \begin{tcolorbox}[enhanced, breakable, colback=qteal!4, colframe=qteal,
+      colbacktitle=qteal, coltitle=white,
+      boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+      before skip=10pt, after skip=10pt,
+      title={%
+        \let\teoremacite\cite\def\cite{\mdseries\teoremacite}%
+        Teorema~\theteorema\if\relax\detokenize{#1}\relax\else\ \textbf{#1}\fi}]%
+}{\end{tcolorbox}}
+
 % ---- Chapter / section styling -----------------------------------------------
 \usepackage{titlesec}
 \titleformat{\chapter}[display]

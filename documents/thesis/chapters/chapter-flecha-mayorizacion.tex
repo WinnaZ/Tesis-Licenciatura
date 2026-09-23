@@ -1,9 +1,64 @@
 \chapter{Flecha de Mayorización}
 \label{chap:flecha-mayorizacion}
 
-% TODO: escribir.
+En el capítulo anterior vimos que a cada estado de $n$ qubits le podemos asociar un vector de probabilidad, y que la mayorización ordena esos vectores según cuánta incertidumbre tienen. Ahora vamos a usar eso para mirar lo que pasa adentro de un algoritmo cuántico mientras corre.
+
+La idea es de Latorre y Martín-Delgado, que se preguntaron cómo va cambiando la distribución de probabilidad del estado paso a paso \cite{latorre2002majorization}. Lo que encontraron es que, en todos los algoritmos cuánticos eficientes que se conocían hasta ese momento, la distribución se va concentrando, y no de cualquier manera, sino que cada paso mayoriza al anterior. A eso lo llamamos la \emph{flecha de mayorización}, porque el orden en el que avanza el algoritmo es el mismo que el orden que da la mayorización.
+
+Para tener la intuición, pensemos en ordenar la ropa del armario. Supongamos que arranca un $60\%$ ordenado y que queremos terminar con todo $100\%$ ordenado. Lo primero que solemos hacer es sacar toda la ropa y tirarla arriba de la cama, así que si alguien entra justo en ese momento se encuentra con todo mucho más desordenado que al principio. Recién después, prenda por prenda, vamos doblando y guardando hasta llegar al $100\%$. Ese algoritmo no tiene flecha de mayorización, porque pasa por estados que están peor que el inicial. Los que sí la tienen son los que en cada paso nos acercan a la solución, o como mucho nos dejan igual, pero nunca nos alejan.
+
+\begin{definicion}[Flecha de mayorización \cite{latorre2002majorization}]
+\label{def:flecha-mayorizacion}
+Sea un algoritmo cuántico que pasa por los estados $|\Psi_m\rangle$, con $m = 0, 1, \dots, T$, donde $T$ es la cantidad de pasos, y sea $p^m$ el vector de probabilidad de medir en la base computacional en el paso $m$. Decimos que el algoritmo tiene una \emph{flecha de mayorización} si
+\[
+p^m \prec p^{m+1} \qquad \forall\, m = 0, 1, \dots, T-1.
+\]
+\end{definicion}
+
+Como la mayorización es transitiva, de acá sale que $p^0 \prec p^T$, o sea que el estado final está más concentrado que el inicial. Pero la flecha dice algo más fuerte, que la concentración crece paso a paso y nunca retrocede. En términos de curvas de Lorenz, es que la curva de cada paso queda por encima de la del paso anterior.
+
+¿Y para qué nos sirve esto? La flecha es una forma de mirar si un algoritmo está funcionando mientras corre, paso por paso, sin esperar al resultado final. Además es una condición más fuerte que mirar la entropía, porque si un paso mayoriza al anterior entonces la entropía baja, pero que la entropía baje no alcanza para que haya mayorización.
+
+Unos años después, Orús, Latorre y Martín-Delgado hicieron un análisis sistemático de esta idea sobre una lista larga de algoritmos \cite{orus2004systematic}. Encontraron que la flecha paso a paso aparece en los algoritmos rápidos, como la transformada de Fourier cuántica, Grover, la búsqueda por evolución adiabática y las caminatas cuánticas, y que no aparece en algoritmos que no dan ninguna ventaja, como el que determina la paridad. Por eso hablan de un principio de mayorización paso a paso, una especie de condición necesaria para que un algoritmo cuántico sea eficiente.
 
 \section{Flecha en Grover}
 \label{sec:flecha-en-grover}
 
-% TODO: escribir.
+Grover es de los algoritmos ordenados, de los que nunca sacan toda la ropa afuera. En cada iteración la probabilidad de la solución sube y la de todos los demás resultados baja, así que nunca pasamos por un estado peor que el anterior. Esto lo demostraron Latorre y Martín-Delgado en 2001.
+
+\begin{teorema}[Flecha de mayorización en Grover \cite{latorre2002majorization}]
+\label{teo:flecha-grover}
+Si Grover arranca en el estado simétrico $|\psi\rangle = \PH^{\otimes n}|0\rangle^{\otimes n}$, las probabilidades de medir cada uno de los $N$ resultados están mayorizadas paso a paso, hasta que la probabilidad de la solución llega a su máximo.
+\end{teorema}
+
+La razón es la simetría que ya vimos en la Sección~\ref{sec:grover}. Con una sola solución, en cualquier momento del algoritmo todos los estados que no son la solución tienen la misma probabilidad, así que el vector ordenado es
+\[
+p^{\downarrow} = \Big(p,\ \frac{1-p}{N-1},\ \dots,\ \frac{1-p}{N-1}\Big),
+\]
+donde $p = P(k) = \sin^2\big((2k+1)\theta\big)$ es la probabilidad de medir la solución que calculamos en la Sección~\ref{sec:grover}. Entonces las sumas parciales quedan
+\[
+S_k = p + (k-1)\,\frac{1-p}{N-1} \qquad k = 1, \dots, N,
+\]
+y como el factor que acompaña a $p$ es $1 - \frac{k-1}{N-1} \geq 0$, todas las sumas parciales crecen cuando crece $p$. Entonces, mientras $p$ siga creciendo, cada paso mayoriza al anterior.
+
+Si nos pasamos del paso óptimo, $p$ baja, las sumas parciales bajan con ella y la flecha se rompe.
+
+En la Figura~\ref{fig:lorenz-grover} se ve la flecha en el mismo ejemplo de $4$ qubits y dos soluciones que usamos en la Sección~\ref{sec:grover}. Cada curva queda por encima de la anterior, que es exactamente lo que dice la Definición~\ref{def:flecha-mayorizacion}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{grover_4q_lorenz_flecha}
+  \caption{Curvas de Lorenz del estado inicial y de las dos iteraciones de Grover, con $4$ qubits y dos soluciones. Cada una queda por encima de la anterior.}
+  \label{fig:lorenz-grover}
+\end{figure}
+
+Y en la Figura~\ref{fig:lorenz-grover-pasado} está la corrida completa, con las cuatro iteraciones. Las curvas de las iteraciones $3$ y $4$ caen por debajo de la del paso $2$, así que ahí la flecha ya no vale.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{grover_4q_lorenz_pasado}
+  \caption{Curvas de Lorenz del estado inicial y de las cuatro iteraciones, en el mismo ejemplo. Después del paso óptimo las curvas bajan, así que la flecha se rompe.}
+  \label{fig:lorenz-grover-pasado}
+\end{figure}
+
+Todo esto vale para el Grover ideal, sin ruido \cite{marino2026majorization}.
