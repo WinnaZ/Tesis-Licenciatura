@@ -51,7 +51,7 @@ style = Style.from_dict({
     'green':        'fg:ansigreen',
     'red':          'fg:ansired',
     'pink':         'fg:#ff87af bold',
-    'cmd-run':        'fg:#008700 bold',
+    'cmd':            'fg:#008700 bold',
     'cmd-algo':       'fg:ansicyan bold',
     'cmd-exp':        'fg:#9057d4 bold',
     'cmd-graph-name': 'fg:#d966cc bold',

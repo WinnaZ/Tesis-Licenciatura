@@ -13,14 +13,6 @@ def _lookup_name(obj) -> tuple[str, dict]:
 
 
 class Saveable:
-    def save(self) -> None:
-        name, _ = _lookup_name(self)
-        _SAVES_DIR.mkdir(parents=True, exist_ok=True)
-        path = _SAVES_DIR / f'{name}.pkl'
-        with open(path, 'wb') as f:
-            pickle.dump(self, f)
-        print(f'Saved → {path}')
-
     @classmethod
     def load(cls, name: str):
         path = _SAVES_DIR / f'{name}.pkl'

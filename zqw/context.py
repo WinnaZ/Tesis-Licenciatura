@@ -69,33 +69,38 @@ def reload_context():
 
 
 class CommandLexer(Lexer):
+    def __init__(self, shell):
+        self._commands = {n[3:] for n in dir(shell) if n.startswith('do_')}
+
     def lex_document(self, document):
         text = document.text
         def get_line(lineno):
             if not text:
                 return [('', '')]
-            tokens = []
             first, sep, rest = text.partition(' ')
-            if first == 'run':
-                tokens.append(('class:cmd-run', first))
-                if not sep:
-                    return tokens
-                name, sep2, tail = rest.partition(' ')
-                if name in ALGORITHMS:
-                    tokens.append(('', ' '))
-                    tokens.append(('class:cmd-algo', name))
-                elif name in EXPERIMENTS:
-                    tokens.append(('', ' '))
-                    tokens.append(('class:cmd-exp', name))
-                elif name in GRAPHS:
-                    tokens.append(('', ' '))
-                    tokens.append(('class:cmd-graph-name', name))
-                else:
-                    tokens.append(('', ' ' + name))
-                if sep2:
-                    tokens.append(('', ' ' + tail))
+            if first not in self._commands:
+                return [('', text)]
+            tokens = [('class:cmd', first)]
+            if not sep:
                 return tokens
-            return [('', text)]
+            if first != 'run':
+                tokens.append(('', ' ' + rest))
+                return tokens
+            name, sep2, tail = rest.partition(' ')
+            if name in ALGORITHMS:
+                tokens.append(('', ' '))
+                tokens.append(('class:cmd-algo', name))
+            elif name in EXPERIMENTS:
+                tokens.append(('', ' '))
+                tokens.append(('class:cmd-exp', name))
+            elif name in GRAPHS:
+                tokens.append(('', ' '))
+                tokens.append(('class:cmd-graph-name', name))
+            else:
+                tokens.append(('', ' ' + name))
+            if sep2:
+                tokens.append(('', ' ' + tail))
+            return tokens
         return get_line
 
 

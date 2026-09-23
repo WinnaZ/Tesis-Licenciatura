@@ -32,7 +32,7 @@ class QuantumZoeShell(cmd.Cmd):
     def cmdloop(self, intro=None):
         self._session = PromptSession(
             history=FileHistory(_HISTORY),
-            lexer=CommandLexer(),
+            lexer=CommandLexer(self),
             completer=CmdCompleter(self),
             enable_history_search=True,
             complete_while_typing=False,
@@ -77,6 +77,10 @@ class QuantumZoeShell(cmd.Cmd):
         if len(line[:begidx].split()) == 1:
             return [k for k in {**ALGORITHMS, **EXPERIMENTS, **GRAPHS} if k.startswith(text)]
         return [k for k in _namespace if k.startswith(text) and not k.startswith('_')]
+
+    def complete_save(self, text, *_):
+        return [k for k, v in _namespace.items()
+                if k.startswith(text) and not k.startswith('_') and not isinstance(v, type) and not callable(v)]
 
     def complete_load(self, text, *_):
         names = sorted(p.stem for p in SAVES_DIR.glob('*.pkl')) if SAVES_DIR.exists() else []
@@ -216,6 +220,27 @@ class QuantumZoeShell(cmd.Cmd):
             cprint([(Colors.RED, f'{type(e).__name__}: {e}')])
         except Exception:
             import traceback; traceback.print_exc()
+
+    def do_save(self, line):
+        """save <name> [<name2> ...]  : save variable(s) from the namespace to .db/"""
+        names = line.split()
+        if not names:
+            cprint([(Colors.RED, 'Usage: save <name> [<name2> ...]')])
+            return
+        SAVES_DIR.mkdir(parents=True, exist_ok=True)
+        saved = []
+        for name in names:
+            if name not in _namespace:
+                cprint([(Colors.RED, f'  [warn] "{name}" is not defined')])
+                continue
+            try:
+                with open(SAVES_DIR / f'{name}.pkl', 'wb') as f:
+                    pickle.dump(_namespace[name], f)
+                saved.append(name)
+            except Exception as e:
+                cprint([(Colors.RED, f'  [warn] could not save "{name}": {e}')])
+        if saved:
+            cprint([(Colors.FOREST_GREEN, f'  saved: {", ".join(saved)}')])
 
     def do_load(self, line):
         """load <name> [<name2> ...] | load all  : load saved variable(s) from .db/ into the namespace"""
