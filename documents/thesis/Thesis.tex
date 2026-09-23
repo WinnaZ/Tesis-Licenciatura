@@ -293,6 +293,19 @@
 % ---- Quantum circuits ----------------------------------------------------------
 \usepackage{quantikz}
 
+% ---- zqw object tree -----------------------------------------------------------
+\usepackage{forest}
+\useforestlibrary{edges}  % 'forked edges', the right-angle look of the object tree
+
+% ---- zqw console ---------------------------------------------------------------
+% the shell's own color code, kept in the text: commands green, algorithms teal,
+% experiments violet, graphs fuchsia, everything else plain monospace
+\newcommand{\zqwcmd}[1]{\textcolor{qgreen}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwalgo}[1]{\textcolor{qteal}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwexp}[1]{\textcolor{qviolet}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwgraph}[1]{\textcolor{qfuchsia}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwarg}[1]{\texttt{#1}}
+
 % ---- Bibliography -------------------------------------------------------------
 \usepackage[backend=biber, style=numeric, sorting=nyt]{biblatex}
 \addbibresource{references.bib}
@@ -344,6 +357,7 @@
 \input{chapters/chapter-introduccion}
 \input{chapters/chapter-marco-teorico}
 \input{chapters/chapter-flecha-mayorizacion}
+\input{chapters/chapter-zqw}
 \input{chapters/chapter-robustez-ruido}
 \input{chapters/chapter-cagliari}
 \input{chapters/chapter-conclusiones}

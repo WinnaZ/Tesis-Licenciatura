@@ -1,0 +1,146 @@
+\chapter{zqw}
+\label{chap:zqw}
+
+Todos los números y todos los gráficos de esta tesis salen de zqw ()\emph{Zoe's quantum workshop}, una herramienta que cree para correr algoritmos cuánticos y jugar con los resultados.
+
+Cree zqw porque me resultaba más cómodo y más pedagógico. Qiskit \cite{qiskit2024} hace el trabajo pesado de simular circuitos y lo hace muy eficientemente, pero cada prueba que queria hacer terminaba siendo un script nuevo, con su propio armado, su propia simulación y su propio gráfico al final. Entre un script y otro se perdía la idea, y lo que queríamos era un solo lugar donde probar cosas a mano, mirar una corrida paso por paso y volver a dibujar un gráfico sin volver a escribir el código que lo hizo.
+
+La otra mitad es lo pedagógico. Escribir zqw nos obligó a separar las ideas en objetos y a decidir cuál es cuál. Un algoritmo es un objeto, un canal de ruido es otro, la historia de una corrida es otro y un gráfico es otro. Cada cosa que fuimos aprendiendo quedó guardada ahí como algo que se puede volver a usar, y no como un script que corrimos una vez.
+
+Lo que quedó es una terminal interactiva escrita en Python sobre Qiskit. Desde ahí corremos un algoritmo, le metemos el canal de ruido que queramos, nos guardamos la corrida entera con todos sus pasos y dibujamos cualquiera de los gráficos que aparecen en esta tesis, todo escribiendo comandos de una línea.
+
+\section{Diseño polimórfico}
+\label{sec:zqw-diseno}
+
+La idea principal del diseño es polimórfica. De un lado están los algoritmos, del otro los experimentos y del otro los gráficos, y ninguno de los tres necesita saber con qué se lo va a combinar. La Figura~\ref{fig:zqw-arbol} muestra el modelo completo de objetos.
+
+\begin{figure}[H]
+  \centering
+  \begin{forest}
+    forked edges,
+    for tree={grow'=east, parent anchor=east, child anchor=west, anchor=west,
+              font=\ttfamily\footnotesize, edge={qdark!40, line width=0.6pt},
+              l sep=13pt, s sep=1.5pt, inner sep=2.5pt}
+    [zqw, draw=qdark, fill=qdark, text=white, rounded corners
+      [Algorithm, text=qteal, draw=qteal, rounded corners
+        [Grover, text=qteal]
+        [DeutschJozsa, text=qteal]
+        [QFT, text=qteal]
+      ]
+      [Experiment, text=qviolet, draw=qviolet, rounded corners
+        [Shots, text=qviolet]
+        [NoiseRobustness, text=qviolet]
+        [GateNoiseThresholds, text=qviolet]
+      ]
+      [Noise, text=black!55, draw=black!55, rounded corners
+        [BitFlip, text=nbitflip]
+        [PhaseFlip, text=nphaseflip]
+        [BitPhaseFlip, text=nbitphaseflip]
+        [Depolarization, text=ndepolarizing]
+        [AmplitudeDamping, text=nampdamping]
+        [PhaseDamping, text=nphasedamping]
+      ]
+      [RunHistory, text=qgreen, draw=qgreen, rounded corners
+        [MultiRunHistory, text=qgreen]
+        [QuantumState, text=qgreen
+          [PureQuantumState, text=qgreen]
+          [MixedQuantumState, text=qgreen]
+        ]
+      ]
+      [Grapher, text=qfuchsia, draw=qfuchsia, rounded corners
+        [amplitud, text=qfuchsia]
+        [histogram, text=qfuchsia]
+        [lorenz\_curves, text=qfuchsia]
+        [majorization, text=qfuchsia]
+      ]
+    ]
+  \end{forest}
+  \caption{El modelo de objetos de zqw. Cada rama es una familia y cada hoja un objeto concreto, y lo único que necesitan saber entre ellos es a qué familia pertenece el otro.}
+  \label{fig:zqw-arbol}
+\end{figure}
+
+Cada algoritmo es su propia clase y todas responden a las mismas preguntas, cuántos pasos tiene el algoritmo, cómo es su circuito con los primeros $k$ pasos y en qué estado queda después de cada uno. Un algoritmo sabe armar su circuito, correrlo paso a paso y devolver la historia de la corrida, y eso es todo lo que hay que saber para usarlo.
+
+Un experimento no sabe nada de ningún algoritmo en particular. Recibe uno ya construido y lo usa a través de esas mismas preguntas. Entonces, si mañana agregamos un algoritmo nuevo a zqw, no hay que tocar ningún experimento, alcanza con pasárselo y el mismo experimento corre sobre el algoritmo nuevo.
+
+Los canales de ruido son otro objeto intercambiable. Cualquier algoritmo acepta uno, y ni el algoritmo ni el experimento cambian una línea según cuál sea.
+
+Los gráficos cierran la idea. Toda corrida, venga de un algoritmo o de un experimento, devuelve el mismo objeto, la historia de la corrida, que es la lista de los estados por los que se fue pasando. Un gráfico recibe una historia y la dibuja, sin preguntar quién la generó.
+
+\needspace{5cm}
+Esos cuatro tipos de objeto tienen cada uno su color, y es el mismo código de colores en toda la terminal. Los comandos van en \zqwcmd{verde}, los algoritmos en \zqwalgo{turquesa}, los experimentos en \zqwexp{violeta} y los gráficos en \zqwgraph{fucsia}. Las tres familias se corren con el mismo comando, así que apretando TAB después de \zqwcmd{run} aparecen las tres juntas, cada una en su color.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{zqw_run_tab}
+  \caption{Lo que ofrece el comando \zqwcmd{run}, los algoritmos en turquesa, los experimentos en violeta y los gráficos en fucsia.}
+  \label{fig:zqw-run-tab}
+\end{figure}
+
+\let\zqwsectionbreak\sectionbreak
+\renewcommand{\sectionbreak}{}
+\section{El workflow}
+\let\sectionbreak\zqwsectionbreak
+\label{sec:zqw-corrida}
+
+Los tres algoritmos que están escritos hoy son Grover, Deutsch-Jozsa y QFT. Veamos zqw funcionando con el primero, el mismo Grover de cuatro qubits que venimos usando. El comando \zqwcmd{run} \zqwalgo{grover} \zqwarg{n=4 m=1} corre el algoritmo solo, con $n$ la cantidad de qubits y $m$ la cantidad de soluciones, y muestra qué pasa en cada iteración.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{zqw_run_grover}
+  \caption{Grover de cuatro qubits con un estado marcado. En cada iteración se ve la probabilidad del estado marcado después del oráculo y después de la difusión.}
+  \label{fig:zqw-run-grover}
+\end{figure}
+
+El estado marcado se elige por default y en esta corrida fue $|0101\rangle$, y las iteraciones óptimas son tres. El oráculo no cambia la probabilidad, porque lo único que hace es invertir el signo de la amplitud marcada, y la difusión es la que convierte ese signo en probabilidad. Por eso las barras suben de a pares, de $0.0625$ a $0.4727$, después a $0.9084$ y al final a $0.9613$. La corrida queda guardada con el nombre \zqwarg{grover\_history}.
+
+Ahora la misma instancia de Grover, pero adentro de un experimento. El comando \zqwcmd{run} \zqwexp{shots} \zqwarg{algo=Grover(n=4,m=1) s=1024} construye el algoritmo y se lo pasa al experimento, que lo corre con $1024$ mediciones por paso.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{zqw_run_shots}
+  \caption{El mismo Grover, esta vez como argumento del experimento \zqwexp{shots}. Abajo queda escrito el comando que dibuja las curvas de Lorenz de esa corrida.}
+  \label{fig:zqw-run-shots}
+\end{figure}
+
+El experimento no menciona a Grover en ningún lado. Lo único que hace es pedirle al algoritmo su versión con $k$ pasos, correrla con $1024$ mediciones y guardar el estado que sale de ahí. Las probabilidades ya no son exactas sino frecuencias, por eso el último paso da $0.9736$ y no $0.9613$, y la diferencia se achica si pedimos más mediciones.
+
+Si además queremos ruido, el canal va adentro del algoritmo, y ni el experimento ni el gráfico se enteran de que algo cambió.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{zqw_run_shots_noise}
+  \caption{El mismo experimento sobre el mismo Grover, ahora con un canal de phase damping. La probabilidad del estado marcado baja de $0.9736$ a $0.9062$.}
+  \label{fig:zqw-run-shots-noise}
+\end{figure}
+
+La última línea de la figura es el comando \zqwcmd{run} \zqwgraph{lorenz\_curves} \zqwarg{shots\_history}, que agarra la historia que acabamos de generar y dibuja las curvas de Lorenz de cada paso. Es el mismo comando con el que están hechas las figuras del capítulo anterior.
+
+\needspace{7cm}
+Lo que no podemos pedirle a esa corrida es un gráfico de amplitudes. Cada objeto sabe con qué datos puede trabajar, y de las mediciones salen frecuencias y no amplitudes, así que zqw se niega y sugiere otro gráfico en vez de dibujar cualquier cosa.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{zqw_graph_amplitud_error}
+  \caption{Una combinación que no tiene sentido. La corrida viene de mediciones, no tiene amplitudes, y el gráfico lo dice.}
+  \label{fig:zqw-error}
+\end{figure}
+
+Todo lo que va quedando en la terminal es un objeto con nombre, así que le podemos poner el nombre que queramos y preguntarle qué sabe dar.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{zqw_rename_tab}
+  \caption{La corrida renombrada y lo que ofrece. Son los datos del objeto \zqwarg{RunHistory} del árbol de la Figura~\ref{fig:zqw-arbol}.}
+  \label{fig:zqw-rename}
+\end{figure}
+
+\needspace{7cm}
+Con \zqwcmd{save} esa corrida se escribe en disco, y con \zqwcmd{load} vuelve en cualquier otra sesión, con el mismo nombre y sin volver a simular. Eso es lo que hace que un barrido largo se corra una sola vez, porque después alcanza con cargarlo y volver a dibujarlo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{zqw_save_load}
+  \caption{Arriba la corrida se guarda en disco, abajo, en otra sesión, se carga y se vuelve a dibujar sin simular de nuevo.}
+  \label{fig:zqw-save-load}
+\end{figure}

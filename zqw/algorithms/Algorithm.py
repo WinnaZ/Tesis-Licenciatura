@@ -19,6 +19,12 @@ class Algorithm(ABC):
         self.noise = noise
         self.backend = backend or AerSimulator()
 
+    def __repr__(self) -> str:
+        fields = [f'{k}={getattr(self, k)}' for k in ('n', 'm', 'steps') if hasattr(self, k)]
+        if not isinstance(self.noise, IdentityNoise):
+            fields.append(f'noise={type(self.noise).__name__}({self.noise.delta})')
+        return f'{type(self).__name__}({", ".join(fields)})'
+
     def _record_history(self, n_qubits: int, n_steps: int) -> RunHistory:
         return RunHistory(n_qubits, n_steps, algorithm_name=self.name, noise_type=type(self.noise).__name__, noise_delta=self.noise.delta)
 
