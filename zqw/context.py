@@ -87,17 +87,7 @@ class CommandLexer(Lexer):
                 elif name in EXPERIMENTS:
                     tokens.append(('', ' '))
                     tokens.append(('class:cmd-exp', name))
-                else:
-                    tokens.append(('', ' ' + name))
-                if sep2:
-                    tokens.append(('', ' ' + tail))
-                return tokens
-            elif first == 'graph':
-                tokens.append(('class:cmd-graph', first))
-                if not sep:
-                    return tokens
-                name, sep2, tail = rest.partition(' ')
-                if name in GRAPHS:
+                elif name in GRAPHS:
                     tokens.append(('', ' '))
                     tokens.append(('class:cmd-graph-name', name))
                 else:
@@ -171,6 +161,8 @@ class CmdCompleter(Completer):
                         yield Completion(c, start_position=-len(prefix), display=FormattedText([('fg:ansicyan bold', c)]))
                     elif c in EXPERIMENTS:
                         yield Completion(c, start_position=-len(prefix), display=FormattedText([('fg:#9057d4 bold', c)]))
+                    elif c in GRAPHS:
+                        yield Completion(c, start_position=-len(prefix), display=FormattedText([('fg:#d966cc bold', c)]))
                     else:
                         yield Completion(c, start_position=-len(prefix))
                 else:

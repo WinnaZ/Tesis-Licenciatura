@@ -14,7 +14,7 @@ _LOC_ALIASES = {
 
 
 class PlotNoiseRobustness(Grapher):
-    name = 'noise_robustness'
+    name = 'robustness'
 
     _BASE_HEIGHT = 9  # figure height (inches) the reference font sizes below were tuned against
 

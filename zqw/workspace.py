@@ -73,17 +73,9 @@ class QuantumZoeShell(cmd.Cmd):
     def completedefault(self, text, *_):
         return [k for k in _namespace if k.startswith(text) and not k.startswith('_')]
 
-    def complete_graph(self, text, line, begidx, _):
-        args = line[:begidx].split()
-        if len(args) == 1:
-            return [k for k in GRAPHS if k.startswith(text)]
-        if len(args) == 2:
-            return [k for k in _namespace if k.startswith(text) and not k.startswith('_')]
-        return []
-
     def complete_run(self, text, line, begidx, _):
         if len(line[:begidx].split()) == 1:
-            return [k for k in {**ALGORITHMS, **EXPERIMENTS} if k.startswith(text)]
+            return [k for k in {**ALGORITHMS, **EXPERIMENTS, **GRAPHS} if k.startswith(text)]
         return [k for k in _namespace if k.startswith(text) and not k.startswith('_')]
 
     def complete_load(self, text, *_):
@@ -98,21 +90,27 @@ class QuantumZoeShell(cmd.Cmd):
     # commands
 
     def do_run(self, line):
-        """run <name> key=value [key=value ...] [-v]  : run an algorithm or experiment"""
-        import inspect
+        """run <name> key=value [-v] | run <graph> [variable] [o=filename] [p=top-right|bottom-left] [--no-info]  : run an algorithm, an experiment or a grapher"""
         parts = line.split()
-        if len(parts) < 1:
-            all_names = {**ALGORITHMS, **EXPERIMENTS}
-            print(f'Usage: run <name> key=value ...\nAvailable: {", ".join(all_names)}')
+        if not parts:
+            print(f'Usage: run <name> key=value ...\nAvailable: {", ".join({**ALGORITHMS, **EXPERIMENTS, **GRAPHS})}')
             return
         name, *rest = parts
-        verbosity = 2 if '-v' in rest or '--verbose' in rest else 1
-        rest = [r for r in rest if r not in ('-v', '--verbose')]
+        grapher = GRAPHS.get(name)
+        if grapher is not None:
+            self._run_grapher(name, grapher, rest)
+            return
         entry = EXPERIMENTS.get(name) or ALGORITHMS.get(name)
         if entry is None:
-            all_names = {**ALGORITHMS, **EXPERIMENTS}
+            all_names = {**ALGORITHMS, **EXPERIMENTS, **GRAPHS}
             cprint([(Colors.RED, f'Unknown "{name}". Try: {", ".join(all_names)}')])
             return
+        self._run_algorithm(name, entry, rest)
+
+    def _run_algorithm(self, name, entry, rest):
+        import inspect
+        verbosity = 2 if '-v' in rest or '--verbose' in rest else 1
+        rest = [r for r in rest if r not in ('-v', '--verbose')]
         accepted = inspect.signature(entry.__init__).parameters
         kwargs = {}
         for arg in rest:
@@ -180,20 +178,9 @@ class QuantumZoeShell(cmd.Cmd):
         _namespace['_last_algo'] = name
         cprint([(Colors.GREEN, f'Saved: {key}')])
 
-    def do_graph(self, line):
-        """graph <name> [variable] [o=filename] [p=top-right|bottom-left] [--no-info]  : plot a graph; --no-info keeps the legend box but strips its numeric values; uses last run result if variable omitted"""
+    def _run_grapher(self, name, entry, rest):
+        """Plot a graph; --no-info keeps the legend box but strips its numeric values; uses last run result if variable omitted."""
         import inspect
-        parts = line.split()
-        if not parts:
-            print(f'Usage: graph <name> [variable] [o=filename] [p=top-right|bottom-left] [--no-info]\nGraphs: {", ".join(GRAPHS)}')
-            return
-        name = parts[0]
-        entry = GRAPHS.get(name)
-        if entry is None:
-            cprint([(Colors.RED, f'Unknown graph "{name}". Try: {", ".join(GRAPHS)}')])
-            return
-
-        rest = parts[1:]
         no_info = '--no-info' in rest
         rest = [p for p in rest if p != '--no-info']
 
