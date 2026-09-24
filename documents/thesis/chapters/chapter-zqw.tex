@@ -12,7 +12,7 @@ Lo que quedó es una terminal interactiva escrita en Python sobre Qiskit. Desde 
 \section{Diseño polimórfico}
 \label{sec:zqw-diseno}
 
-La idea principal del diseño es polimórfica. De un lado están los algoritmos, del otro los experimentos y del otro los gráficos, y ninguno de los tres necesita saber con qué se lo va a combinar. La Figura~\ref{fig:zqw-arbol} muestra el modelo completo de objetos.
+La idea principal del diseño es polimórfica. De un lado están los algoritmos, del otro los experimentos y del otro los gráficos, y ninguno de los tres necesita saber con qué se lo va a combinar. La figura de abajo muestra el modelo completo de objetos.
 
 \begin{figure}[H]
   \centering
@@ -29,8 +29,8 @@ La idea principal del diseño es polimórfica. De un lado están los algoritmos,
       ]
       [Experiment, text=qviolet, draw=qviolet, rounded corners
         [Shots, text=qviolet]
-        [NoiseRobustness, text=qviolet]
-        [GateNoiseThresholds, text=qviolet]
+        [IterationNoiseRobustness, text=qviolet]
+        [GateNoiseRobustness, text=qviolet]
       ]
       [Noise, text=black!55, draw=black!55, rounded corners
         [BitFlip, text=nbitflip]

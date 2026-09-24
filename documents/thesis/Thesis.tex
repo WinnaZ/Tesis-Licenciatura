@@ -314,6 +314,14 @@
 \newcommand{\zqwgraph}[1]{\textcolor{qfuchsia}{\texttt{\textbf{#1}}}}
 \newcommand{\zqwarg}[1]{\texttt{#1}}
 
+% ---- Figure placeholders (graphs still to be regenerated) -----------------------
+\newcommand{\placeholder}[1]{%
+  \begin{tikzpicture}
+    \node[draw=gray!70, dashed, thick, rounded corners=3pt, inner sep=16pt,
+          text width=0.72\textwidth, align=center, font=\small\itshape, text=gray!80]
+      {#1};
+  \end{tikzpicture}}
+
 % ---- Bibliography -------------------------------------------------------------
 \usepackage[backend=biber, style=numeric, sorting=nyt]{biblatex}
 \addbibresource{references.bib}

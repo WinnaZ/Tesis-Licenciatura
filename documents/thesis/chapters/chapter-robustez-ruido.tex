@@ -31,32 +31,41 @@ Los dos miran la misma corrida y preguntan cosas distintas. Uno mira la forma de
 \section{Dónde metemos el ruido}
 \label{sec:donde-ruido}
 
-El ruido se puede meter en el circuito de más de una manera, y la elección no es un detalle, porque cambia cuánto ruido junta una corrida entera. Nosotros corrimos la misma secuencia de Grover con dos.
+El ruido se puede meter en el circuito de más de una manera, y las diferentes maneras van a impactar en varios parámetros, por ejemplo en cuánto ruido se acumula en una corrida entera. Nosotros corrimos la misma secuencia de Grover con dos.
 
 \vspace{8pt}
 \noindent{\bfseries\color{qgreen}Por compuerta}\par\nopagebreak\vspace{3pt}
-\noindent En la primera el canal va después de cada compuerta elemental del circuito. El error se acumula con la cantidad de compuertas, así que un oráculo más caro ensucia más el estado, y un problema más grande ensucia más que uno chico aunque el ruido de cada compuerta sea el mismo. Es lo más parecido a lo que pasa en una máquina real, donde cada operación física trae su propio error, y es el modelo del trabajo de Marino, Bosyk y Bellomo \cite{marino2026majorization}. En la Figura~\ref{fig:ruido-por-compuerta} está primero el circuito con el oráculo y el difusor como bloques, y abajo uno de esos bloques abierto, donde se ve que adentro hay otra tanda de canales.
+\noindent En la primera el canal va después de cada compuerta elemental del circuito. El error se acumula con la cantidad de compuertas, así que un oráculo más caro ensucia más el estado, y un problema más grande ensucia más que uno chico aunque el ruido de cada compuerta sea el mismo. Es lo más parecido a lo que pasa en una máquina real, donde cada operación física trae su propio error, y es el modelo del trabajo de Marino, Bosyk y Bellomo \cite{marino2026majorization}. En la figura de abajo está primero el circuito con el oráculo y el difusor como bloques, y después uno de esos bloques abierto, donde se ve que adentro hay otra tanda de canales.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}
+  \begin{tikzpicture}[scale=1.21, every node/.style={transform shape}]
     \node (top) at (0,0) {%
-      \begin{quantikz}[row sep={0.95cm,between origins}, column sep=0.55cm]
-        \lstick{$|0\rangle_1$} & \gate{\PH} & \Egate & \gate[4,style={minimum width=1.1cm}]{O}\gategroup[4,steps=3,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \Egate & \gate[4,style={minimum width=1.1cm, draw=qgreen, fill=qgreen!20}]{D} & \meter{} & \cw \\
-        \lstick{$|0\rangle_2$} & \gate{\PH} & \Egate & & \Egate & & \meter{} & \cw \\
-        \setwiretype{n} \lstick{$\vdots\ $} & \vdots & \vdots & & \vdots & & \vdots & \\
-        \lstick{$|0\rangle_n$} & \gate{\PH} & \Egate & & \Egate & & \meter{} & \cw
+      \begin{quantikz}[row sep={0.95cm,between origins}, column sep=0.8cm]
+        \lstick{$|0\rangle_1$} & \gate{\PH} & \Egate & \gate[4,style={minimum width=1.1cm, draw=qteal, fill=qteal!18}]{O}\gategroup[4,steps=2,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \gate[4,style={minimum width=1.1cm, draw=qgreen, fill=qgreen!20}]{D} & \meter{} & \cw \\
+        \lstick{$|0\rangle_2$} & \gate{\PH} & \Egate & & & \meter{} & \cw \\
+        \setwiretype{n} \lstick{$\vdots\ $} & \vdots & \vdots & & & \vdots & \\
+        \lstick{$|0\rangle_n$} & \gate{\PH} & \Egate & & & \meter{} & \cw
       \end{quantikz}};
-    \node (bot) [draw=qgreen, fill=qgreen!7, rounded corners=4pt, inner sep=9pt] at (0,-5.0) {%
-      \begin{quantikz}[row sep={0.85cm,between origins}, column sep=0.45cm]
+    \node (topzoom) [draw=qteal, fill=qteal!6, rounded corners=4pt, inner sep=8pt, scale=0.88] at (-0.4,4.3) {%
+      \begin{quantikz}[row sep={0.78cm,between origins}, column sep=0.45cm]
+        & \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \qw \\
+        & \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \qw \\
+        & \gate{\PX} & \Egate & \control{} & \Egate & \gate{\PX} & \Egate & \qw
+      \end{quantikz}};
+    \node (bot) [draw=qgreen, fill=qgreen!7, rounded corners=4pt, inner sep=8pt, scale=0.88] at (2.5,-4.3) {%
+      \begin{quantikz}[row sep={0.78cm,between origins}, column sep=0.36cm]
         & \gate{\PH} & \Egate & \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \gate{\PH} & \Egate & \qw \\
         & \gate{\PH} & \Egate & \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \gate{\PH} & \Egate & \qw \\
         & \gate{\PH} & \Egate & \gate{\PX} & \Egate & \control{} & \Egate & \gate{\PX} & \Egate & \gate{\PH} & \Egate & \qw
       \end{quantikz}};
-    \draw[->, line width=1pt, qgreen] ([xshift=2.45cm]top.south) -- ([xshift=2.45cm]bot.north)
-      node[midway, right=3pt, font=\small, text=qgreen] {adentro de $D$};
+    % detalle ampliado, dos lineas que se abren desde el bloque hacia su caja
+    \draw[qteal, line width=0.6pt] ([xshift=-0.14cm, yshift=1.49cm]top.center) -- (topzoom.south west);
+    \draw[qteal, line width=0.6pt] ([xshift=1.02cm, yshift=1.49cm]top.center) -- (topzoom.south east);
+    \draw[qgreen, line width=0.6pt] ([xshift=1.25cm, yshift=-1.98cm]top.center) -- (bot.north west);
+    \draw[qgreen, line width=0.6pt] ([xshift=2.40cm, yshift=-1.98cm]top.center) -- (bot.north east);
   \end{tikzpicture}
-  \caption{Ruido por compuerta. El canal $\canal_\delta$ va después de cada compuerta del circuito, así que el error se acumula con la cantidad de compuertas. Abajo está el difusor por dentro, acá con $n = 3$, donde cada compuerta elemental arrastra su propio canal y la multicontrolada del medio todavía se descompone en del orden de $n^2$ CNOT, cada una con el suyo.}
+  \caption{Ruido por compuerta. El canal $\canal_\delta$ va después de cada compuerta del circuito, así que el error se acumula con la cantidad de compuertas. Arriba está el oráculo y abajo el difusor, los dos por dentro y con $n = 3$. Cada compuerta arrastra su propio canal. Las $\PX$ del oráculo van en los qubits donde el estado marcado tiene un cero, así que ese bloque depende de cuál sea la solución y el difusor no, y el dibujo es el del estado $|000\rangle$. La multicontrolada de los dos todavía se descompone en del orden de $n^2$ CNOT, cada una con su canal.}
   \label{fig:ruido-por-compuerta}
 \end{figure}
 
@@ -66,14 +75,150 @@ El ruido se puede meter en el circuito de más de una manera, y la elección no 
 
 \begin{figure}[H]
   \centering
+  \begin{tikzpicture}[scale=1.15, every node/.style={transform shape}]
+  \node {%
   \begin{quantikz}[row sep={0.95cm,between origins}, column sep=0.8cm]
-    \lstick{$|0\rangle_1$} & \gate{\PH} & \gate[4,style={minimum width=1.1cm}]{O}\gategroup[4,steps=3,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \gate[4,style={minimum width=1.1cm}]{D} & \gate[4,style={draw=qcrimson, fill=qcrimson!8, minimum width=1.1cm}]{\canal_\delta^{\otimes n}} & \meter{} & \cw \\
+    \lstick{$|0\rangle_1$} & \gate{\PH} & \gate[4,style={minimum width=1.1cm, draw=qteal, fill=qteal!18}]{O}\gategroup[4,steps=3,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \gate[4,style={minimum width=1.1cm, draw=qgreen, fill=qgreen!20}]{D} & \gate[4,style={draw=qcrimson, fill=qcrimson!8, minimum width=1.1cm}]{\canal_\delta^{\otimes n}} & \meter{} & \cw \\
     \lstick{$|0\rangle_2$} & \gate{\PH} & & & & \meter{} & \cw \\
     \setwiretype{n} \lstick{$\vdots\ $} & \vdots & & & & \vdots & \\
     \lstick{$|0\rangle_n$} & \gate{\PH} & & & & \meter{} & \cw
-  \end{quantikz}
+  \end{quantikz}};
+  \end{tikzpicture}
   \caption{Ruido por iteración. El canal se aplica una sola vez al final de cada iteración, sin importar cuántas compuertas tenga adentro.}
   \label{fig:ruido-por-iteracion}
 \end{figure}
 
-Ninguna de las dos es más correcta que la otra, son preguntas distintas. La de por compuerta mide qué le pasa a Grover en una máquina concreta, con su conjunto de compuertas y su costo. La de por iteración mide qué le pasa al algoritmo, sin depender de la implementación, y nos deja comparar los seis canales en igualdad de condiciones.
+Ninguna de las dos es más correcta que la otra, son preguntas distintas y cada una tiene su costo. La de por compuerta es la que más se parece a lo experimental, porque así funcionan las computadoras cuánticas de verdad, la probabilidad de que aparezca un error va con cada compuerta que se aplica. A cambio es mucho más cara de simular, porque hay que transpilar el circuito entero y aplicar un canal por compuerta, y eso nos pone un techo bastante bajo al tamaño del problema. La de por iteración es menos fiel a la máquina, pero es mucho más barata, así que llega a problemas más grandes, sirve para mirar el comportamiento de algoritmos más pesados y nos deja comparar los seis canales en igualdad de condiciones.
+
+\section[Ruido por compuerta]{\textcolor{qgreen}{Ruido por compuerta}}
+\label{sec:ruido-por-compuerta}
+
+Para el ruido por compuerta usamos Aer, el simulador de Qiskit. El circuito se transpila a $\PH$, $\PX$ y CNOT, y Aer inserta el canal después de cada una de esas compuertas, así que el ruido que junta una corrida depende de cuántas compuertas tenga el circuito transpilado. Los parámetros del barrido son los de la siguiente tabla.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    Canales de ruido & Depolarizing, Amplitude Damping \\
+    Qubits $n$ & $5$, $6$, $7$ \\
+    Intensidad $\delta$ & $[0,\ 0.004]$, con paso $10^{-4}$ \\
+    Shots por circuito & $5000$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Parámetros del barrido con ruido por compuerta.}
+  \label{tab:parametros-por-compuerta}
+\end{table}
+
+Para cada valor de $\delta$ corremos Grover con un solo estado marcado, paso por paso hasta la iteración óptima, y de esa corrida sacamos las dos cosas que nos interesan, si la flecha se rompe en algún paso y cuál es la probabilidad de éxito más alta que llegó a tener.
+
+\begin{figure}[H]
+  \centering
+  \placeholder{Grover con $n = 6$ y ruido depolarizing. $\pmax(\delta)$ contra $\delta$, con la línea de $\pmin$ y las verticales de $\dmaj$ y $\dadv$.}
+  \caption{Probabilidad de éxito contra intensidad del ruido, para el canal depolarizing con $n = 6$.}
+  \label{fig:por-compuerta-dep}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \placeholder{Lo mismo para amplitude damping, con $n = 6$.}
+  \caption{Probabilidad de éxito contra intensidad del ruido, para el canal amplitude damping con $n = 6$.}
+  \label{fig:por-compuerta-ad}
+\end{figure}
+
+En la siguiente tabla están los dos números para los tres tamaños y los dos canales.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{cccccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Depolarizing} & \multicolumn{3}{c}{Amplitude Damping} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8}
+    $n$ & $\pmin$ & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ \\
+    \midrule
+    5 & 0.632 & 0.0014 & 0.0015 & 1.1 & 0.0009 & 0.0011 & 1.2 \\
+    6 & 0.451 & 0.0003 & 0.0010 & 3.3 & 0.0002 & 0.0007 & 3.5 \\
+    7 & 0.348 & 0.0001 & 0.0006 & 6.0 & 0.0001 & 0.0004 & 4.0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Ruido crítico para los dos canales, con ruido por compuerta.}
+  \label{tab:por-compuerta}
+\end{table}
+
+En los seis casos pasa lo mismo, $\dmaj$ es más chico que $\dadv$. La flecha se rompe antes de que la ventaja se pierda, así que mirarla sirve como aviso temprano de que el algoritmo se está degradando, y no hace falta esperar a medir la probabilidad de éxito para darse cuenta.
+
+Además la brecha se ensancha con el tamaño del problema. Con depolarizing el cociente $\dadv/\dmaj$ pasa de $1.1$ en $n = 5$ a $6.0$ en $n = 7$, y con amplitude damping de $1.2$ a $4.0$. Cuanto más grande el problema, más temprano avisa la flecha.
+
+\section[Ruido por iteración]{\textcolor{qnavy}{Ruido por iteración}}
+\label{sec:ruido-por-iteracion}
+
+Para el ruido por iteración escribimos nosotros los seis canales, cada uno con sus operadores de Kraus de la Sección~\ref{sec:modelos-ruido}, y los aplicamos una vez al final de cada iteración. Como el costo no depende de en cuántas compuertas se descomponga el circuito, podemos barrer los seis canales, llegar hasta $n = 9$ y mirar un rango de ruido mucho más grande. Los parámetros están en la siguiente tabla.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    Canales de ruido & los seis de la Sección~\ref{sec:modelos-ruido} \\
+    Qubits $n$ & de $3$ a $9$ \\
+    Intensidad $\delta$ & $[0,\ 0.25]$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Parámetros del barrido con ruido por iteración.}
+  \label{tab:parametros-por-iteracion}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \placeholder{$\pmax(\delta)$ contra $\delta$ para los seis canales, cada uno en su color, con la horizontal de $\pmin$ y las verticales de $\dmaj$ y $\dadv$. Una figura por cada $n$ de $3$ a $9$.}
+  \caption{Probabilidad de éxito contra intensidad del ruido, con los seis canales juntos.}
+  \label{fig:por-iteracion}
+\end{figure}
+
+Las dos tablas que siguen tienen los dos números para los seis canales y los siete tamaños.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lccccccc}
+    \toprule
+    & \multicolumn{7}{c}{$n$} \\
+    \cmidrule(lr){2-8}
+    Canal & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.087 & 0.020 & 0.031 & 0.008 & 0.012 & 0.003 & 0.002 \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.193 & 0.050 & 0.084 & 0.024 & 0.019 & 0.008 & 0.004 \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & 0.065 & 0.165 & 0.045 & 0.067 & 0.018 & 0.010 \\
+    \textcolor{nbitflip}{Bit flip} & 0.110 & 0.027 & 0.045 & 0.012 & 0.017 & 0.005 & 0.003 \\
+    \textcolor{nphaseflip}{Phase flip} & 0.109 & 0.017 & 0.043 & 0.011 & 0.017 & 0.005 & 0.002 \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.064 & 0.014 & 0.023 & 0.006 & 0.008 & 0.002 & 0.001 \\
+    \bottomrule
+  \end{tabular}
+  \caption{$\dmaj$, el ruido con el que se rompe la flecha. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido.}
+  \label{tab:por-iteracion-maj}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lccccccc}
+    \toprule
+    & \multicolumn{7}{c}{$n$} \\
+    \cmidrule(lr){2-8}
+    Canal & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.000 & 0.025 & 0.032 & 0.031 & 0.026 & 0.020 & 0.015 \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.000 & 0.069 & 0.100 & 0.104 & 0.094 & 0.075 & 0.060 \\
+    \textcolor{nphasedamping}{Phase damping} & 0.000 & 0.177 & 0.204 & 0.190 & 0.158 & 0.122 & 0.096 \\
+    \textcolor{nbitflip}{Bit flip} & 0.000 & 0.025 & 0.034 & 0.036 & 0.032 & 0.026 & 0.021 \\
+    \textcolor{nphaseflip}{Phase flip} & 0.000 & 0.047 & 0.054 & 0.050 & 0.041 & 0.031 & 0.025 \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.000 & 0.018 & 0.023 & 0.023 & 0.020 & 0.015 & 0.012 \\
+    \bottomrule
+  \end{tabular}
+  \caption{$\dadv$, el ruido con el que se pierde la ventaja. Los ceros de $n = 3$ son que ahí no hay ventaja ni siquiera sin ruido.}
+  \label{tab:por-iteracion-adv}
+\end{table}
+
+El caso $n = 3$ es aparte. Con tres qubits hace falta una probabilidad de éxito de $\pmin = 0.950$ para tener ventaja, y Grover no llega ni con el algoritmo ideal, así que la ventaja está perdida desde $\delta = 0$ y toda la fila da cero. Phase damping tampoco rompe la flecha en todo el rango, por eso queda sin valor.
+
+De $n = 6$ en adelante el patrón es el mismo de la sección anterior, $\dmaj$ es más chico que $\dadv$ en los seis canales, y la brecha se ensancha con el tamaño. En $n = 6$ el cociente va de $3.1$ a $4.4$ según el canal, en $n = 7$ de $1.8$ a $4.9$, en $n = 8$ de $5.6$ a $9.1$ y en $n = 9$ de $7.5$ a $16.7$, que es la diferencia más grande de todo el barrido. El extremo lo da amplitude damping en $n = 9$, donde la flecha se rompe casi diecisiete veces antes de que la ventaja se pierda.
+
+Las excepciones aparecen en los tamaños chicos y siempre con bit flip. En $n = 4$ la ventaja se pierde en $0.025$ y la flecha se rompe recién en $0.027$, y en $n = 5$ pasa lo mismo, $0.034$ contra $0.045$. La diferencia es de uno o dos pasos del barrido, así que antes de sacar una conclusión habría que repetir esos dos puntos con un paso más fino.
+
+Phase damping es el más robusto de los seis en las dos tablas, y tiene una explicación. Es el único canal diagonal en la base computacional, o sea que no mueve probabilidad de un estado a otro, lo único que hace es destruir coherencia. Como la flecha mira justamente la distribución de probabilidad, un canal que no la toca directamente tarda mucho más en romperla. Su $\dadv$ en $n = 5$ da $0.204$, que coincide con el valor que reporta Gawron para el mismo caso \cite{gawron2012noise}.

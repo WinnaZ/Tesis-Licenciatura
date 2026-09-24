@@ -7,7 +7,7 @@
 \subsection{Una noción de orden conocida}
 \label{sec:orden-conocido}
 
-Pensemos en tirar una moneda. Si la moneda está balanceada, va a caer cara o seca con la misma probabilidad, así que su distribución de probabilidad es $\textcolor{qviolet}{(1/2,\ 1/2)}$. Si dibujamos todas las distribuciones posibles como puntos en un segmento que va de ``siempre seca'' a ``siempre cara'', esta moneda queda justo en el medio (Figura~\ref{fig:moneda-balanceada}). Esta es la distribución de máxima incertidumbre, porque no tenemos ninguna forma de saber qué va a salir.
+Pensemos en tirar una moneda. Si la moneda está balanceada, va a caer cara o seca con la misma probabilidad, así que su distribución de probabilidad es $\textcolor{qviolet}{(1/2,\ 1/2)}$. Si dibujamos todas las distribuciones posibles como puntos en un segmento que va de ``siempre seca'' a ``siempre cara'', esta moneda queda justo en el medio. Esta es la distribución de máxima incertidumbre, porque no tenemos ninguna forma de saber qué va a salir.
 
 \begin{figure}[H]
   \centering
@@ -55,7 +55,7 @@ Acá es fácil ver que $\pb$ está mucho más cerca de uno de los extremos, o se
 \subsection{Una noción de orden no tan conocida}
 \label{sec:orden-no-tan-conocido}
 
-¿Y qué pasa si tenemos más de dos resultados? Con tres resultados, las distribuciones de probabilidad ya no viven en un segmento sino en un triángulo, donde cada vértice es un resultado seguro y el centro es la distribución uniforme $\textcolor{qfuchsia}{(1/3,\ 1/3,\ 1/3)}$ (Figura~\ref{fig:simplex}).
+¿Y qué pasa si tenemos más de dos resultados? Con tres resultados, las distribuciones de probabilidad ya no viven en un segmento sino en un triángulo, donde cada vértice es un resultado seguro y el centro es la distribución uniforme $\textcolor{qfuchsia}{(1/3,\ 1/3,\ 1/3)}$.
 
 \begin{figure}[H]
   \centering
@@ -313,7 +313,7 @@ Para un solo qubit hay una forma muy útil de dibujar los estados. Todo estado d
 \[
 \textcolor{qviolet}{|\psi\rangle} = \cos\frac{\theta}{2}\,|0\rangle + e^{i\varphi} \sin\frac{\theta}{2}\,|1\rangle,
 \]
-con $\theta \in [0, \pi]$ y $\varphi \in [0, 2\pi)$, salvo una fase global que no cambia ninguna probabilidad. Entonces cada estado queda determinado por dos ángulos, y lo podemos dibujar como un punto sobre una esfera de radio $1$, la \emph{esfera de Bloch} (Figura~\ref{fig:bloch}), donde $\theta$ es el ángulo desde el polo norte y $\varphi$ el ángulo alrededor del eje $\ejez$. En el polo norte está $|0\rangle$, en el polo sur está $|1\rangle$, y sobre el ecuador están las superposiciones que dan $0$ o $1$ con probabilidad $1/2$, como $|+\rangle$ sobre el eje $\ejex$.
+con $\theta \in [0, \pi]$ y $\varphi \in [0, 2\pi)$, salvo una fase global que no cambia ninguna probabilidad. Entonces cada estado queda determinado por dos ángulos, y lo podemos dibujar como un punto sobre una esfera de radio $1$, la \emph{esfera de Bloch}, donde $\theta$ es el ángulo desde el polo norte y $\varphi$ el ángulo alrededor del eje $\ejez$. En el polo norte está $|0\rangle$, en el polo sur está $|1\rangle$, y sobre el ecuador están las superposiciones que dan $0$ o $1$ con probabilidad $1/2$, como $|+\rangle$ sobre el eje $\ejex$.
 
 \begin{figure}[H]
   \centering
@@ -413,7 +413,7 @@ La compuerta de dos qubits más importante es la \emph{controlled-NOT}, o CNOT. 
 \end{align*}
 que se puede resumir como $|a, b\rangle \longrightarrow |a,\ a \oplus b\rangle$, donde $\oplus$ es la suma módulo $2$.
 
-Esto se generaliza a cualquier compuerta $U$. La compuerta \emph{controlled-}$U$ aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = \PX$ (Figura~\ref{fig:compuertas-controladas}). También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
+Esto se generaliza a cualquier compuerta $U$. La compuerta \emph{controlled-}$U$ aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = \PX$. También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
 
 \begin{figure}[H]
   \centering
@@ -449,7 +449,7 @@ Un \emph{circuito cuántico} es una secuencia de compuertas cuánticas aplicadas
 
 Cada línea horizontal del circuito representa un qubit, y cada caja es una compuerta que actúa sobre los qubits por los que pasa. Por convención, el estado de entrada es un estado de la base computacional, casi siempre $|0 \dots 0\rangle$ \cite{nielsen2010quantum}. La medición la dibujamos con el símbolo de un medidor, y como su resultado ya es un bit clásico, a partir de ahí el cable se dibuja con una línea doble.
 
-Veamos un ejemplo muy simple. Preparamos un qubit en $|0\rangle$, le aplicamos $\PH$ y medimos (Figura~\ref{fig:circuito-moneda}).
+Veamos un ejemplo muy simple. Preparamos un qubit en $|0\rangle$, le aplicamos $\PH$ y medimos.
 
 \begin{figure}[H]
   \centering
@@ -464,7 +464,7 @@ Después de $\PH$ el qubit queda en $|+\rangle$, así que al medir obtenemos $0$
 
 Hay algunas cosas que en los circuitos clásicos están permitidas y en los cuánticos no. No hay loops, o sea, el circuito es acíclico. Tampoco podemos juntar dos cables en uno, lo que en circuitos clásicos se llama FANIN, porque esa operación no es reversible y por lo tanto no es unitaria. Y tampoco podemos hacer lo contrario, copiar un qubit en varios cables (FANOUT), porque la mecánica cuántica no permite copiar un qubit en un estado desconocido (gracias al \emph{teorema de no clonación}).
 
-Un ejemplo un poco más interesante es el circuito de la Figura~\ref{fig:circuito-swap}, que con tres CNOT intercambia los estados de dos qubits.
+Un ejemplo un poco más interesante es el circuito de abajo, que con tres CNOT intercambia los estados de dos qubits.
 
 \begin{figure}[H]
   \centering
@@ -730,7 +730,7 @@ k_{\text{opt}} = \left\lfloor \frac{\pi}{4}\sqrt{\frac{N}{M}} \right\rfloor.
 \]
 En nuestro ejemplo, con $N = 16$ y $M = 2$, esto da $k_{\text{opt}} = \left\lfloor \frac{\pi}{4}\sqrt{8} \right\rfloor = 2$.
 
-Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a bajar. Con $3$ iteraciones cae a $169/512$, más o menos un $33\%$, y con $4$ a poco más del $1\%$. Esto pasa porque cada iteración rota el estado un ángulo $2\theta$ hacia las soluciones, y si seguimos iterando el estado se pasa de largo y se empieza a alejar de ellas. Por eso $P(k)$ es periódica, y no alcanza con iterar muchas veces, sino que hay que frenar en el momento justo. En la Figura~\ref{fig:grover-4q-amplitud-pasado} se ve este comportamiento para nuestro ejemplo.
+Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a bajar. Con $3$ iteraciones cae a $169/512$, más o menos un $33\%$, y con $4$ a poco más del $1\%$. Esto pasa porque cada iteración rota el estado un ángulo $2\theta$ hacia las soluciones, y si seguimos iterando el estado se pasa de largo y se empieza a alejar de ellas. Por eso $P(k)$ es periódica, y no alcanza con iterar muchas veces, sino que hay que frenar en el momento justo. Abajo se ve este comportamiento para nuestro ejemplo.
 
 \begin{figure}[H]
   \centering
