@@ -26,7 +26,7 @@ class GateNoiseRobustness(Experiment):
 
     def __init__(self, n: int, noise: type, delta_max: float = 0.004,
                  delta_step: float = 1e-4, compile_mode: str = 'whole',
-                 lighten: bool = True):
+                 lighten: bool = True, delta_min: float = 0.0):
         if compile_mode not in ('whole', 'blocks'):
             raise ValueError(f"compile_mode must be 'whole' or 'blocks', got {compile_mode!r}")
         self.compile_mode = compile_mode
@@ -36,7 +36,11 @@ class GateNoiseRobustness(Experiment):
         self.n = n
         self._noise_cls   = noise
         self.noise_type   = noise.__name__
-        self.delta_values = list(np.arange(0, delta_max + delta_step / 2, delta_step))
+        # La grilla se arma desde cero y recien despues se corta en delta_min,
+        # porque arange calcula inicio + i*paso y arrancarla en delta_min daria
+        # flotantes distintos de los de la corrida entera.
+        grilla = np.arange(0, delta_max + delta_step / 2, delta_step)
+        self.delta_values = [d for d in grilla if d >= delta_min]
         mid = 2 ** (n - 1)
         self.solutions    = [solution_bits(mid, n)]
         self.sol_indices  = [mid]

@@ -14,7 +14,8 @@ class IterationNoiseRobustness(Experiment):
     name = 'iteration_noise_robustness'
 
     def __init__(self, n: int, noise: type, delta_max: float = 0.004,
-                 delta_step: float = 1e-4, lighten: bool = True):
+                 delta_step: float = 1e-4, lighten: bool = True,
+                 delta_min: float = 0.0):
         # lighten=False retiene la rho entera de cada paso, que son 4^n
         # complejos por paso y por delta. Ver la tabla de tamanos antes de usarlo.
         self.lighten = lighten
@@ -22,7 +23,12 @@ class IterationNoiseRobustness(Experiment):
         self._noise_cls   = noise
         self._noise_param = list(inspect.signature(self._noise_cls.__init__).parameters.keys())[1]
         self.noise_type   = self._noise_cls.__name__
-        self.delta_values = list(np.arange(0, delta_max + delta_step / 2, delta_step))
+        # La grilla se arma siempre desde cero y recien despues se corta en
+        # delta_min. arange calcula inicio + i*paso, asi que arrancarla en
+        # delta_min daria flotantes distintos de los de la corrida entera y
+        # un tramo asi no pega con uno ya guardado.
+        grilla = np.arange(0, delta_max + delta_step / 2, delta_step)
+        self.delta_values = [d for d in grilla if d >= delta_min]
         mid = 2 ** (n - 1)
         self.solutions    = [solution_bits(mid, n)]
         self.optimal_steps = optimal_iterations(n, 1)
