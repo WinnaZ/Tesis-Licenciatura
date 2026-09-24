@@ -8,7 +8,8 @@ from prompt_toolkit.shortcuts.prompt import CompleteStyle
 
 from shell_aesthetics import intro as _intro, Colors, cprint, prompt as _PROMPT, style as _STYLE
 import context
-from context import ALGORITHMS, GRAPHS, EXPERIMENTS, SAVES_DIR, namespace as _namespace, CommandLexer, CmdCompleter
+from context import ALGORITHMS, GRAPHS, EXPERIMENTS, namespace as _namespace, CommandLexer, CmdCompleter
+from models import db
 
 _HISTORY = os.path.expanduser('~/.zoe_quantum_history')
 
@@ -23,10 +24,10 @@ class QuantumZoeShell(cmd.Cmd):
         self._list_saved_db()
 
     def _list_saved_db(self):
-        if not SAVES_DIR.exists() or not any(SAVES_DIR.glob('*.pkl')):
+        names = db.names()
+        if not names:
             cprint([(Colors.RED, '  (no saved variables)')])
             return
-        names = sorted(p.stem for p in SAVES_DIR.glob('*.pkl'))
         cprint([(Colors.FOREST_GREEN, f'  db: {", ".join(names)}'), ('', ' (use `load <name>` to load)')])
 
     def cmdloop(self, intro=None):
@@ -83,11 +84,10 @@ class QuantumZoeShell(cmd.Cmd):
                 if k.startswith(text) and not k.startswith('_') and not isinstance(v, type) and not callable(v)]
 
     def complete_load(self, text, *_):
-        names = sorted(p.stem for p in SAVES_DIR.glob('*.pkl')) if SAVES_DIR.exists() else []
-        return [n for n in ('all', *names) if n.startswith(text)]
+        return [n for n in ('all', *db.names()) if n.startswith(text)]
 
     def complete_unload(self, text, *_):
-        available = {p.stem for p in SAVES_DIR.glob('*.pkl')} if SAVES_DIR.exists() else set()
+        available = set(db.names())
         names = sorted(k for k in _namespace if k in available)
         return [n for n in ('all', *names) if n.startswith(text)]
 
@@ -227,15 +227,13 @@ class QuantumZoeShell(cmd.Cmd):
         if not names:
             cprint([(Colors.RED, 'Usage: save <name> [<name2> ...]')])
             return
-        SAVES_DIR.mkdir(parents=True, exist_ok=True)
         saved = []
         for name in names:
             if name not in _namespace:
                 cprint([(Colors.RED, f'  [warn] "{name}" is not defined')])
                 continue
             try:
-                with open(SAVES_DIR / f'{name}.pkl', 'wb') as f:
-                    pickle.dump(_namespace[name], f)
+                db.write(name, _namespace[name])
                 saved.append(name)
             except Exception as e:
                 cprint([(Colors.RED, f'  [warn] could not save "{name}": {e}')])
@@ -243,29 +241,29 @@ class QuantumZoeShell(cmd.Cmd):
             cprint([(Colors.FOREST_GREEN, f'  saved: {", ".join(saved)}')])
 
     def do_load(self, line):
-        """load <name> [<name2> ...] | load all  : load saved variable(s) from .db/ into the namespace"""
+        """load <name> [<name2> ...] [--full] | load all  : load saved variable(s) from .db/ into the namespace; --full trae tambien las matrices densidad"""
         names = line.split()
+        full = '--full' in names
+        names = [n for n in names if n != '--full']
         if not names:
             cprint([(Colors.RED, 'Usage: load <name> [<name2> ...] | load all')])
             return
-        if not SAVES_DIR.exists():
+        available = set(db.names())
+        if not available:
             cprint([(Colors.RED, '  (no .db directory)')])
             return
-        available = {p.stem: p for p in SAVES_DIR.glob('*.pkl')}
         if names == ['all']:
             names = sorted(available)
         loaded = []
         for name in names:
-            pkl = available.get(name)
-            if pkl is None:
+            if name not in available:
                 cprint([(Colors.RED, f'  [warn] no saved variable named "{name}"')])
                 continue
             try:
-                with open(pkl, 'rb') as f:
-                    _namespace[name] = pickle.load(f)
+                _namespace[name] = db.read(name, full=full)
                 loaded.append(name)
             except Exception as e:
-                cprint([(Colors.RED, f'  [warn] could not load {pkl.name}: {e}')])
+                cprint([(Colors.RED, f'  [warn] could not load {name}: {e}')])
         if loaded:
             cprint([(Colors.FOREST_GREEN, f'  loaded: {", ".join(loaded)}')])
 
@@ -276,7 +274,7 @@ class QuantumZoeShell(cmd.Cmd):
             cprint([(Colors.RED, 'Usage: unload <name> [<name2> ...] | unload all')])
             return
         if names == ['all']:
-            available = {p.stem for p in SAVES_DIR.glob('*.pkl')} if SAVES_DIR.exists() else set()
+            available = set(db.names())
             names = [n for n in _namespace if n in available]
         unloaded = []
         for name in names:
@@ -297,11 +295,10 @@ class QuantumZoeShell(cmd.Cmd):
 
     def do_vars(self, _):
         """List all variables saved to disk (.db/)."""
-        if not SAVES_DIR.exists() or not any(SAVES_DIR.glob('*.pkl')):
+        if not db.names():
             cprint([(Colors.RED, '  (no saved variables)')])
             return
-        for pkl in sorted(SAVES_DIR.glob('*.pkl')):
-            name = pkl.stem
+        for name in db.names():
             obj  = _namespace.get(name)
             rep  = repr(obj) if obj is not None else '?'
             cprint([(Colors.GREEN, f'  {name}'), ('', f'  {rep}')])

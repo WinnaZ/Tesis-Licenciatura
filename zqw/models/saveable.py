@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-import pickle
-from pathlib import Path
-
-_SAVES_DIR = Path(__file__).parent.parent / '.db'
+from models import db
 
 
 def _lookup_name(obj) -> tuple[str, dict]:
@@ -14,18 +11,13 @@ def _lookup_name(obj) -> tuple[str, dict]:
 
 class Saveable:
     @classmethod
-    def load(cls, name: str):
-        path = _SAVES_DIR / f'{name}.pkl'
-        if not path.exists():
-            available = [p.stem for p in _SAVES_DIR.glob('*.pkl')] if _SAVES_DIR.exists() else []
-            raise FileNotFoundError(f"'{name}' not found. Available: {available}")
-        with open(path, 'rb') as f:
-            return pickle.load(f)
+    def load(cls, name: str, full: bool = False):
+        if name not in db.names():
+            raise FileNotFoundError(f"'{name}' not found. Available: {db.names()}")
+        return db.read(name, full=full)
 
     def delete(self) -> None:
         name, ns = _lookup_name(self)
-        path = _SAVES_DIR / f'{name}.pkl'
-        if path.exists():
-            path.unlink()
-            print(f'Deleted → {path}')
+        if db.delete(name):
+            print(f'Deleted → {db.path(name)}')
         ns.pop(name, None)

@@ -13,7 +13,8 @@ from graphs.grapher import Grapher
 from experiments.experiment import Experiment
 
 _ROOT = Path(__file__).parent
-SAVES_DIR = _ROOT / '.db'
+
+from models.db import DIR as SAVES_DIR   # una sola definicion, en models/db
 
 
 import pkgutil
