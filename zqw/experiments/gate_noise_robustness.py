@@ -25,10 +25,14 @@ class GateNoiseRobustness(Experiment):
     """
 
     def __init__(self, n: int, noise: type, delta_max: float = 0.004,
-                 delta_step: float = 1e-4, compile_mode: str = 'whole'):
+                 delta_step: float = 1e-4, compile_mode: str = 'whole',
+                 lighten: bool = True):
         if compile_mode not in ('whole', 'blocks'):
             raise ValueError(f"compile_mode must be 'whole' or 'blocks', got {compile_mode!r}")
         self.compile_mode = compile_mode
+        # lighten=False retiene la rho entera de cada paso, que es 4^n complejos
+        # por paso y por delta. Ver la tabla de tamanos antes de usarlo.
+        self.lighten = lighten
         self.n = n
         self._noise_cls   = noise
         self.noise_type   = noise.__name__
@@ -94,7 +98,7 @@ class GateNoiseRobustness(Experiment):
         return model
 
     def run(self, verbosity: int = 1) -> MultiRunHistory:
-        result = MultiRunHistory(p_min_advantage(self.n))
+        result = MultiRunHistory(p_min_advantage(self.n), lighten=self.lighten)
         result.marked_indices = self.sol_indices
         result.pmax_mode = 'best'          # the paper maximizes over iterations
         result.rate_label = 'per-gate'     # so the plot labels its x axis right
@@ -112,8 +116,11 @@ class GateNoiseRobustness(Experiment):
             history = RunHistory(self.n, self.optimal_steps, algorithm_name=Grover.name,
                                  noise_type=self.noise_type, noise_delta=float(delta))
             for k in range(self.optimal_steps + 1):
-                probs = np.real(np.diag(np.asarray(rho(k), dtype=complex))).clip(0)
-                state = MixedQuantumState(None, f'step {k}', _probs=probs / probs.sum())
+                # el estado se arma con la rho entera; MultiRunHistory decide si
+                # la conserva o la reduce a probabilidades, pureza, entropia y
+                # coherencia, que son los escalares que hay que leer de rho
+                # mientras existe
+                state = MixedQuantumState(np.asarray(rho(k), dtype=complex), f'step {k}')
                 history.register_initial(state) if k == 0 else history.register_step(state)
             result.add(history)
 

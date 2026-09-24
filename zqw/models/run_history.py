@@ -38,6 +38,17 @@ class RunHistory(Saveable):
     def register_step(self, *substeps: Substep, labels: list[str | None] | None = None) -> None:
         self.steps.append(Step(len(self.steps) + 1, list(substeps), labels or []))
 
+    def drop_substeps(self) -> None:
+        """Deja solo el estado final de cada paso.
+
+        Grover registra el estado despues del oraculo y el de despues de la
+        difusion, porque las animaciones muestran los dos. Un barrido solo lee
+        final_state, asi que plegarlo entero guarda la mitad de los estados al
+        pedo. El algoritmo queda intacto, esto lo pide el experimento.
+        """
+        for step in self.steps:
+            step.substeps = [step.final_state]
+
     def __len__(self) -> int:
         return len(self.steps)
 

@@ -8,6 +8,8 @@ import numpy as np
 from qiskit.circuit import Gate
 from qiskit.quantum_info import DensityMatrix, Statevector
 
+from utils.coherence import entropic_coherence, l1_coherence, l1_coherence_of_amplitudes
+
 
 class State(ABC):
     label: str
@@ -54,6 +56,23 @@ class QuantumState(State):
     def entropy(self) -> float:
         """Von Neumann entropy S(ρ) = -Tr(ρ log2 ρ), in bits."""
 
+    @property
+    @abstractmethod
+    def l1_coherence(self) -> float:
+        """Coherencia l1 normalizada: 1 en la superposicion uniforme, 0 sin
+        elementos fuera de la diagonal. Hay que leerla mientras ρ existe,
+        porque no se reconstruye ni de la diagonal ni de los autovalores."""
+
+    @property
+    def entropic_coherence(self) -> float:
+        """Entropia relativa de coherencia, en bits.
+
+        Concreta y no abstracta porque sale de dos cosas que todo QuantumState
+        ya sabe dar, su diagonal y su entropia. Por eso tambien se puede leer
+        de corridas guardadas antes de que la coherencia existiera.
+        """
+        return entropic_coherence(self.probabilities, self.entropy)
+
     @classmethod
     def from_circuit(cls, circuit, n_qubits: int, label: str = "") -> QuantumState:
         is_unitary = all(isinstance(inst.operation, Gate) for inst in circuit.data)
@@ -80,6 +99,10 @@ class PureQuantumState(QuantumState):
     @property
     def entropy(self) -> float:
         return 0.0
+
+    @property
+    def l1_coherence(self) -> float:
+        return l1_coherence_of_amplitudes(self.amplitudes)
 
     def as_mixed(self) -> MixedQuantumState:
         """Same physical state, represented as a (still-pure) density matrix
@@ -124,6 +147,7 @@ class MixedQuantumState(QuantumState):
     _probs: np.ndarray | None = None       # populated iff density_matrix is None
     _purity: float | None = None           # cached from ρ before it was dropped
     _entropy: float | None = None
+    _l1_coherence: float | None = None
 
     @property
     def probabilities(self) -> np.ndarray:
@@ -155,6 +179,14 @@ class MixedQuantumState(QuantumState):
         eigvals = eigvals[eigvals > 1e-12]
         return float(-np.sum(eigvals * np.log2(eigvals)))
 
+    @property
+    def l1_coherence(self) -> float | None:
+        # getattr y no self._l1_coherence: los pickles escritos antes de que
+        # este campo existiera restauran un __dict__ que no lo tiene.
+        if self.density_matrix is None:
+            return getattr(self, '_l1_coherence', None)
+        return l1_coherence(self.density_matrix)
+
     def evolve(self, circuit, label: str = "") -> MixedQuantumState:
         """Once mixed, always mixed: a DensityMatrix can absorb any further
         unitary or noise channel, so there's nothing to promote to."""
@@ -171,7 +203,8 @@ class MixedQuantumState(QuantumState):
         if self.density_matrix is None:
             return self
         return MixedQuantumState(None, self.label, _probs=self.probabilities,
-                                 _purity=self.purity, _entropy=self.entropy)
+                                 _purity=self.purity, _entropy=self.entropy,
+                                 _l1_coherence=self.l1_coherence)
 
     @classmethod
     def from_result(cls, result, n_qubits: int, label: str = "") -> MixedQuantumState:
