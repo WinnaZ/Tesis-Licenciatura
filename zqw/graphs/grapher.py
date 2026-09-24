@@ -43,6 +43,25 @@ class Grapher(ABC):
         n = self.run_history.n_qubits
         return os.path.join(_FILES_DIR, f'{prefix}{n}q_{self.name}.{ext}')
 
+    # --- responsive fonts: keep point sizes a constant fraction of figure
+    # height as the window is resized (font sizes are otherwise baked in at
+    # creation, so a maximized window leaves the text relatively huge).
+    _BASE_HEIGHT = 9  # figure height (inches) the reference font sizes are tuned against
+
+    def _fs(self, fig, base: float) -> float:
+        return base * fig.get_size_inches()[1] / self._BASE_HEIGHT
+
+    def _install_responsive_fonts(self, fig, targets: list[tuple[object, float]]) -> None:
+        def _on_resize(event):
+            scale = fig.get_size_inches()[1] / self._BASE_HEIGHT
+            for artist, base in targets:
+                if artist is None:
+                    continue
+                for a in (artist if isinstance(artist, (list, tuple)) else [artist]):
+                    a.set_fontsize(base * scale)
+            fig.canvas.draw_idle()
+        fig.canvas.mpl_connect('resize_event', _on_resize)
+
     @staticmethod
     def _show_fullscreen(fig) -> None:
         import matplotlib.pyplot as plt

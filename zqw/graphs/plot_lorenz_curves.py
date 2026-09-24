@@ -16,10 +16,7 @@ class PlotLorenzCurves(Grapher):
         import numpy as np
 
         rh = self.run_history
-        labeled = [(rh.initial_state.label or 'initial', rh.initial_state.probabilities)]
-        for step in rh.steps:
-            state = step.final_state
-            labeled.append((state.label, state.probabilities))
+        labeled = [(s.label or 'initial', s.probabilities) for s in rh.states]
 
         n = rh.n_qubits
         N = rh.initial_state.n_states

@@ -19,8 +19,7 @@ class PlotMajorization(Grapher):
         rh = self.run_history
         sol_indices = self._target_indices
 
-        states = [rh.initial_state] + [step.final_state for step in rh.steps]
-        probs_list = [s.probabilities for s in states]
+        probs_list = [s.probabilities for s in rh.states]
 
         steps = list(range(len(probs_list)))
 

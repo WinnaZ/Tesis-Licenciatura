@@ -1,6 +1,7 @@
 import cmd
 import os
 import pickle
+import re
 
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import FileHistory
@@ -204,9 +205,16 @@ class QuantumZoeShell(cmd.Cmd):
             else:
                 cprint([(Colors.RED, 'No variable given and nothing has been run yet.')])
                 return
-        if var not in _namespace:
-            cprint([(Colors.RED, f'Unknown variable "{var}".')])
-            return
+        if var in _namespace:
+            target, src = _namespace[var], var
+        else:
+            # allow expressions: `graph avg_lorenz me_G1[3]`, `graph avg_lorenz [a,b,c]`
+            try:
+                target = eval(var, _namespace)
+            except Exception as e:
+                cprint([(Colors.RED, f'Unknown variable "{var}" ({type(e).__name__}: {e})')])
+                return
+            src = re.sub(r'\W+', '_', var).strip('_')   # filesystem-safe stem for the figure
         params = inspect.signature(entry.__init__).parameters
         extra_kwargs = {}
         if 'show_info' in params:
@@ -215,7 +223,7 @@ class QuantumZoeShell(cmd.Cmd):
             if key != 'o' and key in params:
                 extra_kwargs[key] = value
         try:
-            entry(_namespace[var], source_name=var, o=output_name, **extra_kwargs).plot()
+            entry(target, source_name=src, o=output_name, **extra_kwargs).plot()
         except NotImplementedError as e:
             cprint([(Colors.RED, f'{type(e).__name__}: {e}')])
         except Exception:

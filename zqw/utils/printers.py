@@ -52,6 +52,17 @@ def print_rep_progress(k: int, steps: int, rep: int, total_reps: int) -> None:
     print(f"\r  step {k}/{steps}  rep {rep}/{total_reps}  {progress}  ", end='', flush=True)
 
 
+def print_progress_bar(done: int, total: int, label: str = '') -> None:
+    tail = f'  {label}' if label else ''
+    print(f"\r  {done}/{total}  {bar(done / total if total else 1.0)}{tail}  ", end='', flush=True)
+
+
+def print_majorization_summary(result) -> None:
+    print(f'  {result.algo_label}, {result.realizations} realizations')
+    print(f'  max sigma[F(k)] = {float(result.sd_lorenz.max()):.4f}')
+    print(f'  worst gap between averaged curves = {float(result.avg_persistence.min()):+.4f}')
+
+
 def print_step(k: int, steps: int, marked_label: str, p_marked: float) -> None:
     cprint([(Colors.TEAL, f"── Step {k}/{steps} {'─' * 28}")])
     cprint([

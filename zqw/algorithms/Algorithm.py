@@ -15,7 +15,7 @@ class Algorithm(ABC):
 
     def __init__(self, noise: Noise = IdentityNoise(), backend=None):
         if not isinstance(noise, Noise):
-            raise TypeError(f'noise must be a Noise instance — did you mean {noise.__name__}()?' if isinstance(noise, type) else f'noise must be a Noise instance, got {type(noise).__name__}')
+            raise TypeError(f'noise must be a Noise instance, did you mean {noise.__name__}()?' if isinstance(noise, type) else f'noise must be a Noise instance, got {type(noise).__name__}')
         self.noise = noise
         self.backend = backend or AerSimulator()
 
@@ -33,6 +33,12 @@ class Algorithm(ABC):
 
     def with_steps(self, steps: int) -> 'Algorithm':
         raise NotImplementedError(f'{type(self).__name__} does not support with_steps')
+
+    def reseed(self, seed) -> 'Algorithm':
+        """Return an equivalent instance with fresh randomness. Stochastic
+        algorithms override this so ensemble experiments can draw independent
+        realizations from a single algorithm object."""
+        raise NotImplementedError(f'{type(self).__name__} does not support reseed')
 
     def run_experimental(self, shots: int = 1024):
         circuit = self._build_circuit()
