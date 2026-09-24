@@ -222,35 +222,28 @@ la curva de $\pe$ arranca por arriba de la de $\pd$, pero después queda por deb
   \label{fig:lorenz-incomparables}
 \end{figure}
 
-\subsection{Mayorización como mezcla}
-\label{sec:mayorizacion-mezcla}
-
-% Hasta ahora definimos la mayorización con sumas parciales, pero hay una forma más operacional de pensarla, donde $x \prec y$ quiere decir que podemos llegar a $x$ ``mezclando'' las componentes de $y$. Para formalizar esto usamos las matrices doblemente estocásticas, que son las matrices $D$ con entradas no negativas donde cada fila y cada columna suman $1$. Estas matrices llevan distribuciones de probabilidad a distribuciones de probabilidad, y además dejan fija a la uniforme, es decir, $D \unif{d} = \unif{d}$.
-
-% El teorema de Hardy, Littlewood y Pólya dice que
-% \[
-% x \prec y \iff x = D y \ \text{para alguna matriz doblemente estocástica } D
-% \]
-% \cite{marshall2011inequalities}. Y por el teorema de Birkhoff, toda matriz doblemente estocástica es una combinación convexa de matrices de permutación, $D = \sum_k q_k P_k$ con $q_k \geq 0$ y $\sum_k q_k = 1$. Entonces aplicar $D$ es lo mismo que permutar las componentes de $y$ al azar, y tiene sentido que el resultado quede más mezclado. Por ejemplo, si mezclamos en partes iguales las dos primeras componentes de $y = (0.7,\ 0.2,\ 0.1)$, obtenemos
-% \[
-% x = \begin{pmatrix} 1/2 & 1/2 & 0 \\ 1/2 & 1/2 & 0 \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} 0.7 \\ 0.2 \\ 0.1 \end{pmatrix} = \begin{pmatrix} 0.45 \\ 0.45 \\ 0.1 \end{pmatrix},
-% \]
-% y efectivamente $x \prec y$.
-
-\subsection{Mayorización y entropía}
+\subsection{Entropía}
 \label{sec:mayorizacion-entropia}
 
-% Una función $\Phi : \Delta_d \to \mathbb{R}$ se llama \emph{Schur-cóncava} si es monótona con respecto a la mayorización, o sea, si
-% \[
-% x \prec y \implies \Phi(x) \geq \Phi(y).
-% \]
-% Un criterio útil es que toda función simétrica y cóncava es Schur-cóncava. El ejemplo más conocido es la entropía de Shannon,
-% \[
-% H(x) = -\sum_{i=1}^{d} x_i \log x_i,
-% \]
-% así que si $x \prec y$, entonces $H(x) \geq H(y)$. En los extremos tenemos $H(\edet) = 0$ y $H(\unif{d}) = \log d$, y por lo tanto $0 \leq H(x) \leq \log d$ para cualquier $x \in \Delta_d$.
+La entropía mide lo mismo que veníamos mirando, cuánta incertidumbre tiene una distribución, pero lo resume en un solo número. La más conocida es la de Shannon.
 
-% Un detalle importante es que la vuelta no vale, es decir, que $H(x) \geq H(y)$ no implica que $x \prec y$. La mayorización es una condición mucho más fuerte que la entropía, porque en vez de comparar un solo número pide que se cumpla todo un conjunto de desigualdades \cite{orus2004systematic}. Por ejemplo, $\pd$ y $\pe$ tienen entropías distintas, pero como vimos no son comparables por mayorización.
+\begin{definicion}[Entropía de Shannon \cite{nielsen2010quantum}]
+\label{def:entropia-shannon}
+La entropía de una distribución $x \in \Delta_d$ es
+\[
+H(x) = -\sum_{i=1}^{d} x_i \log x_i.
+\]
+\end{definicion}
+
+Vale $0$ cuando el resultado es seguro, $H(\edet) = 0$, y es máxima en la uniforme, $H(\unif{d}) = \log d$. Todo lo demás queda en el medio, $0 \leq H(x) \leq \log d$.
+
+Las dos formas de medir van de la mano. Si $x \prec y$, o sea si $x$ está más desparramada que $y$, entonces $H(x) \geq H(y)$. Esto pasa porque la entropía es \emph{Schur-cóncava}, que es el nombre que se les da a las funciones que respetan el orden de la mayorización,
+\[
+x \prec y \implies \Phi(x) \geq \Phi(y),
+\]
+y toda función simétrica y cóncava lo es.
+
+Lo que no vale es la vuelta, $H(x) \geq H(y)$ no implica $x \prec y$, y ahí está la diferencia importante entre las dos. La entropía compara un solo número, así que siempre puede decidir cuál de las dos distribuciones tiene más incertidumbre. La mayorización pide que se cumplan las $d$ desigualdades a la vez, y cuando alguna falla se niega a contestar \cite{orus2004systematic}. Los $\pd$ y $\pe$ de recién son justamente eso, la entropía de $\pe$ es más grande, pero sus curvas de Lorenz se cruzan y ninguna mayoriza a la otra.
 
 \section{Circuitos y Algoritmos Cuánticos}
 \label{sec:circuitos-algoritmos}
