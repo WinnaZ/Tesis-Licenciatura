@@ -1,22 +1,79 @@
 \chapter{Robustez de la Flecha en Grover con Ruido}
 \label{chap:robustez-ruido}
 
-\section{Modelo de Ruido}
-\label{sec:modelo-de-ruido}
+En el Capítulo~\ref{chap:flecha-mayorizacion} vimos que Grover tiene flecha de mayorización, que cada iteración concentra la distribución un poco más que la anterior. Eso vale para el algoritmo ideal, el que corre sin ruido.
 
-% TODO: escribir.
+Las computadoras cuánticas reales son ruidosas. El ruido empuja al estado hacia la distribución uniforme, que es justo la dirección contraria a la que lo empuja el algoritmo, así que en cada iteración las dos cosas compiten. Lo que nos preguntamos acá es qué le pasa a la flecha en esa pelea, con cuánto ruido se rompe, y qué tiene que ver ese punto con el punto en el que Grover deja de tener ventaja cuántica.
 
-\subsection{Flecha}
-\label{sec:modelo-ruido-flecha}
+\section{Los dos números}
+\label{sec:umbrales}
 
-% TODO: escribir.
+Para responder eso alcanza con dos números, y los dos son el ruido más chico con el que pasa algo malo.
 
-\subsection{Ventaja}
-\label{sec:modelo-ruido-ventaja}
+\begin{definicion}[$\dmaj$ \cite{marino2026majorization}]
+\label{def:umbral-mayorizacion}
+Sea un algoritmo cuántico que corre con un canal de ruido de intensidad $\delta$, y sea $p^m$ el vector de probabilidad del paso $m$. Entonces $\dmaj$ es el ruido más chico con el que la flecha se rompe en algún paso,
+\[
+\dmaj = \min\{\, \delta \geq 0 \;:\; \exists\, m \text{ tal que } p^m \not\prec p^{m+1} \,\}.
+\]
+\end{definicion}
 
-% TODO: escribir.
+\begin{definicion}[$\dadv$ \cite{gawron2012noise}]
+\label{def:umbral-ventaja}
+Sea $\pmax(\delta)$ la probabilidad de éxito más alta que alcanza la corrida con ruido $\delta$, y sea $\pmin$ la probabilidad de éxito que hace falta para tener ventaja cuántica, como en la Definición~\ref{def:ventaja-cuantica}. Entonces $\dadv$ es el ruido más chico con el que se pierde la ventaja,
+\[
+\dadv = \min\{\, \delta \geq 0 \;:\; \pmax(\delta) \leq \pmin \,\}.
+\]
+\end{definicion}
 
-\subsection{Coherencia}
-\label{sec:modelo-ruido-coherencia}
+Los dos miran la misma corrida y preguntan cosas distintas. Uno mira la forma de la distribución paso a paso y el otro solo el mejor número que llegó a dar. Si $\dmaj$ resulta ser más chico que $\dadv$, entonces la flecha se rompe antes de que la ventaja se pierda, y eso la convierte en un aviso temprano de que el algoritmo se está degradando.
 
-% TODO: escribir. (tentativo, según el índice)
+\section{Dónde metemos el ruido}
+\label{sec:donde-ruido}
+
+El ruido se puede meter en el circuito de más de una manera, y la elección no es un detalle, porque cambia cuánto ruido junta una corrida entera. Nosotros corrimos la misma secuencia de Grover con dos.
+
+\vspace{8pt}
+\noindent{\bfseries\color{qgreen}Por compuerta}\par\nopagebreak\vspace{3pt}
+\noindent En la primera el canal va después de cada compuerta elemental del circuito. El error se acumula con la cantidad de compuertas, así que un oráculo más caro ensucia más el estado, y un problema más grande ensucia más que uno chico aunque el ruido de cada compuerta sea el mismo. Es lo más parecido a lo que pasa en una máquina real, donde cada operación física trae su propio error, y es el modelo del trabajo de Marino, Bosyk y Bellomo \cite{marino2026majorization}. En la Figura~\ref{fig:ruido-por-compuerta} está primero el circuito con el oráculo y el difusor como bloques, y abajo uno de esos bloques abierto, donde se ve que adentro hay otra tanda de canales.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node (top) at (0,0) {%
+      \begin{quantikz}[row sep={0.95cm,between origins}, column sep=0.55cm]
+        \lstick{$|0\rangle_1$} & \gate{\PH} & \Egate & \gate[4,style={minimum width=1.1cm}]{O}\gategroup[4,steps=3,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \Egate & \gate[4,style={minimum width=1.1cm, draw=qgreen, fill=qgreen!20}]{D} & \meter{} & \cw \\
+        \lstick{$|0\rangle_2$} & \gate{\PH} & \Egate & & \Egate & & \meter{} & \cw \\
+        \setwiretype{n} \lstick{$\vdots\ $} & \vdots & \vdots & & \vdots & & \vdots & \\
+        \lstick{$|0\rangle_n$} & \gate{\PH} & \Egate & & \Egate & & \meter{} & \cw
+      \end{quantikz}};
+    \node (bot) [draw=qgreen, fill=qgreen!7, rounded corners=4pt, inner sep=9pt] at (0,-5.0) {%
+      \begin{quantikz}[row sep={0.85cm,between origins}, column sep=0.45cm]
+        & \gate{\PH} & \Egate & \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \gate{\PH} & \Egate & \qw \\
+        & \gate{\PH} & \Egate & \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \gate{\PH} & \Egate & \qw \\
+        & \gate{\PH} & \Egate & \gate{\PX} & \Egate & \control{} & \Egate & \gate{\PX} & \Egate & \gate{\PH} & \Egate & \qw
+      \end{quantikz}};
+    \draw[->, line width=1pt, qgreen] ([xshift=2.45cm]top.south) -- ([xshift=2.45cm]bot.north)
+      node[midway, right=3pt, font=\small, text=qgreen] {adentro de $D$};
+  \end{tikzpicture}
+  \caption{Ruido por compuerta. El canal $\canal_\delta$ va después de cada compuerta del circuito, así que el error se acumula con la cantidad de compuertas. Abajo está el difusor por dentro, acá con $n = 3$, donde cada compuerta elemental arrastra su propio canal y la multicontrolada del medio todavía se descompone en del orden de $n^2$ CNOT, cada una con el suyo.}
+  \label{fig:ruido-por-compuerta}
+\end{figure}
+
+\vspace{8pt}
+\noindent{\bfseries\color{qnavy}Por iteración}\par\nopagebreak\vspace{3pt}
+\noindent En la segunda el canal se aplica una sola vez por iteración, sobre todos los qubits, después del oráculo y el difusor. Acá el ruido no depende de cómo estén implementados esos dos por dentro, solo de cuántas iteraciones hicimos, y es el modelo de Gawron \cite{gawron2012noise}.
+
+\begin{figure}[H]
+  \centering
+  \begin{quantikz}[row sep={0.95cm,between origins}, column sep=0.8cm]
+    \lstick{$|0\rangle_1$} & \gate{\PH} & \gate[4,style={minimum width=1.1cm}]{O}\gategroup[4,steps=3,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \gate[4,style={minimum width=1.1cm}]{D} & \gate[4,style={draw=qcrimson, fill=qcrimson!8, minimum width=1.1cm}]{\canal_\delta^{\otimes n}} & \meter{} & \cw \\
+    \lstick{$|0\rangle_2$} & \gate{\PH} & & & & \meter{} & \cw \\
+    \setwiretype{n} \lstick{$\vdots\ $} & \vdots & & & & \vdots & \\
+    \lstick{$|0\rangle_n$} & \gate{\PH} & & & & \meter{} & \cw
+  \end{quantikz}
+  \caption{Ruido por iteración. El canal se aplica una sola vez al final de cada iteración, sin importar cuántas compuertas tenga adentro.}
+  \label{fig:ruido-por-iteracion}
+\end{figure}
+
+Ninguna de las dos es más correcta que la otra, son preguntas distintas. La de por compuerta mide qué le pasa a Grover en una máquina concreta, con su conjunto de compuertas y su costo. La de por iteración mide qué le pasa al algoritmo, sin depender de la implementación, y nos deja comparar los seis canales en igualdad de condiciones.
