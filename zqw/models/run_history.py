@@ -92,7 +92,9 @@ class MultiRunHistory(Saveable):
         self.p_min = p_min
         self.lighten = lighten
         self.runs: list[RunHistory] = []
-        self.marked_indices: list[int] | None = None   # set by noise_robustness for pmax
+        self.marked_indices: list[int] | None = None   # set by the robustness sweeps for pmax
+        self.pmax_mode = 'final'                        # 'best' takes the best step instead
+        self.rate_label = 'per-iteration'               # what δ is a rate of, for the x axis
         self._derived_cache: dict[int, dict] = {}       # id(run) -> {probs_seq, m_values}
 
     def add(self, run: RunHistory) -> None:
@@ -134,7 +136,7 @@ class MultiRunHistory(Saveable):
     def _derived(self, run: RunHistory) -> dict:
         # A run never changes after add(), so its probs/majorization sequence is
         # computed once. Without this, a whole-list property called per swept
-        # point (as noise_robustness does for its progress line) is O(N²).
+        # point (as the robustness sweeps do for their progress line) is O(N²).
         cache = self.__dict__.setdefault('_derived_cache', {})
         d = cache.get(id(run))
         if d is None:
@@ -154,9 +156,13 @@ class MultiRunHistory(Saveable):
         return self._derived(run)['m_values']
 
     def pmax_of(self, run: RunHistory) -> float:
-        final = self._probs_seq(run)[-1]
+        """Success probability of a run: at its last step by default, or the best
+        step of the run when pmax_mode == 'best' (what the gate-level thresholds
+        experiment needs, since the paper maximizes over iterations)."""
+        seq = self._probs_seq(run)
+        states = seq if getattr(self, 'pmax_mode', 'final') == 'best' else seq[-1:]
         idx = self.marked_indices
-        return float(sum(final[i] for i in idx)) if idx else float(final.max())
+        return max(float(sum(p[i] for i in idx)) if idx else float(p.max()) for p in states)
 
     def arrow_broken_of(self, run: RunHistory) -> bool:
         return any(m < 0 for m in self._m_values(run))
@@ -200,6 +206,7 @@ class MultiRunHistory(Saveable):
         self.__dict__.update(state)
         self.__dict__.setdefault('lighten', True)
         self.__dict__.setdefault('marked_indices', None)
+        self.__dict__.setdefault('rate_label', 'per-iteration')
         if hasattr(self, 'runs'):
             return
         self.runs = []

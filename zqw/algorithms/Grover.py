@@ -21,12 +21,23 @@ def optimal_iterations(n: int, m: int = 1) -> int:
     return math.floor(math.pi / 4 * math.sqrt(2**n / m))
 
 
+# Un estado marcado se escribe de dos maneras, como indice de la base
+# computacional o como la lista de bits que el oraculo necesita para saber
+# sobre que qubits poner sus X. bit k del indice = qubit k (little-endian),
+# que es la convencion con la que qiskit ordena los qubits.
+
+def solution_bits(index: int, n: int) -> list[int]:
+    return [(index >> k) & 1 for k in range(n)]
+
+
+def solution_index(bits: list[int]) -> int:
+    return sum(b << k for k, b in enumerate(bits))
+
+
 def random_solutions(n: int, m: int) -> list[list[int]]:
     N = 2 ** n
     assert m <= N, "More solutions requested than states exist"
-    indices = random.sample(range(N), m)
-    to_bits = lambda idx: [(idx >> k) & 1 for k in range(n)]
-    return [to_bits(idx) for idx in indices]
+    return [solution_bits(idx, n) for idx in random.sample(range(N), m)]
 
 
 
@@ -46,13 +57,30 @@ class Grover(Algorithm):
     of measuring the marked state is maximized (≈ 1).
     """
 
-    def __init__(self, n: int, m: int = 1, steps: int | None = None, shots=1, solutions: list[list[int]] | None = None, noise: Noise = IdentityNoise(), backend=None):
+    def __init__(self, n: int, m: int = 1, steps: int | None = None, shots=1, solutions: list[list[int]] | None = None, noise: Noise = IdentityNoise(), backend=None, mcz: str = 'mcp'):
         super().__init__(noise=noise, backend=backend)
         self.n = n
         self.m = m
         self.solutions = solutions if solutions is not None else self._random_solutions(n, m)
         self.steps = steps if steps is not None else self._optimal_iterations(n, m)
         self.shots = shots
+        if mcz not in ('mcp', 'mcx'):
+            raise ValueError(f"mcz must be 'mcp' or 'mcx', got {mcz!r}")
+        self.mcz = mcz
+
+    # Oraculo y difusion usan la misma reflexion de fase multi-controlada.
+    # mcp(pi) la pide directamente; h-mcx-h la arma conjugando un Toffoli
+    # generalizado. El unitario es el mismo pero el transpilador las sintetiza
+    # distinto, asi que cambia cuantas compuertas elementales quedan y, cuando
+    # el ruido va por compuerta, cambia los umbrales alrededor de un 15%.
+    # gate_noise_robustness pide 'mcx', que es la descomposicion del paper.
+    def _multi_controlled_z(self, circuit: QuantumCircuit, in_qbits: QuantumRegister):
+        if self.mcz == 'mcp':
+            circuit.mcp(math.pi, in_qbits[:-1], in_qbits[-1])
+            return
+        circuit.h(in_qbits[-1])
+        circuit.mcx(list(in_qbits[:-1]), in_qbits[-1])
+        circuit.h(in_qbits[-1])
 
     def _random_solutions(self, n: int, m: int) -> list[list[int]]:
         return random_solutions(n, m)
@@ -64,7 +92,7 @@ class Grover(Algorithm):
             zeros = [in_qbits[k] for k, b in enumerate(sol) if b == 0]
             if zeros:
                 circuit.x(zeros)
-            circuit.mcp(math.pi, in_qbits[:-1], in_qbits[-1])
+            self._multi_controlled_z(circuit, in_qbits)
             if zeros:
                 circuit.x(zeros)
 
@@ -92,9 +120,9 @@ class Grover(Algorithm):
         # (pensar en la esfera de Bloch)
         circuit.x(in_qbits)
         # flipear la fase del estado |0...0⟩ negado
-        # mcp(pi) flipea la fase de |1....1⟩, o sea me genera
-        # la matriz: 2 |1> <1| - I
-        circuit.mcp(math.pi, in_qbits[:-1], in_qbits[-1])
+        # la reflexion multi-controlada flipea la fase de |1....1⟩, o sea me
+        # genera la matriz: 2 |1> <1| - I
+        self._multi_controlled_z(circuit, in_qbits)
         circuit.x(in_qbits)
         # Salida del campo computacional.
         circuit.h(in_qbits)
@@ -124,7 +152,7 @@ class Grover(Algorithm):
             f"|{''.join(str(b) for b in reversed(sol))}⟩"
             for sol in self.solutions
         )
-        sol_indices = [sum(b << k for k, b in enumerate(sol)) for sol in self.solutions]
+        sol_indices = self.sol_indices
 
         if verbosity >= 1:
             print_header(n, self.m, self.steps, marked_label)
@@ -160,4 +188,31 @@ class Grover(Algorithm):
         return circuit
 
     def with_steps(self, steps: int) -> 'Grover':
-        return Grover(self.n, m=self.m, steps=steps, solutions=self.solutions, noise=self.noise)
+        return Grover(self.n, m=self.m, steps=steps, solutions=self.solutions,
+                      noise=self.noise, mcz=self.mcz)
+
+    @property
+    def sol_indices(self) -> list[int]:
+        """Los estados marcados como indices de la base."""
+        return [solution_index(sol) for sol in self.solutions]
+
+    # Los dos pedazos del circuito por separado, sin ruido y sin simular nada.
+    # grover_alorithm() los encadena y evoluciona el estado paso a paso; quien
+    # necesite compilar la preparacion y el bloque por separado (el ruido por
+    # compuerta, que depende de cuantas compuertas elementales hay en cada uno)
+    # los pide de aca.
+
+    def preparation_circuit(self) -> QuantumCircuit:
+        """H^⊗n, la superposicion uniforme de la que arranca todo."""
+        qbits_in = QuantumRegister(self.n)
+        circuit = QuantumCircuit(qbits_in)
+        circuit.h(qbits_in)
+        return circuit
+
+    def iteration_circuit(self) -> QuantumCircuit:
+        """Un bloque de Grover, G = D·O, sin ruido."""
+        qbits_in = QuantumRegister(self.n)
+        circuit = QuantumCircuit(qbits_in)
+        self.oracle(circuit, qbits_in, self.solutions)
+        self.diffusion(circuit, qbits_in)
+        return circuit

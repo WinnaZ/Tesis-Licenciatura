@@ -27,6 +27,28 @@ def _noise_color(noise_type: str, index: int = 0) -> str:
     return _NOISE_COLORS.get(noise_type, _FALLBACK_COLORS[index % len(_FALLBACK_COLORS)])
 
 
+def _delta_label(value: float) -> str:
+    """A critical δ with enough decimals to be worth reading.
+
+    Three is where the per-iteration thresholds live. A per-gate one sits near
+    1e-4 and would render as 0.000, so it gets two more.
+    """
+    return f'{value:.3f}' if value == 0 or abs(value) >= 1e-3 else f'{value:.5f}'
+
+
+def _tidy_rate_axis(ax) -> None:
+    """Move the δ axis onto a shared power of ten when the sweep is very narrow.
+
+    At a few 1e-4 wide the default tick labels carry so many zeros that they run
+    into each other.
+    """
+    low, high = ax.get_xlim()
+    if high - low >= 1e-2:
+        return
+    ax.ticklabel_format(axis='x', style='sci', scilimits=(0, 0), useMathText=True)
+    ax.xaxis.get_offset_text().set_fontsize(ax.xaxis.get_ticklabels()[0].get_fontsize())
+
+
 class PlotNoiseRobustness(Grapher):
     name = 'robustness'
 
@@ -88,12 +110,12 @@ class PlotNoiseRobustness(Grapher):
                    label=pmin_label)
 
         if r.delta_maj is not None:
-            maj_label = rf'$\delta_{{\rm maj}}\approx{r.delta_maj:.3f}$' if self._show_info else r'$\delta_{\rm maj}$'
+            maj_label = rf'$\delta_{{\rm maj}}\approx{_delta_label(r.delta_maj)}$' if self._show_info else r'$\delta_{\rm maj}$'
             ax.axvline(r.delta_maj, color='gray', linewidth=2, linestyle=':',
                        label=maj_label)
 
         if r.delta_adv is not None:
-            adv_label = rf'$\delta_{{\rm adv}}\approx{r.delta_adv:.3f}$' if self._show_info else r'$\delta_{\rm adv}$'
+            adv_label = rf'$\delta_{{\rm adv}}\approx{_delta_label(r.delta_adv)}$' if self._show_info else r'$\delta_{\rm adv}$'
             ax.axvline(r.delta_adv, color='red', linewidth=2, linestyle=':',
                        label=adv_label)
 
@@ -102,12 +124,13 @@ class PlotNoiseRobustness(Grapher):
 
         noise_label = r.noise_type.replace('_', ' ')
         title = ax.set_title(f'Grover ($n={r.n}$) with {noise_label} noise', fontsize=self._fs(fig, 34))
-        xlabel = ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=self._fs(fig, 28))
+        xlabel = ax.set_xlabel(rf'{r.rate_label} error rate $\delta$', fontsize=self._fs(fig, 28))
         ylabel = ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
         ax.tick_params(labelsize=self._fs(fig, 30))
         ax.set_xlim(r.delta_values[0], r.delta_values[-1])
         ax.set_ylim(0, 1.05)
         ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
+        _tidy_rate_axis(ax)
         legend = ax.legend(fontsize=self._fs(fig, 26), loc=self._loc)
         plt.tight_layout()
 
@@ -140,8 +163,8 @@ class PlotNoiseRobustness(Grapher):
             noise_label = r.noise_type.replace('_', ' ')
 
             if self._show_info:
-                maj_str = rf'$\delta_{{\rm maj}}={r.delta_maj:.3f}$' if r.delta_maj is not None else rf'$\delta_{{\rm maj}}=\varnothing$'
-                adv_str = rf'$\delta_{{\rm adv}}={r.delta_adv:.3f}$' if r.delta_adv is not None else rf'$\delta_{{\rm adv}}=\varnothing$'
+                maj_str = rf'$\delta_{{\rm maj}}={_delta_label(r.delta_maj)}$' if r.delta_maj is not None else rf'$\delta_{{\rm maj}}=\varnothing$'
+                adv_str = rf'$\delta_{{\rm adv}}={_delta_label(r.delta_adv)}$' if r.delta_adv is not None else rf'$\delta_{{\rm adv}}=\varnothing$'
                 line_label = rf'$p_{{\max}}$ {noise_label} ({maj_str}, {adv_str})'
             else:
                 line_label = rf'$p_{{\max}}$ {noise_label}'
@@ -178,11 +201,12 @@ class PlotNoiseRobustness(Grapher):
         n_vals = sorted({r.n for r in self._results})
         n_str = ', '.join(str(n) for n in n_vals)
         title = ax.set_title(f'Grover ($n={n_str}$) noise robustness comparison', fontsize=self._fs(fig, 34))
-        xlabel = ax.set_xlabel(r'per-iteration error rate $\delta$', fontsize=self._fs(fig, 28))
+        xlabel = ax.set_xlabel(rf'{self._results[0].rate_label} error rate $\delta$', fontsize=self._fs(fig, 28))
         ylabel = ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
         ax.tick_params(labelsize=self._fs(fig, 30))
         ax.set_ylim(0, 1.05)
         ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
+        _tidy_rate_axis(ax)
         plt.tight_layout()
 
         self._install_responsive_fonts(fig, [

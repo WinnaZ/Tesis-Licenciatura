@@ -78,3 +78,21 @@ def print_histograma(state: QuantumState, sol_indices: list[int]) -> None:
             (color,      bar(float(prob), width=60)),
             (Colors.RST, f' {prob:.4f}'),
         ])
+
+
+def print_robustness_summary(result, decimals: int = 3) -> None:
+    """Los dos umbrales de un barrido de robustez.
+
+    `decimals` es parametro porque los umbrales por compuerta viven tres ordenes
+    de magnitud por debajo de los por iteracion, y con tres decimales se
+    redondean a 0.000.
+    """
+    ratio = (result.delta_adv / result.delta_maj
+             if result.delta_maj and result.delta_adv is not None else None)
+    fmt = lambda v: f'{v:.{decimals}f}' if v is not None else 'None'
+    width = decimals + 4
+    print(f"{'n':>3}  {'noise_type':<20}  {'p_min':>6}  "
+          f"{'δ_maj':>{width}}  {'δ_adv':>{width}}  {'ratio':>6}")
+    print(f"{result.n:>3}  {result.noise_type:<20}  {result.p_min:>6.3f}  "
+          f"{fmt(result.delta_maj):>{width}}  {fmt(result.delta_adv):>{width}}  "
+          f"{f'{ratio:.1f}' if ratio is not None else 'N/A':>6}")
