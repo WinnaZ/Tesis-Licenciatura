@@ -6,11 +6,25 @@ from graphs.grapher import Grapher
 from models.run_history import MultiRunHistory
 
 _FILES_DIR = os.path.join(os.path.dirname(__file__), 'results')
-_COLORS = ['teal', 'darkorange', 'forestgreen', 'magenta', 'mediumpurple', 'saddlebrown']
+# Same hex values as the noise colors in Thesis.tex (nbitflip, nphaseflip, ...), keyed by noise class name
+_NOISE_COLORS = {
+    'BitFlip':          '#FF8C00',
+    'PhaseFlip':        '#8B4513',
+    'BitPhaseFlip':     '#228B22',
+    'Depolarization':   '#DB7093',
+    'AmplitudeDamping': '#008080',
+    'PhaseDamping':     '#9370DB',
+}
+_FALLBACK_COLORS = ['#4D4D4D', '#1F4E9B', '#9E1B32', '#9A8C00']
 _LOC_ALIASES = {
     'top-right': 'upper right',
     'bottom-left': 'lower left',
 }
+
+
+def _noise_color(noise_type: str, index: int = 0) -> str:
+    """The thesis color of a noise channel, or a neutral one for anything the thesis does not color."""
+    return _NOISE_COLORS.get(noise_type, _FALLBACK_COLORS[index % len(_FALLBACK_COLORS)])
 
 
 class PlotNoiseRobustness(Grapher):
@@ -66,7 +80,7 @@ class PlotNoiseRobustness(Grapher):
 
         fig, ax = plt.subplots(figsize=(14, 9))
 
-        ax.plot(deltas, pmaxs, color='teal', linewidth=3,
+        ax.plot(deltas, pmaxs, color=_noise_color(r.noise_type), linewidth=3,
                 label=r'$p_{\max}(\delta)$')
 
         pmin_label = rf'$p_{{\min}}={r.p_min:.3f}$' if self._show_info else r'$p_{\min}$'
@@ -120,7 +134,7 @@ class PlotNoiseRobustness(Grapher):
         noise_handles = []
         noise_labels = []
         for i, r in enumerate(self._results):
-            color = _COLORS[i % len(_COLORS)]
+            color = _noise_color(r.noise_type, i)
             deltas = np.array(r.delta_values)
             pmaxs = np.array(r.pmax_values)
             noise_label = r.noise_type.replace('_', ' ')
