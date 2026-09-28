@@ -1,7 +1,8 @@
 from experiments.experiment import Experiment
 from models import RunHistory
 from models.state import MixedQuantumState
-from utils.printers import print_step, print_histograma
+from shell_aesthetics import Colors
+from utils.printers import StepPrinter, printer_for
 
 
 class Shots(Experiment):
@@ -24,6 +25,8 @@ class Shots(Experiment):
         max_steps = algo.steps
 
         run_history = self._record_history(algo, n, max_steps)
+        out = printer_for(verbosity, StepPrinter, title='Step', total=max_steps,
+                          rows={'final': Colors.FUCHSIA}, metric=_p_max)
 
         initial_result = algo.with_steps(0).run_experimental(shots=s)
         initial_state = MixedQuantumState.from_result(initial_result, n_qubits=n, label='initial')
@@ -33,11 +36,13 @@ class Shots(Experiment):
             result = algo.with_steps(k).run_experimental(shots=s)
             state  = MixedQuantumState.from_result(result, n_qubits=n, label=f'step {k}')
 
-            if verbosity >= 1:
-                print_step(k, max_steps, 'max', float(state.probabilities.max()))
-            if verbosity >= 2:
-                print_histograma(state, [])
-
+            out.step(k, state)
             run_history.register_step(state)
 
+        out.circuit(algo._build_circuit())
         return run_history
+
+
+def _p_max(state) -> tuple[str, float]:
+    p = float(state.probabilities.max())
+    return f'P(max) = {p:.4f}', p

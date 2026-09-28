@@ -5,8 +5,8 @@ from qiskit import QuantumCircuit, QuantumRegister
 from algorithms.Algorithm import Algorithm
 from models import RunHistory
 from models.state import QuantumState
-from utils.printers import bar, print_histograma, print_circuit
-from shell_aesthetics import Colors, cprint
+from utils.printers import Printer, StepPrinter, printer_for
+from shell_aesthetics import Colors
 from noise.Noise import Noise
 from noise.IdentityNoise import IdentityNoise
 
@@ -50,11 +50,13 @@ class QFT(Algorithm):
         self.steps = steps if steps is not None else n
 
     def run(self, verbosity: int = 1) -> RunHistory:
-        circuit, history = self.qft_algorithm(verbosity=verbosity)
-        print_circuit(circuit)
+        out = printer_for(verbosity, StepPrinter,
+                          rows={'qubit {k}': Colors.VIOLET}, metric=self._max_prob)
+        circuit, history = self.qft_algorithm(out)
+        out.circuit(circuit)
         return history
 
-    def qft_algorithm(self, verbosity: int = 0) -> tuple[QuantumCircuit, RunHistory]:
+    def qft_algorithm(self, out: Printer = Printer()) -> tuple[QuantumCircuit, RunHistory]:
         n, steps = self.n, self.steps
 
         # steps pasos de qubit + 1 paso final (solo cuando el circuito es completo)
@@ -74,8 +76,7 @@ class QFT(Algorithm):
         run_history.register_initial(initial)
 
         x_label = f"|{format(self.x, f'0{n}b')}⟩"
-        if verbosity >= 1:
-            cprint([(Colors.TEAL, f"n={n}  steps={steps}  input: {x_label}\n")])
+        out.header(f'n={n}', f'steps={steps}', f'input: {x_label}')
 
         # ── Núcleo de la QFT ──────────────────────────────────────────────────
         # Procesamos los qubits de más significativo (n-1) a menos significativo (0).
@@ -102,18 +103,7 @@ class QFT(Algorithm):
             self.noise.apply(circuit, qbits)
             after_step = QuantumState.from_circuit(circuit, n, label=f"qubit {step_idx}")
             run_history.register_step(after_step)
-
-            if verbosity >= 1:
-                max_prob = float(after_step.probabilities.max())
-                max_idx = int(after_step.probabilities.argmax())
-                max_label = f"|{format(max_idx, f'0{n}b')}⟩"
-                cprint([
-                    (Colors.VIOLET, f"  qubit {step_idx} │ "),
-                    (Colors.RST,    f"max: P({max_label}) = {max_prob:.4f}  "),
-                    (Colors.VIOLET, bar(max_prob)),
-                ])
-            if verbosity >= 2:
-                print_histograma(after_step, [])
+            out.step(step_idx, after_step)
 
         # ── SWAPs de inversión de bits ────────────────────────────────────────
         # El circuito produce los qubits en orden invertido respecto a la
@@ -129,15 +119,16 @@ class QFT(Algorithm):
             final = QuantumState.from_circuit(circuit, n, label="final")
             run_history.register_step(final)
 
-            if verbosity >= 1:
-                cprint([
-                    (Colors.FUCHSIA, "  final   │ "),
-                    (Colors.RST,     f"QFT{x_label} computada — amplitudes uniformes con fases\n"),
-                ])
-            if verbosity >= 2:
-                print_histograma(final, [])
+            out.row('final', f'QFT{x_label} computada, amplitudes uniformes con fases')
+            out.histogram(final)
 
         return circuit, run_history
+
+    def _max_prob(self, state) -> tuple[str, float]:
+        """Lo que el printer muestra de cada estado, el elemento de la base mas probable."""
+        p = float(state.probabilities.max())
+        top = int(state.probabilities.argmax())
+        return f"max: P(|{format(top, f'0{self.n}b')}⟩) = {p:.4f}", p
 
     def with_steps(self, steps: int) -> 'QFT':
         return QFT(self.n, m=self.x, steps=steps, noise=self.noise)

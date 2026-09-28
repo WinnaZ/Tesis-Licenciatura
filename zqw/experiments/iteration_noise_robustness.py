@@ -7,7 +7,7 @@ from experiments.experiment import Experiment
 from models.run_history import MultiRunHistory
 
 from utils.majorization import p_min_advantage
-from utils.printers import print_sweep_progress, print_robustness_summary
+from utils.printers import ProgressPrinter, printer_for, robustness_summary, sweep_metric
 
 
 class IterationNoiseRobustness(Experiment):
@@ -37,10 +37,12 @@ class IterationNoiseRobustness(Experiment):
     def run(self, verbosity: int = 1) -> MultiRunHistory:
         result = MultiRunHistory(p_min_advantage(self.n), lighten=self.lighten)
         result.marked_indices = self.sol_indices
+        out = printer_for(verbosity, ProgressPrinter, total=len(self.delta_values),
+                          metric=sweep_metric(result))
 
         for i, delta in enumerate(self.delta_values):
             noise = self._noise_cls(**{self._noise_param: delta})
-            _, history = Grover(
+            circuit, history = Grover(
                 n=self.n, steps=self.optimal_steps,
                 solutions=self.solutions, noise=noise,
             ).grover_alorithm()
@@ -51,14 +53,9 @@ class IterationNoiseRobustness(Experiment):
             # and its full per-step ρ then fall out of scope and are collected
             # before the next δ.
             result.add(history)
+            out.step(i + 1, delta, result.runs[-1])
 
-            if verbosity >= 1:
-                last = result.runs[-1]
-                print_sweep_progress(i, len(self.delta_values), delta,
-                                     result.pmax_of(last), result.arrow_broken_of(last))
-
-        if verbosity >= 1:
-            print()
-            print_robustness_summary(result, decimals=3)
-
+        out.summary(*robustness_summary(result, decimals=3))
+        # el circuito del ultimo delta, que es el que imprimiria run grover con ese ruido
+        out.circuit(circuit)
         return result

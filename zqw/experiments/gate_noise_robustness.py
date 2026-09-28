@@ -8,7 +8,7 @@ from experiments.experiment import Experiment
 from models.run_history import MultiRunHistory, RunHistory
 from models.state import MixedQuantumState
 from utils.majorization import p_min_advantage
-from utils.printers import print_sweep_progress, print_robustness_summary
+from utils.printers import ProgressPrinter, printer_for, robustness_summary, sweep_metric
 
 
 class GateNoiseRobustness(Experiment):
@@ -109,6 +109,8 @@ class GateNoiseRobustness(Experiment):
         # delta lives in the simulator's noise model, so the circuits are built once
         whole = self.compile_mode == 'whole'
         circuits = self._circuits() if whole else [self._circuit()]
+        out = printer_for(verbosity, ProgressPrinter, total=len(self.delta_values),
+                          metric=sweep_metric(result))
 
         for i, delta in enumerate(self.delta_values):
             simulator = AerSimulator(method='density_matrix',
@@ -127,13 +129,11 @@ class GateNoiseRobustness(Experiment):
                 state = MixedQuantumState(np.asarray(rho(k), dtype=complex), f'step {k}')
                 history.register_initial(state) if k == 0 else history.register_step(state)
             result.add(history)
+            out.step(i + 1, delta, result.runs[-1])
 
-            if verbosity >= 1:
-                last = result.runs[-1]
-                print_sweep_progress(i, len(self.delta_values), delta,
-                                     result.pmax_of(last), result.arrow_broken_of(last))
-
-        if verbosity >= 1:
-            print()
-            print_robustness_summary(result, decimals=5)
+        out.summary(*robustness_summary(result, decimals=5))
+        # el circuito logico, no el transpilado, igual que run grover. El
+        # transpilado a n=7 son miles de compuertas
+        out.circuit(Grover(n=self.n, steps=self.optimal_steps,
+                           solutions=self.solutions, mcz='mcx')._build_circuit())
         return result

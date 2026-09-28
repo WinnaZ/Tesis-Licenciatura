@@ -6,7 +6,8 @@ from qiskit import QuantumCircuit, QuantumRegister
 from algorithms.Algorithm import Algorithm
 from models import RunHistory
 from models.state import QuantumState
-from utils.printers import print_header, print_iteration, print_histograma, print_circuit
+from utils.printers import Printer, StepPrinter, printer_for
+from shell_aesthetics import Colors
 from noise.Noise import Noise
 from noise.IdentityNoise import IdentityNoise
 
@@ -131,11 +132,15 @@ class Grover(Algorithm):
         return optimal_iterations(n, m)
 
     def run(self, verbosity: int = 1) -> RunHistory:
-        circuit, history = self.grover_alorithm(verbosity=verbosity)
-        print_circuit(circuit)
+        out = printer_for(verbosity, StepPrinter,
+                          title='Iteration', total=self.steps, marked=self.sol_indices,
+                          rows={'after oracle': Colors.VIOLET, 'after diffusion': Colors.FUCHSIA},
+                          metric=self._p_marked)
+        circuit, history = self.grover_alorithm(out)
+        out.circuit(circuit)
         return history
 
-    def grover_alorithm(self, verbosity: int = 0) -> RunHistory:
+    def grover_alorithm(self, out: Printer = Printer()) -> RunHistory:
         n = self.n
         run_history = self._record_history(self.n, self.steps)
 
@@ -148,14 +153,7 @@ class Grover(Algorithm):
         current_state = QuantumState.from_circuit(circuit, n, label="initial")
         run_history.register_initial(current_state)
 
-        marked_label = " | ".join(
-            f"|{''.join(str(b) for b in reversed(sol))}⟩"
-            for sol in self.solutions
-        )
-        sol_indices = self.sol_indices
-
-        if verbosity >= 1:
-            print_header(n, self.m, self.steps, marked_label)
+        out.header(f'n={n}', f'm={self.m}', f'steps={self.steps}', f'solution: {self._marked_label}')
 
         for i in range(self.steps):
 
@@ -174,14 +172,18 @@ class Grover(Algorithm):
             after_diffusion = current_state
 
             run_history.register_step(after_oracle, after_diffusion)
-            if verbosity >= 1:
-                p_ora  = float(sum(after_oracle.probabilities[i]     for i in sol_indices))
-                p_diff = float(sum(after_diffusion.probabilities[i]  for i in sol_indices))
-                print_iteration(i, self.steps, marked_label, p_ora, p_diff)
-            if verbosity >= 2:
-                print_histograma(after_diffusion, sol_indices)
+            out.step(i + 1, after_oracle, after_diffusion)
 
         return circuit, run_history
+
+    @property
+    def _marked_label(self) -> str:
+        return " | ".join(f"|{''.join(str(b) for b in reversed(sol))}⟩" for sol in self.solutions)
+
+    def _p_marked(self, state) -> tuple[str, float]:
+        """Lo que el printer muestra de cada estado, la probabilidad de caer en un marcado."""
+        p = float(sum(state.probabilities[i] for i in self.sol_indices))
+        return f'P({self._marked_label}) = {p:.4f}', p
 
     def _build_circuit(self) -> QuantumCircuit:
         circuit, _ = self.grover_alorithm()

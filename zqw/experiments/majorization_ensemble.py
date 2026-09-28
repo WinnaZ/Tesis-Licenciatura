@@ -4,7 +4,7 @@ from experiments.experiment import Experiment
 from models.majorization_stats import MajorizationStats
 from noise.IdentityNoise import IdentityNoise
 from utils.majorization import lorenz_curve
-from utils.printers import print_progress_bar, print_majorization_summary
+from utils.printers import ProgressPrinter, majorization_summary, printer_for
 
 # Promedia las curvas de Lorenz sobre muchas realizaciones de un circuito
 # aleatorio, como en Vallejos, de Melo y Carlo (Phys. Rev. A 104, 012602).
@@ -40,6 +40,7 @@ class MajorizationEnsemble(Experiment):
         result = MajorizationStats(repr(self.algo), keep=self.keep)
         result.realizations = self.realizations
         result.label = self._legend_label()
+        out = printer_for(verbosity, ProgressPrinter, total=self.realizations, label='realizations')
 
         # una seed independiente para cada realizacion, todas sacadas de self.seed
         seeds = np.random.SeedSequence(self.seed).spawn(self.realizations)
@@ -84,8 +85,7 @@ class MajorizationEnsemble(Experiment):
             if r < self.keep:
                 result.add(run)
 
-            if verbosity >= 1:
-                print_progress_bar(r + 1, self.realizations, label='realizations')
+            out.step(r + 1)
 
         R = self.realizations
         result.avg_lorenz = curve_sum / R
@@ -102,9 +102,7 @@ class MajorizationEnsemble(Experiment):
         result.final_avg_pmax = float(np.mean(pmax))
         result.final_sd_pmax = float(np.std(pmax, ddof=1)) if R > 1 else 0.0
 
-        if verbosity >= 1:
-            print()
-            print_majorization_summary(result)
+        out.summary(*majorization_summary(result))
         return result
 
     def _legend_label(self) -> str:
