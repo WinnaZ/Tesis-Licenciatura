@@ -3,7 +3,7 @@ from qiskit import QuantumCircuit, transpile
 from qiskit_aer import AerSimulator
 from qiskit_aer.noise import NoiseModel
 
-from algorithms.Grover import Grover, optimal_iterations, solution_bits
+from algorithms.Quantum.Grover import Grover, optimal_iterations, solution_bits
 from experiments.experiment import Experiment
 from models.run_history import MultiRunHistory, RunHistory
 from models.state import MixedQuantumState

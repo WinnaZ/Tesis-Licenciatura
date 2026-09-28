@@ -53,6 +53,7 @@ style = Style.from_dict({
     'pink':         'fg:#ff87af bold',
     'cmd':            'fg:#008700 bold',
     'cmd-algo':       'fg:ansicyan bold',
+    'cmd-algo-classical': 'fg:#5f8787 bold',
     'cmd-exp':        'fg:#9057d4 bold',
     'cmd-graph-name': 'fg:#d966cc bold',
     'completion-menu':                         'bg:default',

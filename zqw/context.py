@@ -20,8 +20,13 @@ from models.db import DIR as SAVES_DIR   # una sola definicion, en models/db
 import pkgutil
 
 def _load(subdir: str, base: type = None) -> dict[str, type]:
+    # Baja por los subpaquetes, que es lo que permite agrupar los algoritmos en
+    # Quantum y Classical sin que el shell tenga que enterarse de la division.
     result = {}
-    for info in pkgutil.iter_modules([str(_ROOT / subdir)]):
+    for info in pkgutil.iter_modules([str(_ROOT / subdir.replace('.', '/'))]):
+        if info.ispkg:
+            result.update(_load(f'{subdir}.{info.name}', base))
+            continue
         mod = importlib.import_module(f'{subdir}.{info.name}')
         for _, cls in inspect.getmembers(mod, inspect.isclass):
             if cls.__module__ == mod.__name__:
@@ -73,6 +78,13 @@ def reload_context():
     _build_namespace(keep=user_vars)
 
 
+def _algo_style(name: str) -> str:
+    # Los clasicos van en una version apagada del cyan de los cuanticos.
+    if '.Classical.' in ALGORITHMS[name].__module__:
+        return 'class:cmd-algo-classical'
+    return 'class:cmd-algo'
+
+
 class CommandLexer(Lexer):
     def __init__(self, shell):
         self._commands = {n[3:] for n in dir(shell) if n.startswith('do_')}
@@ -94,7 +106,7 @@ class CommandLexer(Lexer):
             name, sep2, tail = rest.partition(' ')
             if name in ALGORITHMS:
                 tokens.append(('', ' '))
-                tokens.append(('class:cmd-algo', name))
+                tokens.append((_algo_style(name), name))
             elif name in EXPERIMENTS:
                 tokens.append(('', ' '))
                 tokens.append(('class:cmd-exp', name))
@@ -168,7 +180,7 @@ class CmdCompleter(Completer):
             for c in fn(prefix, text, begidx, len(text)):
                 if cmd_name == 'run':
                     if c in ALGORITHMS:
-                        yield Completion(c, start_position=-len(prefix), display=FormattedText([('fg:ansicyan bold', c)]))
+                        yield Completion(c, start_position=-len(prefix), display=FormattedText([(_algo_style(c), c)]))
                     elif c in EXPERIMENTS:
                         yield Completion(c, start_position=-len(prefix), display=FormattedText([('fg:#9057d4 bold', c)]))
                     elif c in GRAPHS:

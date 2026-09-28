@@ -2,7 +2,7 @@ import inspect
 
 import numpy as np
 
-from algorithms.Grover import Grover, optimal_iterations, solution_bits, solution_index
+from algorithms.Quantum.Grover import Grover, optimal_iterations, solution_bits, solution_index
 from experiments.experiment import Experiment
 from models.run_history import MultiRunHistory
 
