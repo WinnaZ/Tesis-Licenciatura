@@ -1,5 +1,6 @@
 import math
 
+import numpy as np
 from qiskit import QuantumCircuit, QuantumRegister
 
 from algorithms.Algorithm import Algorithm
@@ -42,12 +43,18 @@ class QFT(Algorithm):
            útil para ver la transformada a medias, o para QFTShots
     """
 
-    def __init__(self, n: int, m: int = 0, steps: int | None = None, noise: Noise = IdentityNoise(), backend=None):
+    def __init__(self, n: int, m: int = 0, steps: int | None = None, noise: Noise = IdentityNoise(), backend=None,
+                 initial_state: np.ndarray | None = None):
         super().__init__(noise=noise, backend=backend)
         self.n = n
         # Tomamos módulo para que cualquier x fuera de rango quede bien definido
         self.x = int(m) % (2 ** n)
         self.steps = steps if steps is not None else n
+        # Con initial_state la entrada deja de ser |x⟩ y pasa a ser el vector
+        # que se pase. Lo pide la estimacion de fase, donde la QFT se aplica
+        # sobre un estado que codifica una fase y entonces concentra en vez de
+        # desparramar. Ver phase_state() mas abajo.
+        self.initial_state = None if initial_state is None else np.asarray(initial_state, dtype=complex)
 
     def run(self, verbosity: int = 1) -> RunHistory:
         out = printer_for(verbosity, StepPrinter,
@@ -66,16 +73,20 @@ class QFT(Algorithm):
         qbits = QuantumRegister(n)
         circuit = QuantumCircuit(qbits)
 
-        # Preparar el estado de entrada |x⟩ aplicando X en los qubits
-        # cuyo bit correspondiente en x es 1 (convención little-endian de Qiskit)
-        for k in range(n):
-            if (self.x >> k) & 1:
-                circuit.x(qbits[k])
+        # Preparar el estado de entrada. Por defecto |x⟩, aplicando X en los
+        # qubits cuyo bit correspondiente en x es 1 (convención little-endian
+        # de Qiskit). Con initial_state se carga el vector tal cual.
+        if self.initial_state is not None:
+            circuit.initialize(self.initial_state, qbits)
+        else:
+            for k in range(n):
+                if (self.x >> k) & 1:
+                    circuit.x(qbits[k])
 
-        initial = QuantumState.from_circuit(circuit, n, label="|x⟩")
+        initial = QuantumState.from_circuit(circuit, n, label="|ψ⟩" if self.initial_state is not None else "|x⟩")
         run_history.register_initial(initial)
 
-        x_label = f"|{format(self.x, f'0{n}b')}⟩"
+        x_label = "|ψ⟩" if self.initial_state is not None else f"|{format(self.x, f'0{n}b')}⟩"
         out.header(f'n={n}', f'steps={steps}', f'input: {x_label}')
 
         # ── Núcleo de la QFT ──────────────────────────────────────────────────
@@ -136,3 +147,23 @@ class QFT(Algorithm):
     def _build_circuit(self) -> QuantumCircuit:
         circuit, _ = self.qft_algorithm()
         return circuit
+
+
+def phase_state(n: int, phi: float) -> np.ndarray:
+    """(1/√N) Σ_k e^{2πiφk} |k⟩, la entrada de la estimacion de fase.
+
+    Es el estado que dejan las U controladas de la estimacion de fase, justo
+    antes de la transformada. Como no depende de cual sea U sino solo de φ, se
+    lo puede preparar directo y eso deja el experimento concentrado en la parte
+    que mayoriza.
+
+    La diferencia con |x⟩ es toda. Sobre un estado de la base la QFT devuelve
+    amplitudes de modulo constante, o sea desparrama. Sobre este concentra la
+    probabilidad en un unico elemento, que es la direccion en la que Grover
+    tambien se mueve, y por eso aca la flecha de mayorizacion creciente tiene
+    algo que decir.
+
+    Referencia: Orus, Latorre y Martin-Delgado, arXiv:quant-ph/0206134
+    """
+    N = 2 ** n
+    return np.array([np.exp(2j * np.pi * phi * k) for k in range(N)]) / np.sqrt(N)
