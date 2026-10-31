@@ -12,6 +12,12 @@ Lo que quedó es una terminal interactiva escrita en Python sobre Qiskit. Desde 
 \section{Diseño polimórfico}
 \label{sec:zqw-diseno}
 
+Un principio de diseño muy útil es el \emph{polimorfismo}. La idea principal siendo que cuando un objeto le manda un mensaje a otro, le dice qué operación quiere, pero no cómo hacerla, porque, como dice Ingalls \cite{ingalls1981design},
+\begin{quote}
+\emph{El receptor es el que mejor sabe cómo llevar a cabo la operación.}
+\end{quote}
+Entonces distintos objetos pueden recibir el mismo mensaje y responder cada uno a su manera, sin que el que lo manda tenga que saber cuál de ellos es.
+
 La idea principal del diseño es polimórfica. De un lado están los algoritmos, del otro los experimentos y del otro los gráficos, y ninguno de los tres necesita saber con qué se lo va a combinar. La figura de abajo muestra el modelo completo de objetos.
 
 \begin{figure}[H]
