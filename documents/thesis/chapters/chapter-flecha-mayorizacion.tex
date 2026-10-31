@@ -1,7 +1,10 @@
-\chapter{Flecha de Mayorización}
+\chapter{Flechas}
 \label{chap:flecha-mayorizacion}
 
 En el capítulo anterior vimos que a cada estado de $n$ qubits le podemos asociar un vector de probabilidad, y que la mayorización ordena esos vectores según cuánta incertidumbre tienen. Ahora vamos a usar eso para mirar lo que pasa adentro de un algoritmo cuántico mientras corre.
+
+\section{Flecha de Mayorización}
+\label{sec:flecha-mayorizacion}
 
 La idea es de Latorre y Martín-Delgado, que se preguntaron cómo va cambiando la distribución de probabilidad del estado paso a paso \cite{latorre2002majorization}. Lo que encontraron es que, en todos los algoritmos cuánticos eficientes que se conocían hasta ese momento, la distribución se va concentrando, y no de cualquier manera, sino que cada paso mayoriza al anterior. A eso lo llamamos la \emph{flecha de mayorización}, porque el orden en el que avanza el algoritmo es el mismo que el orden que da la mayorización.
 
@@ -21,7 +24,7 @@ Como la mayorización es transitiva, de acá sale que $p^0 \prec p^T$, o sea que
 
 Unos años después, Orús, Latorre y Martín-Delgado hicieron un análisis sistemático de esta idea sobre una lista larga de algoritmos \cite{orus2004systematic}. Encontraron que la flecha paso a paso aparece en los algoritmos rápidos, como la transformada de Fourier cuántica, Grover, la búsqueda por evolución adiabática y las caminatas cuánticas, y que no aparece en algoritmos que no dan ninguna ventaja, como el que determina la paridad. Por eso hablan de un principio de mayorización paso a paso, una especie de condición necesaria para que un algoritmo cuántico sea eficiente.
 
-\section{Flecha en Grover}
+\subsection{Flecha en Grover}
 \label{sec:flecha-en-grover}
 
 Grover es de los algoritmos ordenados, de los que nunca sacan toda la ropa afuera. En cada iteración la probabilidad de la solución sube y la de todos los demás resultados baja, así que nunca pasamos por un estado peor que el anterior. Esto lo demostraron Latorre y Martín-Delgado en 2001.
@@ -62,3 +65,68 @@ Y en la que sigue está la corrida completa, con las cuatro iteraciones. Las cur
 \end{figure}
 
 Todo esto vale para el Grover ideal, sin ruido \cite{marino2026majorization}.
+
+\section{Flecha de Coherencia}
+\label{sec:flecha-coherencia}
+
+En la Sección~\ref{sec:coherencia-cuantica} vimos que la superposición uniforme es el estado con más coherencia, mientras que los estados de la base no tienen nada. Grover arranca justo en la superposición uniforme y, si hay una sola solución, termina muy cerca de un estado de la base. Entonces, mientras corre, Grover se va gastando la coherencia.
+
+La pregunta es si se la gasta de a poco, sin recuperar nunca nada, igual que la distribución se va concentrando sin retroceder en la flecha de mayorización.
+
+\begin{definicion}[Flecha de coherencia \cite{marino2026majorization}]
+\label{def:flecha-coherencia}
+Sea un algoritmo cuántico que pasa por los estados $|\Psi_m\rangle$, con $m = 0, 1, \dots, T$, sea $\rho_m$ la matriz de densidad del paso $m$, y sea $C$ una medida de coherencia. Decimos que el algoritmo tiene una \emph{flecha de coherencia} para $C$ si
+\[
+C(\rho_m) \geq C(\rho_{m+1}) \qquad \forall\, m = 0, 1, \dots, T-1.
+\]
+\end{definicion}
+
+Es la misma idea que la flecha de mayorización, pero mirando la coherencia en lugar de la distribución. Y va para el otro lado, la concentración sube paso a paso y la coherencia baja.
+
+Para conectar las dos flechas nos hace falta una idea más. Volviendo a las monedas, hay operaciones que nunca hacen girar una moneda que ya cayó, o sea, que si les damos un estado incoherente devuelven otro estado incoherente. Pueden mover la probabilidad de un resultado a otro, pero no pueden crear coherencia.
+
+Formalmente, un canal cuántico (Definición~\ref{def:canal-cuantico}) es una \emph{operación incoherente} si cada uno de sus operadores de Kraus manda estados incoherentes a estados incoherentes \cite{baumgratz2014quantifying}. Como cada operador de Kraus es uno de los resultados posibles del canal, esto quiere decir que ninguno de ellos crea coherencia.
+
+Lo que hace útiles a estas operaciones es que la coherencia no puede crecer con ellas. De hecho, una de las cosas que se le piden a una medida de coherencia es que nunca crezca al aplicar una operación incoherente, y $C_{\ell_1}$ lo cumple.
+
+\begin{teorema}[Flecha de mayorización y flecha de coherencia \cite{marino2026majorization}]
+\label{teo:flechas-equivalentes}
+Sea un algoritmo cuántico que pasa por estados puros $|\Psi_0\rangle, \dots, |\Psi_T\rangle$. Las siguientes tres afirmaciones son equivalentes. \\
+(i) El algoritmo tiene flecha de mayorización. \\
+(ii) Cada paso $|\Psi_m\rangle \to |\Psi_{m+1}\rangle$ se puede hacer con una operación incoherente. \\
+(iii) El algoritmo tiene flecha de coherencia para toda medida de coherencia que no crece con operaciones incoherentes.
+\end{teorema}
+
+La parte más importante es que (i) y (ii) son equivalentes, y eso sale de un resultado de Du, Bai y Guo \cite{du2015conditions}. Para estados puros, se puede pasar de $|\Psi_m\rangle$ a $|\Psi_{m+1}\rangle$ con una operación incoherente si y solo si la distribución del segundo mayoriza a la del primero,
+\[
+p^m \prec p^{m+1}.
+\]
+O sea, concentrar la distribución es exactamente lo que se puede hacer sin crear coherencia.
+
+Que (ii) implica (iii) sale directo. Si cada paso es una operación incoherente, ninguna medida que no crece con esas operaciones puede crecer en ningún paso.
+
+Y para volver de (iii) a (i) se usa que, para estados puros, las sumas parciales de la distribución ordenada, cambiadas de signo, también son medidas de ese tipo. Si todas ellas bajan en cada paso, todas las sumas parciales suben, y eso es justo que cada paso mayoriza al anterior.
+
+Entonces, para estados puros, que un algoritmo tenga flecha de mayorización es lo mismo que decir que se va gastando la coherencia paso a paso, con operaciones que nunca la crean.
+
+Como los estados de Grover sin ruido son puros, el Teorema~\ref{teo:flecha-grover} nos da también la flecha de coherencia, y en particular $C_{\ell_1}$ baja en cada iteración hasta el paso óptimo. En Grover esto se puede ver con una cuenta directa.
+
+En un estado puro con amplitudes $a_x$, cada elemento de la matriz de densidad es $a_x a_y^*$, así que su módulo queda fijado por la diagonal,
+\[
+|\textcolor{qgreen}{\rho_{xy}}| = |a_x|\,|a_y| = \sqrt{\textcolor{qorange}{p_x}\,\textcolor{qorange}{p_y}}.
+\]
+Entonces $C_{\ell_1}$ depende solo de la distribución, y sumando sobre todos los $x \neq y$,
+\[
+C_{\ell_1} = \sum_{x \neq y} \sqrt{p_x\, p_y} = \Big(\sum_x \sqrt{p_x}\Big)^2 - 1,
+\]
+porque al desarrollar el cuadrado los términos con $x = y$ suman $1$.
+
+En Grover con una sola solución, la distribución es la que vimos en la Sección~\ref{sec:flecha-en-grover}, $p$ para la solución y $(1-p)/(N-1)$ para cada uno de los otros $N-1$ resultados. Entonces
+\[
+C_{\ell_1} = \Big(\sqrt{p} + \sqrt{(N-1)(1-p)}\Big)^2 - 1.
+\]
+Al principio la probabilidad de la solución es $1/N$, y da $N - 1$, que es la coherencia de la superposición uniforme. Cuando $p$ se acerca a $1$, se acerca a $0$. Y en el medio, mientras $p$ crece, $C_{\ell_1}$ baja, así que Grover se gasta la coherencia paso a paso, como dice el teorema.
+
+Si nos pasamos del paso óptimo, $p$ baja, $C_{\ell_1}$ vuelve a subir, y la flecha de coherencia se rompe en el mismo paso que la de mayorización.
+
+Igual que con la flecha de mayorización, todo esto vale para estados puros, o sea, para el Grover ideal.

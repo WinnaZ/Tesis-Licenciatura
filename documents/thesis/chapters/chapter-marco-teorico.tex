@@ -245,7 +245,7 @@ y toda función simétrica y cóncava lo es.
 
 Lo que no vale es la vuelta, $H(x) \geq H(y)$ no implica $x \prec y$, y ahí está la diferencia importante entre las dos. La entropía compara un solo número, así que siempre puede decidir cuál de las dos distribuciones tiene más incertidumbre. La mayorización pide que se cumplan las $d$ desigualdades a la vez, y cuando alguna falla se niega a contestar \cite{orus2004systematic}. Los $\pd$ y $\pe$ de recién son justamente eso, la entropía de $\pe$ es más grande, pero sus curvas de Lorenz se cruzan y ninguna mayoriza a la otra.
 
-\section{Circuitos y Algoritmos Cuánticos}
+\section{Circuitos Cuánticos}
 \label{sec:circuitos-algoritmos}
 
 \subsection{Notación de Dirac}
@@ -486,7 +486,80 @@ donde todas las sumas son módulo $2$. Al final los dos qubits quedaron intercam
 
 Los circuitos cuánticos son el lenguaje estándar para describir algoritmos cuánticos.
 
-\subsection{Algoritmos cuánticos}
+\section{Coherencia Cuántica}
+\label{sec:coherencia-cuantica}
+
+En la Sección~\ref{sec:matrices-densidad} vimos que $|+\rangle$ y la moneda clásica $I/2$ tienen la misma \textcolor{qorange}{diagonal}, y que lo único que las separa son los \textcolor{qgreen}{elementos fuera de la diagonal}. Eso que tiene $|+\rangle$ y le falta a la moneda es lo que llamamos \emph{coherencia}.
+
+Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire. La primera ya cayó, y la tapamos sin mirar. La segunda todavía está girando. Si destapamos la primera y esperamos a que caiga la segunda, en las dos sale cara o ceca con probabilidad $1/2$, así que mirando solo el resultado no hay forma de distinguirlas.
+
+La diferencia está en por qué no sabemos qué va a salir. La moneda tapada ya tiene un resultado, y lo único que nos falta es saber cuál. La que gira todavía no tiene ninguno, está en cara y en ceca a la vez, y el resultado recién se decide cuando cae.
+
+Y eso cambia lo que podemos hacer con cada una. A la que gira la podemos tocar mientras está en el aire, y si la tocamos bien la hacemos caer siempre en cara. A la tapada, en cambio, no hay nada que le podamos hacer sin mirar que cambie las chances, porque ya cayó y no saber cómo cayó no se arregla moviéndola.
+
+En los qubits, la moneda tapada es $I/2$, la que gira es $|+\rangle$, cara es $0$ y ceca es $1$, y tocar la moneda es aplicar una compuerta antes de medir. Por ejemplo, con $\PH$, que manda $|0\rangle$ a $|+\rangle$ y $|1\rangle$ a $|-\rangle$,
+\[
+\PH|+\rangle = \frac{1}{2}\big(|0\rangle + |1\rangle\big) + \frac{1}{2}\big(|0\rangle - |1\rangle\big) = |0\rangle.
+\]
+Los dos términos de $|1\rangle$ tienen signos opuestos y se cancelan, y los de $|0\rangle$ se suman, así que medimos $0$ con probabilidad $1$. Eso de que las amplitudes se sumen o se cancelen es lo que se llama \emph{interferencia}.
+
+A $I/2$, en cambio, no la cambia ninguna compuerta. Por ejemplo, si era $|0\rangle$, $\PH$ la lleva a $|+\rangle$, y si era $|1\rangle$, a $|-\rangle$, y en los dos casos al medir sale $0$ o $1$ con probabilidad $1/2$, igual que antes.
+
+Entonces la coherencia es la parte de la incertidumbre que se puede deshacer con compuertas, la que viene de que la moneda todavía está girando y no de no saber cómo cayó.
+
+Un disclaimer importante es que la coherencia siempre se mide respecto de una base. El mismo $|+\rangle$, mirado en la base $\{|+\rangle, |-\rangle\}$, es un estado de la base y no tiene nada fuera de la diagonal. Acá la base va a ser siempre la computacional, que es en la que medimos.
+
+Entonces, un estado sin coherencia es uno que tiene todo cero fuera de la diagonal, o sea, que en la base computacional se escribe
+\[
+\rho = \sum_{x \in \{0,1\}^n} \textcolor{qorange}{p_x}\, |x\rangle\langle x|.
+\]
+A estos estados los llamamos \emph{incoherentes}.
+
+¿Y cuánta coherencia tiene un estado que no es incoherente? Hay varias formas de medirla, y acá vamos a usar la más directa, que es sumar el tamaño de todo lo que hay fuera de la diagonal.
+
+Para eso, llamemos $\rho_{xy}$ al elemento de la fila $x$ y la columna $y$ de $\rho$,
+\[
+\rho_{xy} = \langle x|\rho|y\rangle.
+\]
+
+\begin{definicion}[Norma $\ell_1$ de coherencia \cite{shi2017coherence}]
+\label{def:coherencia-l1}
+La \emph{norma $\ell_1$ de coherencia} de un estado $\rho$ de $n$ qubits es la suma de los módulos de todos sus elementos fuera de la diagonal,
+\[
+C_{\ell_1}(\rho) = \sum_{\substack{x, y \in \{0,1\}^n \\ x \neq y}} |\textcolor{qgreen}{\rho_{xy}}|.
+\]
+\end{definicion}
+
+Para $|+\rangle$, fuera de la diagonal hay dos $\textcolor{qgreen}{1/2}$, y para $I/2$ no hay nada, así que
+\[
+C_{\ell_1}(|+\rangle\langle+|) = \textcolor{qgreen}{\tfrac{1}{2}} + \textcolor{qgreen}{\tfrac{1}{2}} = 1, \qquad C_{\ell_1}(I/2) = 0.
+\]
+
+El módulo está porque lo que hay fuera de la diagonal puede ser negativo, o incluso complejo. Por ejemplo, en $|-\rangle$ fuera de la diagonal hay dos $\textcolor{qgreen}{-1/2}$, y sin el módulo la suma daría $-1$. Con el módulo da $1$, lo mismo que $|+\rangle$.
+
+¿Y cuál es el estado con más coherencia? Es el de máxima incertidumbre de la Sección~\ref{sec:compuertas}, la superposición uniforme $\PH^{\otimes n}|0\rangle^{\otimes n}$.
+
+Todas las entradas de su matriz de densidad valen $1/2^n$, y fuera de la diagonal hay $2^n(2^n-1)$, así que
+\[
+C_{\ell_1} = 2^n(2^n-1) \cdot \textcolor{qgreen}{\frac{1}{2^n}} = 2^n - 1.
+\]
+Ningún estado de $n$ qubits puede dar más, y por eso a este se lo llama \emph{máximamente coherente}.
+
+En el otro extremo están los estados de la base, como $|0\rangle^{\otimes n}$, que tienen la distribución determinista $\edet$ y coherencia $0$. Son puros pero incoherentes, así que puro no quiere decir coherente.
+
+Como el máximo depende de $n$, conviene dividir por él, y así la coherencia queda entre $0$ y $1$ para cualquier cantidad de qubits.
+
+\begin{definicion}[Norma $\ell_1$ de coherencia normalizada]
+\label{def:coherencia-l1-normalizada}
+La \emph{norma $\ell_1$ de coherencia normalizada} de un estado $\rho$ de $n$ qubits es
+\[
+\widetilde{C}_{\ell_1}(\rho) = \frac{C_{\ell_1}(\rho)}{2^n - 1}.
+\]
+\end{definicion}
+
+Vale $1$ en la superposición uniforme y $0$ en los estados incoherentes, sin importar $n$.
+
+\section{Algoritmos Cuánticos}
 \label{sec:algoritmos-cuanticos}
 
 Empecemos por la definición clásica de algoritmo, que es la que da Cormen et al.
@@ -507,7 +580,7 @@ La diferencia más grande con la definición clásica es el \textbf{determinismo
 
 ¿Y de dónde sale la ventaja frente a una computadora clásica? Veámoslo con un ejemplo.
 
-\subsubsection{El algoritmo de Deutsch-Jozsa}
+\subsection{El algoritmo de Deutsch-Jozsa}
 \label{sec:deutsch-jozsa}
 
 Tenemos una función $\textcolor{qfuchsia}{f} : \{0,1\}^n \to \{0,1\}$ y nos prometen que  o es \emph{constante} (vale lo mismo en todas las entradas), o \emph{balanceada}(vale $1$ en exactamente la mitad de las entradas y $0$ en la otra mitad). Queremos determinar en que caso cae nuestra $\textcolor{qfuchsia}{f}$.
@@ -583,7 +656,7 @@ Lo importante de este ejemplo es que evaluar $\textcolor{qfuchsia}{f}$ en todas 
 
 Mirado desde las distribuciones de probabilidad, el algoritmo arranca en la de máxima incertidumbre, $\unif{2^n}$, y termina muy cerca de una distribución determinista, como $\edet$.
 
-\section{Grover}
+\subsection{Grover}
 \label{sec:grover}
 
 El algoritmo de Grover lleva el apellido de su creador, Lov K. Grover, que lo publicó en 1996 \cite{grover1996fast}. Grover resuelve un problema muy general, la búsqueda en un conjunto sin ninguna estructura. Con $n$ qubits, ese espacio de búsqueda son los $N = 2^n$ estados de la base computacional, entre los cuales hay un conjunto $S$ de $M = |S|$ soluciones, siendo $1 \leq M \leq N$. Clásicamente, para buscar entre esos $N$ elementos necesitamos $O(N)$ consultas, porque en el peor caso hay que revisar los elementos uno por uno, mientras que Grover usa solo $O(\sqrt{N})$. Es un algoritmo particularmente relevante porque muchos otros problemas algorítmicos pueden ser reducidos a una búsqueda.
@@ -814,11 +887,6 @@ Después de $k_{\text{opt}} = 3$ iteraciones la probabilidad de éxito de Grover
 \sin^2(7\theta) \approx 0.96,
 \]
 que es más que $0.78$, así que Grover tiene ventaja cuántica.
-
-\section{Coherencia Cuántica}
-\label{sec:coherencia-cuantica}
-
-% TODO: escribir.
 
 \section{Ruido Cuántico}
 \label{sec:ruido-cuantico}
