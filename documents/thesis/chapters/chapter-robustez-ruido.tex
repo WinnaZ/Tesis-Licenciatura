@@ -440,7 +440,11 @@ Con ruido por compuerta los umbrales dan mucho más chicos que con ruido por ite
 \[
 \frac{26903}{153} \approx 176
 \]
-veces más chico. La tabla de abajo compara esa cuenta con lo que se midió.
+veces más chico.
+
+Lo que se midió está en la tabla de abajo. Cada número es cuántas veces más chico dio $\dmaj$ con ruido por compuerta que con ruido por iteración. Por ejemplo, el $191$ de depolarizing en $n = 9$ quiere decir que por compuerta la flecha se rompe con $191$ veces menos ruido.
+
+La primera fila es la cuenta de recién hecha para cada $n$, o sea lo que tendría que dar si lo único que importara fuera cuántas veces se aplica el canal.
 
 \begin{table}[H]
   \centering
@@ -469,7 +473,10 @@ En depolarizing y bit-phase flip la cuenta da casi exacto. En los otros canales 
 \subsection{Una ley de escala para \texorpdfstring{$\dmaj$}{delta maj}}
 \label{sec:zigzag}
 
-En las tablas de umbrales hay algo raro. Con ruido por iteración, por ejemplo, depolarizing rompe la flecha de mayorización en $0.0204$ con $n = 4$ pero en $0.0313$ con $n = 5$, y en $0.0084$ con $n = 6$ pero en $0.0117$ con $n = 7$. O sea, $n = 5$ y $n = 7$ aguantan más ruido que el tamaño anterior, aunque el problema sea más grande. Es lo mismo que hace bajar el cociente $\dadv / \dmaj$ en esos dos tamaños.
+En las tablas de umbrales hay algo raro. A veces un problema más grande aguanta más ruido que uno más chico.
+
+Por ejemplo, con ruido por iteración y depolarizing, la flecha de mayorización aguanta más ruido con $n = 5$ que con $n = 4$, y más con $n = 7$ que con $n = 6$. \\
+Es lo mismo que hace bajar el cociente $\dadv / \dmaj$ en esos dos tamaños.
 
 La explicación sale de lo que esperábamos en la Sección~\ref{sec:donde-ruido}. La flecha de mayorización se rompe en la última iteración, cuando lo que el ruido le saca al estado marcado pasa a ser más de lo que esa iteración le suma.
 

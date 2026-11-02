@@ -163,7 +163,7 @@ Con \zqwcmd{save} esa corrida se escribe en disco, y con \zqwcmd{load} vuelve en
 
 En la sección anterior dijimos que un experimento no necesita saber sobre qué algoritmo corre, y que un algoritmo no necesita saber qué canal de ruido le metieron. Veamos dos casos concretos donde eso se usa.
 
-\subsection{El mismo experimento sobre otro algoritmo}
+\subsection{Desacoplar experimentos sobre algoritmos}
 \label{sec:zqw-mismo-experimento}
 
 El experimento \zqwexp{shots} de la sección anterior corrió sobre Grover, y su código no nombra a Grover en ningún lado. Entonces se lo podemos pasar a otro algoritmo cambiando una sola palabra del comando.
