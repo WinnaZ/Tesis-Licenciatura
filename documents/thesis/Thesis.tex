@@ -330,6 +330,22 @@
 % ---- Links (load last) ---------------------------------------------------------
 \usepackage[colorlinks=true, linkcolor=qteal, citecolor=qviolet, urlcolor=qfuchsia]{hyperref}
 
+% The table of contents keeps the color code of the headings, teal chapters,
+% violet sections and fuchsia subsections, with the text in bold and the dots
+% and page numbers not. Hyperref paints every entry in linkcolor, so each level sets the link
+% color right before its entry. The index is read inside a group, so none of
+% this leaks past it.
+\makeatletter
+\let\toc@chapter\l@chapter
+\let\toc@section\l@section
+\let\toc@subsection\l@subsection
+\renewcommand*{\l@chapter}{\def\@linkcolor{qteal}\toc@chapter}
+\renewcommand*{\l@section}{\def\@linkcolor{qviolet}\bfseries\toc@section}
+\renewcommand*{\l@subsection}{\def\@linkcolor{qfuchsia}\bfseries\toc@subsection}
+\patchcmd{\toc@chapter}{\hss}{\hss\normalfont}{}{} % regular page number
+\patchcmd{\@dottedtocline}{\hbox{.}}{\hbox{\normalfont.}}{}{} % regular dots
+\makeatother
+
 % =============================================================================
 \begin{document}
 

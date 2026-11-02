@@ -213,11 +213,11 @@ En la figura de abajo cada umbral queda con entre $79$ y $402$ puntos de grilla 
   \label{fig:por-compuerta-n6-zoom}
 \end{figure}
 
-Miremos depolarizing, en rosa. La línea punteada marca $\dmaj$, donde se rompe la flecha de mayorización, y la de rayas marca $\dadv$, donde la probabilidad de éxito cruza $\pmin$. La flecha de mayorización se rompe con unas cuatro veces menos ruido del que hace falta para perder la ventaja, cuando Grover todavía acierta con probabilidad $0.80$.
+Miremos depolarizing, en rosa. El círculo marca $\dmaj$, donde se rompe la flecha de mayorización, y el cuadrado marca $\dadv$, donde la probabilidad de éxito cruza $\pmin$. La flecha de mayorización se rompe con unas cuatro veces menos ruido del que hace falta para perder la ventaja, cuando Grover todavía acierta con probabilidad $0.80$.
 
 Y se rompe como esperábamos en la Sección~\ref{sec:donde-ruido}, en la última iteración y en el estado marcado. Justo antes de $\dmaj$, la última iteración todavía le suma un poco al estado marcado, que pasa de $0.80150$ a $0.80154$. En $\dmaj$ ya le resta, y pasa de $0.80026$ a $0.80007$.
 
-En los otros cinco canales pasa lo mismo, la línea punteada queda bastante a la izquierda de la de rayas.
+En los otros cinco canales pasa lo mismo, el círculo queda bastante a la izquierda del cuadrado.
 
 Las curvas tienen quiebres, y cada quiebre es un valor de $\delta$ donde la mejor iteración pasa a ser una anterior. El primero es justo $\dmaj$, porque es ahí donde la última iteración deja de sumarle al estado marcado y la anterior pasa a ser la mejor.
 
@@ -350,7 +350,7 @@ La figura de abajo muestra el mismo caso que antes, $n = 6$, ahora con ruido por
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{zqw_robustez_iteracion_n6}
-  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para los seis canales y $n = 6$. Las líneas punteadas marcan $\dmaj$ y las de rayas $\dadv$, cada una del color de su canal.}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para los seis canales y $n = 6$. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$, cada uno del color de su canal.}
   \label{fig:por-iteracion-n6}
 \end{figure}
 
@@ -410,12 +410,12 @@ La figura de abajo muestra el cociente $\dadv / \dmaj$, igual que para ruido por
   \label{fig:cociente-iteracion}
 \end{figure}
 
-De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales. En $n = 9$ el cociente va de $7.54$ a $16.67$, y el más grande es el de amplitude damping, donde la flecha de mayorización se rompe casi diecisiete veces antes. En la figura de abajo se ve, las líneas punteadas quedan todas pegadas a la izquierda, mientras que las de rayas están bastante más a la derecha.
+De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales. En $n = 9$ el cociente va de $7.54$ a $16.67$, y el más grande es el de amplitude damping, donde la flecha de mayorización se rompe casi diecisiete veces antes. En la figura de abajo se ve, los círculos quedan todos pegados a la izquierda, mientras que los cuadrados están bastante más a la derecha.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{zqw_robustez_iteracion_n9}
-  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para los seis canales y $n = 9$. Las líneas punteadas marcan $\dmaj$ y las de rayas $\dadv$, cada una del color de su canal.}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para los seis canales y $n = 9$. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$, cada uno del color de su canal.}
   \label{fig:por-iteracion-n9}
 \end{figure}
 
