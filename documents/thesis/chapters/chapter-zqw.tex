@@ -1,13 +1,13 @@
 \chapter{zqw}
 \label{chap:zqw}
 
-Todos los números y todos los gráficos de esta tesis salen de zqw ()\emph{Zoe's quantum workshop}, una herramienta que cree para correr algoritmos cuánticos y jugar con los resultados.
+Todos los números y todos los gráficos de esta tesis salen de zqw (\emph{Zoe's quantum workshop}), una herramienta hecha para correr algoritmos cuánticos y jugar con los resultados.
 
-Cree zqw porque me resultaba más cómodo y más pedagógico. Qiskit \cite{qiskit2024} hace el trabajo pesado de simular circuitos y lo hace muy eficientemente, pero cada prueba que queria hacer terminaba siendo un script nuevo, con su propio armado, su propia simulación y su propio gráfico al final. Entre un script y otro se perdía la idea, y lo que queríamos era un solo lugar donde probar cosas a mano, mirar una corrida paso por paso y volver a dibujar un gráfico sin volver a escribir el código que lo hizo.
+zqw surgió porque resultaba más cómodo y más pedagógico que trabajar con scripts sueltos. Qiskit \cite{qiskit2024} hace el trabajo pesado de simular circuitos, y lo hace muy eficientemente, pero cada prueba terminaba siendo un script nuevo, con su propio armado, su propia simulación y su propio gráfico al final. Entre un script y otro se perdía la idea, y hacía falta un solo lugar donde probar cosas a mano, mirar una corrida paso por paso y volver a dibujar un gráfico sin reescribir el código que lo hizo.
 
-La otra mitad es lo pedagógico. Escribir zqw nos obligó a separar las ideas en objetos y a decidir cuál es cuál. Un algoritmo es un objeto, un canal de ruido es otro, la historia de una corrida es otro y un gráfico es otro. Cada cosa que fuimos aprendiendo quedó guardada ahí como algo que se puede volver a usar, y no como un script que corrimos una vez.
+La otra mitad es lo pedagógico. Escribir zqw obligó a separar las ideas en objetos y a decidir cuál es cuál. Un algoritmo es un objeto, un canal de ruido es otro, la historia de una corrida es otro y un gráfico es otro. Cada cosa que se fue aprendiendo quedó guardada ahí como algo que se puede volver a usar, y no como un script que se corrió una vez.
 
-Lo que quedó es una terminal interactiva escrita en Python sobre Qiskit. Desde ahí corremos un algoritmo, le metemos el canal de ruido que queramos, nos guardamos la corrida entera con todos sus pasos y dibujamos cualquiera de los gráficos que aparecen en esta tesis, todo escribiendo comandos de una línea.
+Lo que quedó es una terminal interactiva escrita en Python sobre Qiskit. Desde ahí podemos correr un algoritmo, meterle el canal de ruido que queramos, guardar la corrida entera con todos sus pasos y dibujar cualquiera de los gráficos de esta tesis, todo escribiendo comandos de una línea.
 
 \section{Diseño polimórfico}
 \label{sec:zqw-diseno}
@@ -127,7 +127,7 @@ Si además queremos ruido, el canal va adentro del algoritmo, y ni el experiment
   \label{fig:zqw-run-shots-noise}
 \end{figure}
 
-La última línea de la figura es el comando \zqwcmd{run} \zqwgraph{lorenz\_curves} \zqwarg{shots\_history}, que agarra la historia que acabamos de generar y dibuja las curvas de Lorenz de cada paso. Es el mismo comando con el que están hechas las figuras del capítulo anterior.
+La última línea de la figura es el comando \zqwcmd{run} \zqwgraph{lorenz\_curves} \zqwarg{shots\_history}, que agarra la historia que acabamos de generar y dibuja las curvas de Lorenz de cada paso. Es el comando que dibuja las curvas de Lorenz de cualquier corrida.
 
 \needspace{7cm}
 Lo que no podemos pedirle a esa corrida es un gráfico de amplitudes. Cada objeto sabe con qué datos puede trabajar, y de las mediciones salen frecuencias y no amplitudes, así que zqw se niega y sugiere otro gráfico en vez de dibujar cualquier cosa.
@@ -158,7 +158,7 @@ Con \zqwcmd{save} esa corrida se escribe en disco, y con \zqwcmd{load} vuelve en
   \label{fig:zqw-save-load}
 \end{figure}
 
-\section{Lo que el diseño nos ahorra}
+\section{El diseño en acción}
 \label{sec:zqw-ahorro}
 
 En la sección anterior dijimos que un experimento no necesita saber sobre qué algoritmo corre, y que un algoritmo no necesita saber qué canal de ruido le metieron. Veamos dos casos concretos donde eso se usa.
@@ -170,7 +170,7 @@ El experimento \zqwexp{shots} de la sección anterior corrió sobre Grover, y su
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.51\textwidth]{zqw_run_shots_qft}
+  \includegraphics[width=0.95\textwidth]{zqw_run_shots_qft}
   \caption{El mismo experimento de más arriba, ahora sobre la QFT. Lo único que cambió es el algoritmo que recibe.}
   \label{fig:zqw-shots-qft}
 \end{figure}
@@ -181,7 +181,7 @@ Lo interesante es que los números van para el otro lado. En Grover la probabili
 
 Un algoritmo que concentra y uno que desparrama, el mismo experimento, el mismo gráfico y ninguna línea de código distinta.
 
-\subsection{Un canal de ruido con dos caras}
+\subsection{Desacoplar el canal de su implementación}
 \label{sec:zqw-ruido-dos-caras}
 
 Los canales de ruido son objetos intercambiables, pero además cada canal está definido una sola vez y sabe presentarse de dos maneras distintas.
@@ -214,6 +214,17 @@ Para que se vea, un barrido de siete qubits con ruido por compuerta ocupa $5.9$ 
 Ahora, de todo lo que le preguntamos después a esa corrida, lo único que necesita la matriz entera es volver a evolucionarla. Las probabilidades, la pureza, la entropía y la coherencia son todos números que se leen de la matriz y después se quedan solos. La matriz es cara de guardar y barata de volver a calcular, porque el código es determinista y correr de nuevo da exactamente lo mismo.
 
 Entonces el archivo se escribe en dos partes, primero la versión liviana de la corrida y después la completa. Cada parte queda autocontenida, así que leer la liviana nunca toca los gigabytes que vienen atrás. Ese mismo barrido de siete qubits que pesa $5.9$ GB tiene una parte liviana de $26$ MB, y levantarla no cuesta nada. Los tamaños más grandes directamente se corrieron sin guardar la matriz, así que de esos $4$ TB quedaron $88.8$ GB en disco. Y de esos $88.8$ GB, lo único que leemos para sacar cualquier número de esta tesis son los $6.3$ GB de partes livianas.
+
+Cada experimento de robustez recibe un parámetro \zqwarg{lighten} que decide esto. Con \zqwarg{lighten=True}, que es lo que hace por defecto, de cada paso se guardan solo las probabilidades y los números que se leen de la matriz, y la matriz se tira. Con \zqwarg{lighten=False} se guarda también la matriz entera. En la figura de abajo está el mismo barrido corrido de las dos maneras, Grover con $n = 6$ y phase damping, y después guardado y vuelto a cargar.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{zqw_lighten}
+  \caption{El mismo barrido corrido con y sin \zqwarg{lighten}, guardado y vuelto a cargar con y sin \zqwarg{--full}. Los puntos suspensivos reemplazan el dibujo del circuito que imprime cada corrida.}
+  \label{fig:zqw-lighten}
+\end{figure}
+
+Al cargar la corrida pesada sin pedir nada, \zqwcmd{load} lee solo la parte liviana, y la matriz no está. Recién con \zqwarg{--full} lee también la parte completa, y aparece la matriz de $64 \times 64$ de cada paso. En disco, la corrida liviana ocupa $0.2$ MB y la pesada $16.4$ MB.
 
 Hay un detalle lindo en qué se guarda. La pureza y la entropía se calculan de la matriz y se anotan antes de tirarla, igual que las probabilidades. La coherencia también, pero por una razón más fuerte. La coherencia $l_1$ es la suma del módulo de todo lo que está fuera de la diagonal, así que necesita cada elemento por separado y no se reconstruye después. En cambio la coherencia relativa de entropía sale de la diagonal y de los autovalores, que es información que ya estamos guardando, así que esa se puede recuperar en cualquier momento.
 
