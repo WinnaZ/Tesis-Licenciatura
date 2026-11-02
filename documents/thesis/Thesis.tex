@@ -140,7 +140,7 @@
 \usepackage{needspace}
 \graphicspath{{images/}}
 
-% ---- Cover watermark (only used inside the titlepage below) ------------------
+% ---- Cover seals (used inside the titlepage below) ---------------------------
 \usepackage{tikz}
 \usetikzlibrary{babel} % keeps babel-spanish active chars (< >) from breaking TikZ arrows
 
@@ -334,36 +334,59 @@
 \begin{document}
 
 % -----------------------------------------------------------------------------
-% COVER
+% COVER: the Exactas seal in the top left corner and the UBA seal in the bottom
+% right one, each in its own color and transparency, cut by the edges
 % -----------------------------------------------------------------------------
 \begin{titlepage}
   \begin{tikzpicture}[remember picture, overlay]
-    \node at (current page.center) {\includegraphics[width=150mm]{uba-logo-watermark}};
+    \node[opacity=0.12] at ([xshift=3.5cm, yshift=-3.5cm]current page.north west)
+      {\includegraphics[width=10.5cm]{fcen-logo-teal}};
+    \node[opacity=0.22] at ([xshift=-4cm, yshift=4cm]current page.south east)
+      {\includegraphics[width=14cm]{uba-logo-violet}};
   \end{tikzpicture}
 
-  \centering
-  \vspace*{1.5cm}
-  \includegraphics[height=23mm]{uba-logo}\\[2.2cm]
+  \vspace*{-0.8cm}
 
-  % TODO: confirm final title wording
-  {\color{qdark}\bfseries\fontsize{20}{24}\selectfont
-    Majorization Arrow\\ in Noisy Grover Search}\\[0.6cm]
-  {\color{qteal}\large Noise thresholds and quantum advantage}\\[2cm]
-
-  {\large Zoe Marino}\\[0.3cm]
-  {\itshape zmarino@dc.uba.ar}\\[1.5cm]
-
-  Tesis de Licenciatura presentada para optar al título de\\
-  Licenciada en Ciencias de la Computación\\[1.5cm]
-
-  % TODO: confirm director's name
-  {\bfseries Directora/Director:} [Nombre del Director/a]\\[2.5cm]
+  % the institution in the top right corner, 1cm into the right margin: the
+  % university in bold and spaced out in violet, the faculty in teal, the department
+  % in italics, and a fuchsia line on the right as tall as the three of them
+  \noindent\makebox[\linewidth][r]{\hbox{%
+    \begin{tabular}[c]{@{}r@{}}
+      {\color{qviolet}\small\bfseries\addfontfeatures{LetterSpace=18}UNIVERSIDAD DE BUENOS AIRES}\\[2.5mm]
+      {\color{qteal}\large Facultad de Ciencias Exactas y Naturales}\\[1mm]
+      {\color{qdark}\itshape Departamento de Computación}
+    \end{tabular}%
+    \hspace{4mm}{\color{qfuchsia}\vrule width 1.2pt}}\hspace*{-1cm}}
 
   \vfill
-  Departamento de Computación\\
-  Facultad de Ciencias Exactas y Naturales\\
-  Universidad de Buenos Aires\\[0.5cm]
-  \today
+
+  \centering
+  {\bfseries\fontsize{22}{29}\selectfont
+    Flechas de Mayorización y Coherencia\\
+    en Algoritmos Cuánticos con Ruido\par}
+  \vspace{5mm}
+  {\color{qfuchsia}\rule{25mm}{1pt}\par}
+  \vspace{5mm}
+  {\color{qfuchsia}\Large\itshape Umbrales de ruido y ventaja cuántica\par}
+
+  \vspace{2.5cm}
+
+  {\color{qdark}\fontsize{13}{16}\selectfont Tesis de Licenciatura en Ciencias de la Computación\par}
+  \vspace{1.4cm}
+  {\color{qteal}\fontsize{24}{30}\selectfont Zoe Marino\par}
+
+  \vfill
+
+  % directors and place in the bottom left corner, 1cm into the left margin, with
+  % a fuchsia line on the left, mirroring the institution block
+  {\raggedright\noindent\hspace*{-1cm}\hbox{%
+    {\color{qfuchsia}\vrule width 1.2pt}\hspace{4mm}%
+    \begin{tabular}[c]{@{}l@{}}
+      {\color{qfuchsia}\scshape Directores}\\[1mm]
+      {\color{qdark}Gustavo M. Bosyk}\\
+      {\color{qdark}Guido Bellomo}\\[6mm]
+      {\color{qdark}Buenos Aires, \the\year}
+    \end{tabular}}\par}
 \end{titlepage}
 
 \tableofcontents
