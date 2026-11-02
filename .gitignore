@@ -15,6 +15,9 @@ documents/**/*.nav
 documents/**/*.out
 documents/**/*.run.xml
 documents/**/*.snm
-documents/**/*.synctex.gz
+documents/**/*.synctex*
 documents/**/*.toc
 documents/**/*.vrb
+
+# PDF compilado de la tesis (Thesis_Slides.pdf si esta trackeado)
+documents/thesis/Thesis.pdf
