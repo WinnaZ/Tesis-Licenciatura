@@ -297,8 +297,10 @@
 \newcommand{\dmaj}{\delta_{\mathrm{maj}}}
 \newcommand{\dcoh}{\delta_{\mathrm{coh}}}
 \newcommand{\dadv}{\delta_{\mathrm{adv}}}
-\newcommand{\pmax}{p_{\max}}
-\newcommand{\pmin}{p_{\min}}
+% robustos porque \max y \min son frágiles en argumentos móviles, o sea
+% que sin esto no se pueden usar en un epígrafe
+\DeclareRobustCommand{\pmax}{p_{\max}}
+\DeclareRobustCommand{\pmin}{p_{\min}}
 % the noise channel as a gate, crimson like its Kraus operators
 \newcommand{\Egate}{\gate[style={draw=qcrimson, fill=qcrimson!8}]{\canal_\delta}}
 
@@ -344,6 +346,29 @@
 \renewcommand*{\l@subsection}{\def\@linkcolor{qfuchsia}\bfseries\toc@subsection}
 \patchcmd{\toc@chapter}{\hss}{\hss\normalfont}{}{} % regular page number
 \patchcmd{\@dottedtocline}{\hbox{.}}{\hbox{\normalfont.}}{}{} % regular dots
+\makeatother
+
+% Each citation number gets a button on top of its link, with the entry title as
+% tooltip. The viewer otherwise shows the text under the link, which is the number.
+\makeatletter
+\newcount\citetip@n
+\newsavebox\citetip@box
+\newcommand*{\citetip}[3]{%
+  \global\advance\citetip@n\@ne
+  \sbox\citetip@box{#3}%
+  \pdfstringdef\citetip@str{#1}%
+  \leavevmode\hbox{%
+    \usebox\citetip@box
+    \kern-\dimexpr\wd\citetip@box+1pt\relax
+    \pdfextension annot
+      width \dimexpr\wd\citetip@box+2pt\relax
+      height \dimexpr\ht\citetip@box+1pt\relax
+      depth \dimexpr\dp\citetip@box+1pt\relax
+      {/Subtype/Widget/FT/Btn/Ff 65536/F 4/T(citetip\the\citetip@n)%
+       /TU(\citetip@str)/A<</S/GoTo/D(#2)>>}%
+    \kern\dimexpr\wd\citetip@box+1pt\relax}}
+\DeclareFieldFormat{bibhyperref}{%
+  \citetip{\thefield{title}}{cite.\the\c@refsection @\thefield{entrykey}}{\bibhyperref{#1}}}
 \makeatother
 
 % =============================================================================
