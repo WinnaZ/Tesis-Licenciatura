@@ -840,6 +840,88 @@ Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a
   \end{subfigure}
 \end{figure}
 
+\subsection{QFT}
+\label{sec:qft}
+
+Otro algoritmo que conviene conocer es la \emph{transformada cuántica de Fourier}, o QFT. A diferencia de Grover, no resuelve un problema por sí sola, sino que es una pieza que aparece adentro de muchos otros algoritmos, como la estimación de fase o el algoritmo de Shor \cite{nielsen2010quantum}.
+
+Una primera explicación intuitiva vuelve a las monedas. Un estado de la base es como un conjunto de monedas que ya cayeron, cada qubit en cara o en seca. La QFT las vuelve a tirar a todas, y cada una queda girando, así que al medir cualquier resultado sale con la misma probabilidad.
+
+Pero no giran todas igual. Como vimos en la Sección~\ref{sec:estados-medicion}, un qubit que da $0$ o $1$ con probabilidad $1/2$ está sobre el ecuador de la esfera de Bloch, y todavía le queda un ángulo, hacia dónde apunta sobre ese ecuador. La QFT guarda el número de entrada justamente en esos ángulos.
+
+Es como un reloj con varias agujas. Todas se mueven a medida que el número crece, pero cada una a una velocidad distinta. Una da media vuelta por cada unidad del número, otra un cuarto de vuelta, otra un octavo, y así. Mirando hacia dónde apuntan todas a la vez se puede leer el número, igual que con las agujas de un reloj se lee la hora.
+
+Entonces, formalmente, leemos cada cadena de $n$ bits como el número entero que representa en binario, de $0$ a $N - 1$.
+
+\begin{definicion}[Transformada cuántica de Fourier \cite{nielsen2010quantum}]
+\label{def:qft}
+Sea $N = 2^n$. La \emph{transformada cuántica de Fourier} sobre $n$ qubits es la compuerta que actúa sobre la base computacional como
+\[
+\mathrm{QFT}\,|x\rangle = \frac{1}{\sqrt{N}} \sum_{y=0}^{N-1} e^{2\pi i\, x y / N}\, |y\rangle.
+\]
+\end{definicion}
+
+Todas las amplitudes tienen módulo $1/\sqrt{N}$, así que al medir sale cualquier $y$ con probabilidad $1/N$, que es la distribución uniforme. Lo único que cambia de un $x$ a otro son las fases $e^{2\pi i\, x y / N}$, que es justo lo que no se ve al medir.
+
+Con un solo qubit, $N = 2$ y la fase vale $(-1)^{xy}$, así que
+\[
+\mathrm{QFT}\,|0\rangle = \frac{|0\rangle + |1\rangle}{\sqrt{2}}, \qquad \mathrm{QFT}\,|1\rangle = \frac{|0\rangle - |1\rangle}{\sqrt{2}},
+\]
+que es exactamente lo que hace $\PH$. O sea, la QFT de un qubit es la compuerta de Hadamard, y la de muchos qubits es la generalización de lo que hace $\PH$.
+
+Lo que permite armarla con pocas compuertas es que el estado de salida se puede escribir qubit por qubit \cite{nielsen2010quantum},
+\[
+\mathrm{QFT}\,|x\rangle = \frac{1}{\sqrt{N}} \Big(|0\rangle + e^{2\pi i\, x/2}\,|1\rangle\Big) \otimes \Big(|0\rangle + e^{2\pi i\, x/4}\,|1\rangle\Big) \otimes \cdots \otimes \Big(|0\rangle + e^{2\pi i\, x/2^n}\,|1\rangle\Big).
+\]
+Cada factor es un qubit sobre el ecuador, girado un ángulo $2\pi x / 2^k$ alrededor del eje $\ejez$. Esas son las agujas del reloj, el primer qubit gira media vuelta por cada unidad de $x$, el segundo un cuarto de vuelta, y el último apenas $1/2^n$ de vuelta.
+
+Por ejemplo, con $n = 3$ y la entrada $|101\rangle$, que es el número $5$, las tres agujas quedan como en la figura de abajo.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \foreach \i/\ang/\num/\den in {0/180/5/2, 1/90/5/4, 2/225/5/8} {
+      \begin{scope}[xshift=\i*4cm]
+        \draw[gray!60] (0,0) circle (1.1);
+        \draw[gray!50, dashed, thin] (-1.3,0) -- (1.3,0);
+        \draw[gray!50, dashed, thin] (0,-1.3) -- (0,1.3);
+        \node[font=\footnotesize, right] at (1.3,0) {$\ejex$};
+        \node[font=\footnotesize, above] at (0,1.3) {$\ejey$};
+        \fill[qdark] (1.1,0) circle (1.2pt);
+        \draw[qviolet, semithick, -{Stealth[length=5pt]}] (0,0) -- (\ang:1.1);
+        \node[font=\small] at (0,-1.85) {qubit \pgfmathparse{int(\i+1)}\pgfmathresult, $\;2\pi\cdot\num/\den$};
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{Los tres qubits de $\mathrm{QFT}\,|101\rangle$, vistos desde arriba de la esfera de Bloch, sobre el ecuador. Cada aguja marca el ángulo de un qubit, que son $5$ medias vueltas, $5$ cuartos de vuelta y $5$ octavos de vuelta. El punto negro sobre el eje $\ejex$ es $|+\rangle$.}
+  \label{fig:qft-agujas}
+\end{figure}
+
+¿Y cómo se arma cada aguja? Llamemos $R_k$ a la compuerta que le gira la fase a $|1\rangle$ un ángulo $2\pi/2^k$,
+\[
+R_k = \begin{pmatrix} 1 & 0 \\ 0 & e^{2\pi i/2^k} \end{pmatrix},
+\]
+que en la esfera de Bloch es una rotación alrededor del eje $\ejez$, como $\PZ$ pero de una fracción de vuelta. De hecho, $R_1 = \PZ$.
+
+Al primer qubit se le aplica $\PH$, que lo pone a girar según su propio bit, y después una $R_k$ controlada por cada uno de los qubits de abajo, que le van sumando ángulo según los bits que siguen. Con el segundo qubit se hace lo mismo con los que le quedan, y así hasta el último. Como el resultado sale con los qubits en el orden inverso, al final se los da vuelta con intercambios como el de la Sección~\ref{sec:circuitos}. Abajo está el circuito para $n = 3$, con los tres pasos marcados, uno por qubit.
+
+\begin{figure}[H]
+  \centering
+  \begin{quantikz}[row sep={0.9cm,between origins}, column sep=0.55cm]
+    \lstick{$|x_1\rangle$} & \gate{\PH}\gategroup[3,steps=3,style={dashed,rounded corners,inner xsep=3pt}]{paso 1} & \gate{R_2} & \gate{R_3} & \qw\gategroup[3,steps=2,style={dashed,rounded corners,inner xsep=3pt}]{paso 2} & \qw & \qw\gategroup[3,steps=1,style={dashed,rounded corners,inner xsep=3pt}]{paso 3} & \swap{2} & \qw \\
+    \lstick{$|x_2\rangle$} & \qw & \ctrl{-1} & \qw & \gate{\PH} & \gate{R_2} & \qw & \qw & \qw \\
+    \lstick{$|x_3\rangle$} & \qw & \qw & \ctrl{-2} & \qw & \ctrl{-1} & \gate{\PH} & \targX{} & \qw
+  \end{quantikz}
+  \caption{Circuito de la QFT con $n = 3$. En cada paso un qubit recibe su $\PH$ y las fases controladas por los qubits de abajo, y al final el intercambio da vuelta el orden.}
+  \label{fig:qft-circuito}
+\end{figure}
+
+Para $n$ qubits son $n$ compuertas $\PH$ y $n(n-1)/2$ fases controladas, o sea del orden de $n^2$ compuertas. La transformada de Fourier clásica sobre los mismos $N = 2^n$ números necesita, con el mejor algoritmo conocido, del orden de $N \log N = n\, 2^n$ operaciones \cite{nielsen2010quantum}. Pero esa ventaja no se puede usar directamente, porque las amplitudes no se pueden leer, y al medir solo vemos un $y$ al azar.
+
+Donde la QFT se vuelve útil es en el camino inverso. Como es una compuerta, se puede deshacer, y la transformación inversa agarra qubits que ya están girando con los ángulos de un número $y$ y los hace caer a todos juntos en $|y\rangle$. Es lo mismo que hacía $\PH$ con $|+\rangle$ en la Sección~\ref{sec:coherencia-cuantica}, pero con muchas monedas a la vez. Las amplitudes interfieren y toda la probabilidad termina en un solo estado. Y si los ángulos no corresponden justo a ningún número, las monedas no caen todas parejas, y la probabilidad se reparte entre los estados más cercanos.
+
+Mirada con lo que vimos hasta ahora, la QFT sobre un estado de la base hace lo contrario de Grover. Arranca en una distribución determinista, la más concentrada de todas, y termina en $\unif{2^n}$, la de máxima incertidumbre. Y la coherencia va de $0$ al máximo, porque termina con todas las amplitudes del mismo módulo, igual que la superposición uniforme. En el camino inverso pasa todo al revés, la probabilidad se concentra y la coherencia se gasta.
+
 \subsection{Ventaja cuántica}
 \label{sec:ventaja-grover-gawron}
 
