@@ -1,0 +1,728 @@
+\chapter{Tablas y figuras completas}
+\label{chap:apendice}
+
+Los capítulos muestran los umbrales de todos los tamaños juntos y algunas figuras elegidas. Acá va un tamaño por vez, con su tabla y su figura, para las tres familias de barridos.
+
+Cada tabla trae dos columnas que en los capítulos no están, y que hacen falta para poder creerle a los $\varnothing$. Un umbral que dice que la flecha no se rompe es una afirmación sobre miles de corridas, y estas dos columnas muestran por cuánto.
+
+La primera mide qué tan lejos estuvo la flecha de mayorización de romperse. Esa flecha se rompe cuando una curva de Lorenz queda por debajo de la anterior, así que lo que hay que mirar es el hueco entre las dos. Llamemos $F_m$ a la curva de Lorenz del paso $m$, que es la suma acumulada de las probabilidades ordenadas de mayor a menor, y llamemos $M$ al hueco más chico entre dos curvas consecutivas,
+\[
+M(m) = \min_j \left[\, F_{m+1}(j) - F_m(j) \,\right].
+\]
+En el último punto las dos curvas valen $1$, así que $M$ nunca es positivo. Cuando $M(m) = 0$ la curva del paso $m+1$ quedó entera por encima de la anterior y la flecha se cumple, y cuando $M(m) < 0$ se rompe.
+
+La segunda mide lo mismo para la flecha de coherencia. Llamemos $\Delta\widetilde{C}$ a cuánto baja la coherencia entre dos pasos consecutivos,
+\[
+\Delta\widetilde{C}(m) = \widetilde{C}_{\ell_1}(\rho_m) - \widetilde{C}_{\ell_1}(\rho_{m+1}),
+\]
+con $\widetilde{C}_{\ell_1}$ la coherencia normalizada de la Definición~\ref{def:coherencia-l1-normalizada}. Es positivo mientras la coherencia baje, que es lo que esa flecha pide, y negativo cuando sube.
+
+Las columnas de las tablas son el peor valor de cada una sobre todo el barrido, o sea sobre todos los pasos y todas las intensidades de ruido. Un valor del orden de $10^{-16}$ es cero numérico y uno del orden de $10^{-2}$ es una violación de verdad.
+
+\clearpage
+
+\section{Grover}
+
+\subsection{Ruido por compuerta}
+
+Cada tamaño lleva dos figuras. La primera es el barrido grueso, que cubre todo el rango de $\delta$ hasta $0.25$ y muestra la forma de la caída, pero en el que los umbrales quedan pegados al cero y no se ven. La segunda es el barrido fino, que cubre hasta $0.005$ con un paso cien veces más chico, y es donde los umbrales se pueden leer.
+
+Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-6}$, y los de las otras dos secciones no.
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 3$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 8300 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 8100 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 27700 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
+    \textcolor{nbitflip}{Bit flip} & 6600 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 7000 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 4945 & $0$ & -- & $\varnothing$ & $-1 \cdot 10^{-3}$ & $3 \cdot 10^{-1}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 3$, con $\pmin = 0.950$. Los umbrales están en unidades de $10^{-6}$.}
+  \label{tab:ap-compuerta_grueso-n3}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{ap_compuerta_grueso_n3}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 3$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-grueso-n3}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_compuerta_n3}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 3$, ampliado en la franja de los umbrales. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-n3}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 4$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 1226 & 1488 & 1.2 & $\varnothing$ & $-8 \cdot 10^{-2}$ & $8 \cdot 10^{-2}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 1369 & 1961 & 1.4 & $\varnothing$ & $-8 \cdot 10^{-2}$ & $7 \cdot 10^{-2}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 4835 & 4601 & 1.0 & $\varnothing$ & $-1 \cdot 10^{-3}$ & $1 \cdot 10^{-1}$ \\
+    \textcolor{nbitflip}{Bit flip} & 1046 & 1352 & 1.3 & $\varnothing$ & $-9 \cdot 10^{-2}$ & $7 \cdot 10^{-2}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 1211 & 1152 & 1.0 & $\varnothing$ & $-7 \cdot 10^{-2}$ & $9 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 680 & 943 & 1.4 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 4$, con $\pmin = 0.776$. Los umbrales están en unidades de $10^{-6}$.}
+  \label{tab:ap-compuerta_grueso-n4}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{ap_compuerta_grueso_n4}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 4$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-grueso-n4}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_compuerta_n4}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 4$, ampliado en la franja de los umbrales. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-n4}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 5$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 849 & 837 & 1.0 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $3 \cdot 10^{-2}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 978 & 1071 & 1.1 & $\varnothing$ & $-6 \cdot 10^{-2}$ & $3 \cdot 10^{-2}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 3001 & 2684 & 0.9 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $1 \cdot 10^{-1}$ \\
+    \textcolor{nbitflip}{Bit flip} & 707 & 708 & 1.0 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $3 \cdot 10^{-2}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 751 & 672 & 0.9 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $3 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 514 & 543 & 1.1 & $\varnothing$ & $-6 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 5$, con $\pmin = 0.632$. Los umbrales están en unidades de $10^{-6}$.}
+  \label{tab:ap-compuerta_grueso-n5}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{ap_compuerta_grueso_n5}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 5$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-grueso-n5}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_compuerta_n5}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 5$, ampliado en la franja de los umbrales. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-n5}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 6$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 119 & 494 & 4.2 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $1 \cdot 10^{-3}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 143 & 628 & 4.4 & 2821 & $-5 \cdot 10^{-2}$ & $-5 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 402 & 1575 & 3.9 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
+    \textcolor{nbitflip}{Bit flip} & 90 & 383 & 4.3 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $7 \cdot 10^{-4}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 101 & 394 & 3.9 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $2 \cdot 10^{-3}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 79 & 342 & 4.3 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $2 \cdot 10^{-4}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 6$, con $\pmin = 0.451$. Los umbrales están en unidades de $10^{-6}$.}
+  \label{tab:ap-compuerta_grueso-n6}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{ap_compuerta_grueso_n6}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 6$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-grueso-n6}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_compuerta_n6}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 6$, ampliado en la franja de los umbrales. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-n6}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 7$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 121 & 294 & 2.4 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $1 \cdot 10^{-4}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 147 & 378 & 2.6 & 2486 & $-3 \cdot 10^{-2}$ & $-2 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 430 & 964 & 2.2 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $5 \cdot 10^{-3}$ \\
+    \textcolor{nbitflip}{Bit flip} & 95 & 233 & 2.5 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $2 \cdot 10^{-4}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 108 & 241 & 2.2 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $3 \cdot 10^{-5}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 76 & 195 & 2.6 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $4 \cdot 10^{-6}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 7$, con $\pmin = 0.348$. Los umbrales están en unidades de $10^{-6}$.}
+  \label{tab:ap-compuerta_grueso-n7}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{ap_compuerta_grueso_n7}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 7$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-grueso-n7}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_compuerta_n7}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 7$, ampliado en la franja de los umbrales. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-n7}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 8$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 27 & 191 & 7.1 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $8 \cdot 10^{-8}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 32 & 240 & 7.5 & 1204 & $-2 \cdot 10^{-2}$ & $-1 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 97 & 632 & 6.5 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $4 \cdot 10^{-4}$ \\
+    \textcolor{nbitflip}{Bit flip} & 21 & 149 & 7.1 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $4 \cdot 10^{-8}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 25 & 158 & 6.3 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $7 \cdot 10^{-8}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 17 & 127 & 7.5 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $2 \cdot 10^{-10}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 8$, con $\pmin = 0.259$. Los umbrales están en unidades de $10^{-6}$.}
+  \label{tab:ap-compuerta_grueso-n8}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{ap_compuerta_grueso_n8}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 8$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-grueso-n8}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_compuerta_n8}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 8$, ampliado en la franja de los umbrales. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-n8}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 9$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 14 & 125 & 8.9 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $6 \cdot 10^{-11}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 17 & 160 & 9.4 & 815 & $-2 \cdot 10^{-2}$ & $-7 \cdot 10^{-4}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 48 & 415 & 8.6 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $2 \cdot 10^{-5}$ \\
+    \textcolor{nbitflip}{Bit flip} & 11 & 100 & 9.1 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $6 \cdot 10^{-11}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 12 & 105 & 8.8 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $9 \cdot 10^{-12}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 9 & 85 & 9.4 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $6 \cdot 10^{-15}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 9$, con $\pmin = 0.193$. Los umbrales están en unidades de $10^{-6}$.}
+  \label{tab:ap-compuerta_grueso-n9}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{ap_compuerta_grueso_n9}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 9$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-grueso-n9}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_compuerta_n9}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 9$, ampliado en la franja de los umbrales. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-compuerta-n9}
+\end{figure}
+
+\clearpage
+
+\subsection{Ruido por iteración}
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 3$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0866 & $0$ & -- & $\varnothing$ & $-1 \cdot 10^{-1}$ & $2 \cdot 10^{-1}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.1932 & $0$ & -- & $\varnothing$ & $-3 \cdot 10^{-2}$ & $2 \cdot 10^{-1}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $2 \cdot 10^{-1}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.1101 & $0$ & -- & $\varnothing$ & $-5 \cdot 10^{-2}$ & $3 \cdot 10^{-1}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.1086 & $0$ & -- & $\varnothing$ & $-2 \cdot 10^{-1}$ & $1 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0640 & $0$ & -- & $\varnothing$ & $-1 \cdot 10^{-1}$ & $2 \cdot 10^{-1}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 3$, con $\pmin = 0.950$.}
+  \label{tab:ap-iteracion-n3}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_iteracion_n3}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para $n = 3$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-iteracion-n3}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 4$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0204 & 0.0253 & 1.2 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0503 & 0.0685 & 1.4 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0648 & 0.1774 & 2.7 & 0.1339 & $-6 \cdot 10^{-2}$ & $-5 \cdot 10^{-2}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0271 & 0.0249 & 0.9 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $1 \cdot 10^{-1}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0165 & 0.0465 & 2.8 & 0.0347 & $-1 \cdot 10^{-1}$ & $-8 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0144 & 0.0180 & 1.2 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 4$, con $\pmin = 0.776$.}
+  \label{tab:ap-iteracion-n4}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_iteracion_n4}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para $n = 4$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-iteracion-n4}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 5$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0313 & 0.0321 & 1.0 & $\varnothing$ & $-6 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0838 & 0.0995 & 1.2 & $\varnothing$ & $-6 \cdot 10^{-2}$ & $4 \cdot 10^{-2}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.1645 & 0.2035 & 1.2 & 0.2089 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0453 & 0.0336 & 0.7 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $1 \cdot 10^{-1}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0430 & 0.0538 & 1.3 & 0.0553 & $-5 \cdot 10^{-2}$ & $-3 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0225 & 0.0234 & 1.0 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 5$, con $\pmin = 0.632$.}
+  \label{tab:ap-iteracion-n5}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_iteracion_n5}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para $n = 5$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-iteracion-n5}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 6$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0084 & 0.0310 & 3.7 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $5 \cdot 10^{-3}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0241 & 0.1039 & 4.3 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $6 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0450 & 0.1901 & 4.2 & 0.0505 & $-4 \cdot 10^{-2}$ & $-4 \cdot 10^{-2}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0116 & 0.0357 & 3.1 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $6 \cdot 10^{-2}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0114 & 0.0501 & 4.4 & 0.0128 & $-4 \cdot 10^{-2}$ & $-4 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0058 & 0.0229 & 3.9 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $3 \cdot 10^{-3}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 6$, con $\pmin = 0.451$.}
+  \label{tab:ap-iteracion-n6}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_iteracion_n6}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para $n = 6$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-iteracion-n6}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 7$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0117 & 0.0262 & 2.2 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $1 \cdot 10^{-3}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0194 & 0.0943 & 4.9 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $8 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0666 & 0.1575 & 2.4 & 0.0834 & $-2 \cdot 10^{-2}$ & $-8 \cdot 10^{-3}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0174 & 0.0316 & 1.8 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $3 \cdot 10^{-2}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0170 & 0.0411 & 2.4 & 0.0213 & $-2 \cdot 10^{-2}$ & $-8 \cdot 10^{-3}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0083 & 0.0196 & 2.4 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $6 \cdot 10^{-4}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 7$, con $\pmin = 0.348$.}
+  \label{tab:ap-iteracion-n7}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_iteracion_n7}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para $n = 7$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-iteracion-n7}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 8$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0033 & 0.0198 & 6.0 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $1 \cdot 10^{-4}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0082 & 0.0747 & 9.1 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $4 \cdot 10^{-4}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0181 & 0.1216 & 6.7 & 0.0197 & $-1 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0046 & 0.0259 & 5.6 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0046 & 0.0314 & 6.8 & 0.0050 & $-1 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0023 & 0.0149 & 6.5 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $1 \cdot 10^{-4}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 8$, con $\pmin = 0.259$.}
+  \label{tab:ap-iteracion-n8}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_iteracion_n8}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para $n = 8$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-iteracion-n8}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 9$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+    \toprule
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0020 & 0.0152 & 7.6 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $8 \cdot 10^{-6}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0036 & 0.0600 & 16.7 & 0.0224 & $-6 \cdot 10^{-2}$ & $-1 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0096 & 0.0955 & 9.9 & 0.0121 & $-1 \cdot 10^{-2}$ & $-6 \cdot 10^{-3}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0028 & 0.0211 & 7.5 & $\varnothing$ & $-9 \cdot 10^{-3}$ & $8 \cdot 10^{-3}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0024 & 0.0245 & 10.2 & 0.0031 & $-1 \cdot 10^{-2}$ & $-6 \cdot 10^{-3}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0014 & 0.0115 & 8.2 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $3 \cdot 10^{-5}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 9$, con $\pmin = 0.193$.}
+  \label{tab:ap-iteracion-n9}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{ap_iteracion_n9}
+  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para $n = 9$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
+  \label{fig:ap-iteracion-n9}
+\end{figure}
+
+\clearpage
+
+\section{QFT}
+
+La QFT no tiene umbral de ventaja, así que estas tablas tienen un umbral menos. En su lugar, en el epígrafe va $\pmax(0)$, la probabilidad de éxito sin ruido.
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 3$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccc}
+    \toprule
+    Canal & $\dmaj$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & $\varnothing$ & $-9 \cdot 10^{-16}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & $\varnothing$ & $-6 \cdot 10^{-17}$ & $-3 \cdot 10^{-16}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $-4 \cdot 10^{-16}$ & $-3 \cdot 10^{-16}$ \\
+    \textcolor{nbitflip}{Bit flip} & $\varnothing$ & $-8 \cdot 10^{-16}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $-8 \cdot 10^{-16}$ & $-3 \cdot 10^{-16}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & $\varnothing$ & $-8 \cdot 10^{-16}$ & $-2 \cdot 10^{-16}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales de la QFT para $n = 3$, con $\pmax(0) = 0.4105$.}
+  \label{tab:ap-qft-n3}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ap_qft_n3}
+  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para $n = 3$. Los círculos marcan $\dmaj$.}
+  \label{fig:ap-qft-n3}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 4$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccc}
+    \toprule
+    Canal & $\dmaj$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0858 & $-2 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.1353 & $-5 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $-6 \cdot 10^{-16}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.1629 & $-2 \cdot 10^{-3}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $-1 \cdot 10^{-15}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.1163 & $-6 \cdot 10^{-3}$ & $-2 \cdot 10^{-16}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales de la QFT para $n = 4$, con $\pmax(0) = 0.4066$.}
+  \label{tab:ap-qft-n4}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ap_qft_n4}
+  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para $n = 4$. Los círculos marcan $\dmaj$.}
+  \label{fig:ap-qft-n4}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 5$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccc}
+    \toprule
+    Canal & $\dmaj$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0491 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0691 & $-7 \cdot 10^{-2}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $-7 \cdot 10^{-16}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0461 & $-4 \cdot 10^{-2}$ & $-8 \cdot 10^{-17}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $-2 \cdot 10^{-15}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0630 & $-1 \cdot 10^{-2}$ & $-1 \cdot 10^{-16}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales de la QFT para $n = 5$, con $\pmax(0) = 0.4056$.}
+  \label{tab:ap-qft-n5}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ap_qft_n5}
+  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para $n = 5$. Los círculos marcan $\dmaj$.}
+  \label{fig:ap-qft-n5}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 6$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccc}
+    \toprule
+    Canal & $\dmaj$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0371 & $-3 \cdot 10^{-2}$ & $-6 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0574 & $-9 \cdot 10^{-2}$ & $-6 \cdot 10^{-17}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $-9 \cdot 10^{-16}$ & $-8 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0315 & $-6 \cdot 10^{-2}$ & $-6 \cdot 10^{-17}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $-3 \cdot 10^{-15}$ & $-6 \cdot 10^{-17}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0410 & $-2 \cdot 10^{-2}$ & $-6 \cdot 10^{-17}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales de la QFT para $n = 6$, con $\pmax(0) = 0.4054$.}
+  \label{tab:ap-qft-n6}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ap_qft_n6}
+  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para $n = 6$. Los círculos marcan $\dmaj$.}
+  \label{fig:ap-qft-n6}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 7$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccc}
+    \toprule
+    Canal & $\dmaj$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0299 & $-3 \cdot 10^{-2}$ & $-3 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0439 & $-9 \cdot 10^{-2}$ & $-6 \cdot 10^{-17}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $-3 \cdot 10^{-15}$ & $-4 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0226 & $-7 \cdot 10^{-2}$ & $-4 \cdot 10^{-17}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $-4 \cdot 10^{-15}$ & $-3 \cdot 10^{-17}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0298 & $-2 \cdot 10^{-2}$ & $-4 \cdot 10^{-17}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales de la QFT para $n = 7$, con $\pmax(0) = 0.4053$.}
+  \label{tab:ap-qft-n7}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ap_qft_n7}
+  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para $n = 7$. Los círculos marcan $\dmaj$.}
+  \label{fig:ap-qft-n7}
+\end{figure}
+
+\clearpage
+
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{$n = 8$}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccc}
+    \toprule
+    Canal & $\dmaj$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0251 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0335 & $-9 \cdot 10^{-2}$ & $-3 \cdot 10^{-17}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $-1 \cdot 10^{-14}$ & $-3 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0179 & $-9 \cdot 10^{-2}$ & $-3 \cdot 10^{-17}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $-1 \cdot 10^{-14}$ & $-2 \cdot 10^{-17}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0233 & $-3 \cdot 10^{-2}$ & $-2 \cdot 10^{-17}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Umbrales de la QFT para $n = 8$, con $\pmax(0) = 0.4053$.}
+  \label{tab:ap-qft-n8}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ap_qft_n8}
+  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para $n = 8$. Los círculos marcan $\dmaj$.}
+  \label{fig:ap-qft-n8}
+\end{figure}
+
+\clearpage
+
