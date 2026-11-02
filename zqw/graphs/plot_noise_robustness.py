@@ -149,15 +149,21 @@ class PlotNoiseRobustness(Grapher):
             noise_labels.append(line.get_label())
 
             if r.delta_maj is not None:
-                ax.axvline(r.delta_maj, color=color, linewidth=1.5, linestyle=':')
+                ax.plot([r.delta_maj], [float(np.interp(r.delta_maj, deltas, pmaxs))],
+                        marker='o', markersize=11, color=color,
+                        markeredgecolor='white', markeredgewidth=1.5, zorder=5)
 
             if r.delta_adv is not None:
-                ax.axvline(r.delta_adv, color=color, linewidth=1.5, linestyle='--')
+                ax.plot([r.delta_adv], [float(np.interp(r.delta_adv, deltas, pmaxs))],
+                        marker='s', markersize=12, markerfacecolor='white',
+                        markeredgecolor=color, markeredgewidth=2.5, zorder=5)
 
         pmin_handle, pmin_label = None, None
         seen_pmins = set()
         for r in self._results:
-            if r.p_min not in seen_pmins:
+            # p_min es None cuando el barrido no compara contra un umbral de
+            # ventaja, que es el caso de todo lo que no sea busqueda
+            if r.p_min is not None and r.p_min not in seen_pmins:
                 pmin_text = rf'$p_{{\min}}={r.p_min:.3f}$' if self._show_info else r'$p_{\min}$'
                 pmin_handle = ax.axhline(r.p_min, color='red', linewidth=2, linestyle='--',
                                           label=pmin_text)
@@ -165,8 +171,11 @@ class PlotNoiseRobustness(Grapher):
                 seen_pmins.add(r.p_min)
 
         proxy = [
-            Line2D([0], [0], color='gray', linewidth=1.5, linestyle=':', label=r'$\delta_{\rm maj}$'),
-            Line2D([0], [0], color='gray', linewidth=1.5, linestyle='--', label=r'$\delta_{\rm adv}$'),
+            Line2D([0], [0], marker='o', color='gray', markerfacecolor='gray',
+                   markersize=11, linestyle='none', label=r'$\delta_{\rm maj}$'),
+            Line2D([0], [0], marker='s', color='gray', markerfacecolor='white',
+                   markersize=12, markeredgewidth=2.5, linestyle='none',
+                   label=r'$\delta_{\rm adv}$'),
         ]
         top_handles = ([pmin_handle] if pmin_handle is not None else []) + proxy
         top_labels = ([pmin_label] if pmin_label is not None else []) + [h.get_label() for h in proxy]
@@ -175,7 +184,11 @@ class PlotNoiseRobustness(Grapher):
 
         n_vals = sorted({r.n for r in self._results})
         n_str = ', '.join(str(n) for n in n_vals)
-        title = ax.set_title(f'Grover ($n={n_str}$) noise robustness comparison', fontsize=self._fs(fig, 34))
+        # el algoritmo sale de la corrida y no de una constante, porque el mismo
+        # barrido corre sobre cualquiera
+        algo = self._results[0].runs[0].algorithm_name or 'algorithm'
+        algo = {'qft': 'QFT'}.get(algo, algo.title())
+        title = ax.set_title(f'{algo} ($n={n_str}$) noise robustness comparison', fontsize=self._fs(fig, 34))
         xlabel = ax.set_xlabel(rf'{self._results[0].rate_label} error rate $\delta$', fontsize=self._fs(fig, 28))
         ylabel = ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
         ax.tick_params(labelsize=self._fs(fig, 30))

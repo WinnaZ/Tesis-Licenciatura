@@ -10,6 +10,13 @@ from utils.majorization import majorization_persistence
 
 Substep = State | None
 
+# Cuando la flecha se cumple con igualdad exacta M vale cero, y ahi el signo de
+# un redondeo de 1e-16 alcanzaria para darla por rota. Pasa en la QFT, donde el
+# primer Hadamard y la capa final de SWAP no mueven la distribucion. Los
+# artefactos caen entre 1e-16 y 1e-14 y las violaciones reales en 1e-2, asi que
+# cualquier tolerancia entre 1e-13 y 1e-4 da la misma tabla.
+ARROW_TOL = 1e-12
+
 
 @dataclass
 class Step:
@@ -178,7 +185,7 @@ class MultiRunHistory(Saveable):
         return max(float(sum(p[i] for i in idx)) if idx else float(p.max()) for p in states)
 
     def arrow_broken_of(self, run: RunHistory) -> bool:
-        return any(m < 0 for m in self._m_values(run))
+        return any(m < -ARROW_TOL for m in self._m_values(run))
 
     @property
     def pmax_values(self) -> list[float]:
