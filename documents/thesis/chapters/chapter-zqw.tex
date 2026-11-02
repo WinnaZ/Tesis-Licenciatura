@@ -12,7 +12,13 @@ Lo que quedó es una terminal interactiva escrita en Python sobre Qiskit. Desde 
 \section{Diseño polimórfico}
 \label{sec:zqw-diseno}
 
-Un principio de diseño muy útil es el \emph{polimorfismo}. La idea principal siendo que cuando un objeto le manda un mensaje a otro, le dice qué operación quiere, pero no cómo hacerla, porque, como dice Ingalls \cite{ingalls1981design},
+Un principio de diseño muy útil es el \emph{polimorfismo}. La idea es que cuando un objeto le manda un mensaje a otro, le dice qué operación quiere, pero no cómo hacerla.
+
+Para ver por qué eso importa, pensemos en cómo sería sin polimorfismo. Un experimento que tiene que correr un algoritmo tendría que preguntarle primero de qué tipo es, y después decidir él mismo qué hacer en cada caso, con una rama por cada algoritmo que exista. El día que agregamos uno nuevo hay que volver a cada uno de esos lugares a agregar una rama más, o sea que para que ande algo nuevo hay que meter mano en todo lo que ya andaba.
+
+El polimorfismo da vuelta esa relación. El que manda el mensaje no pregunta de qué tipo es el otro ni decide por él, simplemente pide la operación. El que la recibe es el que sabe cómo llevarla a cabo, porque es el que tiene la información para hacerlo, y es el único que la tiene.
+
+Eso es lo que Ingalls pone como principio de diseño \cite{ingalls1981design},
 \begin{quote}
 \emph{El receptor es el que mejor sabe cómo llevar a cabo la operación.}
 \end{quote}
@@ -22,6 +28,7 @@ La idea principal del diseño es polimórfica. De un lado están los algoritmos,
 
 \begin{figure}[H]
   \centering
+  \resizebox{0.85\textwidth}{!}{%
   \begin{forest}
     forked edges,
     for tree={grow'=east, parent anchor=east, child anchor=west, anchor=west,
@@ -60,7 +67,7 @@ La idea principal del diseño es polimórfica. De un lado están los algoritmos,
         [majorization, text=qfuchsia]
       ]
     ]
-  \end{forest}
+  \end{forest}}
   \caption{El modelo de objetos de zqw. Cada rama es una familia y cada hoja un objeto concreto, y lo único que necesitan saber entre ellos es a qué familia pertenece el otro.}
   \label{fig:zqw-arbol}
 \end{figure}
@@ -150,3 +157,64 @@ Con \zqwcmd{save} esa corrida se escribe en disco, y con \zqwcmd{load} vuelve en
   \caption{Arriba la corrida se guarda en disco, abajo, en otra sesión, se carga y se vuelve a dibujar sin simular de nuevo.}
   \label{fig:zqw-save-load}
 \end{figure}
+
+\section{Lo que el diseño nos ahorra}
+\label{sec:zqw-ahorro}
+
+En la sección anterior dijimos que un experimento no necesita saber sobre qué algoritmo corre, y que un algoritmo no necesita saber qué canal de ruido le metieron. Veamos dos casos concretos donde eso se usa.
+
+\subsection{El mismo experimento sobre otro algoritmo}
+\label{sec:zqw-mismo-experimento}
+
+El experimento \zqwexp{shots} de la sección anterior corrió sobre Grover, y su código no nombra a Grover en ningún lado. Entonces se lo podemos pasar a otro algoritmo cambiando una sola palabra del comando.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.51\textwidth]{zqw_run_shots_qft}
+  \caption{El mismo experimento de más arriba, ahora sobre la QFT. Lo único que cambió es el algoritmo que recibe.}
+  \label{fig:zqw-shots-qft}
+\end{figure}
+
+El experimento le pide al algoritmo su versión con $k$ pasos, la corre con $1024$ mediciones y guarda el estado que sale. Esas son las mismas tres preguntas que le hacía a Grover, y la QFT las contesta a su manera sin que el experimento se entere.
+
+Lo interesante es que los números van para el otro lado. En Grover la probabilidad del estado más probable subía de $0.4639$ a $0.8896$ y a $0.9736$, y acá baja de $0.5107$ a $0.2607$ y a $0.1436$. La razón es la entrada, porque sobre un estado de la base computacional la QFT devuelve amplitudes de módulo constante, o sea que desparrama en vez de concentrar.
+
+Un algoritmo que concentra y uno que desparrama, el mismo experimento, el mismo gráfico y ninguna línea de código distinta.
+
+\subsection{Un canal de ruido con dos caras}
+\label{sec:zqw-ruido-dos-caras}
+
+Los canales de ruido son objetos intercambiables, pero además cada canal está definido una sola vez y sabe presentarse de dos maneras distintas.
+
+Un canal queda definido por sus operadores de Kraus, que es la forma en que lo escribimos en el Capítulo~\ref{chap:marco-teorico}. Con eso alcanza para que el canal sepa escribirse adentro de un circuito, qubit por qubit, que es lo que hace cuando se lo pasamos a un algoritmo.
+
+Pero hay otra forma de meter ruido, que es dejar que el simulador lo inyecte después de cada compuerta que ejecuta. Para eso Aer tiene sus propios constructores de canales, y entonces el mismo objeto sabe devolver también esa versión de sí mismo. Un canal, dos caras, y el que lo usa pide la que necesita.
+
+Lo que importa es que las dos caras sean el mismo canal. Para cinco de los seis lo son, y la diferencia entre las dos representaciones queda en el orden de $10^{-15}$, que es precisión de punto flotante. El que se porta distinto es depolarizing, porque los operadores de Kraus lo escriben como
+\[
+\rho \mapsto (1-\alpha)\,\rho + \frac{\alpha}{3}\,(\PX \rho \PX + \PY \rho \PY + \PZ \rho \PZ),
+\]
+y Aer lo escribe como
+\[
+\rho \mapsto (1-\lambda)\,\rho + \lambda\,\frac{\mathbb{I}}{2}.
+\]
+Son el mismo canal cuando
+\[
+\lambda = \frac{4\alpha}{3},
+\]
+así que el parámetro que barremos no significa lo mismo de un lado que del otro. Es una de esas cosas que conviene tener anotada, porque no se nota mirando los números.
+
+\section{Manejo de la persistencia}
+\label{sec:zqw-formato}
+
+Guardar una corrida parece gratis hasta que uno hace la cuenta. Cada paso guarda un estado, y un estado con ruido es una matriz densidad, o sea $4^n$ números complejos de $16$ bytes cada uno. Un barrido multiplica eso por la cantidad de valores de ruido que probó.
+
+Para que se vea, un barrido de siete qubits con ruido por compuerta ocupa $5.9$ GB en disco, y ese es de los chicos. Guardar la matriz de cada paso de todos los barridos que corrimos habría costado $3.96$ TB.
+
+Ahora, de todo lo que le preguntamos después a esa corrida, lo único que necesita la matriz entera es volver a evolucionarla. Las probabilidades, la pureza, la entropía y la coherencia son todos números que se leen de la matriz y después se quedan solos. La matriz es cara de guardar y barata de volver a calcular, porque el código es determinista y correr de nuevo da exactamente lo mismo.
+
+Entonces el archivo se escribe en dos partes, primero la versión liviana de la corrida y después la completa. Cada parte queda autocontenida, así que leer la liviana nunca toca los gigabytes que vienen atrás. Ese mismo barrido de siete qubits que pesa $5.9$ GB tiene una parte liviana de $26$ MB, y levantarla no cuesta nada. Los tamaños más grandes directamente se corrieron sin guardar la matriz, así que de esos $4$ TB quedaron $88.8$ GB en disco. Y de esos $88.8$ GB, lo único que leemos para sacar cualquier número de esta tesis son los $6.3$ GB de partes livianas.
+
+Hay un detalle lindo en qué se guarda. La pureza y la entropía se calculan de la matriz y se anotan antes de tirarla, igual que las probabilidades. La coherencia también, pero por una razón más fuerte. La coherencia $l_1$ es la suma del módulo de todo lo que está fuera de la diagonal, así que necesita cada elemento por separado y no se reconstruye después. En cambio la coherencia relativa de entropía sale de la diagonal y de los autovalores, que es información que ya estamos guardando, así que esa se puede recuperar en cualquier momento.
+
+O sea que la pregunta de qué guardar no es cuánto ocupa cada cosa, sino cuál se puede volver a calcular y cuál no.
