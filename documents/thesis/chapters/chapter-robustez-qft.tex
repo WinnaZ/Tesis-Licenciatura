@@ -54,6 +54,8 @@ Acá hay un solo modelo. El circuito de la QFT procesa un qubit por vez, y despu
 
 La capa de \textcolor{qnavy}{SWAP} del final queda sin ruido, porque el canal va adentro del bucle de pasos de qubit.
 
+Antes de mirar los números conviene decir qué esperamos. En Grover la flecha se rompe en la última iteración porque es la que menos le suma al estado marcado, o sea que hay un paso más débil que los demás y el ruido lo encuentra. La QFT no tiene esa forma. Cada paso duplica la probabilidad del elemento más probable, así que ningún paso es el flojo, y lo esperable es que aguante más ruido que Grover.
+
 Hay una diferencia importante con el capítulo anterior. De la QFT se puede hablar de las dos flechas pero no de la ventaja, porque el criterio de Gawron cuenta cuántas veces hay que repetir una búsqueda no estructurada para tener confianza en el resultado, y eso no tiene análogo acá. Entonces en este capítulo hay dos umbrales y no tres.
 
 \begin{table}[H]
@@ -63,7 +65,7 @@ Hay una diferencia importante con el capítulo anterior. De la QFT se puede habl
     \toprule
     {\bfseries Canales de ruido} & \textcolor{ndepolarizing}{Depolarizing}, \textcolor{nampdamping}{Amplitude damping} \\
     & \textcolor{nphasedamping}{Phase damping}, \textcolor{nbitflip}{Bit flip} \\
-    & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-phase flip} \\
+    & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-\cpfl{}} \\
     {\bfseries Qubits} & $n = 3, \dots, 8$ \\
     {\bfseries Intensidad del ruido} & $\delta \in [0,\ 0.25]$, paso $10^{-4}$ \\
     \bottomrule
@@ -100,7 +102,7 @@ donde los dos primeros valores son iguales por el \textcolor{qhadamard}{Hadamard
 
 De acá sale que la flecha no se puede romper ni en el primer paso ni en el último.
 
-Y sale algo más, que es una trampa al leer los datos. Como $M$ vale exactamente cero en esos dos pasos, el signo de un redondeo de $10^{-16}$ alcanza para que el barrido dé la flecha por rota. Con \textcolor{nphaseflip}{phase flip} en $n = 8$, por ejemplo, el barrido reporta que se rompe en $\delta = 0$, o sea con el algoritmo ideal y sin nada de ruido. Por eso todos los umbrales de este capítulo están recalculados con una tolerancia de $10^{-12}$, que saca esos dos pasos del medio y deja los que violan de verdad, que están en $10^{-2}$.
+Y sale algo más, que es una trampa al leer los datos. Como $M$ vale exactamente cero en esos dos pasos, el signo de un redondeo de $10^{-16}$ alcanza para que el barrido dé la flecha por rota. Con \cpfl{} en $n = 8$, por ejemplo, el barrido reporta que se rompe en $\delta = 0$, o sea con el algoritmo ideal y sin nada de ruido. Por eso todos los umbrales de este capítulo están recalculados con una tolerancia de $10^{-12}$, que saca esos dos pasos del medio y deja los que violan de verdad, que están en $10^{-2}$.
 
 \subsection{Umbrales de mayorización}
 \label{sec:qft-umbrales}
@@ -122,29 +124,29 @@ Lo primero es chequear que la elección de la fase haya hecho lo que tenía que 
     \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \textcolor{nbitflip}{Bit flip} & $\varnothing$ & 0.1629 & 0.0461 & 0.0315 & 0.0226 & 0.0179 \\
     \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & $\varnothing$ & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & $\varnothing$ & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 \\
     \bottomrule
   \end{tabular*}
   \caption{Probabilidad de éxito sin ruido y $\dmaj$ de cada canal en la QFT. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido.}
   \label{tab:qft-umbrales}
 \end{table}
 
-Lo primero que salta es que hay dos canales que nunca rompen la flecha. Phase flip y phase damping la dejan entera en los seis tamaños y en todo el rango de $\delta$, con el $M$ más negativo de los dos en $-1.1 \cdot 10^{-14}$, que es cero numérico.
+Lo primero que salta es que hay dos canales que nunca rompen la flecha. \Cpfl{} y \cpdm{} la dejan entera en los seis tamaños y en todo el rango de $\delta$, con el $M$ más negativo de los dos en $-1.1 \cdot 10^{-14}$, que es cero numérico.
 
 Son los dos canales que no mueven las poblaciones, porque dejan quieta la diagonal y solo achican lo que está fuera de ella. Y como la flecha de mayorización mira justamente la distribución de probabilidad, un canal que no la toca directamente no la puede romper.
 
 Lo segundo es que en $n = 3$ no la rompe ninguno de los seis. Con tres qubits y cuatro pasos los seis canales dejan $M$ en el orden de $10^{-16}$ en todo el rango, mientras la probabilidad de éxito cae de $0.4105$ a $0.17$. O sea que el ruido degrada el algoritmo sin romperle el orden.
 
-Lo tercero es cómo baja el umbral con el tamaño. Con bit flip va $0.1629$, $0.0461$, $0.0315$, $0.0226$ y $0.0179$ de $n = 4$ a $n = 8$, o sea factores de $3.53$, $1.46$, $1.39$ y $1.26$. Baja, pero cada vez más despacio, así que no es una potencia del tamaño.
+Lo tercero es cómo baja el umbral con el tamaño. Con \cbfl{} va $0.1629$, $0.0461$, $0.0315$, $0.0226$ y $0.0179$ de $n = 4$ a $n = 8$, o sea factores de $3.53$, $1.46$, $1.39$ y $1.26$. Baja, pero cada vez más despacio, así que no es una potencia del tamaño.
 
 \begin{figure}[H]
   \centering
-  \placeholder{Probabilidad de éxito contra intensidad del ruido para los seis canales, con $n = 6$, y las verticales de $\dmaj$ de cada canal.}
-  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para los seis canales y $n = 6$.}
+  \includegraphics[width=\textwidth]{zqw_robustez_qft_n6}
+  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para los seis canales y $n = 6$. Los círculos marcan $\dmaj$, y los dos canales que no tienen círculo son los que no rompen la flecha.}
   \label{fig:qft-n6}
 \end{figure}
 
-Dónde se rompe también es distinto de Grover. En $n = 8$, que tiene nueve pasos, la ruptura cae en el paso $8$ para depolarizing, amplitude damping y bit flip, y en el $7$ para bit-phase flip. Nunca en el último, por la permutación, y nunca en el primero, por el \textcolor{qhadamard}{Hadamard}.
+Dónde se rompe también es distinto de Grover. En $n = 8$, que tiene nueve pasos, la ruptura cae en el paso $8$ para \cdep{}, \camp{} y \cbfl{}, y en el $7$ para \cbpf{}. Nunca en el último, por la permutación, y nunca en el primero, por el \textcolor{qhadamard}{Hadamard}.
 
 La razón de fondo es que la QFT concentra parejo. La probabilidad del elemento más probable arranca en $1/N$, no se mueve en el primer paso, y de ahí en más se duplica en cada paso hasta llegar a $4/\pi^2$. Para $n = 8$ va
 \[
@@ -179,14 +181,14 @@ Los dos barridos aplican el mismo canal una vez por bloque sobre la misma grilla
     \textcolor{nphasedamping}{Phase damping} & $=$ & G & G & G & G & G \\
     \textcolor{nbitflip}{Bit flip} & G & 6.01 & 1.02 & 2.72 & 1.30 & 3.89 \\
     \textcolor{nphaseflip}{Phase flip} & G & G & G & G & G & G \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & G & 8.08 & 2.80 & 7.07 & 3.59 & 10.13 \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & G & 8.08 & 2.80 & 7.07 & 3.59 & 10.13 \\
     \bottomrule
   \end{tabular*}
   \caption{Cociente entre el $\dmaj$ de la QFT y el de Grover con ruido por iteración. Mayor que $1$ es que la QFT aguanta más. La G es que solo Grover rompe la flecha, y el $=$ que no la rompe ninguno de los dos. En negrita, el único caso en que Grover aguanta más.}
   \label{tab:qft-vs-grover}
 \end{table}
 
-En los $20$ casos donde las dos rompen la flecha, la QFT aguanta más en $19$, con cocientes de $1.02$ a $10.13$. El único donde no es amplitude damping en $n = 5$, con $0.82$.
+En los $20$ casos donde las dos rompen la flecha, la QFT aguanta más en $19$, con cocientes de $1.02$ a $10.13$. El único donde no es \camp{} en $n = 5$, con $0.82$.
 
 A eso hay que sumarle los $15$ casos donde rompe Grover y la QFT no, y ninguno al revés. Son los dos canales de defasaje en casi todos los tamaños, más los cinco canales que rompen en Grover con $n = 3$, donde la QFT no rompe con ninguno.
 

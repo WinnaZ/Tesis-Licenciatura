@@ -7,6 +7,8 @@ Esa equivalencia se apoya enteramente en que el estado sea puro, y el ruido es j
 
 Lo que encontramos es que las dos flechas se separan, pero nunca de cualquier manera.
 
+Lo que sigue no tiene todo el mismo peso, así que conviene decir de entrada cuánto vale cada cosa. Hay un resultado que queda forzado por la estructura y no depende de qué canales probamos. Hay dos que quedan medidos en todos los tamaños y canales, pero medidos y no demostrados. Hay dos cuentas que explican los números y los vuelven predecibles. Y hay una hipótesis que dos algoritmos sostienen y que no alcanza para afirmar.
+
 \section{\texorpdfstring{Orden entre $\dmaj$ y $\dadv$}{Orden entre delta maj y delta adv}}
 \label{sec:conc-avisa}
 
@@ -18,7 +20,7 @@ Y no avisa por poco. En $n = 9$ la flecha se rompe entre $8.6$ y $9.4$ veces ant
 
 Lo más útil es que la brecha crece con el tamaño del problema. O sea que el aviso es más temprano justamente en los problemas grandes, que son los que importan.
 
-Esto no vale en los tamaños chicos. En $n = 4$ y $n = 5$ hay siete casos donde la ventaja se pierde antes de que la flecha se rompa. Son tamaños donde Grover apenas tiene ventaja para perder, porque $\pmin$ está alto, y en $n = 3$ directamente no la tiene ni sin ruido.
+Esto no vale en los tamaños chicos, y es una corrección a lo que se creía. En el trabajo previo, con tres tamaños y dos canales, el orden se cumplía siempre \cite{marino2026majorization}. Con siete tamaños y seis canales aparecen siete casos, en $n = 4$ y $n = 5$, donde la ventaja se pierde antes de que la flecha se rompa. Son tamaños donde Grover apenas tiene ventaja para perder, porque $\pmin$ está alto, y en $n = 3$ directamente no la tiene ni sin ruido.
 
 \section{\texorpdfstring{Orden entre $\dmaj$ y $\dcoh$ con ruido}{Orden entre delta maj y delta coh con ruido}}
 \label{sec:conc-separan}
@@ -44,7 +46,7 @@ Por eso se rompen juntas. Si nos pasamos del paso óptimo $p$ baja, las sumas pa
 
 Lo que sostiene todo eso es que el estado sea puro. En un estado puro las amplitudes quedan determinadas por $p$, y con ellas lo que está fuera de la diagonal, que es de donde sale la coherencia.
 
-Un estado mezclado rompe esa atadura. La diagonal y lo de afuera pasan a moverse por separado, y el ejemplo extremo es phase damping, que achica lo de afuera de la diagonal sin tocar la diagonal, o sea que cambia la coherencia dejando $p$ exactamente igual.
+Un estado mezclado rompe esa atadura. La diagonal y lo de afuera pasan a moverse por separado, y el ejemplo extremo es \cpdm{}, que achica lo de afuera de la diagonal sin tocar la diagonal, o sea que cambia la coherencia dejando $p$ exactamente igual.
 
 Ahí es donde las dos flechas dejan de ser la misma cosa.
 
@@ -59,6 +61,10 @@ Y eso no es suerte, está forzado. Los seis canales son operaciones incoherentes
 Entonces el ruido empuja a favor de una flecha y en contra de la otra. Mientras el ruido sea incoherente, la de mayorización va a ser siempre la que ceda primero, y eso vale más allá de los seis canales que probamos.
 
 Es un resultado que no era el esperable. De las dos, la coherencia es la que suele llamarse el recurso cuántico, y uno diría que es la delicada. Medido, la sensible es la otra.
+
+Esto es lo más firme que deja la tesis. El Teorema~\ref{teo:flechas-equivalentes} vale para estados puros, y su generalización a estados mixtos había quedado planteada como problema abierto \cite{marino2026majorization}. Lo que se aporta acá son dos mitades de esa respuesta. La medida, que en los $84$ casos la dirección nunca se invierte. Y la estructural, que mientras el ruido sea una operación incoherente la dirección está forzada, sin importar qué canal sea.
+
+Lo que falta es la demostración para estados mixtos, y no se sigue de lo anterior, porque el resultado de Du, Bai y Guo en el que se apoya el teorema es para estados puros \cite{du2015conditions}.
 
 Lo que no vale es la cadena entera. Uno esperaría
 \[
@@ -93,7 +99,7 @@ Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajust
     \midrule
     \textcolor{nbitflip}{Bit flip} & 2.13 & 0.00282 & 0.00280 & $0.7\%$ \\
     \textcolor{ndepolarizing}{Depolarizing} & 1.54 & 0.00204 & 0.00200 & $1.9\%$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 1.09 & 0.00145 & 0.00140 & $3.4\%$ \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 1.09 & 0.00145 & 0.00140 & $3.4\%$ \\
     \textcolor{nphasedamping}{Phase damping} & 7.63 & 0.01010 & 0.00960 & $5.3\%$ \\
     \textcolor{nphaseflip}{Phase flip} & 1.96 & 0.00259 & 0.00240 & $8.0\%$ \\
     \textcolor{nampdamping}{Amplitude damping} & 3.69 & 0.00488 & 0.00360 & $35.6\%$ \\
@@ -103,7 +109,7 @@ Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajust
   \label{tab:conc-prediccion}
 \end{table}
 
-Amplitude damping es el único que falla, y falla donde tenía que fallar. La cuenta supone que la flecha se rompe en la última iteración, y con ese canal, de $n = 7$ en adelante, se rompe en la segunda.
+\Camp{} es el único que falla, y falla donde tenía que fallar. La cuenta supone que la flecha se rompe en la última iteración, y con ese canal, de $n = 7$ en adelante, se rompe en la segunda.
 
 Eso lo vuelve la excepción de siempre. Es el único canal que no es unital, y esa sola propiedad explica las cuatro rarezas que le fuimos encontrando, que rompa la flecha de coherencia donde los otros no, que la de mayorización se le rompa en la segunda iteración, que su coherencia final crezca con el ruido en vez de bajar, y que se escape de esta cuenta.
 
@@ -114,7 +120,7 @@ Grover no es el único algoritmo con flecha de mayorización, así que la pregun
 
 La QFT resultó ser más robusta que Grover en todo lo que medimos menos un caso. En los diecinueve tamaños y canales donde las dos rompen la flecha, la QFT aguanta más en dieciocho, y además hay quince casos donde rompe Grover y la QFT no.
 
-Su flecha de coherencia no se rompe nunca, en ninguno de los treinta y seis barridos. Y hay dos canales, phase damping y phase flip, que tampoco le rompen la de mayorización en ningún tamaño ni con ningún ruido, porque son los dos que no mueven las poblaciones.
+Su flecha de coherencia no se rompe nunca, en ninguno de los treinta y seis barridos. Y hay dos canales, \cpdm{} y \cpfl{}, que tampoco le rompen la de mayorización en ningún tamaño ni con ningún ruido, porque son los dos que no mueven las poblaciones.
 
 Eso deja una explicación posible, que es cómo concentra cada uno.
 

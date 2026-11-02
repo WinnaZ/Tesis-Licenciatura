@@ -5,6 +5,8 @@ En el Capítulo~\ref{chap:flecha-mayorizacion} vimos que Grover tiene flecha de 
 
 Las computadoras cuánticas reales son ruidosas. El ruido empuja al estado hacia la distribución uniforme, que es justo la dirección contraria a la que lo empuja el algoritmo, así que en cada iteración las dos cosas compiten. Lo que nos preguntamos acá es qué le pasa a cada flecha en esa pelea, con cuánto ruido se rompe, y qué tiene que ver ese punto con el punto en el que Grover deja de tener ventaja cuántica.
 
+Este capítulo extiende un trabajo previo \cite{marino2026majorization}, donde se estudió la flecha de mayorización en Grover con dos canales de ruido, tres tamaños y un solo modelo de ruido. Acá son los seis canales de la Sección~\ref{sec:modelos-ruido}, de tres a nueve qubits, y los dos modelos de ruido. Y además de la flecha de mayorización se mide la de coherencia, que en aquel trabajo quedó planteada pero no medida.
+
 \section{Tres umbrales de ruido}
 \label{sec:umbrales}
 
@@ -125,6 +127,8 @@ Y como el ruido por compuerta aplica el canal muchas más veces por iteración q
 
 Para este experimento zqw usa como backend a Aer, el simulador de Qiskit. El circuito se transpila a compuertas de un qubit y CNOT, y Aer aplica el canal de ruido después de cada una de esas compuertas. En las CNOT, que actúan sobre dos qubits, el canal se aplica sobre cada uno de los dos.
 
+Esa última decisión, la de aplicar un canal independiente a cada qubit de la CNOT en lugar de un único canal de dos qubits, hace que el ruido acumulado no sea el mismo que en el trabajo previo \cite{marino2026majorization}. Entonces los umbrales de este capítulo no son directamente comparables con los de ahí, y la diferencia se nota sobre todo en \cdep{}, que es el canal cuya versión de dos qubits más se aparta de aplicar dos veces la de uno.
+
 Para cada valor de $\delta$ se corrió Grover con un solo estado marcado, paso por paso hasta la iteración óptima. Después de cada iteración se guardó la matriz de densidad exacta, sin medir, y de esas matrices salen los tres umbrales. Los parámetros del barrido son los de la siguiente tabla.
 
 \begin{table}[H]
@@ -134,7 +138,7 @@ Para cada valor de $\delta$ se corrió Grover con un solo estado marcado, paso p
     \toprule
     \textcolor{qgreen}{\bfseries Canales de ruido} & \textcolor{ndepolarizing}{Depolarizing}, \textcolor{nampdamping}{Amplitude damping} \\
     & \textcolor{nphasedamping}{Phase damping}, \textcolor{nbitflip}{Bit flip} \\
-    & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-phase flip} \\
+    & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-\cpfl{}} \\
     \textcolor{qgreen}{\bfseries Qubits} & $n = 3, \dots, 9$ \\
     \textcolor{qgreen}{\bfseries Intensidad del ruido} & $\delta \in [0,\ 0.25]$, paso $10^{-4}$ \\
     & $\delta \in [0,\ 0.005]$, paso $10^{-6}$ a $5 \cdot 10^{-6}$, cerca de los umbrales \\
@@ -213,7 +217,7 @@ En la figura de abajo cada umbral queda con entre $79$ y $402$ puntos de grilla 
   \label{fig:por-compuerta-n6-zoom}
 \end{figure}
 
-Miremos depolarizing, en rosa. El círculo marca $\dmaj$, donde se rompe la flecha de mayorización, y el cuadrado marca $\dadv$, donde la probabilidad de éxito cruza $\pmin$. La flecha de mayorización se rompe con unas cuatro veces menos ruido del que hace falta para perder la ventaja, cuando Grover todavía acierta con probabilidad $0.80$.
+Miremos \cdep{}, en rosa. El círculo marca $\dmaj$, donde se rompe la flecha de mayorización, y el cuadrado marca $\dadv$, donde la probabilidad de éxito cruza $\pmin$. La flecha de mayorización se rompe con unas cuatro veces menos ruido del que hace falta para perder la ventaja, cuando Grover todavía acierta con probabilidad $0.80$.
 
 Y se rompe como esperábamos en la Sección~\ref{sec:donde-ruido}, en la última iteración y en el estado marcado. Justo antes de $\dmaj$, la última iteración todavía le suma un poco al estado marcado, que pasa de $0.80150$ a $0.80154$. En $\dmaj$ ya le resta, y pasa de $0.80026$ a $0.80007$.
 
@@ -226,7 +230,7 @@ Las curvas tienen quiebres, y cada quiebre es un valor de $\delta$ donde la mejo
 
 La tabla de abajo tiene los tres umbrales de todos los tamaños. En cada canal están uno debajo del otro, así que en cada columna se puede comparar directamente el $\dmaj$ con el $\dadv$ del mismo canal. Si $\dmaj$ es más chico, la flecha de mayorización se rompe antes de que se pierda la ventaja, que es lo que queremos ver. Los casos donde pasa al revés están en negrita.
 
-Con este modelo los umbrales son muy chicos, así que en la tabla de abajo están en unidades de $10^{-6}$. Por ejemplo, el $920$ de depolarizing en $n = 4$ quiere decir que la flecha de mayorización se rompe con
+Con este modelo los umbrales son muy chicos, así que en la tabla de abajo están en unidades de $10^{-6}$. Por ejemplo, el $920$ de \cdep{} en $n = 4$ quiere decir que la flecha de mayorización se rompe con
 \[
 \delta = 920 \cdot 10^{-6} = 0.00092.
 \]
@@ -261,7 +265,7 @@ Con este modelo los umbrales son muy chicos, así que en la tabla de abajo está
     & $\dadv$ & 0 & \textbf{1152} & \textbf{672} & 394 & 241 & 158 & 105 \\
     & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \midrule
-    \textcolor{nbitphaseflip}{Bit-phase flip} & $\dmaj$ & 4945 & 680 & 514 & 79 & 76 & 17 & 9 \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & $\dmaj$ & 4945 & 680 & 514 & 79 & 76 & 17 & 9 \\
     & $\dadv$ & 0 & 943 & 543 & 342 & 195 & 127 & 82 \\
     & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \bottomrule
@@ -283,16 +287,16 @@ El caso $n = 3$ queda afuera de la figura. Con tres qubits hace falta acertar co
 
 De $n = 6$ en adelante la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales, y en $n = 9$ entre $8.65$ y $9.41$ veces antes. Entonces, en problemas de ese tamaño, mirar la flecha de mayorización avisa que el algoritmo se está degradando bastante antes de que deje de servir.
 
-En $n = 4$ y $n = 5$ no siempre pasa. Con phase damping y phase flip la ventaja se pierde antes de que se rompa la flecha de mayorización en los dos tamaños, y con depolarizing en $n = 5$. Bit flip en $n = 5$ queda prácticamente empatado, la flecha de mayorización se rompe en $707$ y la ventaja se pierde en $708$.
+En $n = 4$ y $n = 5$ no siempre pasa. Con \cpdm{} y \cpfl{} la ventaja se pierde antes de que se rompa la flecha de mayorización en los dos tamaños, y con \cdep{} en $n = 5$. \Cbfl{} en $n = 5$ queda prácticamente empatado, la flecha de mayorización se rompe en $707$ y la ventaja se pierde en $708$.
 
-El cociente crece con $n$, pero no en todos los pasos. En $n = 5$ y en $n = 7$ baja respecto del tamaño anterior, y en los seis canales a la vez.
+El cociente crece con $n$, pero no en todos los pasos. En $n = 5$ y en $n = 7$ baja respecto del tamaño anterior, y en los seis canales a la vez. Con tres tamaños esa bajada no se ve, y por eso en el trabajo previo el cociente parecía crecer parejo \cite{marino2026majorization}.
 
-En los $42$ casos la flecha de mayorización se rompe en la última iteración, y en casi todos en el estado marcado, igual que en el ejemplo de $n = 6$. Las únicas excepciones son amplitude damping, phase damping y phase flip en $n = 3$, que se rompen en la última iteración pero por la cola de la distribución, o sea, en los últimos puntos de la curva de Lorenz, los de las probabilidades más chicas.
+En los $42$ casos la flecha de mayorización se rompe en la última iteración, y en casi todos en el estado marcado, igual que en el ejemplo de $n = 6$. Las únicas excepciones son \camp{}, \cpdm{} y \cpfl{} en $n = 3$, que se rompen en la última iteración pero por la cola de la distribución, o sea, en los últimos puntos de la curva de Lorenz, los de las probabilidades más chicas.
 
 \subsection{Canales de ruido isomorfos}
 \label{sec:phase-damping-flip}
 
-Las filas de phase damping y phase flip tienen números distintos, pero los dos son el mismo canal. Como vimos en la Sección~\ref{sec:modelos-ruido}, los dos dejan quieta la diagonal y achican lo que está fuera de ella, phase damping por un factor $\sqrt{1-\delta}$ y phase flip por un factor $1-2\delta$. Entonces phase damping con intensidad $\delta$ es exactamente phase flip con otra intensidad. Llamemos $\delta'$ a esa otra intensidad, que es la que cumple
+Las filas de \cpdm{} y \cpfl{} tienen números distintos, pero los dos son el mismo canal. Como vimos en la Sección~\ref{sec:modelos-ruido}, los dos dejan quieta la diagonal y achican lo que está fuera de ella, \cpdm{} por un factor $\sqrt{1-\delta}$ y \cpfl{} por un factor $1-2\delta$. Entonces \cpdm{} con intensidad $\delta$ es exactamente \cpfl{} con otra intensidad. Llamemos $\delta'$ a esa otra intensidad, que es la que cumple
 \[
 1 - 2\delta' = \sqrt{1-\delta}.
 \]
@@ -300,22 +304,22 @@ Para $\delta$ chico eso da
 \[
 \delta' \approx \frac{\delta}{4},
 \]
-así que phase damping parece aguantar unas cuatro veces más ruido, pero es solo que su $\delta$ mide el ruido en otra escala. Por ejemplo, el $\dmaj$ de phase damping en $n = 4$ es $4835$, que pasado a la escala de phase flip da $1210$, y el de phase flip es $1211$. Por eso en la figura de los cocientes las dos curvas van casi juntas.
+así que \cpdm{} parece aguantar unas cuatro veces más ruido, pero es solo que su $\delta$ mide el ruido en otra escala. Por ejemplo, el $\dmaj$ de \cpdm{} en $n = 4$ es $4835$, que pasado a la escala de \cpfl{} da $1210$, y el de \cpfl{} es $1211$. Por eso en la figura de los cocientes las dos curvas van casi juntas.
 
 \subsection{La flecha de coherencia}
 \label{sec:compuerta-coherencia}
 
-La flecha de coherencia, con este modelo, solo se rompe con amplitude damping. En todos los tamaños se rompe bastante después que la de mayorización, entre $6$ y $48$ veces después, y también después de que se pierde la ventaja.
+La flecha de coherencia, con este modelo, solo se rompe con \camp{}. En todos los tamaños se rompe bastante después que la de mayorización, entre $6$ y $48$ veces después, y también después de que se pierde la ventaja.
 
 La razón está en hacia dónde empuja cada canal. Cinco de los seis son unitales, o sea que dejan quieto al estado maximamente mezclado. Ese estado no tiene nada fuera de la diagonal, así que su coherencia es cero, y además ninguna compuerta lo mueve de ahí. Entonces, con esos cinco canales, cuanto más ruido hay más se acerca la corrida a ese estado, y la coherencia puede bajar paso a paso hasta cero sin encontrar piso.
 
-Se ve en los números. En $n = 6$ con $\delta = 0.005$, la coherencia del último paso queda en $0.0013$ con depolarizing, $0.0005$ con bit flip, $0.0016$ con phase flip y $0.0001$ con bit-phase flip, y la probabilidad de cada resultado queda en $0.0158$, contra el $0.0156$ del estado maximamente mezclado.
+Se ve en los números. En $n = 6$ con $\delta = 0.005$, la coherencia del último paso queda en $0.0013$ con \cdep{}, $0.0005$ con \cbfl{}, $0.0016$ con \cpfl{} y $0.0001$ con \cbpf{}, y la probabilidad de cada resultado queda en $0.0158$, contra el $0.0156$ del estado maximamente mezclado.
 
-Amplitude damping es el único que no es unital. Su punto fijo no es el estado maximamente mezclado sino $|0\cdots0\rangle$, así que la corrida no termina de mezclarse del todo y se queda en un estado que todavía tiene coherencia. La coherencia deja de bajar, se planta en un valor y ahí es donde se rompe la flecha.
+\Camp{} es el único que no es unital. Su punto fijo no es el estado maximamente mezclado sino $|0\cdots0\rangle$, así que la corrida no termina de mezclarse del todo y se queda en un estado que todavía tiene coherencia. La coherencia deja de bajar, se planta en un valor y ahí es donde se rompe la flecha.
 
 Por eso la ruptura es chiquita. En $n = 6$, justo en $\dcoh$, la coherencia va $0.9957$, $0.4825$, $0.2102$, $0.0838$, $0.0354$, $0.0266$ y $0.0266$, o sea que los dos últimos pasos ya son el mismo número, y lo que la rompe es una diferencia de $4 \cdot 10^{-6}$ en el último.
 
-Y cuanto más ruido se le mete, más alto queda ese piso. Con amplitude damping la coherencia del último paso en $n = 6$ va $0.0317$, $0.0226$, $0.0278$ y $0.0425$ para $\delta$ de $0.001$, $0.002$, $0.003$ y $0.005$, o sea que se da vuelta y empieza a crecer, mientras que en los otros cuatro canales sigue bajando.
+Y cuanto más ruido se le mete, más alto queda ese piso. Con \camp{} la coherencia del último paso en $n = 6$ va $0.0317$, $0.0226$, $0.0278$ y $0.0425$ para $\delta$ de $0.001$, $0.002$, $0.003$ y $0.005$, o sea que se da vuelta y empieza a crecer, mientras que en los otros cuatro canales sigue bajando.
 
 \section[Ruido por iteración]{\textcolor{qnavy}{Ruido por iteración}}
 \label{sec:ruido-por-iteracion}
@@ -331,7 +335,7 @@ Acá el canal se aplica muchas menos veces, así que los umbrales son mucho más
     \toprule
     \textcolor{qnavy}{\bfseries Canales de ruido} & \textcolor{ndepolarizing}{Depolarizing}, \textcolor{nampdamping}{Amplitude damping} \\
     & \textcolor{nphasedamping}{Phase damping}, \textcolor{nbitflip}{Bit flip} \\
-    & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-phase flip} \\
+    & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-\cpfl{}} \\
     \textcolor{qnavy}{\bfseries Qubits} & $n = 3, \dots, 9$ \\
     \textcolor{qnavy}{\bfseries Intensidad del ruido} & $\delta \in [0,\ 0.25]$, paso $10^{-4}$ \\
     \bottomrule
@@ -354,7 +358,7 @@ La figura de abajo muestra el mismo caso que antes, $n = 6$, ahora con ruido por
   \label{fig:por-iteracion-n6}
 \end{figure}
 
-Las curvas caen mucho más despacio que con ruido por compuerta, y los umbrales quedan entre $0.006$ y $0.19$. Phase damping vuelve a ser la que más tarda en caer, por la misma razón de escala que con ruido por compuerta.
+Las curvas caen mucho más despacio que con ruido por compuerta, y los umbrales quedan entre $0.006$ y $0.19$. \Cpdm{} vuelve a ser la que más tarda en caer, por la misma razón de escala que con ruido por compuerta.
 
 La tabla de abajo tiene los tres umbrales, ordenados igual que con ruido por compuerta. En cada columna hay que comparar el $\dmaj$ de cada canal con el $\dadv$ que tiene abajo, y en negrita están los casos donde la ventaja se pierde primero.
 
@@ -388,7 +392,7 @@ La tabla de abajo tiene los tres umbrales, ordenados igual que con ruido por com
     & $\dadv$ & 0 & 0.0465 & 0.0538 & 0.0501 & 0.0411 & 0.0314 & 0.0245 \\
     & $\dcoh$ & $\varnothing$ & 0.0347 & 0.0553 & 0.0128 & 0.0213 & 0.0050 & 0.0031 \\
     \midrule
-    \textcolor{nbitphaseflip}{Bit-phase flip} & $\dmaj$ & 0.0640 & 0.0144 & 0.0225 & 0.0058 & 0.0083 & 0.0023 & 0.0014 \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & $\dmaj$ & 0.0640 & 0.0144 & 0.0225 & 0.0058 & 0.0083 & 0.0023 & 0.0014 \\
     & $\dadv$ & 0 & 0.0180 & 0.0234 & 0.0229 & 0.0196 & 0.0149 & 0.0115 \\
     & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \bottomrule
@@ -399,7 +403,7 @@ La tabla de abajo tiene los tres umbrales, ordenados igual que con ruido por com
 
 El caso $n = 3$ es aparte por la misma razón que antes, no hay ventaja ni sin ruido.
 
-Phase damping en $n = 3$ tampoco rompe la flecha de mayorización en todo el rango, pero no es que aguante más. Con intensidad $0.25$, phase damping es el mismo canal que phase flip con $0.067$, y en $n = 3$ phase flip rompe la flecha de mayorización recién en $0.1086$, así que el barrido no llega. Las dos filas vuelven a ser el mismo canal en otra escala. Por ejemplo, el $\dmaj$ de phase damping en $n = 9$ es $0.0096$, que en la escala de phase flip da $0.0024$, el mismo valor que tiene phase flip.
+\Cpdm{} en $n = 3$ tampoco rompe la flecha de mayorización en todo el rango, pero no es que aguante más. Con intensidad $0.25$, \cpdm{} es el mismo canal que \cpfl{} con $0.067$, y en $n = 3$ \cpfl{} rompe la flecha de mayorización recién en $0.1086$, así que el barrido no llega. Las dos filas vuelven a ser el mismo canal en otra escala. Por ejemplo, el $\dmaj$ de \cpdm{} en $n = 9$ es $0.0096$, que en la escala de \cpfl{} da $0.0024$, el mismo valor que tiene \cpfl{}.
 
 La figura de abajo muestra el cociente $\dadv / \dmaj$, igual que para ruido por compuerta.
 
@@ -410,7 +414,7 @@ La figura de abajo muestra el cociente $\dadv / \dmaj$, igual que para ruido por
   \label{fig:cociente-iteracion}
 \end{figure}
 
-De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales. En $n = 9$ el cociente va de $7.54$ a $16.67$, y el más grande es el de amplitude damping, donde la flecha de mayorización se rompe casi diecisiete veces antes. En la figura de abajo se ve, los círculos quedan todos pegados a la izquierda, mientras que los cuadrados están bastante más a la derecha.
+De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales. En $n = 9$ el cociente va de $7.54$ a $16.67$, y el más grande es el de \camp{}, donde la flecha de mayorización se rompe casi diecisiete veces antes. En la figura de abajo se ve, los círculos quedan todos pegados a la izquierda, mientras que los cuadrados están bastante más a la derecha.
 
 \begin{figure}[H]
   \centering
@@ -419,16 +423,16 @@ De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de m
   \label{fig:por-iteracion-n9}
 \end{figure}
 
-Acá las excepciones son otras. En $n = 4$ y $n = 5$ el único canal que pierde la ventaja antes de romper la flecha de mayorización es bit flip, con $0.0249$ contra $0.0271$ y $0.0336$ contra $0.0453$. Son $22$ y $117$ pasos del barrido, así que no es un problema de resolución.
+Acá las excepciones son otras. En $n = 4$ y $n = 5$ el único canal que pierde la ventaja antes de romper la flecha de mayorización es \cbfl{}, con $0.0249$ contra $0.0271$ y $0.0336$ contra $0.0453$. Son $22$ y $117$ pasos del barrido, así que no es un problema de resolución.
 
-Igual que con ruido por compuerta, la flecha de mayorización se rompe casi siempre en la última iteración y en el estado marcado. Las excepciones son amplitude damping en $n$ de $7$ a $9$, que se rompe en la segunda iteración, y phase damping y phase flip en $n = 4$ y en $n = 9$, que se rompen en la última iteración pero por la cola de la distribución.
+Igual que con ruido por compuerta, la flecha de mayorización se rompe casi siempre en la última iteración y en el estado marcado. Las excepciones son \camp{} en $n$ de $7$ a $9$, que se rompe en la segunda iteración, y \cpdm{} y \cpfl{} en $n = 4$ y en $n = 9$, que se rompen en la última iteración pero por la cola de la distribución.
 
-El $\dadv$ de phase damping en $n = 5$ da $0.2035$, que coincide con el valor que reporta Gawron para el mismo caso \cite{gawron2012noise}.
+El $\dadv$ de \cpdm{} en $n = 5$ da $0.2035$, que coincide con el valor que reporta Gawron para el mismo caso \cite{gawron2012noise}.
 
 \subsection{La flecha de coherencia}
 \label{sec:iteracion-coherencia}
 
-La flecha de coherencia, con este modelo, se rompe con phase damping y phase flip en todos los tamaños desde $n = 4$, y con amplitude damping solo en $n = 9$. Depolarizing, bit flip y bit-phase flip no la rompen en todo el rango. En los trece casos se rompe después que la de mayorización, y salvo phase damping y phase flip en $n = 5$, antes de que se pierda la ventaja.
+La flecha de coherencia, con este modelo, se rompe con \cpdm{} y \cpfl{} en todos los tamaños desde $n = 4$, y con \camp{} solo en $n = 9$. \Cdep{}, \cbfl{} y \cbpf{} no la rompen en todo el rango. En los trece casos se rompe después que la de mayorización, y salvo \cpdm{} y \cpfl{} en $n = 5$, antes de que se pierda la ventaja.
 
 \section{Cómo el ruido corrompe las flechas para Grover}
 \label{sec:como-corrompe}
@@ -442,7 +446,7 @@ Con ruido por compuerta los umbrales dan mucho más chicos que con ruido por ite
 \]
 veces más chico.
 
-Lo que se midió está en la tabla de abajo. Cada número es cuántas veces más chico dio $\dmaj$ con ruido por compuerta que con ruido por iteración. Por ejemplo, el $191$ de depolarizing en $n = 9$ quiere decir que por compuerta la flecha se rompe con $191$ veces menos ruido.
+Lo que se midió está en la tabla de abajo. Cada número es cuántas veces más chico dio $\dmaj$ con ruido por compuerta que con ruido por iteración. Por ejemplo, el $191$ de \cdep{} en $n = 9$ quiere decir que por compuerta la flecha se rompe con $191$ veces menos ruido.
 
 La primera fila es la cuenta de recién hecha para cada $n$, o sea lo que tendría que dar si lo único que importara fuera cuántas veces se aplica el canal.
 
@@ -461,21 +465,21 @@ La primera fila es la cuenta de recién hecha para cada $n$, o sea lo que tendr�
     \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & 13 & 55 & 112 & 155 & 187 & 200 \\
     \textcolor{nbitflip}{Bit flip} & 17 & 26 & 64 & 129 & 183 & 219 & 255 \\
     \textcolor{nphaseflip}{Phase flip} & 16 & 14 & 57 & 113 & 157 & 184 & 200 \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 13 & 21 & 44 & 73 & 109 & 135 & 156 \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 13 & 21 & 44 & 73 & 109 & 135 & 156 \\
     \bottomrule
   \end{tabular*}
   \caption{Cuántas veces más chico es $\dmaj$ con ruido por compuerta que con ruido por iteración. La primera fila es lo que se espera contando cuántas veces aplica el canal cada modelo, y las otras lo que se midió en cada canal.}
   \label{tab:factor-modelos}
 \end{table}
 
-En depolarizing y bit-phase flip la cuenta da casi exacto. En los otros canales acierta el orden de magnitud pero se aleja hasta un factor $2$, sobre todo en amplitude damping, que es el único canal que no empuja hacia la distribución uniforme sino hacia $|0\cdots0\rangle$. Entonces la diferencia entre los dos modelos sale, sobre todo, de cuántas veces se aplica el canal.
+En \cdep{} y \cbpf{} la cuenta da casi exacto. En los otros canales acierta el orden de magnitud pero se aleja hasta un factor $2$, sobre todo en \camp{}, que es el único canal que no empuja hacia la distribución uniforme sino hacia $|0\cdots0\rangle$. Entonces la diferencia entre los dos modelos sale, sobre todo, de cuántas veces se aplica el canal.
 
 \subsection{Una ley de escala para \texorpdfstring{$\dmaj$}{delta maj}}
 \label{sec:zigzag}
 
 En las tablas de umbrales hay algo raro. A veces un problema más grande aguanta más ruido que uno más chico.
 
-Por ejemplo, con ruido por iteración y depolarizing, la flecha de mayorización aguanta más ruido con $n = 5$ que con $n = 4$, y más con $n = 7$ que con $n = 6$. \\
+Por ejemplo, con ruido por iteración y \cdep{}, la flecha de mayorización aguanta más ruido con $n = 5$ que con $n = 4$, y más con $n = 7$ que con $n = 6$. \\
 Es lo mismo que hace bajar el cociente $\dadv / \dmaj$ en esos dos tamaños.
 
 La explicación sale de lo que esperábamos en la Sección~\ref{sec:donde-ruido}. La flecha de mayorización se rompe en la última iteración, cuando lo que el ruido le saca al estado marcado pasa a ser más de lo que esa iteración le suma.
@@ -505,18 +509,18 @@ Para comprobarlo alcanza con calcular $\dmaj \, a / g$, que tendría que dar sie
     \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & 4.90 & 8.04 & 8.16 & 8.69 & 8.34 & 7.25 \\
     \textcolor{nbitflip}{Bit flip} & 2.01 & 2.05 & 2.22 & 2.10 & 2.27 & 2.12 & 2.11 \\
     \textcolor{nphaseflip}{Phase flip} & 1.99 & 1.25 & 2.10 & 2.07 & 2.22 & 2.12 & 1.81 \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 1.17 & 1.09 & 1.10 & 1.05 & 1.08 & 1.06 & 1.06 \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 1.17 & 1.09 & 1.10 & 1.05 & 1.08 & 1.06 & 1.06 \\
     \bottomrule
   \end{tabular*}
   \caption{Lo que la última iteración le suma al estado marcado sin ruido, $g$, y el producto $\dmaj \, n / g$ con ruido por iteración, que tendría que ser el mismo en todos los tamaños.}
   \label{tab:ley-escala}
 \end{table}
 
-En depolarizing, bit flip y bit-phase flip el producto casi no se mueve. Por ejemplo, en depolarizing va de $1.51$ a $1.58$, mientras $\dmaj$ cambia más de cuarenta veces.
+En \cdep{}, \cbfl{} y \cbpf{} el producto casi no se mueve. Por ejemplo, en \cdep{} va de $1.51$ a $1.58$, mientras $\dmaj$ cambia más de cuarenta veces.
 
-En phase damping y phase flip, que son el mismo canal, también, salvo en $n = 4$ y $n = 9$. Son justo los casos en que la flecha de mayorización no se rompe en el estado marcado sino por la cola de la distribución, así que la cuenta no tiene por qué valer.
+En \cpdm{} y \cpfl{}, que son el mismo canal, también, salvo en $n = 4$ y $n = 9$. Son justo los casos en que la flecha de mayorización no se rompe en el estado marcado sino por la cola de la distribución, así que la cuenta no tiene por qué valer.
 
-Amplitude damping es el que más se aleja. En $n$ de $7$ a $9$ se rompe en la segunda iteración y no en la última, así que ahí la cuenta tampoco tiene por qué valer.
+\Camp{} es el que más se aleja. En $n$ de $7$ a $9$ se rompe en la segunda iteración y no en la última, así que ahí la cuenta tampoco tiene por qué valer.
 
 Con ruido por compuerta pasa lo mismo, tomando como $a$ la cantidad de compuertas por iteración. El producto varía como mucho un $28\%$ entre tamaños, mientras que $\dmaj$ cambia cientos de veces.
 
@@ -525,12 +529,12 @@ Entonces el zigzag no tiene que ver con el tamaño del problema, sino con cuánt
 \subsection{La distancia entre las dos flechas}
 \label{sec:coherencia-aguanta}
 
-En los dos modelos pasa lo mismo. En los $20$ casos en que se rompe la flecha de coherencia, la de mayorización ya se había roto antes, y depolarizing, bit flip y bit-phase flip no la rompen nunca. Sin ruido las dos flechas van juntas por el Teorema~\ref{teo:flechas-equivalentes}, y con ruido se separan, pero siempre para el mismo lado.
+En los dos modelos pasa lo mismo. En los $20$ casos en que se rompe la flecha de coherencia, la de mayorización ya se había roto antes, y \cdep{}, \cbfl{} y \cbpf{} no la rompen nunca. Sin ruido las dos flechas van juntas por el Teorema~\ref{teo:flechas-equivalentes}, y con ruido se separan, pero siempre para el mismo lado.
 
-La razón está en el ruido. Los seis canales de la Sección~\ref{sec:modelos-ruido} son operaciones incoherentes, porque cada uno de sus operadores de Kraus manda un estado de la base a otro estado de la base, a lo sumo multiplicado por un número. Por ejemplo, bit flip cambia $|0\rangle$ por $|1\rangle$, phase flip solo le cambia el signo a $|1\rangle$, y amplitude damping manda $|1\rangle$ a $|0\rangle$. Y como vimos en la Sección~\ref{sec:flecha-coherencia}, con una operación incoherente la coherencia no puede crecer.
+La razón está en el ruido. Los seis canales de la Sección~\ref{sec:modelos-ruido} son operaciones incoherentes, porque cada uno de sus operadores de Kraus manda un estado de la base a otro estado de la base, a lo sumo multiplicado por un número. Por ejemplo, \cbfl{} cambia $|0\rangle$ por $|1\rangle$, \cpfl{} solo le cambia el signo a $|1\rangle$, y \camp{} manda $|1\rangle$ a $|0\rangle$. Y como vimos en la Sección~\ref{sec:flecha-coherencia}, con una operación incoherente la coherencia no puede crecer.
 
 Entonces el ruido empuja a las dos flechas para lados distintos. A la de coherencia la ayuda, porque siempre baja la coherencia, que es justo lo que esa flecha pide. A la de mayorización la perjudica, porque desparrama la probabilidad, que es lo contrario de concentrarla.
 
-Así que la flecha de coherencia solo se puede romper si la iteración de Grover, actuando sobre un estado que ya no es puro, deja más coherencia de la que había. Y cuando pasa, pasa por muy poco y siempre en la última iteración. En los $20$ casos la coherencia sube entre $10^{-6}$ y $10^{-3}$. Por ejemplo, con phase flip por iteración y $n = 6$ pasa de $0.0785$ a $0.0786$.
+Así que la flecha de coherencia solo se puede romper si la iteración de Grover, actuando sobre un estado que ya no es puro, deja más coherencia de la que había. Y cuando pasa, pasa por muy poco y siempre en la última iteración. En los $20$ casos la coherencia sube entre $10^{-6}$ y $10^{-3}$. Por ejemplo, con \cpfl{} por iteración y $n = 6$ pasa de $0.0785$ a $0.0786$.
 
 Esto encaja con lo que se sabe de Grover. La coherencia se va gastando a medida que el algoritmo concentra la probabilidad en el estado marcado \cite{shi2017coherence}, y Pan, Situ y Zheng mostraron que la probabilidad de éxito y la coherencia normalizada suman aproximadamente $1$, con ruido o sin ruido \cite{pan2022complementarity}. O sea, la coherencia baja porque la probabilidad de éxito sube, y en la última iteración, que es la que menos le suma al estado marcado, es donde menos tiene que bajar.
