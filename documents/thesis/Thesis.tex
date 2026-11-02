@@ -72,6 +72,12 @@
 \newcommand{\Cbfl}{\textcolor{nbitflip}{Bit flip}}
 \newcommand{\Cpfl}{\textcolor{nphaseflip}{Phase flip}}
 \newcommand{\Cbpf}{\textcolor{nbitphaseflip}{Bit-phase flip}}
+% \bloque[color]{titulo}: el subtitulo en negrita que ya se usaba a mano para
+% separar "Por compuerta" de "Por iteracion", ahora como macro, para cortar
+% las secciones largas donde cambia el tema
+\newcommand{\bloque}[2][qdark]{%
+  \par\vspace{11pt}\noindent{\bfseries\color{#1}#2}%
+  \par\nopagebreak\vspace{3pt}\noindent\ignorespaces}
 \newcommand{\PHm}{\textcolor{qhadamard}{\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}}}
 
 % The oracle function f in fuchsia (math mode): the f and its parentheses always fuchsia, the

@@ -44,6 +44,7 @@ Van para lados contrarios pero están pegadas. Grover va cambiando coherencia po
 
 Por eso se rompen juntas. Si nos pasamos del paso óptimo $p$ baja, las sumas parciales bajan con ella y $C_{\ell_1}$ vuelve a subir, las dos cosas en el mismo paso. En el algoritmo ideal la pregunta de cuál se rompe antes directamente no existe.
 
+\bloque{Qué sostiene esa equivalencia}
 Lo que sostiene todo eso es que el estado sea puro. En un estado puro las amplitudes quedan determinadas por $p$, y con ellas lo que está fuera de la diagonal, que es de donde sale la coherencia.
 
 Un estado mezclado rompe esa atadura. La diagonal y lo de afuera pasan a moverse por separado, y el ejemplo extremo es \cpdm{}, que achica lo de afuera de la diagonal sin tocar la diagonal, o sea que cambia la coherencia dejando $p$ exactamente igual.
@@ -56,12 +57,14 @@ Con ruido el estado se mezcla, el teorema deja de aplicar y las dos flechas qued
 
 Pero no lo hacen. De los $84$ casos de Grover que corrimos, la flecha de coherencia se rompe en $20$, y en los $20$ la de mayorización ya se había roto antes. Ninguno al revés.
 
+\bloque{La dirección está forzada}
 Y eso no es suerte, está forzado. Los seis canales son operaciones incoherentes, así que lo único que pueden hacerle a la coherencia es bajarla, que es justo lo que esa flecha pide. A la de mayorización, en cambio, la perjudican, porque desparraman la probabilidad.
 
 Entonces el ruido empuja a favor de una flecha y en contra de la otra. Mientras el ruido sea incoherente, la de mayorización va a ser siempre la que ceda primero, y eso vale más allá de los seis canales que probamos.
 
 Es un resultado que no era el esperable. De las dos, la coherencia es la que suele llamarse el recurso cuántico, y uno diría que es la delicada. Medido, la sensible es la otra.
 
+\bloque{Lo que queda cerrado y lo que queda abierto}
 Esto es lo más firme que deja la tesis. El Teorema~\ref{teo:flechas-equivalentes} vale para estados puros, y su generalización a estados mixtos había quedado planteada como problema abierto \cite{marino2026majorization}. Lo que se aporta acá son dos mitades de esa respuesta. La medida, que en los $84$ casos la dirección nunca se invierte. Y la estructural, que mientras el ruido sea una operación incoherente la dirección está forzada, sin importar qué canal sea.
 
 Lo que falta es la demostración para estados mixtos, y no se sigue de lo anterior, porque el resultado de Du, Bai y Guo en el que se apoya el teorema es para estados puros \cite{du2015conditions}.
@@ -122,6 +125,7 @@ La QFT resultó ser más robusta que Grover en todo lo que medimos menos un caso
 
 Su flecha de coherencia no se rompe nunca, en ninguno de los treinta y seis barridos. Y hay dos canales, \cpdm{} y \cpfl{}, que tampoco le rompen la de mayorización en ningún tamaño ni con ningún ruido, porque son los dos que no mueven las poblaciones.
 
+\bloque{Una explicación posible}
 Eso deja una explicación posible, que es cómo concentra cada uno.
 
 Grover concentra con rendimientos decrecientes. La probabilidad del estado marcado sube rápido al principio y se aplana al llegar al óptimo, así que la última iteración es la que menos suma y, por la cuenta de la Sección~\ref{sec:conc-contando}, la más frágil. Hay un cuello de botella y el ruido lo encuentra.
@@ -130,6 +134,7 @@ La QFT concentra parejo. El máximo se duplica en cada paso hasta llegar a $4/\p
 
 Entonces la fragilidad de la flecha no dependería del algoritmo sino de su perfil de concentración, y un algoritmo que reparte la ganancia pareja entre sus pasos sería más robusto que uno que la agota al final. Con dos algoritmos no alcanza para afirmarlo, pero es la hipótesis que los dos sostienen y la que más fácil se puede poner a prueba.
 
+\bloque{Lo que de la QFT no se puede decir}
 Hay algo que de la QFT no se puede decir. El criterio de ventaja cuenta cuántas veces hay que repetir una búsqueda no estructurada, así que no tiene análogo acá, y de la QFT solo se pueden estudiar las flechas y no la ventaja. La comparación entre $\dmaj$ y $\dadv$, que es el resultado central de esta tesis, es por ahora un resultado sobre Grover.
 
 \section{Trabajo futuro}
