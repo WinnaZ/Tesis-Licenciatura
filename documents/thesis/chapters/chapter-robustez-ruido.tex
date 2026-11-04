@@ -551,12 +551,18 @@ Entonces el zigzag no tiene que ver con el tamaño del problema, sino con cuánt
 \subsection{La distancia entre las dos flechas}
 \label{sec:coherencia-aguanta}
 
-En los dos modelos pasa lo mismo. En los $20$ casos en que se rompe la flecha de coherencia, la de mayorización ya se había roto antes, y \cdep{}, \cbfl{} y \cbpf{} no la rompen nunca. Sin ruido las dos flechas van juntas por el Teorema~\ref{teo:flechas-equivalentes}, y con ruido se separan, pero siempre para el mismo lado.
+En los dos modelos pasa lo mismo. En los $19$ casos en que se rompe la flecha de coherencia, la de mayorización ya se había roto antes, y \cdep{}, \cbfl{} y \cbpf{} no la rompen nunca. Sin ruido las dos flechas van juntas por el Teorema~\ref{teo:flechas-equivalentes}, y con ruido se separan, pero siempre para el mismo lado.
 
 La razón está en el ruido. Los seis canales de la Sección~\ref{sec:modelos-ruido} son operaciones incoherentes, porque cada uno de sus operadores de Kraus manda un estado de la base a otro estado de la base, a lo sumo multiplicado por un número. Por ejemplo, \cbfl{} cambia $|0\rangle$ por $|1\rangle$, \cpfl{} solo le cambia el signo a $|1\rangle$, y \camp{} manda $|1\rangle$ a $|0\rangle$. Y como vimos en la Sección~\ref{sec:flecha-coherencia}, con una operación incoherente la coherencia no puede crecer.
 
 Entonces el ruido empuja a las dos flechas para lados distintos. A la de coherencia la ayuda, porque siempre baja la coherencia, que es justo lo que esa flecha pide. A la de mayorización la perjudica, porque desparrama la probabilidad, que es lo contrario de concentrarla.
 
-Así que la flecha de coherencia solo se puede romper si la iteración de Grover, actuando sobre un estado que ya no es puro, deja más coherencia de la que había. Y cuando pasa, pasa por muy poco y siempre en la última iteración. En los $20$ casos la coherencia sube entre $10^{-6}$ y $10^{-3}$. Por ejemplo, con \cpfl{} por iteración y $n = 6$ pasa de $0.0785$ a $0.0786$.
+Así que la flecha de coherencia solo se puede romper si la iteración de Grover, actuando sobre un estado que ya no es puro, deja más coherencia de la que había. Y cuando pasa, pasa por muy poco y siempre en la última iteración. En los $19$ casos la coherencia sube entre $10^{-6}$ y $10^{-3}$. Por ejemplo, con \cpfl{} por iteración y $n = 6$ pasa de $0.0785$ a $0.0786$.
 
 Esto encaja con lo que se sabe de Grover. La coherencia se va gastando a medida que el algoritmo concentra la probabilidad en el estado marcado \cite{shi2017coherence}, y Pan, Situ y Zheng mostraron que la probabilidad de éxito y la coherencia normalizada suman aproximadamente $1$, con ruido o sin ruido \cite{pan2022complementarity}. O sea, la coherencia baja porque la probabilidad de éxito sube, y en la última iteración, que es la que menos le suma al estado marcado, es donde menos tiene que bajar.
+
+El orden también vale iteración por iteración, salvo con un canal. Con los cinco canales unitales, en los dos modelos y en todos los tamaños, no hay una sola iteración en la que la flecha de mayorización se cumpla y la coherencia suba. Cada vez que la coherencia sube en una iteración, en esa misma iteración la mayorización ya estaba rota.
+
+La excepción es \camp{}. Con ruido por compuerta hay iteraciones donde la mayorización se cumple y la coherencia sube, en todos los tamaños. Por ejemplo, en $n = 7$ pasa en un tercio de todas las iteraciones del barrido grueso, contando todos los $\delta$. Con ruido por iteración pasa solo en $n = 9$.
+
+Una explicación posible sale de la Sección~\ref{sec:compuerta-coherencia}. El punto fijo de \camp{} es $|0\cdots0\rangle$, que es la distribución más concentrada que hay, así que con ese canal la distribución se puede concentrar por el ruido y no por la iteración.
