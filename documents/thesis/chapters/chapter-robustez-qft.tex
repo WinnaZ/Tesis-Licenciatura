@@ -70,7 +70,8 @@ Hay una diferencia importante con el capítulo anterior. De la QFT se puede habl
     & \textcolor{nphasedamping}{Phase damping}, \textcolor{nbitflip}{Bit flip} \\
     & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-phase flip} \\
     {\bfseries Qubits} & $n = 4, \dots, 8$ \\
-    {\bfseries Intensidad del ruido} & $\delta \in [0,\ 0.25]$, paso $10^{-4}$ \\
+    {\bfseries Intensidad del ruido} & $\delta \in [0,\ 1]$, paso $10^{-4}$, de $n = 4$ a $n = 6$ \\
+    & $\delta \in [0,\ 0.25]$, paso $10^{-4}$, en $n = 7$ y $n = 8$ \\
     \bottomrule
   \end{tabular}
   \caption{Parámetros del barrido de la QFT.}
@@ -132,11 +133,13 @@ Lo primero es chequear que la elección de la fase haya hecho lo que tenía que 
     \textcolor{nbitphaseflip}{Bit-phase flip} & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 \\
     \bottomrule
   \end{tabular*}
-  \caption{Probabilidad de éxito sin ruido y $\dmaj$ de cada canal en la QFT. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido.}
+  \caption{Probabilidad de éxito sin ruido y $\dmaj$ de cada canal en la QFT. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido, que de $n = 4$ a $n = 6$ llega hasta $\delta = 1$ y en $n = 7$ y $n = 8$ hasta $0.25$.}
   \label{tab:qft-umbrales}
 \end{table}
 
 Lo primero que salta es que hay dos canales que nunca rompen la flecha. \Cpfl{} y \cpdm{} la dejan entera en los cinco tamaños y en todo el rango de $\delta$, con el $M$ más negativo de los dos en $-1.1 \cdot 10^{-14}$, que es cero numérico.
+
+Con \cpdm{} eso incluye $\delta = 1$, que es el defasaje total. Con \cpfl{} la mitad de arriba del rango no es más ruido, porque arriba de $\delta = 1/2$ el canal es el mismo que con intensidad $1 - \delta$ seguido de una $\PZ$ fija, y en $\delta = 1$ es directamente una $\PZ$.
 
 Son los dos canales que no mueven las poblaciones, porque dejan quieta la diagonal y solo achican lo que está fuera de ella. Y como la flecha de mayorización mira justamente la distribución de probabilidad, un canal que no la toca directamente no la puede romper.
 
@@ -160,16 +163,51 @@ Es lo contrario de Grover, donde la ganancia por paso se achica al acercarse al 
 \subsection{La flecha de coherencia}
 \label{sec:qft-coherencia}
 
-La flecha de coherencia no se rompe nunca. En los $36$ barridos de este capítulo, con los seis canales y los seis tamaños, la coherencia baja paso a paso en todo el rango de $\delta$. El valor más negativo que toma la diferencia entre dos pasos consecutivos es $-3.3 \cdot 10^{-16}$, que es cero numérico.
+La flecha de coherencia se rompe con un solo canal, \camp{}, y con mucho más ruido que la de mayorización.
 
-Encaja con lo que vimos en Grover. Los seis canales son operaciones incoherentes, así que el ruido solo puede bajar la coherencia, que es justo lo que esa flecha pide. Para que se rompa, el paso del algoritmo tendría que dejar más coherencia de la que había, y en la QFT eso no pasa nunca.
+Los otros cinco no la rompen en todo el rango. Con ellos, el valor más negativo que toma la diferencia entre dos pasos consecutivos es $-2.2 \cdot 10^{-16}$, que es cero numérico.
 
-Entonces, de las dos flechas, en la QFT la de mayorización es la única que el ruido llega a romper.
+\begin{table}[H]
+  \centering
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
+    \toprule
+    & \multicolumn{5}{c}{$n$} \\
+    \cmidrule(lr){2-6}
+    & 4 & 5 & 6 & 7 & 8 \\
+    \midrule
+    $\dmaj$ & 0.1353 & 0.0691 & 0.0574 & 0.0439 & 0.0335 \\
+    $\dcoh$ & 0.6285 & 0.4601 & 0.3658 & 0.3048 & 0.2617 \\
+    $\dcoh / \dmaj$ & 4.65 & 6.66 & 6.37 & 6.94 & 7.81 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Los dos umbrales de \camp{} en la QFT. En $n = 7$ y $n = 8$ el barrido llega hasta $0.25$, así que $\dcoh$ salió de una bisección sobre la misma grilla de paso $10^{-4}$.}
+  \label{tab:qft-coherencia}
+\end{table}
+
+En los cinco tamaños la de coherencia se rompe después que la de mayorización, entre $4.6$ y $7.8$ veces después, igual que en Grover.
+
+Y se rompe siempre en el mismo lugar, el paso del último qubit.
+
+Para ver por qué, hay que mirar qué puede subir la coherencia en un paso. Las fases controladas cambian la fase de lo que está fuera de la diagonal pero no su tamaño, así que no la mueven. La capa de \textcolor{qnavy}{SWAP} es una permutación, así que tampoco. Y los seis canales son operaciones incoherentes, así que solo la pueden bajar. Lo único que la puede subir es el \textcolor{qhadamard}{Hadamard}.
+
+Lo que el \textcolor{qhadamard}{Hadamard} convierte en coherencia es la diferencia entre la probabilidad de $|0\rangle$ y la de $|1\rangle$ del qubit sobre el que actúa. Por ejemplo, sobre $|0\rangle$, que no tiene coherencia, deja $|+\rangle$, que tiene la más alta que puede tener un qubit.
+
+En la QFT sin ruido esa diferencia es cero. Cada qubit de la entrada tiene su aguja en el ecuador de la esfera de Bloch, con la misma probabilidad en $|0\rangle$ y en $|1\rangle$, y hasta que le llega su \textcolor{qhadamard}{Hadamard} nada se la cambia, porque las fases controladas no tocan las probabilidades y los \textcolor{qhadamard}{Hadamard} de los otros qubits no lo tocan a él.
+
+Los cinco canales unitales tampoco. Achican la aguja pero no la sacan del ecuador, así que la diferencia sigue en cero.
+
+\Camp{} sí, porque empuja cada qubit hacia $|0\rangle$. Entonces, cuando a un qubit le toca su \textcolor{qhadamard}{Hadamard}, ya tiene más probabilidad en $|0\rangle$ que en $|1\rangle$, y el \textcolor{qhadamard}{Hadamard} convierte esa diferencia en coherencia nueva.
+
+El que más diferencia acumula es el último qubit, que recibió el canal $n - 1$ veces antes de su \textcolor{qhadamard}{Hadamard}. Por eso la ruptura cae siempre en su paso, y por eso con más qubits alcanza con menos ruido.
+
+Y el orden entre las dos flechas vale paso por paso, no solo en los umbrales. En los $30$ barridos, que suman más de $1.3$ millones de pasos, no hay ninguno en el que la flecha de mayorización se cumpla y la coherencia suba. Cada vez que la coherencia sube en un paso, en ese mismo paso la mayorización ya estaba rota.
+
+Entonces en la QFT se rompen las dos flechas, y siempre primero la de mayorización.
 
 \section{Comparación con Grover}
 \label{sec:qft-vs-grover}
 
-Los dos barridos aplican el mismo canal una vez por bloque sobre la misma grilla de $2501$ valores de $\delta$ hasta $0.25$, así que los umbrales se pueden comparar directo.
+Los dos barridos aplican el mismo canal una vez por bloque, con el mismo paso de $10^{-4}$, así que los umbrales se pueden comparar directo.
 
 \begin{table}[H]
   \centering
@@ -198,3 +236,5 @@ A eso hay que sumarle los $10$ casos donde rompe Grover y la QFT no, y ninguno a
 Entonces la QFT es más robusta que Grover en todo lo medido menos un caso.
 
 El cociente no crece parejo, hace zigzag con caídas en $n = 5$ y $n = 7$. Ese zigzag es el de Grover y no el de la QFT, y es el mismo de la Sección~\ref{sec:zigzag}. En $n = 5$ y $n = 7$ la última iteración de Grover le suma más al estado marcado que en los tamaños de al lado, así que ahí Grover aguanta más y el cociente baja.
+
+Con la flecha de coherencia los canales que la rompen son otros en cada algoritmo. En Grover con ruido por iteración la rompen \cpdm{} y \cpfl{} en todos los tamaños, y en la QFT esos dos no la rompen nunca. En la QFT la rompe \camp{}, pero siempre con más de $0.25$, que es hasta donde llega el barrido de Grover, así que ahí no se puede decir cuál aguanta más.
