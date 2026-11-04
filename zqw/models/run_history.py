@@ -175,6 +175,14 @@ class MultiRunHistory(Saveable):
     def _m_values(self, run: RunHistory) -> list[float]:
         return self._derived(run)['m_values']
 
+    def probs_of(self, run: RunHistory) -> list[np.ndarray]:
+        """Probability vector of every step of a run, from the memoized cache."""
+        return self._probs_seq(run)
+
+    def m_values_of(self, run: RunHistory) -> list[float]:
+        """Majorization margin M of every transition of a run; negative is broken."""
+        return self._m_values(run)
+
     def pmax_of(self, run: RunHistory) -> float:
         """Success probability of a run: at its last step by default, or the best
         step of the run when pmax_mode == 'best' (what the gate-level thresholds
