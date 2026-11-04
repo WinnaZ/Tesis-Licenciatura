@@ -7,7 +7,7 @@ Esa equivalencia se apoya enteramente en que el estado sea puro, y el ruido es j
 
 Lo que encontramos es que las dos flechas se separan, pero nunca de cualquier manera.
 
-Lo que sigue no tiene todo el mismo peso, así que conviene decir de entrada cuánto vale cada cosa. Hay un resultado que queda forzado por la estructura y no depende de qué canales probamos. Hay dos que quedan medidos en todos los tamaños y canales, pero medidos y no demostrados. Hay dos cuentas que explican los números y los vuelven predecibles. Y hay una hipótesis que dos algoritmos sostienen y que no alcanza para afirmar.
+Lo que sigue no tiene todo el mismo peso, así que conviene decir de entrada cuánto vale cada cosa. Hay tres resultados que quedan medidos en todos los tamaños y canales, pero medidos y no demostrados. Hay dos cuentas que explican los números y los vuelven predecibles. Y hay una hipótesis que dos algoritmos sostienen y que no alcanza para afirmar.
 
 \section{\texorpdfstring{Orden entre $\dmaj$ y $\dadv$}{Orden entre delta maj y delta adv}}
 \label{sec:conc-avisa}
@@ -57,15 +57,25 @@ Con ruido el estado se mezcla, el teorema deja de aplicar y las dos flechas qued
 
 Pero no lo hacen. De los $72$ casos de Grover que corrimos, la flecha de coherencia se rompe en $19$, y en los $19$ la de mayorización ya se había roto antes. Ninguno al revés.
 
-\bloque{La dirección está forzada}
-Y eso no es suerte, está forzado. Los seis canales son operaciones incoherentes, así que lo único que pueden hacerle a la coherencia es bajarla, que es justo lo que esa flecha pide. A la de mayorización, en cambio, la perjudican, porque desparraman la probabilidad.
+En la QFT pasa lo mismo. Ahí la flecha de coherencia se rompe solo con \camp{}, en los cinco tamaños, y siempre después que la de mayorización, entre $4.6$ y $7.8$ veces después.
 
-Entonces el ruido empuja a favor de una flecha y en contra de la otra. Mientras el ruido sea incoherente, la de mayorización va a ser siempre la que ceda primero, y eso vale más allá de los seis canales que probamos.
+Y casi siempre el orden vale también paso por paso. Con los cinco canales unitales en los dos algoritmos, y con \camp{} en la QFT, no hay un solo paso en el que la flecha de mayorización se cumpla y la coherencia suba. La excepción es \camp{} en Grover. Con ruido por compuerta pasa en todos los tamaños, por ejemplo en $n = 7$ en un tercio de los pasos del barrido grueso, y con ruido por iteración pasa en $n = 9$.
+
+\bloque{Por qué cede primero la de mayorización}
+Hay una razón que lo hace esperable. Los seis canales son operaciones incoherentes, así que lo único que pueden hacerle a la coherencia es bajarla, que es justo lo que esa flecha pide. A la de mayorización, en cambio, la perjudican, porque desparraman la probabilidad.
+
+Entonces el ruido empuja a favor de una flecha y en contra de la otra.
+
+Pero eso no alcanza para que la dirección esté forzada, y la QFT lo muestra. El canal no puede subir la coherencia, pero el paso siguiente del algoritmo sí. Con \camp{} el canal empuja cada qubit hacia $|0\rangle$ sin subir nada, y es el \textcolor{qhadamard}{Hadamard} del paso siguiente el que convierte eso en coherencia nueva.
+
+Así que la de mayorización cede primero en todos los casos medidos, pero eso no se sigue solo de que el ruido sea incoherente.
 
 Es un resultado que no era el esperable. De las dos, la coherencia es la que suele llamarse el recurso cuántico, y uno diría que es la delicada. Medido, la sensible es la otra.
 
 \bloque{Lo que queda cerrado y lo que queda abierto}
-Esto es lo más firme que deja la tesis. El Teorema~\ref{teo:flechas-equivalentes} vale para estados puros, y su generalización a estados mixtos había quedado planteada como problema abierto \cite{marino2026majorization}. Lo que se aporta acá son dos mitades de esa respuesta. La medida, que en los $72$ casos la dirección nunca se invierte. Y la estructural, que mientras el ruido sea una operación incoherente la dirección está forzada, sin importar qué canal sea.
+El Teorema~\ref{teo:flechas-equivalentes} vale para estados puros, y su generalización a estados mixtos había quedado planteada como problema abierto \cite{marino2026majorization}. Lo que se aporta acá es qué parte del teorema sobrevive al ruido.
+
+Que se cumpla la flecha de mayorización sigue implicando que se cumpla la de coherencia. En los umbrales vale en los $24$ casos en que se rompe la de coherencia, $19$ de Grover y $5$ de la QFT. Y paso por paso vale en todos, salvo con \camp{} en Grover.
 
 Lo que falta es la demostración para estados mixtos, y no se sigue de lo anterior, porque el resultado de Du, Bai y Guo en el que se apoya el teorema es para estados puros \cite{du2015conditions}.
 
@@ -123,7 +133,9 @@ Grover no es el único algoritmo con flecha de mayorización, así que la pregun
 
 La QFT resultó ser más robusta que Grover en todo lo que medimos menos un caso. En los veinte tamaños y canales donde las dos rompen la flecha, la QFT aguanta más en diecinueve, y además hay diez casos donde rompe Grover y la QFT no.
 
-Su flecha de coherencia no se rompe nunca, en ninguno de los treinta barridos. Y hay dos canales, \cpdm{} y \cpfl{}, que tampoco le rompen la de mayorización en ningún tamaño ni con ningún ruido, porque son los dos que no mueven las poblaciones.
+Con la flecha de coherencia los canales que la rompen cambian de un algoritmo al otro. En Grover con ruido por iteración la rompen \cpdm{} y \cpfl{}, y en la QFT esos dos no la rompen nunca. En la QFT la rompe solo \camp{}, siempre con más de $0.25$ y en el paso del último qubit. Lo que no cambia es el orden. En los dos algoritmos la de mayorización se rompe primero.
+
+Y hay dos canales, \cpdm{} y \cpfl{}, que a la QFT no le rompen ninguna de las dos flechas en ningún tamaño. A la de mayorización no la pueden romper porque no mueven las poblaciones, y a la de coherencia porque no le cambian a ningún qubit la diferencia entre $|0\rangle$ y $|1\rangle$, que es lo que el \textcolor{qhadamard}{Hadamard} convierte en coherencia.
 
 \bloque{Una explicación posible}
 Eso deja una explicación posible, que es cómo concentra cada uno.
@@ -145,5 +157,7 @@ Lo primero es el tamaño. Todo esto está medido hasta $n = 9$, y la tendencia d
 En ese sentido, la ley de escala de la Sección~\ref{sec:zigzag} es la pista más concreta que dejamos. Si se pudiera calcular analíticamente la constante $c$ de cada canal, el umbral quedaría predicho sin correr nada, y con él la brecha para cualquier tamaño.
 
 Después está la generalidad. Dos algoritmos no son una regla, y lo que vimos puede ser de los algoritmos que concentran y no de todos los que tienen flecha. Las caminatas cuánticas y la búsqueda adiabática, que Orús, Latorre y Martín-Delgado también encontraron con flecha \cite{orus2004systematic}, son los candidatos naturales para seguir.
+
+También falta la demostración para estados mixtos. Lo medido sugiere qué habría que demostrar, que con un canal unital, si un paso cumple la flecha de mayorización, en ese paso la coherencia no sube. Con \camp{} en Grover eso no vale, así que una demostración tendría que usar que el canal sea unital.
 
 Y queda la pregunta de la que salió todo esto. Si la flecha de mayorización avisa antes que cualquier otra cosa que sepamos medir, entonces podría servir para decidir en una máquina real si un algoritmo todavía está haciendo lo que tiene que hacer, sin tener que conocer la respuesta de antemano para comprobarlo.
