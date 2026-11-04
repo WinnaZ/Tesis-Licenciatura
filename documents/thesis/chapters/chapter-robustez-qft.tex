@@ -30,6 +30,15 @@ Y recién después entra la QFT, que es la parte que concentra. Por ejemplo, par
 \underbrace{1,\ 0.0039,\ 0.0039}_{\text{antes de la QFT}},\ \underbrace{0.0039,\ 0.0067,\ 0.0128,\ \dots,\ 0.2027,\ 0.4053,\ 0.4053}_{\text{QFT}}.
 \]
 
+En la figura de abajo están las curvas de Lorenz de todo el circuito. La de $|0\rangle$ es la más alta que puede haber, los \textcolor{qhadamard}{Hadamard} la bajan a la diagonal, las controladas la dejan ahí, y recién la QFT la vuelve a subir.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{zqw_lorenz_fase_n8}
+  \caption{Curvas de Lorenz de la estimación de fase entera sin ruido, para $n = 8$, una por paso.}
+  \label{fig:lorenz-fase}
+\end{figure}
+
 Con la coherencia pasa lo mismo. Los \textcolor{qhadamard}{Hadamard} la llevan de $0$ al máximo, así que también rompen la flecha de coherencia, las controladas no la cambian, y la QFT la gasta.
 
 Entonces la flecha de mayorización es una propiedad de la QFT y no del algoritmo que la usa \cite{marino2026majorization}. El algoritmo primero desparrama la probabilidad y después la QFT la junta.
@@ -153,6 +162,20 @@ Lo segundo es cómo baja el umbral con el tamaño. Con \cbfl{} va $0.1629$, $0.0
 \end{figure}
 
 Dónde se rompe también es distinto de Grover. En $n = 8$, que tiene nueve pasos, la ruptura cae en el paso $8$ para \cdep{}, \camp{} y \cbfl{}, y en el $7$ para \cbpf{}. Nunca en el último, por la permutación, y nunca en el primero, por el \textcolor{qhadamard}{Hadamard}.
+
+En la figura de abajo se ve una ruptura de cerca, con \camp{} en $n = 6$ y $\delta = 0.2$. A simple vista las curvas parecen ordenadas, pero ampliando el principio se ve que la del paso $5$ queda por debajo de la del $4$ en el primer punto, y la del $6$ por debajo de la del $5$. La flecha se rompe en esos dos pasos, y no en el primero ni en el último.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\textwidth]{zqw_lorenz_qft_n6}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \input{images/zqw_lorenz_qft_n6_recuadros}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Curvas de Lorenz de la QFT con \camp{}, para $n = 6$ y $\delta = 0.2$, una por paso. A la derecha está ampliada la parte del recuadro rojo.}
+  \label{fig:qft-lorenz-ruptura}
+\end{figure}
 
 La razón de fondo es que la QFT concentra parejo. La probabilidad del elemento más probable arranca en $1/N$, no se mueve en el primer paso, y de ahí en más se duplica en cada paso hasta llegar a $4/\pi^2$. Para $n = 8$ va
 \[

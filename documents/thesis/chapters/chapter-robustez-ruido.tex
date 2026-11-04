@@ -223,6 +223,20 @@ Miremos \cdep{}, en rosa. El círculo marca $\dmaj$, donde se rompe la flecha de
 
 Y se rompe como esperábamos en la Sección~\ref{sec:donde-ruido}, en la última iteración y en el estado marcado. Justo antes de $\dmaj$, la última iteración todavía le suma un poco al estado marcado, que pasa de $0.80150$ a $0.80154$. En $\dmaj$ ya le resta, y pasa de $0.80026$ a $0.80007$.
 
+En la figura de abajo está esa ruptura en las curvas de Lorenz. Las de las dos últimas iteraciones casi se pisan, y la ruptura está toda en el primer punto, el del estado marcado, donde la de la iteración $6$ queda $1.9 \cdot 10^{-4}$ por debajo de la de la $5$. En el ampliado se ve que enseguida la vuelve a cruzar, y de ahí en más queda por encima.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.9\textwidth]{zqw_lorenz_grover_n6_compuerta}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \input{images/zqw_lorenz_grover_n6_compuerta_recuadros}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Curvas de Lorenz de Grover con ruido por compuerta y \cdep{}, para $n = 6$ y $\delta = \dmaj$, una por iteración. A la derecha está ampliada la parte del recuadro rojo.}
+  \label{fig:compuerta-lorenz-ruptura}
+\end{figure}
+
 En los otros cinco canales pasa lo mismo, el círculo queda bastante a la izquierda del cuadrado.
 
 Las curvas tienen quiebres, y cada quiebre es un valor de $\delta$ donde la mejor iteración pasa a ser una anterior. El primero es justo $\dmaj$, porque es ahí donde la última iteración deja de sumarle al estado marcado y la anterior pasa a ser la mejor.
@@ -448,6 +462,20 @@ De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de m
 Acá las excepciones son otras. En $n = 4$ y $n = 5$ el único canal que pierde la ventaja antes de romper la flecha de mayorización es \cbfl{}, con $0.0249$ contra $0.0271$ y $0.0336$ contra $0.0453$. Son $22$ y $117$ pasos del barrido, así que no es un problema de resolución.
 
 Igual que con ruido por compuerta, la flecha de mayorización se rompe en la última iteración y en el estado marcado, salvo en algunos casos. Son \camp{} en $n$ de $7$ a $9$, que se rompe en la segunda iteración, y \cpdm{} y \cpfl{} en $n = 4$ y en $n = 9$, que se rompen en la última iteración pero por la cola de la distribución, o sea, en los últimos puntos de la curva de Lorenz, los de las probabilidades más chicas.
+
+En la figura de abajo está uno de esos casos, \cpfl{} en $n = 4$ con $\delta = \dmaj$. La curva de la iteración $3$ queda por debajo de la de la $2$ solo en el anteúltimo punto, por $9.3 \cdot 10^{-6}$. En el ampliado se ve que la cruza justo antes de ese punto.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\textwidth]{zqw_lorenz_grover_n4_cola}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \input{images/zqw_lorenz_grover_n4_cola_recuadros}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Curvas de Lorenz de Grover con ruido por iteración y \cpfl{}, para $n = 4$ y $\delta = \dmaj$, una por iteración. A la derecha está ampliada la parte del recuadro rojo.}
+  \label{fig:iteracion-lorenz-cola}
+\end{figure}
 
 El $\dadv$ de \cpdm{} en $n = 5$ da $0.2035$, que coincide con el valor que reporta Gawron para el mismo caso \cite{gawron2012noise}.
 
