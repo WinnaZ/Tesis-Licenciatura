@@ -32,45 +32,6 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 \clearpage
 
 \begin{center}
-  {\Huge\bfseries\textcolor{qdark}{$n = 3$}}
-\end{center}
-\vspace{0.4em}
-
-\begin{table}[H]
-  \centering
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
-    \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
-    \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 8300 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 8100 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 27700 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
-    \textcolor{nbitflip}{Bit flip} & 6600 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 7000 & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $3 \cdot 10^{-1}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 4945 & $0$ & -- & $\varnothing$ & $-1 \cdot 10^{-3}$ & $3 \cdot 10^{-1}$ \\
-    \bottomrule
-  \end{tabular*}
-  \caption{Umbrales con ruido por compuerta para $n = 3$, con $\pmin = 0.950$. Los umbrales están en unidades de $10^{-6}$.}
-  \label{tab:ap-compuerta_grueso-n3}
-\end{table}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.4\textwidth]{ap_compuerta_grueso_n3}
-  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 3$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
-  \label{fig:ap-compuerta-grueso-n3}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=1.0\textwidth]{ap_compuerta_n3}
-  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para $n = 3$, ampliado en la franja de los umbrales. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
-  \label{fig:ap-compuerta-n3}
-\end{figure}
-
-\clearpage
-
-\begin{center}
   {\Huge\bfseries\textcolor{qdark}{$n = 4$}}
 \end{center}
 \vspace{0.4em}
@@ -307,38 +268,6 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 \subsection{Ruido por iteración}
 
 \begin{center}
-  {\Huge\bfseries\textcolor{qdark}{$n = 3$}}
-\end{center}
-\vspace{0.4em}
-
-\begin{table}[H]
-  \centering
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
-    \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
-    \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0866 & $0$ & -- & $\varnothing$ & $-1 \cdot 10^{-1}$ & $2 \cdot 10^{-1}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.1932 & $0$ & -- & $\varnothing$ & $-3 \cdot 10^{-2}$ & $2 \cdot 10^{-1}$ \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $0$ & -- & $\varnothing$ & $0 \cdot 10^{0}$ & $2 \cdot 10^{-1}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.1101 & $0$ & -- & $\varnothing$ & $-5 \cdot 10^{-2}$ & $3 \cdot 10^{-1}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 0.1086 & $0$ & -- & $\varnothing$ & $-2 \cdot 10^{-1}$ & $1 \cdot 10^{-2}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0640 & $0$ & -- & $\varnothing$ & $-1 \cdot 10^{-1}$ & $2 \cdot 10^{-1}$ \\
-    \bottomrule
-  \end{tabular*}
-  \caption{Umbrales con ruido por iteración para $n = 3$, con $\pmin = 0.950$.}
-  \label{tab:ap-iteracion-n3}
-\end{table}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=1.0\textwidth]{ap_iteracion_n3}
-  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para $n = 3$, en todo el rango barrido. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.}
-  \label{fig:ap-iteracion-n3}
-\end{figure}
-
-\clearpage
-
-\begin{center}
   {\Huge\bfseries\textcolor{qdark}{$n = 4$}}
 \end{center}
 \vspace{0.4em}
@@ -533,38 +462,6 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 \section{QFT}
 
 La QFT no tiene umbral de ventaja, así que estas tablas tienen un umbral menos. En su lugar, en el epígrafe va $\pmax(0)$, la probabilidad de éxito sin ruido.
-
-\begin{center}
-  {\Huge\bfseries\textcolor{qdark}{$n = 3$}}
-\end{center}
-\vspace{0.4em}
-
-\begin{table}[H]
-  \centering
-  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccc}
-    \toprule
-    Canal & $\dmaj$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
-    \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & $\varnothing$ & $-9 \cdot 10^{-16}$ & $-2 \cdot 10^{-16}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & $\varnothing$ & $-6 \cdot 10^{-17}$ & $-3 \cdot 10^{-16}$ \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $-4 \cdot 10^{-16}$ & $-3 \cdot 10^{-16}$ \\
-    \textcolor{nbitflip}{Bit flip} & $\varnothing$ & $-8 \cdot 10^{-16}$ & $-2 \cdot 10^{-16}$ \\
-    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $-8 \cdot 10^{-16}$ & $-3 \cdot 10^{-16}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & $\varnothing$ & $-8 \cdot 10^{-16}$ & $-2 \cdot 10^{-16}$ \\
-    \bottomrule
-  \end{tabular*}
-  \caption{Umbrales de la QFT para $n = 3$, con $\pmax(0) = 0.4105$.}
-  \label{tab:ap-qft-n3}
-\end{table}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{ap_qft_n3}
-  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para $n = 3$. Los círculos marcan $\dmaj$.}
-  \label{fig:ap-qft-n3}
-\end{figure}
-
-\clearpage
 
 \begin{center}
   {\Huge\bfseries\textcolor{qdark}{$n = 4$}}

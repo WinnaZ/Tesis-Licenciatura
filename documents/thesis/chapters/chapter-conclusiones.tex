@@ -20,7 +20,7 @@ Y no avisa por poco. En $n = 9$ la flecha se rompe entre $8.6$ y $9.4$ veces ant
 
 Lo más útil es que la brecha crece con el tamaño del problema. O sea que el aviso es más temprano justamente en los problemas grandes, que son los que importan.
 
-Esto no vale en los tamaños chicos, y es una corrección a lo que se creía. En el trabajo previo, con tres tamaños y dos canales, el orden se cumplía siempre \cite{marino2026majorization}. Con siete tamaños y seis canales aparecen siete casos, en $n = 4$ y $n = 5$, donde la ventaja se pierde antes de que la flecha se rompa. Son tamaños donde Grover apenas tiene ventaja para perder, porque $\pmin$ está alto, y en $n = 3$ directamente no la tiene ni sin ruido.
+Esto no vale en los tamaños chicos, y es una corrección a lo que se creía. En el trabajo previo, con tres tamaños y dos canales, el orden se cumplía siempre \cite{marino2026majorization}. Con seis tamaños y seis canales aparecen siete casos, en $n = 4$ y $n = 5$, donde la ventaja se pierde antes de que la flecha se rompa. Son tamaños donde Grover apenas tiene ventaja para perder, porque $\pmin$ está alto.
 
 \section{\texorpdfstring{Orden entre $\dmaj$ y $\dcoh$ con ruido}{Orden entre delta maj y delta coh con ruido}}
 \label{sec:conc-separan}
@@ -55,7 +55,7 @@ Ahí es donde las dos flechas dejan de ser la misma cosa.
 
 Con ruido el estado se mezcla, el teorema deja de aplicar y las dos flechas quedan libres de romperse en cualquier orden.
 
-Pero no lo hacen. De los $84$ casos de Grover que corrimos, la flecha de coherencia se rompe en $20$, y en los $20$ la de mayorización ya se había roto antes. Ninguno al revés.
+Pero no lo hacen. De los $72$ casos de Grover que corrimos, la flecha de coherencia se rompe en $19$, y en los $19$ la de mayorización ya se había roto antes. Ninguno al revés.
 
 \bloque{La dirección está forzada}
 Y eso no es suerte, está forzado. Los seis canales son operaciones incoherentes, así que lo único que pueden hacerle a la coherencia es bajarla, que es justo lo que esa flecha pide. A la de mayorización, en cambio, la perjudican, porque desparraman la probabilidad.
@@ -65,7 +65,7 @@ Entonces el ruido empuja a favor de una flecha y en contra de la otra. Mientras 
 Es un resultado que no era el esperable. De las dos, la coherencia es la que suele llamarse el recurso cuántico, y uno diría que es la delicada. Medido, la sensible es la otra.
 
 \bloque{Lo que queda cerrado y lo que queda abierto}
-Esto es lo más firme que deja la tesis. El Teorema~\ref{teo:flechas-equivalentes} vale para estados puros, y su generalización a estados mixtos había quedado planteada como problema abierto \cite{marino2026majorization}. Lo que se aporta acá son dos mitades de esa respuesta. La medida, que en los $84$ casos la dirección nunca se invierte. Y la estructural, que mientras el ruido sea una operación incoherente la dirección está forzada, sin importar qué canal sea.
+Esto es lo más firme que deja la tesis. El Teorema~\ref{teo:flechas-equivalentes} vale para estados puros, y su generalización a estados mixtos había quedado planteada como problema abierto \cite{marino2026majorization}. Lo que se aporta acá son dos mitades de esa respuesta. La medida, que en los $72$ casos la dirección nunca se invierte. Y la estructural, que mientras el ruido sea una operación incoherente la dirección está forzada, sin importar qué canal sea.
 
 Lo que falta es la demostración para estados mixtos, y no se sigue de lo anterior, porque el resultado de Du, Bai y Guo en el que se apoya el teorema es para estados puros \cite{du2015conditions}.
 
@@ -92,7 +92,7 @@ El zigzag está en $g$. Las iteraciones tienen que ser un número entero, así q
 
 Las dos cuentas dicen lo mismo de dos maneras. El umbral no es una propiedad misteriosa del canal, es el margen que le queda a la última iteración contra el daño que el ruido le acumuló.
 
-Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajustar $c$ con los tamaños chicos, que cuestan minutos, y usarlo para estimar el umbral de un tamaño que costaría días. Ajustando $c$ con los tamaños de $3$ a $8$ y prediciendo el de $9$, que es el que tarda ocho días y medio, da esto.
+Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajustar $c$ con los tamaños chicos, que cuestan minutos, y usarlo para estimar el umbral de un tamaño que costaría días. Ajustando $c$ con los tamaños de $4$ a $8$ y prediciendo el de $9$, que es el que tarda ocho días y medio, da esto.
 
 \begin{table}[H]
   \centering
@@ -100,15 +100,15 @@ Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajust
     \toprule
     Canal & $c$ & $\dmaj$ predicho & $\dmaj$ medido & error \\
     \midrule
-    \textcolor{nbitflip}{Bit flip} & 2.13 & 0.00282 & 0.00280 & $0.7\%$ \\
-    \textcolor{ndepolarizing}{Depolarizing} & 1.54 & 0.00204 & 0.00200 & $1.9\%$ \\
-    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 1.09 & 0.00145 & 0.00140 & $3.4\%$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 1.53 & 0.00203 & 0.00200 & $1.3\%$ \\
+    \textcolor{nbitflip}{Bit flip} & 2.15 & 0.00285 & 0.00280 & $1.8\%$ \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 1.08 & 0.00143 & 0.00140 & $1.9\%$ \\
     \textcolor{nphasedamping}{Phase damping} & 7.63 & 0.01010 & 0.00960 & $5.3\%$ \\
-    \textcolor{nphaseflip}{Phase flip} & 1.96 & 0.00259 & 0.00240 & $8.0\%$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 3.69 & 0.00488 & 0.00360 & $35.6\%$ \\
+    \textcolor{nphaseflip}{Phase flip} & 1.95 & 0.00258 & 0.00240 & $7.7\%$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 3.72 & 0.00492 & 0.00360 & $36.8\%$ \\
     \bottomrule
   \end{tabular*}
-  \caption{El umbral de $n = 9$ predicho con la constante ajustada en los tamaños de $3$ a $8$, contra el medido.}
+  \caption{El umbral de $n = 9$ predicho con la constante ajustada en los tamaños de $4$ a $8$, contra el medido.}
   \label{tab:conc-prediccion}
 \end{table}
 
@@ -121,9 +121,9 @@ Eso lo vuelve la excepción de siempre. Es el único canal que no es unital, y e
 
 Grover no es el único algoritmo con flecha de mayorización, así que la pregunta siguiente fue si lo que encontramos era de Grover o de la flecha.
 
-La QFT resultó ser más robusta que Grover en todo lo que medimos menos un caso. En los diecinueve tamaños y canales donde las dos rompen la flecha, la QFT aguanta más en dieciocho, y además hay quince casos donde rompe Grover y la QFT no.
+La QFT resultó ser más robusta que Grover en todo lo que medimos menos un caso. En los veinte tamaños y canales donde las dos rompen la flecha, la QFT aguanta más en diecinueve, y además hay diez casos donde rompe Grover y la QFT no.
 
-Su flecha de coherencia no se rompe nunca, en ninguno de los treinta y seis barridos. Y hay dos canales, \cpdm{} y \cpfl{}, que tampoco le rompen la de mayorización en ningún tamaño ni con ningún ruido, porque son los dos que no mueven las poblaciones.
+Su flecha de coherencia no se rompe nunca, en ninguno de los treinta barridos. Y hay dos canales, \cpdm{} y \cpfl{}, que tampoco le rompen la de mayorización en ningún tamaño ni con ningún ruido, porque son los dos que no mueven las poblaciones.
 
 \bloque{Una explicación posible}
 Eso deja una explicación posible, que es cómo concentra cada uno.
@@ -140,7 +140,7 @@ Hay algo que de la QFT no se puede decir. El criterio de ventaja cuenta cuántas
 \section{Trabajo futuro}
 \label{sec:conc-abierto}
 
-Lo primero es el tamaño. Todo esto está medido hasta $n = 9$, y la tendencia de que la brecha crece se sostiene en los siete tamaños, pero sigue siendo una tendencia medida y no un resultado demostrado. Llegar a $n = 10$ con ruido por compuerta cuesta semanas de cómputo, así que el camino no es correr más sino demostrar.
+Lo primero es el tamaño. Todo esto está medido hasta $n = 9$, y la tendencia de que la brecha crece se sostiene en los seis tamaños, pero sigue siendo una tendencia medida y no un resultado demostrado. Llegar a $n = 10$ con ruido por compuerta cuesta semanas de cómputo, así que el camino no es correr más sino demostrar.
 
 En ese sentido, la ley de escala de la Sección~\ref{sec:zigzag} es la pista más concreta que dejamos. Si se pudiera calcular analíticamente la constante $c$ de cada canal, el umbral quedaría predicho sin correr nada, y con él la brecha para cualquier tamaño.
 

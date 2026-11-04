@@ -5,7 +5,7 @@ En el Capítulo~\ref{chap:flecha-mayorizacion} vimos que Grover tiene flecha de 
 
 Las computadoras cuánticas reales son ruidosas. El ruido empuja al estado hacia la distribución uniforme, que es justo la dirección contraria a la que lo empuja el algoritmo, así que en cada iteración las dos cosas compiten. Lo que nos preguntamos acá es qué le pasa a cada flecha en esa pelea, con cuánto ruido se rompe, y qué tiene que ver ese punto con el punto en el que Grover deja de tener ventaja cuántica.
 
-Este capítulo extiende un trabajo previo \cite{marino2026majorization}, donde se estudió la flecha de mayorización en Grover con dos canales de ruido, tres tamaños y un solo modelo de ruido. Acá son los seis canales de la Sección~\ref{sec:modelos-ruido}, de tres a nueve qubits, y los dos modelos de ruido. Y además de la flecha de mayorización se mide la de coherencia, que en aquel trabajo quedó planteada pero no medida.
+Este capítulo extiende un trabajo previo \cite{marino2026majorization}, donde se estudió la flecha de mayorización en Grover con dos canales de ruido, tres tamaños y un solo modelo de ruido. Acá son los seis canales de la Sección~\ref{sec:modelos-ruido}, de cuatro a nueve qubits, y los dos modelos de ruido. Y además de la flecha de mayorización se mide la de coherencia, que en aquel trabajo quedó planteada pero no medida.
 
 \section{Tres umbrales de ruido}
 \label{sec:umbrales}
@@ -139,7 +139,7 @@ Para cada valor de $\delta$ se corrió Grover con un solo estado marcado, paso p
     \textcolor{qgreen}{\bfseries Canales de ruido} & \textcolor{ndepolarizing}{Depolarizing}, \textcolor{nampdamping}{Amplitude damping} \\
     & \textcolor{nphasedamping}{Phase damping}, \textcolor{nbitflip}{Bit flip} \\
     & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-\cpfl{}} \\
-    \textcolor{qgreen}{\bfseries Qubits} & $n = 3, \dots, 9$ \\
+    \textcolor{qgreen}{\bfseries Qubits} & $n = 4, \dots, 9$ \\
     \textcolor{qgreen}{\bfseries Intensidad del ruido} & $\delta \in [0,\ 0.25]$, paso $10^{-4}$ \\
     & $\delta \in [0,\ 0.005]$, paso $10^{-6}$ a $5 \cdot 10^{-6}$, cerca de los umbrales \\
     \bottomrule
@@ -172,6 +172,9 @@ De cada tamaño hace falta tener a mano tres números, que son los mismos para l
 
 Sin ruido Grover acierta casi siempre. En cambio $\pmin$ baja a medida que crece $n$, porque cuanto más grande es el problema más consultas necesita el algoritmo clásico, y entonces al cuántico le alcanza con acertar menos para seguir ganando.
 
+En $n = 3$ Grover no tiene ventaja ni siquiera sin ruido, porque acierta con probabilidad $0.945$ y para tener ventaja necesita $0.950$. \\
+Recién a partir de $n = 4$ hay una ventaja que el ruido pueda hacer perder, y por eso los barridos de este capítulo arrancan en $n = 4$.
+
 \subsection{Anatomía de una ruptura}
 \label{sec:compuerta-caso}
 
@@ -195,7 +198,6 @@ Entonces se volvió a correr el mismo barrido ahí, sobre $\delta$ de $0$ a $0.0
     \toprule
     $n$ & Tiempo por punto de $\delta$ & Barrido grueso & Barrido fino \\
     \midrule
-    3 & $0.06$ s & $0.4$ min & $1.8$ min \\
     4 & $0.05$ s & $1.1$ min & $4.0$ min \\
     5 & $0.10$ s & $5.6$ min & $9.8$ min \\
     6 & $0.48$ s & $54$ min & $1$ h $43$ min \\
@@ -239,35 +241,35 @@ Con este modelo los umbrales son muy chicos, así que en la tabla de abajo está
   \centering
   \small
   \setlength{\tabcolsep}{5pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccc}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc}
     \toprule
-    & & \multicolumn{7}{c}{$n$} \\
-    \cmidrule(lr){3-9}
-    Canal & Umbral & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+    & & \multicolumn{6}{c}{$n$} \\
+    \cmidrule(lr){3-8}
+    Canal & Umbral & 4 & 5 & 6 & 7 & 8 & 9 \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & $\dmaj$ & 6225 & 920 & 637 & 89 & 91 & 20 & 11 \\
-    & $\dadv$ & 0 & 1116 & \textbf{628} & 371 & 221 & 143 & 94 \\
-    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & $\dmaj$ & 920 & 637 & 89 & 91 & 20 & 11 \\
+    & $\dadv$ & 1116 & \textbf{628} & 371 & 221 & 143 & 94 \\
+    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \midrule
-    \textcolor{nampdamping}{Amplitude damping} & $\dmaj$ & 8100 & 1369 & 978 & 143 & 147 & 32 & 17 \\
-    & $\dadv$ & 0 & 1961 & 1071 & 628 & 378 & 240 & 160 \\
-    & $\dcoh$ & 53700 & 18800 & 8400 & 2821 & 2486 & 1204 & 815 \\
+    \textcolor{nampdamping}{Amplitude damping} & $\dmaj$ & 1369 & 978 & 143 & 147 & 32 & 17 \\
+    & $\dadv$ & 1961 & 1071 & 628 & 378 & 240 & 160 \\
+    & $\dcoh$ & 18800 & 8400 & 2821 & 2486 & 1204 & 815 \\
     \midrule
-    \textcolor{nphasedamping}{Phase damping} & $\dmaj$ & 27700 & 4835 & 3001 & 402 & 430 & 97 & 48 \\
-    & $\dadv$ & 0 & \textbf{4601} & \textbf{2684} & 1575 & 964 & 632 & 415 \\
-    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\dmaj$ & 4835 & 3001 & 402 & 430 & 97 & 48 \\
+    & $\dadv$ & \textbf{4601} & \textbf{2684} & 1575 & 964 & 632 & 415 \\
+    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \midrule
-    \textcolor{nbitflip}{Bit flip} & $\dmaj$ & 6600 & 1046 & 707 & 90 & 95 & 21 & 11 \\
-    & $\dadv$ & 0 & 1352 & 708 & 383 & 233 & 149 & 96 \\
-    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \textcolor{nbitflip}{Bit flip} & $\dmaj$ & 1046 & 707 & 90 & 95 & 21 & 11 \\
+    & $\dadv$ & 1352 & 708 & 383 & 233 & 149 & 96 \\
+    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \midrule
-    \textcolor{nphaseflip}{Phase flip} & $\dmaj$ & 7000 & 1211 & 751 & 101 & 108 & 25 & 12 \\
-    & $\dadv$ & 0 & \textbf{1152} & \textbf{672} & 394 & 241 & 158 & 105 \\
-    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\dmaj$ & 1211 & 751 & 101 & 108 & 25 & 12 \\
+    & $\dadv$ & \textbf{1152} & \textbf{672} & 394 & 241 & 158 & 105 \\
+    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \midrule
-    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & $\dmaj$ & 4945 & 680 & 514 & 79 & 76 & 17 & 9 \\
-    & $\dadv$ & 0 & 943 & 543 & 342 & 195 & 127 & 82 \\
-    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & $\dmaj$ & 680 & 514 & 79 & 76 & 17 & 9 \\
+    & $\dadv$ & 943 & 543 & 342 & 195 & 127 & 82 \\
+    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \bottomrule
   \end{tabular*}
   \caption{Los tres umbrales con ruido por compuerta, en unidades de $10^{-6}$. En negrita, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización. El $\varnothing$ es que no se rompe en todo el rango barrido.}
@@ -283,15 +285,13 @@ Para comparar $\dmaj$ con $\dadv$ conviene mirar cuántas veces más ruido hace 
   \label{fig:cociente-compuerta}
 \end{figure}
 
-El caso $n = 3$ queda afuera de la figura. Con tres qubits hace falta acertar con probabilidad $0.950$ para tener ventaja, y Grover sin ruido llega a $0.945$, así que la ventaja está perdida desde el principio.
-
 De $n = 6$ en adelante la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales, y en $n = 9$ entre $8.65$ y $9.41$ veces antes. Entonces, en problemas de ese tamaño, mirar la flecha de mayorización avisa que el algoritmo se está degradando bastante antes de que deje de servir.
 
 En $n = 4$ y $n = 5$ no siempre pasa. Con \cpdm{} y \cpfl{} la ventaja se pierde antes de que se rompa la flecha de mayorización en los dos tamaños, y con \cdep{} en $n = 5$. \Cbfl{} en $n = 5$ queda prácticamente empatado, la flecha de mayorización se rompe en $707$ y la ventaja se pierde en $708$.
 
 El cociente crece con $n$, pero no en todos los pasos. En $n = 5$ y en $n = 7$ baja respecto del tamaño anterior, y en los seis canales a la vez. Con tres tamaños esa bajada no se ve, y por eso en el trabajo previo el cociente parecía crecer parejo \cite{marino2026majorization}.
 
-En los $42$ casos la flecha de mayorización se rompe en la última iteración, y en casi todos en el estado marcado, igual que en el ejemplo de $n = 6$. Las únicas excepciones son \camp{}, \cpdm{} y \cpfl{} en $n = 3$, que se rompen en la última iteración pero por la cola de la distribución, o sea, en los últimos puntos de la curva de Lorenz, los de las probabilidades más chicas.
+En los $36$ casos la flecha de mayorización se rompe en la última iteración y en el estado marcado, igual que en el ejemplo de $n = 6$.
 
 \subsection{Canales de ruido isomorfos}
 \label{sec:phase-damping-flip}
@@ -309,7 +309,7 @@ así que \cpdm{} parece aguantar unas cuatro veces más ruido, pero es solo que 
 \subsection{La flecha de coherencia}
 \label{sec:compuerta-coherencia}
 
-La flecha de coherencia, con este modelo, solo se rompe con \camp{}. En todos los tamaños se rompe bastante después que la de mayorización, entre $6$ y $48$ veces después, y también después de que se pierde la ventaja.
+La flecha de coherencia, con este modelo, solo se rompe con \camp{}. En todos los tamaños se rompe bastante después que la de mayorización, entre $9$ y $48$ veces después, y también después de que se pierde la ventaja.
 
 La razón está en hacia dónde empuja cada canal. Cinco de los seis son unitales, o sea que dejan quieto al estado maximamente mezclado. Ese estado no tiene nada fuera de la diagonal, así que su coherencia es cero, y además ninguna compuerta lo mueve de ahí. Entonces, con esos cinco canales, cuanto más ruido hay más se acerca la corrida a ese estado, y la coherencia puede bajar paso a paso hasta cero sin encontrar piso.
 
@@ -336,7 +336,7 @@ Acá el canal se aplica muchas menos veces, así que los umbrales son mucho más
     \textcolor{qnavy}{\bfseries Canales de ruido} & \textcolor{ndepolarizing}{Depolarizing}, \textcolor{nampdamping}{Amplitude damping} \\
     & \textcolor{nphasedamping}{Phase damping}, \textcolor{nbitflip}{Bit flip} \\
     & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-\cpfl{}} \\
-    \textcolor{qnavy}{\bfseries Qubits} & $n = 3, \dots, 9$ \\
+    \textcolor{qnavy}{\bfseries Qubits} & $n = 4, \dots, 9$ \\
     \textcolor{qnavy}{\bfseries Intensidad del ruido} & $\delta \in [0,\ 0.25]$, paso $10^{-4}$ \\
     \bottomrule
   \end{tabular}
@@ -366,44 +366,42 @@ La tabla de abajo tiene los tres umbrales, ordenados igual que con ruido por com
   \centering
   \small
   \setlength{\tabcolsep}{5pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccc}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc}
     \toprule
-    & & \multicolumn{7}{c}{$n$} \\
-    \cmidrule(lr){3-9}
-    Canal & Umbral & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+    & & \multicolumn{6}{c}{$n$} \\
+    \cmidrule(lr){3-8}
+    Canal & Umbral & 4 & 5 & 6 & 7 & 8 & 9 \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & $\dmaj$ & 0.0866 & 0.0204 & 0.0313 & 0.0084 & 0.0117 & 0.0033 & 0.0020 \\
-    & $\dadv$ & 0 & 0.0253 & 0.0321 & 0.0310 & 0.0262 & 0.0198 & 0.0152 \\
-    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & $\dmaj$ & 0.0204 & 0.0313 & 0.0084 & 0.0117 & 0.0033 & 0.0020 \\
+    & $\dadv$ & 0.0253 & 0.0321 & 0.0310 & 0.0262 & 0.0198 & 0.0152 \\
+    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \midrule
-    \textcolor{nampdamping}{Amplitude damping} & $\dmaj$ & 0.1932 & 0.0503 & 0.0838 & 0.0241 & 0.0194 & 0.0082 & 0.0036 \\
-    & $\dadv$ & 0 & 0.0685 & 0.0995 & 0.1039 & 0.0943 & 0.0747 & 0.0600 \\
-    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & 0.0224 \\
+    \textcolor{nampdamping}{Amplitude damping} & $\dmaj$ & 0.0503 & 0.0838 & 0.0241 & 0.0194 & 0.0082 & 0.0036 \\
+    & $\dadv$ & 0.0685 & 0.0995 & 0.1039 & 0.0943 & 0.0747 & 0.0600 \\
+    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & 0.0224 \\
     \midrule
-    \textcolor{nphasedamping}{Phase damping} & $\dmaj$ & $\varnothing$ & 0.0648 & 0.1645 & 0.0450 & 0.0666 & 0.0181 & 0.0096 \\
-    & $\dadv$ & 0 & 0.1774 & 0.2035 & 0.1901 & 0.1575 & 0.1216 & 0.0955 \\
-    & $\dcoh$ & $\varnothing$ & 0.1339 & 0.2089 & 0.0505 & 0.0834 & 0.0197 & 0.0121 \\
+    \textcolor{nphasedamping}{Phase damping} & $\dmaj$ & 0.0648 & 0.1645 & 0.0450 & 0.0666 & 0.0181 & 0.0096 \\
+    & $\dadv$ & 0.1774 & 0.2035 & 0.1901 & 0.1575 & 0.1216 & 0.0955 \\
+    & $\dcoh$ & 0.1339 & 0.2089 & 0.0505 & 0.0834 & 0.0197 & 0.0121 \\
     \midrule
-    \textcolor{nbitflip}{Bit flip} & $\dmaj$ & 0.1101 & 0.0271 & 0.0453 & 0.0116 & 0.0174 & 0.0046 & 0.0028 \\
-    & $\dadv$ & 0 & \textbf{0.0249} & \textbf{0.0336} & 0.0357 & 0.0316 & 0.0259 & 0.0211 \\
-    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \textcolor{nbitflip}{Bit flip} & $\dmaj$ & 0.0271 & 0.0453 & 0.0116 & 0.0174 & 0.0046 & 0.0028 \\
+    & $\dadv$ & \textbf{0.0249} & \textbf{0.0336} & 0.0357 & 0.0316 & 0.0259 & 0.0211 \\
+    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \midrule
-    \textcolor{nphaseflip}{Phase flip} & $\dmaj$ & 0.1086 & 0.0165 & 0.0430 & 0.0114 & 0.0170 & 0.0046 & 0.0024 \\
-    & $\dadv$ & 0 & 0.0465 & 0.0538 & 0.0501 & 0.0411 & 0.0314 & 0.0245 \\
-    & $\dcoh$ & $\varnothing$ & 0.0347 & 0.0553 & 0.0128 & 0.0213 & 0.0050 & 0.0031 \\
+    \textcolor{nphaseflip}{Phase flip} & $\dmaj$ & 0.0165 & 0.0430 & 0.0114 & 0.0170 & 0.0046 & 0.0024 \\
+    & $\dadv$ & 0.0465 & 0.0538 & 0.0501 & 0.0411 & 0.0314 & 0.0245 \\
+    & $\dcoh$ & 0.0347 & 0.0553 & 0.0128 & 0.0213 & 0.0050 & 0.0031 \\
     \midrule
-    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & $\dmaj$ & 0.0640 & 0.0144 & 0.0225 & 0.0058 & 0.0083 & 0.0023 & 0.0014 \\
-    & $\dadv$ & 0 & 0.0180 & 0.0234 & 0.0229 & 0.0196 & 0.0149 & 0.0115 \\
-    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & $\dmaj$ & 0.0144 & 0.0225 & 0.0058 & 0.0083 & 0.0023 & 0.0014 \\
+    & $\dadv$ & 0.0180 & 0.0234 & 0.0229 & 0.0196 & 0.0149 & 0.0115 \\
+    & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \bottomrule
   \end{tabular*}
   \caption{Los tres umbrales con ruido por iteración. En negrita, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización. El $\varnothing$ es que no se rompe en todo el rango barrido.}
   \label{tab:por-iteracion}
 \end{table}
 
-El caso $n = 3$ es aparte por la misma razón que antes, no hay ventaja ni sin ruido.
-
-\Cpdm{} en $n = 3$ tampoco rompe la flecha de mayorización en todo el rango, pero no es que aguante más. Con intensidad $0.25$, \cpdm{} es el mismo canal que \cpfl{} con $0.067$, y en $n = 3$ \cpfl{} rompe la flecha de mayorización recién en $0.1086$, así que el barrido no llega. Las dos filas vuelven a ser el mismo canal en otra escala. Por ejemplo, el $\dmaj$ de \cpdm{} en $n = 9$ es $0.0096$, que en la escala de \cpfl{} da $0.0024$, el mismo valor que tiene \cpfl{}.
+Las filas de \cpdm{} y \cpfl{} vuelven a ser el mismo canal en otra escala. Por ejemplo, el $\dmaj$ de \cpdm{} en $n = 9$ es $0.0096$, que en la escala de \cpfl{} da $0.0024$, el mismo valor que tiene \cpfl{}.
 
 La figura de abajo muestra el cociente $\dadv / \dmaj$, igual que para ruido por compuerta.
 
@@ -425,14 +423,14 @@ De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de m
 
 Acá las excepciones son otras. En $n = 4$ y $n = 5$ el único canal que pierde la ventaja antes de romper la flecha de mayorización es \cbfl{}, con $0.0249$ contra $0.0271$ y $0.0336$ contra $0.0453$. Son $22$ y $117$ pasos del barrido, así que no es un problema de resolución.
 
-Igual que con ruido por compuerta, la flecha de mayorización se rompe casi siempre en la última iteración y en el estado marcado. Las excepciones son \camp{} en $n$ de $7$ a $9$, que se rompe en la segunda iteración, y \cpdm{} y \cpfl{} en $n = 4$ y en $n = 9$, que se rompen en la última iteración pero por la cola de la distribución.
+Igual que con ruido por compuerta, la flecha de mayorización se rompe en la última iteración y en el estado marcado, salvo en algunos casos. Son \camp{} en $n$ de $7$ a $9$, que se rompe en la segunda iteración, y \cpdm{} y \cpfl{} en $n = 4$ y en $n = 9$, que se rompen en la última iteración pero por la cola de la distribución, o sea, en los últimos puntos de la curva de Lorenz, los de las probabilidades más chicas.
 
 El $\dadv$ de \cpdm{} en $n = 5$ da $0.2035$, que coincide con el valor que reporta Gawron para el mismo caso \cite{gawron2012noise}.
 
 \subsection{La flecha de coherencia}
 \label{sec:iteracion-coherencia}
 
-La flecha de coherencia, con este modelo, se rompe con \cpdm{} y \cpfl{} en todos los tamaños desde $n = 4$, y con \camp{} solo en $n = 9$. \Cdep{}, \cbfl{} y \cbpf{} no la rompen en todo el rango. En los trece casos se rompe después que la de mayorización, y salvo \cpdm{} y \cpfl{} en $n = 5$, antes de que se pierda la ventaja.
+La flecha de coherencia, con este modelo, se rompe con \cpdm{} y \cpfl{} en todos los tamaños, y con \camp{} solo en $n = 9$. \Cdep{}, \cbfl{} y \cbpf{} no la rompen en todo el rango. En los trece casos se rompe después que la de mayorización, y salvo \cpdm{} y \cpfl{} en $n = 5$, antes de que se pierda la ventaja.
 
 \section{Cómo el ruido corrompe las flechas para Grover}
 \label{sec:como-corrompe}
@@ -452,20 +450,20 @@ La primera fila es la cuenta de recién hecha para cada $n$, o sea lo que tendr�
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
     \toprule
-    & \multicolumn{7}{c}{$n$} \\
-    \cmidrule(lr){2-8}
-    & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+    & \multicolumn{6}{c}{$n$} \\
+    \cmidrule(lr){2-7}
+    & 4 & 5 & 6 & 7 & 8 & 9 \\
     \midrule
-    Esperado & 15 & 22 & 46 & 83 & 115 & 144 & 176 \\
+    Esperado & 22 & 46 & 83 & 115 & 144 & 176 \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 14 & 22 & 49 & 94 & 129 & 163 & 191 \\
-    \textcolor{nampdamping}{Amplitude damping} & 24 & 37 & 86 & 169 & 132 & 256 & 212 \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & 13 & 55 & 112 & 155 & 187 & 200 \\
-    \textcolor{nbitflip}{Bit flip} & 17 & 26 & 64 & 129 & 183 & 219 & 255 \\
-    \textcolor{nphaseflip}{Phase flip} & 16 & 14 & 57 & 113 & 157 & 184 & 200 \\
-    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 13 & 21 & 44 & 73 & 109 & 135 & 156 \\
+    \textcolor{ndepolarizing}{Depolarizing} & 22 & 49 & 94 & 129 & 163 & 191 \\
+    \textcolor{nampdamping}{Amplitude damping} & 37 & 86 & 169 & 132 & 256 & 212 \\
+    \textcolor{nphasedamping}{Phase damping} & 13 & 55 & 112 & 155 & 187 & 200 \\
+    \textcolor{nbitflip}{Bit flip} & 26 & 64 & 129 & 183 & 219 & 255 \\
+    \textcolor{nphaseflip}{Phase flip} & 14 & 57 & 113 & 157 & 184 & 200 \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 21 & 44 & 73 & 109 & 135 & 156 \\
     \bottomrule
   \end{tabular*}
   \caption{Cuántas veces más chico es $\dmaj$ con ruido por compuerta que con ruido por iteración. La primera fila es lo que se espera contando cuántas veces aplica el canal cada modelo, y las otras lo que se midió en cada canal.}
@@ -496,33 +494,33 @@ Para comprobarlo alcanza con calcular $\dmaj \, a / g$, que tendría que dar sie
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
     \toprule
-    & \multicolumn{7}{c}{$n$} \\
-    \cmidrule(lr){2-8}
-    & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+    & \multicolumn{6}{c}{$n$} \\
+    \cmidrule(lr){2-7}
+    & 4 & 5 & 6 & 7 & 8 & 9 \\
     \midrule
-    Ganancia $g$ & 0.164 & 0.053 & 0.102 & 0.033 & 0.054 & 0.017 & 0.012 \\
+    Ganancia $g$ & 0.053 & 0.102 & 0.033 & 0.054 & 0.017 & 0.012 \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 1.58 & 1.54 & 1.53 & 1.52 & 1.53 & 1.52 & 1.51 \\
-    \textcolor{nampdamping}{Amplitude damping} & 3.53 & 3.81 & 4.10 & 4.37 & 2.53 & 3.78 & 2.72 \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & 4.90 & 8.04 & 8.16 & 8.69 & 8.34 & 7.25 \\
-    \textcolor{nbitflip}{Bit flip} & 2.01 & 2.05 & 2.22 & 2.10 & 2.27 & 2.12 & 2.11 \\
-    \textcolor{nphaseflip}{Phase flip} & 1.99 & 1.25 & 2.10 & 2.07 & 2.22 & 2.12 & 1.81 \\
-    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 1.17 & 1.09 & 1.10 & 1.05 & 1.08 & 1.06 & 1.06 \\
+    \textcolor{ndepolarizing}{Depolarizing} & 1.54 & 1.53 & 1.52 & 1.53 & 1.52 & 1.51 \\
+    \textcolor{nampdamping}{Amplitude damping} & 3.81 & 4.10 & 4.37 & 2.53 & 3.78 & 2.72 \\
+    \textcolor{nphasedamping}{Phase damping} & 4.90 & 8.04 & 8.16 & 8.69 & 8.34 & 7.25 \\
+    \textcolor{nbitflip}{Bit flip} & 2.05 & 2.22 & 2.10 & 2.27 & 2.12 & 2.11 \\
+    \textcolor{nphaseflip}{Phase flip} & 1.25 & 2.10 & 2.07 & 2.22 & 2.12 & 1.81 \\
+    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 1.09 & 1.10 & 1.05 & 1.08 & 1.06 & 1.06 \\
     \bottomrule
   \end{tabular*}
   \caption{Lo que la última iteración le suma al estado marcado sin ruido, $g$, y el producto $\dmaj \, n / g$ con ruido por iteración, que tendría que ser el mismo en todos los tamaños.}
   \label{tab:ley-escala}
 \end{table}
 
-En \cdep{}, \cbfl{} y \cbpf{} el producto casi no se mueve. Por ejemplo, en \cdep{} va de $1.51$ a $1.58$, mientras $\dmaj$ cambia más de cuarenta veces.
+En \cdep{}, \cbfl{} y \cbpf{} el producto casi no se mueve. Por ejemplo, en \cdep{} va de $1.51$ a $1.54$, mientras $\dmaj$ cambia más de quince veces.
 
 En \cpdm{} y \cpfl{}, que son el mismo canal, también, salvo en $n = 4$ y $n = 9$. Son justo los casos en que la flecha de mayorización no se rompe en el estado marcado sino por la cola de la distribución, así que la cuenta no tiene por qué valer.
 
 \Camp{} es el que más se aleja. En $n$ de $7$ a $9$ se rompe en la segunda iteración y no en la última, así que ahí la cuenta tampoco tiene por qué valer.
 
-Con ruido por compuerta pasa lo mismo, tomando como $a$ la cantidad de compuertas por iteración. El producto varía como mucho un $28\%$ entre tamaños, mientras que $\dmaj$ cambia cientos de veces.
+Con ruido por compuerta pasa lo mismo, tomando como $a$ la cantidad de compuertas por iteración. El producto varía como mucho un $29\%$ entre tamaños, mientras que $\dmaj$ cambia cientos de veces.
 
 Entonces el zigzag no tiene que ver con el tamaño del problema, sino con cuánto le suma la última iteración al estado marcado.
 
