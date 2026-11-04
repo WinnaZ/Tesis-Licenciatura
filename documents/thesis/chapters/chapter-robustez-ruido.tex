@@ -153,20 +153,20 @@ De cada tamaño hace falta tener a mano tres números, que son los mismos para l
 \begin{table}[H]
   \centering
   \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{@{}c@{\hspace{3em}}c@{\hspace{3em}}c@{\hspace{3em}}c@{}}
+  \begin{tabularx}{0.8\textwidth}{*{4}{C}}
     \toprule
     $n$ & Iteraciones óptimas & Éxito sin ruido & $\pmin$ \\
     \midrule
-    3 & 2  & 0.945 & 0.950 \\
-    4 & 3  & 0.961 & 0.776 \\
-    5 & 4  & 0.999 & 0.632 \\
-    6 & 6  & 0.997 & 0.451 \\
-    7 & 8  & 0.996 & 0.348 \\
+    \fondogris 3 & \fondogris 2 & \fondogris 0.945 & \fondogris 0.950 \\
+    4 & 3 & 0.961 & 0.776 \\
+    5 & 4 & 0.999 & 0.632 \\
+    6 & 6 & 0.997 & 0.451 \\
+    7 & 8 & 0.996 & 0.348 \\
     8 & 12 & 1.000 & 0.259 \\
     9 & 17 & 0.999 & 0.193 \\
     \bottomrule
-  \end{tabular}
-  \caption{Cuántas iteraciones hace Grover, con qué probabilidad acierta sin ruido y con qué probabilidad tiene que acertar para tener ventaja, para cada tamaño.}
+  \end{tabularx}
+  \caption{Cuántas iteraciones hace Grover, con qué probabilidad acierta sin ruido y con qué probabilidad tiene que acertar para tener ventaja, para cada tamaño. Con fondo, el único tamaño en que acierta sin ruido con menos probabilidad de la que necesita.}
   \label{tab:tamanos}
 \end{table}
 
@@ -502,23 +502,23 @@ La primera fila es la cuenta de recién hecha para cada $n$, o sea lo que tendr�
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+  \begin{tabularx}{\textwidth}{l*{6}{C}}
     \toprule
     & \multicolumn{6}{c}{$n$} \\
     \cmidrule(lr){2-7}
     & 4 & 5 & 6 & 7 & 8 & 9 \\
     \midrule
-    Esperado & 22 & 46 & 83 & 115 & 144 & 176 \\
+    \fondogris Esperado & \fondogris 22 & \fondogris 46 & \fondogris 83 & \fondogris 115 & \fondogris 144 & \fondogris 176 \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 22 & 49 & 94 & 129 & 163 & 191 \\
+    \fondo{ndepolarizing}\textcolor{ndepolarizing}{Depolarizing} & \fondo{ndepolarizing}22 & \fondo{ndepolarizing}49 & \fondo{ndepolarizing}94 & \fondo{ndepolarizing}129 & \fondo{ndepolarizing}163 & \fondo{ndepolarizing}191 \\
     \textcolor{nampdamping}{Amplitude damping} & 37 & 86 & 169 & 132 & 256 & 212 \\
     \textcolor{nphasedamping}{Phase damping} & 13 & 55 & 112 & 155 & 187 & 200 \\
     \textcolor{nbitflip}{Bit flip} & 26 & 64 & 129 & 183 & 219 & 255 \\
     \textcolor{nphaseflip}{Phase flip} & 14 & 57 & 113 & 157 & 184 & 200 \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 21 & 44 & 73 & 109 & 135 & 156 \\
+    \fondo{nbitphaseflip}\textcolor{nbitphaseflip}{Bit-phase flip} & \fondo{nbitphaseflip}21 & \fondo{nbitphaseflip}44 & \fondo{nbitphaseflip}73 & \fondo{nbitphaseflip}109 & \fondo{nbitphaseflip}135 & \fondo{nbitphaseflip}156 \\
     \bottomrule
-  \end{tabular*}
-  \caption{Cuántas veces más chico es $\dmaj$ con ruido por compuerta que con ruido por iteración. La primera fila es lo que se espera contando cuántas veces aplica el canal cada modelo, y las otras lo que se midió en cada canal.}
+  \end{tabularx}
+  \caption{Cuántas veces más chico es $\dmaj$ con ruido por compuerta que con ruido por iteración. La primera fila es lo que se espera contando cuántas veces aplica el canal cada modelo, y las otras lo que se midió en cada canal. Con fondo de color, los dos canales en que la cuenta da casi exacto, y en gris la fila contra la que se compara.}
   \label{tab:factor-modelos}
 \end{table}
 
@@ -546,23 +546,36 @@ Para comprobarlo alcanza con calcular $\dmaj \, a / g$, que tendría que dar sie
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{\textwidth}{ll*{6}{C}}
     \toprule
-    & \multicolumn{6}{c}{$n$} \\
-    \cmidrule(lr){2-7}
-    & 4 & 5 & 6 & 7 & 8 & 9 \\
+    & & \multicolumn{6}{c}{$n$} \\
+    \cmidrule(lr){3-8}
+    & & 4 & 5 & 6 & 7 & 8 & 9 \\
     \midrule
-    Ganancia $g$ & 0.053 & 0.102 & 0.033 & 0.054 & 0.017 & 0.012 \\
+    Ganancia & $g$ & 0.053 & \fondogris 0.102 & 0.033 & \fondogris 0.054 & 0.017 & 0.012 \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 1.54 & 1.53 & 1.52 & 1.53 & 1.52 & 1.51 \\
-    \textcolor{nampdamping}{Amplitude damping} & 3.81 & 4.10 & 4.37 & 2.53 & 3.78 & 2.72 \\
-    \textcolor{nphasedamping}{Phase damping} & 4.90 & 8.04 & 8.16 & 8.69 & 8.34 & 7.25 \\
-    \textcolor{nbitflip}{Bit flip} & 2.05 & 2.22 & 2.10 & 2.27 & 2.12 & 2.11 \\
-    \textcolor{nphaseflip}{Phase flip} & 1.25 & 2.10 & 2.07 & 2.22 & 2.12 & 1.81 \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 1.09 & 1.10 & 1.05 & 1.08 & 1.06 & 1.06 \\
+    \textcolor{ndepolarizing}{Depolarizing} & $\dmaj$ & 0.0204 & \fondo{ndepolarizing}0.0313 & 0.0084 & \fondo{ndepolarizing}0.0117 & 0.0033 & 0.0020 \\
+     & $c$ & 1.54 & 1.53 & 1.52 & 1.53 & 1.52 & 1.51 \\
+    \addlinespace[4pt]
+    \textcolor{nampdamping}{Amplitude damping} & $\dmaj$ & 0.0503 & \fondo{nampdamping}0.0838 & 0.0241 & 0.0194 & 0.0082 & 0.0036 \\
+     & $c$ & 3.81 & 4.10 & 4.37 & \apagado{2.53} & \apagado{3.78} & \apagado{2.72} \\
+    \addlinespace[4pt]
+    \textcolor{nphasedamping}{Phase damping} & $\dmaj$ & 0.0648 & \fondo{nphasedamping}0.1645 & 0.0450 & \fondo{nphasedamping}0.0666 & 0.0181 & 0.0096 \\
+     & $c$ & \apagado{4.90} & 8.04 & 8.16 & 8.69 & 8.34 & \apagado{7.25} \\
+    \addlinespace[4pt]
+    \textcolor{nbitflip}{Bit flip} & $\dmaj$ & 0.0271 & \fondo{nbitflip}0.0453 & 0.0116 & \fondo{nbitflip}0.0174 & 0.0046 & 0.0028 \\
+     & $c$ & 2.05 & 2.22 & 2.10 & 2.27 & 2.12 & 2.11 \\
+    \addlinespace[4pt]
+    \textcolor{nphaseflip}{Phase flip} & $\dmaj$ & 0.0165 & \fondo{nphaseflip}0.0430 & 0.0114 & \fondo{nphaseflip}0.0170 & 0.0046 & 0.0024 \\
+     & $c$ & \apagado{1.25} & 2.10 & 2.07 & 2.22 & 2.12 & \apagado{1.81} \\
+    \addlinespace[4pt]
+    \textcolor{nbitphaseflip}{Bit-phase flip} & $\dmaj$ & 0.0144 & \fondo{nbitphaseflip}0.0225 & 0.0058 & \fondo{nbitphaseflip}0.0083 & 0.0023 & 0.0014 \\
+     & $c$ & 1.09 & 1.10 & 1.05 & 1.08 & 1.06 & 1.06 \\
     \bottomrule
-  \end{tabular*}
-  \caption{Lo que la última iteración le suma al estado marcado sin ruido, $g$, y el producto $\dmaj \, n / g$ con ruido por iteración, que tendría que ser el mismo en todos los tamaños.}
+  \end{tabularx}
+  \caption{Lo que la última iteración le suma al estado marcado sin ruido, $g$, y para cada canal el umbral $\dmaj$ con ruido por iteración y el producto $\dmaj \, n / g$, que es $c$ y tendría que ser el mismo en todos los tamaños. Con fondo, los tamaños en que la última iteración suma más que el anterior, y los umbrales que suben con ellos. En gris claro, los casos en que la flecha no se rompe en el estado marcado de la última iteración, donde la cuenta no tiene por qué valer.}
   \label{tab:ley-escala}
 \end{table}
 

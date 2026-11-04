@@ -126,7 +126,7 @@ Lo primero es chequear que la elección de la fase haya hecho lo que tenía que 
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
+  \begin{tabularx}{\textwidth}{l*{5}{C}}
     \toprule
     & \multicolumn{5}{c}{$n$} \\
     \cmidrule(lr){2-6}
@@ -136,13 +136,13 @@ Lo primero es chequear que la elección de la fase haya hecho lo que tenía que 
     \midrule
     \textcolor{ndepolarizing}{Depolarizing} & 0.0858 & 0.0491 & 0.0371 & 0.0299 & 0.0251 \\
     \textcolor{nampdamping}{Amplitude damping} & 0.1353 & 0.0691 & 0.0574 & 0.0439 & 0.0335 \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \fondo{nphasedamping}\textcolor{nphasedamping}{Phase damping} & \fondo{nphasedamping}$\varnothing$ & \fondo{nphasedamping}$\varnothing$ & \fondo{nphasedamping}$\varnothing$ & \fondo{nphasedamping}$\varnothing$ & \fondo{nphasedamping}$\varnothing$ \\
     \textcolor{nbitflip}{Bit flip} & 0.1629 & 0.0461 & 0.0315 & 0.0226 & 0.0179 \\
-    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
+    \fondo{nphaseflip}\textcolor{nphaseflip}{Phase flip} & \fondo{nphaseflip}$\varnothing$ & \fondo{nphaseflip}$\varnothing$ & \fondo{nphaseflip}$\varnothing$ & \fondo{nphaseflip}$\varnothing$ & \fondo{nphaseflip}$\varnothing$ \\
     \textcolor{nbitphaseflip}{Bit-phase flip} & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 \\
     \bottomrule
-  \end{tabular*}
-  \caption{Probabilidad de éxito sin ruido y $\dmaj$ de cada canal en la QFT. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido, que de $n = 4$ a $n = 6$ llega hasta $\delta = 1$ y en $n = 7$ y $n = 8$ hasta $0.25$.}
+  \end{tabularx}
+  \caption{Probabilidad de éxito sin ruido y $\dmaj$ de cada canal en la QFT. Con fondo, los dos canales que no rompen la flecha en ningún tamaño. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido, que de $n = 4$ a $n = 6$ llega hasta $\delta = 1$ y en $n = 7$ y $n = 8$ hasta $0.25$.}
   \label{tab:qft-umbrales}
 \end{table}
 
@@ -236,36 +236,40 @@ Los dos barridos aplican el mismo canal una vez por bloque, con el mismo paso de
   \centering
   \small
   \setlength{\tabcolsep}{5pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc}
+  \begin{tabularx}{\textwidth}{ll*{5}{C}}
     \toprule
     & & \multicolumn{5}{c}{$n$} \\
     \cmidrule(lr){3-7}
     Canal & & 4 & 5 & 6 & 7 & 8 \\
     \midrule
     \textcolor{ndepolarizing}{Depolarizing} & QFT & 0.0858 & 0.0491 & 0.0371 & 0.0299 & 0.0251 \\
-    & Grover & 0.0204 & 0.0313 & 0.0084 & 0.0117 & 0.0033 \\
-    & QFT / Grover & 4.21 & 1.57 & 4.42 & 2.56 & 7.61 \\
-    \midrule
-    \textcolor{nampdamping}{Amplitude damping} & QFT & 0.1353 & 0.0691 & 0.0574 & 0.0439 & 0.0335 \\
-    & Grover & 0.0503 & 0.0838 & 0.0241 & 0.0194 & 0.0082 \\
-    & QFT / Grover & 2.69 & \textbf{0.82} & 2.38 & 2.26 & 4.09 \\
-    \midrule
+     & Grover & 0.0204 & 0.0313 & 0.0084 & 0.0117 & 0.0033 \\
+    \cmidrule(l){2-7}
+     & QFT / Grover & 4.21 & 1.57 & 4.42 & 2.56 & 7.61 \\
+    \addlinespace[10pt]
+    \textcolor{nampdamping}{Amplitude damping} & QFT & 0.1353 & \fondo{nampdamping}0.0691 & 0.0574 & 0.0439 & 0.0335 \\
+     & Grover & 0.0503 & \fondo{nampdamping}0.0838 & 0.0241 & 0.0194 & 0.0082 \\
+    \cmidrule(l){2-7}
+     & QFT / Grover & 2.69 & \fondo{nampdamping}0.82 & 2.38 & 2.26 & 4.09 \\
+    \addlinespace[10pt]
     \textcolor{nphasedamping}{Phase damping} & QFT & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
-    & Grover & 0.0648 & 0.1645 & 0.0450 & 0.0666 & 0.0181 \\
-    \midrule
+     & Grover & 0.0648 & 0.1645 & 0.0450 & 0.0666 & 0.0181 \\
+    \addlinespace[10pt]
     \textcolor{nbitflip}{Bit flip} & QFT & 0.1629 & 0.0461 & 0.0315 & 0.0226 & 0.0179 \\
-    & Grover & 0.0271 & 0.0453 & 0.0116 & 0.0174 & 0.0046 \\
-    & QFT / Grover & 6.01 & 1.02 & 2.72 & 1.30 & 3.89 \\
-    \midrule
+     & Grover & 0.0271 & 0.0453 & 0.0116 & 0.0174 & 0.0046 \\
+    \cmidrule(l){2-7}
+     & QFT / Grover & 6.01 & 1.02 & 2.72 & 1.30 & 3.89 \\
+    \addlinespace[10pt]
     \textcolor{nphaseflip}{Phase flip} & QFT & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
-    & Grover & 0.0165 & 0.0430 & 0.0114 & 0.0170 & 0.0046 \\
-    \midrule
-    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & QFT & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 \\
-    & Grover & 0.0144 & 0.0225 & 0.0058 & 0.0083 & 0.0023 \\
-    & QFT / Grover & 8.08 & 2.80 & 7.07 & 3.59 & 10.13 \\
+     & Grover & 0.0165 & 0.0430 & 0.0114 & 0.0170 & 0.0046 \\
+    \addlinespace[10pt]
+    \textcolor{nbitphaseflip}{Bit-phase flip} & QFT & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 \\
+     & Grover & 0.0144 & 0.0225 & 0.0058 & 0.0083 & 0.0023 \\
+    \cmidrule(l){2-7}
+     & QFT / Grover & 8.08 & 2.80 & 7.07 & 3.59 & 10.13 \\
     \bottomrule
-  \end{tabular*}
-  \caption{El $\dmaj$ de la QFT, el de Grover con ruido por iteración y el cociente entre los dos. Un cociente mayor que $1$ es que la QFT aguanta más. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido. En negrita, el único caso en que Grover aguanta más.}
+  \end{tabularx}
+  \caption{El $\dmaj$ de la QFT, el de Grover con ruido por iteración y el cociente entre los dos. Un cociente mayor que $1$ es que la QFT aguanta más. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido. Con fondo, el único caso en que Grover aguanta más.}
   \label{tab:qft-vs-grover}
 \end{table}
 

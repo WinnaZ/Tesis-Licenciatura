@@ -330,6 +330,9 @@
 \usepackage{colortbl}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
 \newcommand{\fondo}[1]{\cellcolor{#1!14}}
+% gray background for rows that have no channel, and gray text for the values the text sets aside
+\newcommand{\fondogris}{\cellcolor{black!9}}
+\newcommand{\apagado}[1]{\textcolor{black!40}{#1}}
 % The arrow under each channel, one piece per cell. Each piece spans its cell and the
 % padding on both sides, so the pieces join into a single arrow. \flechae is a whole
 % piece, \flechar the same piece snapped in the middle, and \flechap and \flechapr are

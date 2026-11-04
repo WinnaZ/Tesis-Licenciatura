@@ -106,7 +106,7 @@ Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajust
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{0.8\textwidth}{@{\extracolsep{\fill}}lcccc}
+  \begin{tabularx}{0.8\textwidth}{l*{4}{C}}
     \toprule
     Canal & $c$ & $\dmaj$ predicho & $\dmaj$ medido & error \\
     \midrule
@@ -115,10 +115,10 @@ Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajust
     \textcolor{nbitphaseflip}{Bit-phase flip} & 1.08 & 0.00143 & 0.00140 & $1.9\%$ \\
     \textcolor{nphasedamping}{Phase damping} & 7.63 & 0.01010 & 0.00960 & $5.3\%$ \\
     \textcolor{nphaseflip}{Phase flip} & 1.95 & 0.00258 & 0.00240 & $7.7\%$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 3.72 & 0.00492 & 0.00360 & $36.8\%$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 3.72 & 0.00492 & 0.00360 & \fondo{nampdamping}$36.8\%$ \\
     \bottomrule
-  \end{tabular*}
-  \caption{El umbral de $n = 9$ predicho con la constante ajustada en los tamaños de $4$ a $8$, contra el medido.}
+  \end{tabularx}
+  \caption{El umbral de $n = 9$ predicho con la constante ajustada en los tamaños de $4$ a $8$, contra el medido. Con fondo, el canal en que la predicción falla.}
   \label{tab:conc-prediccion}
 \end{table}
 
