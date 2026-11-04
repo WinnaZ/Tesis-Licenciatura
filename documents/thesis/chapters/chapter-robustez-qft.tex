@@ -68,7 +68,7 @@ Hay una diferencia importante con el capítulo anterior. De la QFT se puede habl
     \toprule
     {\bfseries Canales de ruido} & \textcolor{ndepolarizing}{Depolarizing}, \textcolor{nampdamping}{Amplitude damping} \\
     & \textcolor{nphasedamping}{Phase damping}, \textcolor{nbitflip}{Bit flip} \\
-    & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-\cpfl{}} \\
+    & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-phase flip} \\
     {\bfseries Qubits} & $n = 4, \dots, 8$ \\
     {\bfseries Intensidad del ruido} & $\delta \in [0,\ 0.25]$, paso $10^{-4}$ \\
     \bottomrule
@@ -129,7 +129,7 @@ Lo primero es chequear que la elección de la fase haya hecho lo que tenía que 
     \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
     \textcolor{nbitflip}{Bit flip} & 0.1629 & 0.0461 & 0.0315 & 0.0226 & 0.0179 \\
     \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
-    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 \\
     \bottomrule
   \end{tabular*}
   \caption{Probabilidad de éxito sin ruido y $\dmaj$ de cada canal en la QFT. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido.}
@@ -184,7 +184,7 @@ Los dos barridos aplican el mismo canal una vez por bloque sobre la misma grilla
     \textcolor{nphasedamping}{Phase damping} & G & G & G & G & G \\
     \textcolor{nbitflip}{Bit flip} & 6.01 & 1.02 & 2.72 & 1.30 & 3.89 \\
     \textcolor{nphaseflip}{Phase flip} & G & G & G & G & G \\
-    \textcolor{nbitphaseflip}{Bit-\cpfl{}} & 8.08 & 2.80 & 7.07 & 3.59 & 10.13 \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 8.08 & 2.80 & 7.07 & 3.59 & 10.13 \\
     \bottomrule
   \end{tabular*}
   \caption{Cociente entre el $\dmaj$ de la QFT y el de Grover con ruido por iteración. Mayor que $1$ es que la QFT aguanta más. La G es que solo Grover rompe la flecha. En negrita, el único caso en que Grover aguanta más.}

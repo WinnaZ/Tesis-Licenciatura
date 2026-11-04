@@ -323,6 +323,31 @@
 \DeclareRobustCommand{\pmin}{p_{\min}}
 % the noise channel as a gate, crimson like its Kraus operators
 \newcommand{\Egate}{\gate[style={draw=qcrimson, fill=qcrimson!8}]{\canal_\delta}}
+% Threshold tables. The columns are X so a colored cell fills its whole column, and two
+% colored cells side by side join into one block. \fondo{color} is the background of the
+% cases the text points at, the channel color made transparent
+\usepackage{tabularx}
+\usepackage{colortbl}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\fondo}[1]{\cellcolor{#1!14}}
+% The arrow under each channel, one piece per cell. Each piece spans its cell and the
+% padding on both sides, so the pieces join into a single arrow. \flechae is a whole
+% piece, \flechar the same piece snapped in the middle, and \flechap and \flechapr are
+% the last piece, with the tip. The argument is the color
+\newlength{\trozo}
+\tikzset{flechatabla/.style={line width=0.7pt, line cap=round, line join=round}}
+\newcommand{\flechatrozo}[1]{\setlength{\trozo}{\linewidth}\makebox[\linewidth]{%
+  \tikz[baseline=-0.6ex, flechatabla]{%
+    \useasboundingbox (-0.5\trozo-\tabcolsep,-1.6mm) rectangle (0.5\trozo+\tabcolsep,1.6mm);#1}}}
+\newcommand{\flechae}[1]{\flechatrozo{\draw[#1] (-0.5\trozo-\tabcolsep,0) -- (0.5\trozo+\tabcolsep,0);}}
+\newcommand{\flechar}[1]{\flechatrozo{%
+  \draw[#1] (-0.5\trozo-\tabcolsep,0) -- (-1.9mm,0) -- (-1.0mm,1.4mm);
+  \draw[#1] (1.0mm,-1.4mm) -- (1.9mm,0) -- (0.5\trozo+\tabcolsep,0);}}
+\newcommand{\flechap}[1]{\flechatrozo{%
+  \draw[#1, -{Stealth[length=5pt, width=4pt]}] (-0.5\trozo-\tabcolsep,0) -- (0.5\trozo-1mm,0);}}
+\newcommand{\flechapr}[1]{\flechatrozo{%
+  \draw[#1] (-0.5\trozo-\tabcolsep,0) -- (-1.9mm,0) -- (-1.0mm,1.4mm);
+  \draw[#1, -{Stealth[length=5pt, width=4pt]}] (1.0mm,-1.4mm) -- (1.9mm,0) -- (0.5\trozo-1mm,0);}}
 
 % ---- zqw object tree -----------------------------------------------------------
 \usepackage{forest}
