@@ -623,3 +623,36 @@ La QFT no tiene umbral de ventaja, así que estas tablas tienen un umbral menos.
 
 \clearpage
 
+\begin{center}
+  {\Huge\bfseries\textcolor{qdark}{\cambio{$n = 9$}}}
+\end{center}
+\vspace{0.4em}
+
+\begin{table}[H]
+  \centering
+  \todonuevo
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccc}
+    \toprule
+    Canal & $\dmaj$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    \midrule
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0216 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0332 & $-8 \cdot 10^{-2}$ & $-4 \cdot 10^{-4}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $-5 \cdot 10^{-15}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0143 & $-9 \cdot 10^{-2}$ & $-1 \cdot 10^{-5}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $-1 \cdot 10^{-14}$ & $-7 \cdot 10^{-18}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0190 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{\cambio{Umbrales de la QFT para $n = 9$, con $\pmax(0) = 0.4053$.}}
+  \label{tab:ap-qft-n9}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ap_qft_n9}
+  \caption{\cambio{Probabilidad de éxito contra intensidad del ruido en la QFT, para $n = 9$. Los círculos marcan $\dmaj$.}}
+  \label{fig:ap-qft-n9}
+\end{figure}
+
+\clearpage
+

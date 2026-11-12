@@ -51,6 +51,26 @@
 \definecolor{qpauliy}{HTML}{2A6E12} % GeoGebra y axis green
 \definecolor{qpauliz}{HTML}{1F1FD0} % GeoGebra z axis blue
 \definecolor{qhadamard}{HTML}{D4A000} % yellow for H, as dark as it can go and still read yellow
+
+% ---- Changes since the version the advisors read (commit 3ffa427) ------------
+% \cambio{...} is new text, in red. \borrado{...} is removed text, in red and struck
+% through. \todonuevo, at the top of a new table, turns its cells and rules red; the
+% caption resets the color, so it needs its own \cambio.
+% For the clean version, write \cambiosfalse: new text goes back to its own color and
+% removed text disappears
+\usepackage{lua-ul}
+\definecolor{cambio}{HTML}{E00000}
+\newif\ifcambios
+\cambiostrue
+\ifcambios
+  \NewDocumentCommand{\cambio}{m}{\textcolor{cambio}{#1}}
+  \NewDocumentCommand{\borrado}{m}{\textcolor{cambio}{\strikeThrough{#1}}}
+  \NewDocumentCommand{\todonuevo}{}{\color{cambio}}
+\else
+  \NewDocumentCommand{\cambio}{m}{#1}
+  \NewDocumentCommand{\borrado}{m}{\ignorespaces}
+  \NewDocumentCommand{\todonuevo}{}{}
+\fi
 \newcommand{\PX}{\textcolor{qpaulix}{X}}
 \newcommand{\PY}{\textcolor{qpauliy}{Y}}
 \newcommand{\PZ}{\textcolor{qpauliz}{Z}}
