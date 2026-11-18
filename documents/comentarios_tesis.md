@@ -4,7 +4,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 
 ## Capítulo 2 · Marco Teórico
 
-- [ ] **2.1** · pág. 4 · «va a caer cara o seca con la misma probabilidad»
+- [x] **2.1** · pág. 4 · «va a caer cara o seca con la misma probabilidad»
   > creo que es "ceca" pero se ocnsitente porque en varios lados dicce seca y luego decis ceca. elegi una, para mi es ceca
 
 - [ ] **2.2** · pág. 4 · Figura 2.1 (moneda balanceada)
@@ -47,7 +47,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [ ] **2.10** · pág. 9 · el $\psi_n$ del vector columna de amplitudes
   > ojo que adelante usas n como numero de qubits y antes usaste d para la dimension.. para ser cosnistentes podes poenr d en esta subseccion en todos lados donde coresponda
 
-- [ ] **2.11** **[gbell]** · pág. 10 · «seca-seca, seca-cara, cara-seca»
+- [x] **2.11** **[gbell]** · pág. 10 · «seca-seca, seca-cara, cara-seca»
   > ceca
 
 - [ ] **2.12** · pág. 10 · «lo único que podemos hacer es medirlos [5]»

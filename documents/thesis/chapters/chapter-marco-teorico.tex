@@ -7,7 +7,7 @@
 \subsection{Una noción de orden conocida}
 \label{sec:orden-conocido}
 
-Pensemos en tirar una moneda. Si la moneda está balanceada, va a caer cara o seca con la misma probabilidad, así que su distribución de probabilidad es $\textcolor{qviolet}{(1/2,\ 1/2)}$. Si dibujamos todas las distribuciones posibles como puntos en un segmento que va de ``siempre seca'' a ``siempre cara'', esta moneda queda justo en el medio. Esta es la distribución de máxima incertidumbre, porque no tenemos ninguna forma de saber qué va a salir.
+Pensemos en tirar una moneda. Si la moneda está balanceada, va a caer cara o \borradoamarillo{seca} \cambioamarillo{ceca} con la misma probabilidad, así que su distribución de probabilidad es $\textcolor{qviolet}{(1/2,\ 1/2)}$. Si dibujamos todas las distribuciones posibles como puntos en un segmento que va de ``siempre \borradoamarillo{seca} \cambioamarillo{ceca}'' a ``siempre cara'', esta moneda queda justo en el medio. Esta es la distribución de máxima incertidumbre, porque no tenemos ninguna forma de saber qué va a salir.
 
 \begin{figure}[H]
   \centering
@@ -15,17 +15,17 @@ Pensemos en tirar una moneda. Si la moneda está balanceada, va a caer cara o se
     \draw[thick, qteal] (0,0) -- (10,0);
     \draw[thick, qteal] (0,0.12) -- (0,-0.12);
     \node[left=4pt] (seca) at (0,0) {\includegraphics[width=1.1cm]{seca}};
-    \node[below=-2pt] at (seca.south) {\small Seca};
+    \node[below=-2pt] at (seca.south) {\small \borradoamarillo{Seca} \cambioamarillo{Ceca}};
     \draw[thick, qteal] (10,0.12) -- (10,-0.12);
     \node[right=4pt] (cara) at (10,0) {\includegraphics[width=1.1cm]{cara}};
     \node[below=-2pt] at (cara.south) {\small Cara};
     \filldraw[qviolet] (5,0) circle (2.2pt) node[above=6pt] {$(1/2,\ 1/2)$};
   \end{tikzpicture}
-  \caption{Moneda balanceada, justo en el medio entre ``siempre seca'' y ``siempre cara''.}
+  \caption{Moneda balanceada, justo en el medio entre ``siempre \borradoamarillo{seca} \cambioamarillo{ceca}'' y ``siempre cara''.}
   \label{fig:moneda-balanceada}
 \end{figure}
 
-Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor{qgreen}{b}$, y llamemos $\pa$ y $\pb$ a sus probabilidades de caer seca o cara, que van a ser
+Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor{qgreen}{b}$, y llamemos $\pa$ y $\pb$ a sus probabilidades de caer \borradoamarillo{seca} \cambioamarillo{ceca} o cara, que van a ser
 \[
 \pa = (0.4,\ 0.6), \qquad \pb = (0.1,\ 0.9).
 \]
@@ -39,7 +39,7 @@ Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor
     \draw[thick, qteal] (0,0) -- (10,0);
     \draw[thick, qteal] (0,0.12) -- (0,-0.12);
     \node[left=4pt] (seca) at (0,0) {\includegraphics[width=1.1cm]{seca}};
-    \node[below=-2pt] at (seca.south) {\small Seca};
+    \node[below=-2pt] at (seca.south) {\small \borradoamarillo{Seca} \cambioamarillo{Ceca}};
     \draw[thick, qteal] (10,0.12) -- (10,-0.12);
     \node[right=4pt] (cara) at (10,0) {\includegraphics[width=1.1cm]{cara}};
     \node[below=-2pt] at (cara.south) {\small Cara};
@@ -283,14 +283,14 @@ Entonces, formalmente, un \emph{qubit} es un sistema cuántico cuyo estado es un
 \]
 donde $\alpha, \beta \in \mathbb{C}$ son las \emph{amplitudes} \cite{nielsen2010quantum}. Si las dos son distintas de cero, decimos que el qubit está en una \emph{superposición} de $|0\rangle$ y $|1\rangle$.
 
-Por ejemplo, volvamos a las monedas de la Sección~\ref{sec:orden-conocido} y pensemos a $|0\rangle$ como seca y a $|1\rangle$ como cara. Las monedas $\textcolor{qorange}{a}$ y $\textcolor{qgreen}{b}$ las podemos escribir como los qubits
+Por ejemplo, volvamos a las monedas de la Sección~\ref{sec:orden-conocido} y pensemos a $|0\rangle$ como \borradoamarillo{seca} \cambioamarillo{ceca} y a $|1\rangle$ como cara. Las monedas $\textcolor{qorange}{a}$ y $\textcolor{qgreen}{b}$ las podemos escribir como los qubits
 \begin{align*}
 |\textcolor{qorange}{a}\rangle &= \sqrt{0.4}\,|0\rangle + \sqrt{0.6}\,|1\rangle, \\
 |\textcolor{qgreen}{b}\rangle &= \sqrt{0.1}\,|0\rangle + \sqrt{0.9}\,|1\rangle,
 \end{align*}
-que cumplen la condición de norma, porque $0.4 + 0.6 = 1$ y $0.1 + 0.9 = 1$. Al medir $|\textcolor{qorange}{a}\rangle$ vamos a obtener seca con probabilidad $0.4$ y cara con probabilidad $0.6$, que es justamente $\pa = (0.4,\ 0.6)$, y lo mismo pasa con $|\textcolor{qgreen}{b}\rangle$ y $\pb$. La diferencia con una moneda es que las amplitudes pueden ser negativas o complejas, así que por ejemplo $\sqrt{0.4}\,|0\rangle - \sqrt{0.6}\,|1\rangle$ es un qubit distinto de $|\textcolor{qorange}{a}\rangle$ que nos da la misma moneda.
+que cumplen la condición de norma, porque $0.4 + 0.6 = 1$ y $0.1 + 0.9 = 1$. Al medir $|\textcolor{qorange}{a}\rangle$ vamos a obtener \borradoamarillo{seca} \cambioamarillo{ceca} con probabilidad $0.4$ y cara con probabilidad $0.6$, que es justamente $\pa = (0.4,\ 0.6)$, y lo mismo pasa con $|\textcolor{qgreen}{b}\rangle$ y $\pb$. La diferencia con una moneda es que las amplitudes pueden ser negativas o complejas, así que por ejemplo $\sqrt{0.4}\,|0\rangle - \sqrt{0.6}\,|1\rangle$ es un qubit distinto de $|\textcolor{qorange}{a}\rangle$ que nos da la misma moneda.
 
-¿Y qué pasa si tenemos más de un qubit? Si tiramos dos monedas hay cuatro resultados posibles, seca-seca, seca-cara, cara-seca y cara-cara. Con dos qubits pasa lo mismo, y siguiendo con seca como $0$ y cara como $1$, los cuatro estados base son $|00\rangle$, $|01\rangle$, $|10\rangle$ y $|11\rangle$. Por lo tanto, con $n$ qubits siempre vamos a tener $2^n$ estados base, uno por cada cadena de $n$ bits,
+¿Y qué pasa si tenemos más de un qubit? Si tiramos dos monedas hay cuatro resultados posibles, \borradoamarillo{seca-seca, seca-cara, cara-seca} \cambioamarillo{ceca-ceca, ceca-cara, cara-ceca} y cara-cara. Con dos qubits pasa lo mismo, y siguiendo con \borradoamarillo{seca} \cambioamarillo{ceca} como $0$ y cara como $1$, los cuatro estados base son $|00\rangle$, $|01\rangle$, $|10\rangle$ y $|11\rangle$. Por lo tanto, con $n$ qubits siempre vamos a tener $2^n$ estados base, uno por cada cadena de $n$ bits,
 \[
 |x\rangle = |x_1 x_2 \dots x_n\rangle = |x_1\rangle \otimes |x_2\rangle \otimes \dots \otimes |x_n\rangle, \qquad x \in \{0,1\}^n,
 \]
@@ -495,9 +495,9 @@ Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire.
 
 La diferencia está en por qué no sabemos qué va a salir. La moneda tapada ya tiene un resultado, y lo único que nos falta es saber cuál. La que gira todavía no tiene ninguno, está en cara y en ceca a la vez, y el resultado recién se decide cuando cae.
 
-Y eso cambia lo que podemos hacer con cada una. A la que gira la podemos tocar mientras está en el aire, y si la tocamos bien la hacemos caer siempre en cara. A la tapada, en cambio, no hay nada que le podamos hacer sin mirar que cambie las chances, porque ya cayó y no saber cómo cayó no se arregla moviéndola.
+Y eso cambia lo que podemos hacer con cada una. A la que gira la podemos tocar mientras está en el aire, y si la tocamos bien la hacemos caer siempre en \borradoamarillo{cara} \cambioamarillo{ceca}. A la tapada, en cambio, no hay nada que le podamos hacer sin mirar que cambie las chances, porque ya cayó y no saber cómo cayó no se arregla moviéndola.
 
-En los qubits, la moneda tapada es $I/2$, la que gira es $|+\rangle$, cara es $0$ y ceca es $1$, y tocar la moneda es aplicar una compuerta antes de medir. Por ejemplo, con $\PH$, que manda $|0\rangle$ a $|+\rangle$ y $|1\rangle$ a $|-\rangle$,
+En los qubits, la moneda tapada es $I/2$, la que gira es $|+\rangle$, \borradoamarillo{cara es $0$ y ceca es $1$} \cambioamarillo{ceca es $0$ y cara es $1$}, y tocar la moneda es aplicar una compuerta antes de medir. Por ejemplo, con $\PH$, que manda $|0\rangle$ a $|+\rangle$ y $|1\rangle$ a $|-\rangle$,
 \[
 \PH|+\rangle = \frac{1}{2}\big(|0\rangle + |1\rangle\big) + \frac{1}{2}\big(|0\rangle - |1\rangle\big) = |0\rangle.
 \]
@@ -845,7 +845,7 @@ Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a
 
 Otro algoritmo que conviene conocer es la \emph{transformada cuántica de Fourier}, o QFT. A diferencia de Grover, no resuelve un problema por sí sola, sino que es una pieza que aparece adentro de muchos otros algoritmos, como la estimación de fase o el algoritmo de Shor \cite{nielsen2010quantum}.
 
-Una primera explicación intuitiva vuelve a las monedas. Un estado de la base es como un conjunto de monedas que ya cayeron, cada qubit en cara o en seca. La QFT las vuelve a tirar a todas, y cada una queda girando, así que al medir cualquier resultado sale con la misma probabilidad.
+Una primera explicación intuitiva vuelve a las monedas. Un estado de la base es como un conjunto de monedas que ya cayeron, cada qubit en cara o en \borradoamarillo{seca} \cambioamarillo{ceca}. La QFT las vuelve a tirar a todas, y cada una queda girando, así que al medir cualquier resultado sale con la misma probabilidad.
 
 Pero no giran todas igual. Como vimos en la Sección~\ref{sec:estados-medicion}, un qubit que da $0$ o $1$ con probabilidad $1/2$ está sobre el ecuador de la esfera de Bloch, y todavía le queda un ángulo, hacia dónde apunta sobre ese ecuador. La QFT guarda el número de entrada justamente en esos ángulos.
 
