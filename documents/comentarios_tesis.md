@@ -13,7 +13,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.3** · pág. 4 · «llamemos $p_a$ y $p_b$ a sus probabilidades de caer seca o cara»
   > confuso, p_a es el vector de prblaidad tien (p_a, 1-p_a) o la probalidad de cara p_a de la moneda a (seca es complemento). Asicmo esta esccrito esta todo mezcaldo
 
-- [ ] **2.4** · pág. 4 · Figura 2.2 (monedas desbalanceadas)
+- [x] **2.4** · pág. 4 · Figura 2.2 (monedas desbalanceadas)
   > no referenciada
 
 - [ ] **2.5** **[gbell]** · pág. 5 · «simplex»
