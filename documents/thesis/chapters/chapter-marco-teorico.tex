@@ -133,20 +133,20 @@ Es decir, la uniforme es la de máxima incertidumbre y la determinista la de mí
 
 La mayorización es transitiva. Si $x \prec y$ y $y \prec z$, entonces $x \prec z$. Pero no es un orden total, o sea, no siempre podemos comparar dos distribuciones. Por ejemplo, tomemos
 \[
-\pd = (0.5,\ 0.5,\ 0), \qquad \pe = (0.6,\ 0.2,\ 0.2),
+\pap = (\textcolor{qred}{0.5},\ \textcolor{qred}{0.5},\ \textcolor{qred}{0}), \qquad \pbp = (\textcolor{qapple}{0.6},\ \textcolor{qapple}{0.2},\ \textcolor{qapple}{0.2}),
 \]
-que ya están ordenados. ¿Vale $\pe \prec \pd$? Miramos la primera suma parcial,
+que ya están ordenados. ¿Vale \borradoamarillo{$\pe \prec \pd$} \cambioamarillo{$\pbp \prec \pap$}? Miramos la primera suma parcial,
 \begin{alignat*}{2}
-&k = 1 \qquad & \textcolor{qgreen}{0.6} &> \textcolor{qorange}{0.5},
+&k = 1 \qquad & \textcolor{qapple}{0.6} &> \textcolor{qred}{0.5},
 \end{alignat*}
 y ya en $k = 1$ falla, así que no.
 
-¿Y $\pd \prec \pe$? Chequeamos las sumas parciales una por una,
+¿Y \borradoamarillo{$\pd \prec \pe$} \cambioamarillo{$\pap \prec \pbp$}? Chequeamos las sumas parciales una por una,
 \begin{alignat*}{2}
-&k = 1 \qquad & \textcolor{qorange}{0.5} &\leq \textcolor{qgreen}{0.6}, \\
-&k = 2 \qquad & \textcolor{qorange}{0.5} + \textcolor{qorange}{0.5} = \textcolor{qorange}{1} &> \textcolor{qgreen}{0.8} = \textcolor{qgreen}{0.6} + \textcolor{qgreen}{0.2},
+&k = 1 \qquad & \textcolor{qred}{0.5} &\leq \textcolor{qapple}{0.6}, \\
+&k = 2 \qquad & \textcolor{qred}{0.5} + \textcolor{qred}{0.5} = \textcolor{qred}{1} &> \textcolor{qapple}{0.8} = \textcolor{qapple}{0.6} + \textcolor{qapple}{0.2},
 \end{alignat*}
-así que en $k = 2$ falla y tampoco vale. Entonces $\pd$ y $\pe$ son \textcolor{qviolet}{\emph{incomparables}}, y por eso decimos que la mayorización es solo un orden parcial.
+así que en $k = 2$ falla y tampoco vale. Entonces \borradoamarillo{$\pd$} \cambioamarillo{$\pap$} y \borradoamarillo{$\pe$} \cambioamarillo{$\pbp$} son \textcolor{qviolet}{\emph{incomparables}}, y por eso decimos que la mayorización es solo un orden parcial.
 
 \subsection{Curvas de Lorenz}
 \label{sec:curvas-lorenz}
@@ -196,12 +196,12 @@ así que estas cuatro distribuciones sí están totalmente ordenadas por mayoriz
   \label{fig:lorenz-comparables}
 \end{figure}
 
-En cambio, las curvas de $\pd$ y $\pe$ se cruzan (Figura~\ref{fig:lorenz-incomparables}). Si miramos sus sumas parciales una por una,
+En cambio, las curvas de \borradoamarillo{$\pd$} \cambioamarillo{$\pap$} y \borradoamarillo{$\pe$} \cambioamarillo{$\pbp$} se cruzan (Figura~\ref{fig:lorenz-incomparables}). Si miramos sus sumas parciales una por una,
 \begin{alignat*}{2}
-&n = 1 \qquad & S_1(\pe) = \textcolor{qgreen}{0.6} &> \textcolor{qorange}{0.5} = S_1(\pd), \\
-&n = 2 \qquad & S_2(\pe) = \textcolor{qgreen}{0.8} &< \textcolor{qorange}{1} = S_2(\pd),
+&n = 1 \qquad & S_1(\pbp) = \textcolor{qapple}{0.6} &> \textcolor{qred}{0.5} = S_1(\pap), \\
+&n = 2 \qquad & S_2(\pbp) = \textcolor{qapple}{0.8} &< \textcolor{qred}{1} = S_2(\pap),
 \end{alignat*}
-la curva de $\pe$ arranca por arriba de la de $\pd$, pero después queda por debajo. Como ninguna curva queda toda por debajo de la otra, ninguna de las dos distribuciones mayoriza a la otra, que es justo lo que vimos antes. Esto muestra de forma visual por qué, a partir de $d = 3$, la mayorización deja de ser un orden total.
+la curva de \borradoamarillo{$\pe$} \cambioamarillo{$\pbp$} arranca por arriba de la de \borradoamarillo{$\pd$} \cambioamarillo{$\pap$}, pero después queda por debajo. Como ninguna curva queda toda por debajo de la otra, ninguna de las dos distribuciones mayoriza a la otra, que es justo lo que vimos antes. Esto muestra de forma visual por qué, a partir de $d = 3$, la mayorización deja de ser un orden total.
 
 \begin{figure}[H]
   \centering
@@ -216,13 +216,13 @@ la curva de $\pe$ arranca por arriba de la de $\pd$, pero después queda por deb
       clip=false,
       legend pos=south east, legend cell align=left,
     ]
-      \addplot[qorange, mark options={fill=qorange}] coordinates {(0,0) (1,0.5) (2,1) (3,1)};
-      \addlegendentry{$L_{p_d}$}
-      \addplot[qgreen, mark options={fill=qgreen}] coordinates {(0,0) (1,0.6) (2,0.8) (3,1)};
-      \addlegendentry{$L_{p_e}$}
+      \addplot[qred, mark options={fill=qred}] coordinates {(0,0) (1,0.5) (2,1) (3,1)};
+      \addlegendentry{$L_{p_{a'}}$}
+      \addplot[qapple, mark options={fill=qapple}] coordinates {(0,0) (1,0.6) (2,0.8) (3,1)};
+      \addlegendentry{$L_{p_{b'}}$}
     \end{axis}
   \end{tikzpicture}
-  \caption{Curvas de Lorenz de $\pd$ y $\pe$, que se cruzan.}
+  \caption{Curvas de Lorenz de \borradoamarillo{$\pd$} \cambioamarillo{$\pap$} y \borradoamarillo{$\pe$} \cambioamarillo{$\pbp$}, que se cruzan.}
   \label{fig:lorenz-incomparables}
 \end{figure}
 
