@@ -73,8 +73,9 @@
   \NewDocumentCommand{\cambio}{m}{\textcolor{cambio}{#1}}
   \NewDocumentCommand{\borrado}{m}{\textcolor{cambio}{\strikeThrough{#1}}}
   \NewDocumentCommand{\todonuevo}{}{\color{cambio}}
-  \NewDocumentCommand{\cambioamarillo}{m}{\highLight[cambioamarillo]{#1}}
-  \NewDocumentCommand{\borradoamarillo}{m}{\highLight[cambioamarillo]{\strikeThrough{#1}}}
+  % black text and strike line on the yellow, so marks inside white headers (definition titles) stay readable
+  \NewDocumentCommand{\cambioamarillo}{m}{\highLight[cambioamarillo]{{\color{black}#1}}}
+  \NewDocumentCommand{\borradoamarillo}{m}{\highLight[cambioamarillo]{{\color{black}\strikeThrough{#1}}}}
 \else
   \NewDocumentCommand{\cambio}{m}{#1}
   \NewDocumentCommand{\borrado}{m}{\ignorespaces}

@@ -22,7 +22,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.6** · pág. 6 · $p_d = (0.5, 0.5, 0)$, $p_e = (0.6, 0.2, 0.2)$
   > seguiria llamanda a y ba las monedas, a' y b' si queres cambiar el nombres, porque "d" se confnde con la dimension
 
-- [ ] **2.7** · pág. 8 · Definición 2.2, Entropía de Shannon [12]
+- [x] **2.7** · pág. 8 · Definición 2.2, Entropía de Shannon [12]
   > citaria a Shannon directametne:
 
   ```bibtex
