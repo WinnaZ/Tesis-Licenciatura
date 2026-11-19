@@ -38,7 +38,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
     doi={10.1002/j.1538-7305.1948.tb01338.x}}
   ```
 
-- [ ] **2.8** · pág. 8 · «cuando alguna falla se niega a contestar [13]»
+- [x] **2.8** · pág. 8 · «cuando alguna falla se niega a contestar [13]»
   > por que este cita aca?
 
 - [ ] **2.9** **[gbell]** · pág. 9 · «Dirac [5].»
