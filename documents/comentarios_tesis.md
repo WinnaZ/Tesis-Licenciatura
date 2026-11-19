@@ -41,7 +41,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.8** · pág. 8 · «cuando alguna falla se niega a contestar [13]»
   > por que este cita aca?
 
-- [ ] **2.9** **[gbell]** · pág. 9 · «Dirac [5].»
+- [x] **2.9** **[gbell]** · pág. 9 · «Dirac [5].»
   > no va esta ref
 
 - [ ] **2.10** · pág. 9 · el $\psi_n$ del vector columna de amplitudes
