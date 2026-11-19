@@ -7,7 +7,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.1** · pág. 4 · «va a caer cara o seca con la misma probabilidad»
   > creo que es "ceca" pero se ocnsitente porque en varios lados dicce seca y luego decis ceca. elegi una, para mi es ceca
 
-- [ ] **2.2** · pág. 4 · Figura 2.1 (moneda balanceada)
+- [x] **2.2** · pág. 4 · Figura 2.1 (moneda balanceada)
   > esta figura no esta refernciada en el texto: si una ifgura no esta refernciada en el texto significa que no aporta la discusion. En todo caso agrega la referencia, asi con todas las figuras
 
 - [ ] **2.3** · pág. 4 · «llamemos $p_a$ y $p_b$ a sus probabilidades de caer seca o cara»
