@@ -10,7 +10,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.2** · pág. 4 · Figura 2.1 (moneda balanceada)
   > esta figura no esta refernciada en el texto: si una ifgura no esta refernciada en el texto significa que no aporta la discusion. En todo caso agrega la referencia, asi con todas las figuras
 
-- [ ] **2.3** · pág. 4 · «llamemos $p_a$ y $p_b$ a sus probabilidades de caer seca o cara»
+- [x] **2.3** · pág. 4 · «llamemos $p_a$ y $p_b$ a sus probabilidades de caer seca o cara»
   > confuso, p_a es el vector de prblaidad tien (p_a, 1-p_a) o la probalidad de cara p_a de la moneda a (seca es complemento). Asicmo esta esccrito esta todo mezcaldo
 
 - [ ] **2.4** · pág. 4 · Figura 2.2 (monedas desbalanceadas)
