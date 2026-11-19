@@ -30,7 +30,7 @@ Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor
 \cambioamarillo{Llamemos $\pa$ al vector de la moneda $\textcolor{qorange}{a}$ y $\pb$ al de la moneda $\textcolor{qgreen}{b}$.}
 \cambioamarillo{Sean}
 \[
-\pa = (0.4,\ 0.6), \qquad \pb = (0.1,\ 0.9).
+\pa = (\textcolor{qorange}{0.4},\ \textcolor{qorange}{0.6}), \qquad \pb = (\textcolor{qgreen}{0.1},\ \textcolor{qgreen}{0.9}).
 \]
 ¿Cuál de las dos monedas tiene menos incertidumbre?
 
@@ -75,14 +75,15 @@ Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor
   \label{fig:simplex}
 \end{figure}
 
-Al conjunto de todas las distribuciones de probabilidad sobre $d$ resultados lo llamamos \emph{simplex} y lo escribimos
+\borradoamarillo{Al conjunto de todas las distribuciones de probabilidad sobre $d$ resultados lo llamamos \emph{simplex} y lo escribimos}
+\cambioamarillo{Tanto el segmento como el triángulo son dos casos particulares del mismo objeto geométrico llamado el \emph{simplex}, que tiene un vértice por cada resultado~\cite[p.~32]{boyd2004convex}. Luego, la distribución de probabilidad es un punto adentro de él, el promedio de los vértices pesado por sus probabilidades. Para $d$ resultados lo escribimos}
 \[
 \Delta_d = \left\{ x = (x_1, \dots, x_d) \in \mathbb{R}^d : x_i \geq 0,\ \sum_{i=1}^{d} x_i = 1 \right\}.
 \]
 
-Tomemos por ejemplo
+\borradoamarillo{Tomemos por ejemplo} \cambioamarillo{Retomando el ejemplo de la Figura~\ref{fig:simplex},}
 \[
-\pa = (0.3,\ 0.25,\ 0.45), \qquad \pb = (0.15,\ 0.35,\ 0.50).
+\pa = (\textcolor{qorange}{0.3},\ \textcolor{qorange}{0.25},\ \textcolor{qorange}{0.45}), \qquad \pb = (\textcolor{qgreen}{0.15},\ \textcolor{qgreen}{0.35},\ \textcolor{qgreen}{0.50}).
 \]
 ¿Cuál de las dos tiene menos incertidumbre ahora? Ya no es tan trivial compararlas. Si miramos solo la probabilidad más grande, $\pb$ parece más concentrada, pero nada nos asegura que eso siga valiendo cuando miramos el resto de las componentes. Entonces necesitamos una forma de comparar vectores de probabilidad completos, y ahí es donde entra la mayorización.
 
@@ -104,7 +105,7 @@ Lo que dice esta definición es que los $k$ resultados más probables de $y$ sie
 
 Volvamos al ejemplo del triángulo. Primero ordenamos los vectores y nos queda
 \[
-\textcolor{qorange}{p_a^\downarrow} = (0.45,\ 0.3,\ 0.25), \qquad \textcolor{qgreen}{p_b^\downarrow} = (0.50,\ 0.35,\ 0.15).
+\textcolor{qorange}{p_a^\downarrow} = (\textcolor{qorange}{0.45},\ \textcolor{qorange}{0.3},\ \textcolor{qorange}{0.25}), \qquad \textcolor{qgreen}{p_b^\downarrow} = (\textcolor{qgreen}{0.50},\ \textcolor{qgreen}{0.35},\ \textcolor{qgreen}{0.15}).
 \]
 ¿Vale $\pb \prec \pa$? Miramos la primera suma parcial,
 \begin{alignat*}{2}
@@ -115,8 +116,8 @@ y ya en $k = 1$ falla, así que no.
 ¿Y $\pa \prec \pb$? Chequeamos las sumas parciales una por una,
 \begin{alignat*}{2}
 &k = 1 \qquad & \textcolor{qorange}{0.45} &\leq \textcolor{qgreen}{0.50}, \\
-&k = 2 \qquad & \textcolor{qorange}{0.45 + 0.3 = 0.75} &\leq \textcolor{qgreen}{0.85 = 0.50 + 0.35}, \\
-&k = 3 \qquad & \textcolor{qorange}{0.45 + 0.3 + 0.25} &= \textcolor{qgreen}{0.50 + 0.35 + 0.15}.
+&k = 2 \qquad & \textcolor{qorange}{0.45} + \textcolor{qorange}{0.3} = \textcolor{qorange}{0.75} &\leq \textcolor{qgreen}{0.85} = \textcolor{qgreen}{0.50} + \textcolor{qgreen}{0.35}, \\
+&k = 3 \qquad & \textcolor{qorange}{0.45} + \textcolor{qorange}{0.3} + \textcolor{qorange}{0.25} &= \textcolor{qgreen}{0.50} + \textcolor{qgreen}{0.35} + \textcolor{qgreen}{0.15}.
 \end{alignat*}
 Entonces $\pa \prec \pb$, y la respuesta a nuestra pregunta es que $\pb$ es la distribución con menos incertidumbre.
 
@@ -143,7 +144,7 @@ y ya en $k = 1$ falla, así que no.
 ¿Y $\pd \prec \pe$? Chequeamos las sumas parciales una por una,
 \begin{alignat*}{2}
 &k = 1 \qquad & \textcolor{qorange}{0.5} &\leq \textcolor{qgreen}{0.6}, \\
-&k = 2 \qquad & \textcolor{qorange}{0.5 + 0.5 = 1} &> \textcolor{qgreen}{0.8 = 0.6 + 0.2},
+&k = 2 \qquad & \textcolor{qorange}{0.5} + \textcolor{qorange}{0.5} = \textcolor{qorange}{1} &> \textcolor{qgreen}{0.8} = \textcolor{qgreen}{0.6} + \textcolor{qgreen}{0.2},
 \end{alignat*}
 así que en $k = 2$ falla y tampoco vale. Entonces $\pd$ y $\pe$ son \textcolor{qviolet}{\emph{incomparables}}, y por eso decimos que la mayorización es solo un orden parcial.
 
