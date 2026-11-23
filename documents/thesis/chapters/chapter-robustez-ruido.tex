@@ -26,7 +26,7 @@ Con la misma idea, $\dcoh$ va a ser el mínimo valor de ruido para el que se rom
 
 \begin{definicion}[$\dcoh$]
 \label{def:umbral-coherencia}
-Sea un algoritmo cuántico que corre con un canal de ruido de intensidad $\delta$, sea $\rho_m$ la matriz \borradoverde{de} densidad del paso $m$, y sea $\widetilde{C}_{\ell_1}$ la coherencia normalizada de la Definición~\ref{def:coherencia-l1-normalizada}. Entonces $\dcoh$ es el ruido más chico con el que la coherencia crece en algún paso,
+Sea un algoritmo cuántico que corre con un canal de ruido de intensidad $\delta$, sea $\rho_m$ la matriz de densidad del paso $m$, y sea $\widetilde{C}_{\ell_1}$ la coherencia normalizada de la Definición~\ref{def:coherencia-l1-normalizada}. Entonces $\dcoh$ es el ruido más chico con el que la coherencia crece en algún paso,
 \[
 \dcoh = \min\{\, \delta \geq 0 \;:\; \exists\, m \text{ tal que } \widetilde{C}_{\ell_1}(\rho_{m+1}) > \widetilde{C}_{\ell_1}(\rho_m) \,\}.
 \]
@@ -129,7 +129,7 @@ Para este experimento zqw usa como backend a Aer, el simulador de Qiskit. El cir
 
 Esa última decisión, la de aplicar un canal independiente a cada qubit de la CNOT en lugar de un único canal de dos qubits, hace que el ruido acumulado no sea el mismo que en el trabajo previo \cite{marino2026majorization}. Entonces los umbrales de este capítulo no son directamente comparables con los de ahí, y la diferencia se nota sobre todo en \cdep{}, que es el canal cuya versión de dos qubits más se aparta de aplicar dos veces la de uno.
 
-Para cada valor de $\delta$ se corrió Grover con un solo estado marcado, paso por paso hasta la iteración óptima. Después de cada iteración se guardó la matriz \borradoverde{de} densidad exacta, sin medir, y de esas matrices salen los tres umbrales. Los parámetros del barrido son los de la siguiente tabla.
+Para cada valor de $\delta$ se corrió Grover con un solo estado marcado, paso por paso hasta la iteración óptima. Después de cada iteración se guardó la matriz de densidad exacta, sin medir, y de esas matrices salen los tres umbrales. Los parámetros del barrido son los de la siguiente tabla.
 
 \begin{table}[H]
   \centering
@@ -350,7 +350,7 @@ Y cuanto más ruido se le mete, más alto queda ese piso. Con \camp{} la coheren
 \section[Ruido por iteración]{\textcolor{qnavy}{Ruido por iteración}}
 \label{sec:ruido-por-iteracion}
 
-Para este experimento zqw aplica los seis canales con sus operadores de Kraus de la Sección~\ref{sec:modelos-ruido}, una vez sobre cada qubit al final de cada iteración. Igual que en el otro modelo, después de cada iteración se guardó la matriz \borradoverde{de} densidad exacta.
+Para este experimento zqw aplica los seis canales con sus operadores de Kraus de la Sección~\ref{sec:modelos-ruido}, una vez sobre cada qubit al final de cada iteración. Igual que en el otro modelo, después de cada iteración se guardó la matriz de densidad exacta.
 
 Acá el canal se aplica muchas menos veces, así que los umbrales son mucho más grandes y alcanza con un solo barrido. Los parámetros están en la siguiente tabla.
 

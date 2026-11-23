@@ -38,7 +38,7 @@ Corte: 2026-11-23. Fuentes: `comentarios_tesis.md`, commits `2.1 Done` … `2.9 
 | 2.10 | $\psi_n$ choca con $n$ = número de qubits | $\psi_n \to \psi_N$, $\phi_n \to \phi_N$, $\sum^n \to \sum^N$ ($N = 2^n$, como en Grover) |
 | 2.13 | dibujar → representar | ✔ |
 | 2.14 | Referenciar Figura 2.6 (Bloch) | `(Figura~\ref{fig:bloch})` |
-| 2.17 | matriz de densidad → matriz densidad | Marcado con `\borradoverde{de}` en los Caps. 2, 4 y 5 (incluye el título de la subsección) |
+| 2.17 | matriz de densidad → matriz densidad | Solo en la Definición 2.3. Siguen con «de» el título de la subsección, el resto del Cap. 2 y los Caps. 4 y 5 |
 | 2.18 | «en la base computacional» | ✔ |
 | 2.19 | sirve para → sirve para representar | ✔ |
 | 2.21 | Referenciar Figura 2.7 (controladas) | ✔ |

@@ -344,7 +344,7 @@ p(\psi) = \big(|\langle x|\psi\rangle|^2\big)_{x \in \{0,1\}^n} \in \Delta_{2^n}
 \]
 y a esos vectores los vamos a poder comparar con mayorización, igual que hicimos con las monedas.
 
-\subsection[Matrices densidad]{Matrices \borradoverde{de} densidad}
+\subsection{Matrices de densidad}
 \label{sec:matrices-densidad}
 
 \begin{definicion}[Matriz \borradoverde{de} densidad \cite{gawron2012noise}]
@@ -357,7 +357,7 @@ Hasta ahora describimos el estado de un sistema con un vector $\textcolor{qviole
 \rho = \sum_i q_i\, \textcolor{qlightviolet}{|\psi_i\rangle\langle\psi_i|}.
 \]
 
-Si sabemos exactamente en qué estado $\textcolor{qviolet}{|\psi\rangle}$ está el sistema, decimos que está en un \emph{estado puro}, y su matriz \borradoverde{de} densidad es simplemente $\rho = \textcolor{qviolet}{|\psi\rangle\langle\psi|}$. Si no, decimos que está en un \emph{estado mixto}, o sea, en una mezcla de los estados puros $\textcolor{qlightviolet}{|\psi_i\rangle}$ \cite{nielsen2010quantum}. Para saber si un estado es puro o mixto hay un criterio simple, que es mirar su \emph{pureza} $\operatorname{tr}(\rho^2)$, porque un estado puro cumple $\operatorname{tr}(\rho^2) = 1$ y uno mixto cumple $\operatorname{tr}(\rho^2) < 1$.
+Si sabemos exactamente en qué estado $\textcolor{qviolet}{|\psi\rangle}$ está el sistema, decimos que está en un \emph{estado puro}, y su matriz de densidad es simplemente $\rho = \textcolor{qviolet}{|\psi\rangle\langle\psi|}$. Si no, decimos que está en un \emph{estado mixto}, o sea, en una mezcla de los estados puros $\textcolor{qlightviolet}{|\psi_i\rangle}$ \cite{nielsen2010quantum}. Para saber si un estado es puro o mixto hay un criterio simple, que es mirar su \emph{pureza} $\operatorname{tr}(\rho^2)$, porque un estado puro cumple $\operatorname{tr}(\rho^2) = 1$ y uno mixto cumple $\operatorname{tr}(\rho^2) < 1$.
 
 La probabilidad de medir $x$ \cambioverde{ en la base computacional} ahora es el \textcolor{qorange}{elemento diagonal} $p_x = \textcolor{qorange}{\langle x|\rho|x\rangle}$, así que la distribución que vamos a comparar con mayorización es la diagonal de $\rho$,
 \[
@@ -365,7 +365,7 @@ p(\rho) = \big(\textcolor{qorange}{\langle x|\rho|x\rangle}\big)_{x \in \{0,1\}^
 \]
 Para un estado puro esto coincide con lo que vimos antes, porque $\langle x|\textcolor{qviolet}{\psi\rangle\langle\psi}|x\rangle = |\langle x|\textcolor{qviolet}{\psi\rangle}|^2$.
 
-Por ejemplo, volvamos a la moneda balanceada. El qubit $|+\rangle$ y una moneda clásica que da $0$ o $1$ con probabilidad $1/2$ tienen la misma distribución, $\textcolor{qviolet}{(1/2,\ 1/2)}$, pero sus matrices \borradoverde{de} densidad son distintas,
+Por ejemplo, volvamos a la moneda balanceada. El qubit $|+\rangle$ y una moneda clásica que da $0$ o $1$ con probabilidad $1/2$ tienen la misma distribución, $\textcolor{qviolet}{(1/2,\ 1/2)}$, pero sus matrices de densidad son distintas,
 \[
 |+\rangle\langle+| = \begin{pmatrix} \textcolor{qorange}{\tfrac{1}{2}} & \textcolor{qgreen}{\tfrac{1}{2}} \\[4pt] \textcolor{qgreen}{\tfrac{1}{2}} & \textcolor{qorange}{\tfrac{1}{2}} \end{pmatrix}, \qquad \frac{1}{2}|0\rangle\langle 0| + \frac{1}{2}|1\rangle\langle 1| = \begin{pmatrix} \textcolor{qorange}{\tfrac{1}{2}} & \textcolor{qgreen}{0} \\[4pt] \textcolor{qgreen}{0} & \textcolor{qorange}{\tfrac{1}{2}} \end{pmatrix} = \frac{I}{2}.
 \]
@@ -386,7 +386,7 @@ U^\dagger U = I.
 \]
 \end{definicion}
 
-Además, toda matriz unitaria tiene inversa, $U^{-1} = U^\dagger$, así que una compuerta cuántica siempre se puede revertir, a diferencia de compuertas clásicas como el AND, donde a partir de la salida no podemos saber cuál fue la entrada. Y sobre una matriz \borradoverde{de} densidad, una compuerta actúa como $\rho \longrightarrow U\rho\, U^\dagger$.
+Además, toda matriz unitaria tiene inversa, $U^{-1} = U^\dagger$, así que una compuerta cuántica siempre se puede revertir, a diferencia de compuertas clásicas como el AND, donde a partir de la salida no podemos saber cuál fue la entrada. Y sobre una matriz de densidad, una compuerta actúa como $\rho \longrightarrow U\rho\, U^\dagger$.
 
 Las compuertas de un qubit que más vamos a usar son las tres compuertas de Pauli $\PX$, $\PY$ y $\PZ$, y la de Hadamard $\PH$,
 \begin{gather*}
@@ -543,7 +543,7 @@ El módulo está porque lo que hay fuera de la diagonal puede ser negativo, o in
 
 ¿Y cuál es el estado con más coherencia? Es el de máxima incertidumbre de la Sección~\ref{sec:compuertas}, la superposición uniforme $\PH^{\otimes n}|0\rangle^{\otimes n}$.
 
-Todas las entradas de su matriz \borradoverde{de} densidad valen $1/2^n$, y fuera de la diagonal hay $2^n(2^n-1)$, así que
+Todas las entradas de su matriz de densidad valen $1/2^n$, y fuera de la diagonal hay $2^n(2^n-1)$, así que
 \[
 C_{\ell_1} = 2^n(2^n-1) \cdot \textcolor{qgreen}{\frac{1}{2^n}} = 2^n - 1.
 \]
@@ -999,12 +999,12 @@ Con los sistemas cuánticos pasa lo mismo, pero es todavía más difícil de evi
 
 Y en una computadora cuántica el ruido es mucho más frecuente que en una clásica. Hoy, las mejores computadoras cuánticas cometen del orden de un error cada $300$ a $1000$ operaciones, o sea, entre un $0.1\%$ y un $0.3\%$ por operación, cuando quince años antes era un error cada $10$ operaciones \cite{brandao2026qec}. Para poder correr aplicaciones útiles haría falta llegar a un error cada $10^{12}$ operaciones, así que todavía hay que bajar la tasa de error unos nueve órdenes de magnitud.
 
-Además, en un sistema cuántico el ruido no solo puede cambiar las probabilidades de medir cada resultado, como en el disco rígido, sino también las amplitudes, y con ellas la superposición. Para describirlo vamos a usar las matrices \borradoverde{de} densidad de la Sección~\ref{sec:matrices-densidad}.
+Además, en un sistema cuántico el ruido no solo puede cambiar las probabilidades de medir cada resultado, como en el disco rígido, sino también las amplitudes, y con ellas la superposición. Para describirlo vamos a usar las matrices de densidad de la Sección~\ref{sec:matrices-densidad}.
 
 \subsection{Canales cuánticos}
 \label{sec:canales-cuanticos}
 
-Así como en el caso clásico el ruido era una matriz $\Eruido$ que actúa sobre el vector de probabilidades, en el caso cuántico lo modelamos con \emph{canales cuánticos} $\canal$, que son las transformaciones más generales que llevan matrices \borradoverde{de} densidad a matrices \borradoverde{de} densidad.
+Así como en el caso clásico el ruido era una matriz $\Eruido$ que actúa sobre el vector de probabilidades, en el caso cuántico lo modelamos con \emph{canales cuánticos} $\canal$, que son las transformaciones más generales que llevan matrices de densidad a matrices de densidad.
 
 \begin{definicion}[Canal cuántico \cite{gawron2012noise}]
 \label{def:canal-cuantico}
