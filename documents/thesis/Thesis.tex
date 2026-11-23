@@ -63,10 +63,12 @@
 % \cambioamarillo{...} and \borradoamarillo{...} mark the changes made after the advisors'
 % comments (from 2026-11-18 on) with a yellow highlighter; removed text is also struck
 % through. The same switch turns them off
+% \cambioverde{...} and \borradoverde{...} work the same way with a green highlighter
 \usepackage{luacolor} % lua-ul needs it for the colored highlight
 \usepackage{lua-ul}
 \definecolor{cambio}{HTML}{E00000}
 \definecolor{cambioamarillo}{HTML}{FFF176}
+\definecolor{cambioverde}{HTML}{C8E6C9}
 \newif\ifcambios
 \cambiostrue
 \ifcambios
@@ -76,12 +78,16 @@
   % black text and strike line on the yellow, so marks inside white headers (definition titles) stay readable
   \NewDocumentCommand{\cambioamarillo}{m}{\highLight[cambioamarillo]{{\color{black}#1}}}
   \NewDocumentCommand{\borradoamarillo}{m}{\highLight[cambioamarillo]{{\color{black}\strikeThrough{#1}}}}
+  \NewDocumentCommand{\cambioverde}{m}{\highLight[cambioverde]{{\color{black}#1}}}
+  \NewDocumentCommand{\borradoverde}{m}{\highLight[cambioverde]{{\color{black}\strikeThrough{#1}}}}
 \else
   \NewDocumentCommand{\cambio}{m}{#1}
   \NewDocumentCommand{\borrado}{m}{\ignorespaces}
   \NewDocumentCommand{\todonuevo}{}{}
   \NewDocumentCommand{\cambioamarillo}{m}{#1}
   \NewDocumentCommand{\borradoamarillo}{m}{\ignorespaces}
+  \NewDocumentCommand{\cambioverde}{m}{#1}
+  \NewDocumentCommand{\borradoverde}{m}{\ignorespaces}
 \fi
 \newcommand{\PX}{\textcolor{qpaulix}{X}}
 \newcommand{\PY}{\textcolor{qpauliy}{Y}}
