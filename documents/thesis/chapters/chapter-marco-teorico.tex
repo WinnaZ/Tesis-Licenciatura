@@ -257,15 +257,15 @@ Lo que no vale es la vuelta, $H(x) \geq H(y)$ no implica $x \prec y$\cambioamari
 
 A lo largo de esta tesis vamos a usar la notación de Dirac\borradoamarillo{~\cite{gawron2012noise}}. El símbolo $|\psi\rangle$, que se lee \emph{ket}, representa un vector columna complejo, y $\langle\psi|$, que se lee \emph{bra}, es el vector fila que se obtiene conjugando cada componente de $|\psi\rangle$ y trasponiendo,
 \[
-|\psi\rangle = \begin{pmatrix} \psi_1 \\ \vdots \\ \psi_n \end{pmatrix}, \qquad \langle\psi| = \big(|\psi\rangle^*\big)^T = |\psi\rangle^\dagger = \begin{pmatrix} \psi_1^* & \cdots & \psi_n^* \end{pmatrix}.
+    |\psi\rangle = \begin{pmatrix} \psi_1 \\ \vdots \\ \cambioverde{\psi_N} \borradoverde{\psi_n} \end{pmatrix}, \qquad \langle\psi| = \big(|\psi\rangle^*\big)^T = |\psi\rangle^\dagger = \begin{pmatrix} \psi_1^* & \cdots & \cambioverde{\psi_N^*}\borradoverde{\psi_n^*} \end{pmatrix}.
 \]
 Si multiplicamos un bra por un ket, o sea, una fila por una columna, obtenemos un número, que es el producto interno
 \[
-\langle\psi|\phi\rangle = \sum_{i=1}^{n} \psi_i^* \phi_i.
+    \langle\psi|\phi\rangle = \sum_{i=1}^{\cambioverde{N} \borradoverde{n} } \psi_i^* \phi_i.
 \]
 Si los multiplicamos al revés, columna por fila, obtenemos una matriz, que es el producto externo
 \[
-|\phi\rangle\langle\psi| = \begin{pmatrix} \phi_1 \psi_1^* & \cdots & \phi_1 \psi_n^* \\ \vdots & \ddots & \vdots \\ \phi_n \psi_1^* & \cdots & \phi_n \psi_n^* \end{pmatrix}.
+    |\phi\rangle\langle\psi| = \begin{pmatrix} \phi_1 \psi_1^* & \cdots & \phi_1 \cambioverde{\psi_N^*}\borradoverde{\psi_n^*} \\ \vdots & \ddots & \vdots \\ \cambioverde{\phi_N} \borradoverde{\phi_n} \psi_1^* & \cdots & \cambioverde{\phi_N \psi_N^*}\borradoverde{\phi_n \psi_n^*} \end{pmatrix}.
 \]
 
 Lo que va adentro de $|\cdot\rangle$ es solo un símbolo que usamos para identificar al estado, como si fuera el nombre de una variable. Por ejemplo, es común llamar $|0\rangle$ y $|1\rangle$ al primer y al segundo vector de la base canónica,
@@ -313,11 +313,11 @@ y después de la medición el estado pasa a ser $|x\rangle$. Por ejemplo, el qub
 \]
 nos da $0$ o $1$ con probabilidad $1/2$ cada uno, así que su distribución es $\textcolor{qviolet}{(1/2,\ 1/2)}$, la misma que la moneda balanceada de la Sección~\ref{sec:orden-conocido}.
 
-Para un solo qubit hay una forma muy útil de dibujar los estados. Todo estado de un qubit se puede escribir como
+Para un solo qubit hay una forma muy útil de \cambioverde{representar} \borradoverde{dibujar }los estados. Todo estado de un qubit se puede escribir como
 \[
 \textcolor{qviolet}{|\psi\rangle} = \cos\frac{\theta}{2}\,|0\rangle + e^{i\varphi} \sin\frac{\theta}{2}\,|1\rangle,
 \]
-con $\theta \in [0, \pi]$ y $\varphi \in [0, 2\pi)$, salvo una fase global que no cambia ninguna probabilidad. Entonces cada estado queda determinado por dos ángulos, y lo podemos dibujar como un punto sobre una esfera de radio $1$, la \emph{esfera de Bloch}, donde $\theta$ es el ángulo desde el polo norte y $\varphi$ el ángulo alrededor del eje $\ejez$. En el polo norte está $|0\rangle$, en el polo sur está $|1\rangle$, y sobre el ecuador están las superposiciones que dan $0$ o $1$ con probabilidad $1/2$, como $|+\rangle$ sobre el eje $\ejex$.
+con $\theta \in [0, \pi]$ y $\varphi \in [0, 2\pi)$, salvo una fase global que no cambia ninguna probabilidad. Entonces cada estado queda determinado por dos ángulos, y lo podemos dibujar como un punto sobre una esfera de radio $1$, la \emph{esfera de Bloch} \cambioverde{(Figura~\ref{fig:bloch})}, donde $\theta$ es el ángulo desde el polo norte y $\varphi$ el ángulo alrededor del eje $\ejez$. En el polo norte está $|0\rangle$, en el polo sur está $|1\rangle$, y sobre el ecuador están las superposiciones que dan $0$ o $1$ con probabilidad $1/2$, como $|+\rangle$ sobre el eje $\ejex$.
 
 \begin{figure}[H]
   \centering
@@ -347,9 +347,9 @@ y a esos vectores los vamos a poder comparar con mayorización, igual que hicimo
 \subsection{Matrices de densidad}
 \label{sec:matrices-densidad}
 
-\begin{definicion}[Matriz de densidad \cite{gawron2012noise}]
+\begin{definicion}[Matriz \borradoverde{de} densidad \cite{gawron2012noise}]
 \label{def:matriz-densidad}
-Una \emph{matriz de densidad} es una matriz $\rho$ hermítica ($\rho = \rho^\dagger$), semidefinida positiva ($\rho \geq 0$) y de traza uno ($\operatorname{tr}\rho = 1$).
+Una \emph{matriz \borradoverde{de} densidad} es una matriz $\rho$ hermítica ($\rho = \rho^\dagger$), semidefinida positiva ($\rho \geq 0$) y de traza uno ($\operatorname{tr}\rho = 1$).
 \end{definicion}
 
 Hasta ahora describimos el estado de un sistema con un vector $\textcolor{qviolet}{|\psi\rangle}$, y eso funciona cuando sabemos exactamente en qué estado está. Pero puede pasar que no sepamos en qué estado está el sistema, y solo sepamos que está en $\textcolor{qlightviolet}{|\psi_1\rangle}$ con probabilidad $q_1$, en $\textcolor{qlightviolet}{|\psi_2\rangle}$ con probabilidad $q_2$, y así. Para describir esa mezcla usamos la matriz
@@ -359,7 +359,7 @@ Hasta ahora describimos el estado de un sistema con un vector $\textcolor{qviole
 
 Si sabemos exactamente en qué estado $\textcolor{qviolet}{|\psi\rangle}$ está el sistema, decimos que está en un \emph{estado puro}, y su matriz de densidad es simplemente $\rho = \textcolor{qviolet}{|\psi\rangle\langle\psi|}$. Si no, decimos que está en un \emph{estado mixto}, o sea, en una mezcla de los estados puros $\textcolor{qlightviolet}{|\psi_i\rangle}$ \cite{nielsen2010quantum}. Para saber si un estado es puro o mixto hay un criterio simple, que es mirar su \emph{pureza} $\operatorname{tr}(\rho^2)$, porque un estado puro cumple $\operatorname{tr}(\rho^2) = 1$ y uno mixto cumple $\operatorname{tr}(\rho^2) < 1$.
 
-La probabilidad de medir $x$ ahora es el \textcolor{qorange}{elemento diagonal} $p_x = \textcolor{qorange}{\langle x|\rho|x\rangle}$, así que la distribución que vamos a comparar con mayorización es la diagonal de $\rho$,
+La probabilidad de medir $x$ \cambioverde{ en la base computacional} ahora es el \textcolor{qorange}{elemento diagonal} $p_x = \textcolor{qorange}{\langle x|\rho|x\rangle}$, así que la distribución que vamos a comparar con mayorización es la diagonal de $\rho$,
 \[
 p(\rho) = \big(\textcolor{qorange}{\langle x|\rho|x\rangle}\big)_{x \in \{0,1\}^n} \in \Delta_{2^n}.
 \]
@@ -371,7 +371,7 @@ Por ejemplo, volvamos a la moneda balanceada. El qubit $|+\rangle$ y una moneda 
 \]
 Las dos tienen la misma \textcolor{qorange}{diagonal}, pero $|+\rangle\langle+|$ tiene \textcolor{qgreen}{elementos fuera de la diagonal}, que son los que guardan la superposición. Al estado $I/2$ lo llamamos \emph{máximamente mixto}, y es el que tiene menor pureza, $\operatorname{tr}\big((I/2)^2\big) = 1/2$.
 
-La esfera de Bloch también sirve para los estados mixtos. Los estados puros son los puntos de la superficie, los mixtos están adentro, y mientras más mixto es un estado, más cerca del centro queda. En el centro está el estado máximamente mixto $I/2$ (Figura~\ref{fig:bloch}).
+La esfera de Bloch también sirve para \cambioverde{representar} los estados mixtos. Los estados puros son los puntos de la superficie, los mixtos están adentro, y mientras más mixto es un estado, más cerca del centro queda. En el centro está el estado máximamente mixto $I/2$ (Figura~\ref{fig:bloch}).
 
 \subsection{Compuertas cuánticas}
 \label{sec:compuertas}
@@ -417,7 +417,7 @@ La compuerta de dos qubits más importante es la \emph{controlled-NOT}, o CNOT. 
 \end{align*}
 que se puede resumir como $|a, b\rangle \longrightarrow |a,\ a \oplus b\rangle$, donde $\oplus$ es la suma módulo $2$.
 
-Esto se generaliza a cualquier compuerta $U$. La compuerta \emph{controlled-}$U$ aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = \PX$. También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
+Esto se generaliza a cualquier compuerta $U$. La compuerta \emph{controlled-}$U$ \cambioverde{(Figura~\ref{fig:compuertas-controladas})} aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = \PX$. También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
 
 \begin{figure}[H]
   \centering
@@ -468,7 +468,7 @@ Después de $\PH$ el qubit queda en $|+\rangle$, así que al medir obtenemos $0$
 
 Hay algunas cosas que en los circuitos clásicos están permitidas y en los cuánticos no. No hay loops, o sea, el circuito es acíclico. Tampoco podemos juntar dos cables en uno, lo que en circuitos clásicos se llama FANIN, porque esa operación no es reversible y por lo tanto no es unitaria. Y tampoco podemos hacer lo contrario, copiar un qubit en varios cables (FANOUT), porque la mecánica cuántica no permite copiar un qubit en un estado desconocido (gracias al \emph{teorema de no clonación}).
 
-Un ejemplo un poco más interesante es el circuito de abajo, que con tres CNOT intercambia los estados de dos qubits.
+Un ejemplo un poco más interesante es el circuito de \cambioverde{la figura~\ref{fig:circuito-swap}}, que con tres CNOT intercambia los estados de dos qubits.
 
 \begin{figure}[H]
   \centering
@@ -589,7 +589,7 @@ La diferencia más grande con la definición clásica es el \textbf{determinismo
 
 Tenemos una función $\textcolor{qfuchsia}{f} : \{0,1\}^n \to \{0,1\}$ y nos prometen que  o es \emph{constante} (vale lo mismo en todas las entradas), o \emph{balanceada}(vale $1$ en exactamente la mitad de las entradas y $0$ en la otra mitad). Queremos determinar en que caso cae nuestra $\textcolor{qfuchsia}{f}$.
 
-Una \textbf{computadora clásica} tiene que ir evaluando $\textcolor{qfuchsia}{f}$ de a una entrada. En el peor caso, las primeras $\frac{2^n}{2}$ evaluaciones dan todas lo mismo y recién la siguiente nos dice cuál es, así que necesitamos $\frac{2^n}{2} + 1$ evaluaciones. Por ejemplo, con $n = 2$ y la función balanceada que vale $1$ en $\textcolor{qorange}{10}$ y en $\textcolor{qgreen}{11}$, necesitamos tres evaluaciones.
+Una \textbf{computadora clásica} \cambioverde{(Figura~\ref{fig:dj-clasico})} tiene que ir evaluando $\textcolor{qfuchsia}{f}$ de a una entrada. En el peor caso, las primeras $\frac{2^n}{2}$ evaluaciones dan todas lo mismo y recién la siguiente nos dice cuál es, así que necesitamos $\frac{2^n}{2} + 1$ evaluaciones. Por ejemplo, con $n = 2$ y la función balanceada que vale $1$ en $\textcolor{qorange}{10}$ y en $\textcolor{qgreen}{11}$, necesitamos tres evaluaciones.
 
 \begin{figure}[H]
   \centering
@@ -603,7 +603,7 @@ Una \textbf{computadora clásica} tiene que ir evaluando $\textcolor{qfuchsia}{f
   \label{fig:dj-clasico}
 \end{figure}
 
-En cambio en una \textbf{computadora cuántica} alcanza con una sola evaluación.
+En cambio en una \textbf{computadora cuántica} \cambioverde{(Figura~\ref{fig:dj-cuantico})} alcanza con una sola evaluación.
 
 \noindent Usamos la compuerta:
 \begin{align*}
@@ -658,7 +658,7 @@ Lo importante de este ejemplo es que evaluar $\textcolor{qfuchsia}{f}$ en todas 
   \label{fig:algoritmo-generico}
 \end{figure}
 
-Mirado desde las distribuciones de probabilidad, el algoritmo arranca en la de máxima incertidumbre, $\unif{2^n}$, y termina muy cerca de una distribución determinista, como $\edet$.
+Mirado desde las distribuciones de probabilidad, el algoritmo arranca en la de máxima incertidumbre, $\unif{2^n}$, y termina muy cerca de una distribución determinista, como $\edet$ \cambioverde{como muestra la Figura~\ref{fig:algoritmo-generico}}.
 
 \subsection{Grover}
 \label{sec:grover}
@@ -879,7 +879,7 @@ Lo que permite armarla con pocas compuertas es que el estado de salida se puede 
 \]
 Cada factor es un qubit sobre el ecuador, girado un ángulo $2\pi x / 2^k$ alrededor del eje $\ejez$. Esas son las agujas del reloj, el primer qubit gira media vuelta por cada unidad de $x$, el segundo un cuarto de vuelta, y el último apenas $1/2^n$ de vuelta.
 
-Por ejemplo, con $n = 3$ y la entrada $|101\rangle$, que es el número $5$, las tres agujas quedan como en la figura de abajo.
+Por ejemplo, con $n = 3$ y la entrada $|101\rangle$, que es el número $5$, las tres agujas quedan como en la figura \cambioverde{~\ref{fig:qft-agujas}}\borradoverde{de abajo}.
 
 \begin{figure}[H]
   \centering
@@ -937,7 +937,7 @@ R = \left\lceil \frac{\ln(1-C)}{\ln(1-p)} \right\rceil
 \]
 veces. La idea de ventaja cuántica es que, para tener la respuesta con esa misma confianza, al algoritmo cuántico lo tengamos que correr pocas veces, tan pocas que en total consulte al oráculo menos que el clásico.
 
-\begin{definicion}[Ventaja cuántica \cite{gawron2012noise}]
+\begin{definicion}[Ventaja cuántica \cambioverde{en complejidad de consultas}\cite{gawron2012noise}]
 \label{def:ventaja-cuantica}
 Sea $q$ la cantidad de consultas de una corrida del algoritmo cuántico y $Q$ la cantidad de consultas que necesita el algoritmo clásico. Dada una confianza $C \in (0, 1)$, decimos que el algoritmo cuántico tiene \emph{ventaja cuántica} si las $R$ corridas que necesita para encontrar la respuesta con confianza $C$ no cuestan más que el algoritmo clásico, es decir, si
 \[
