@@ -44,7 +44,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.9** **[gbell]** · pág. 9 · «Dirac [5].»
   > no va esta ref
 
-- [ ] **2.10** · pág. 9 · el $\psi_n$ del vector columna de amplitudes
+- [x] **2.10** · pág. 9 · el $\psi_n$ del vector columna de amplitudes
   > ojo que adelante usas n como numero de qubits y antes usaste d para la dimension.. para ser cosnistentes podes poenr d en esta subseccion en todos lados donde coresponda
 
 - [x] **2.11** **[gbell]** · pág. 10 · «seca-seca, seca-cara, cara-seca»
