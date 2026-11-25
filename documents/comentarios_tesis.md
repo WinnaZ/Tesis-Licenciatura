@@ -89,7 +89,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [ ] **2.22** · pág. 14 · «(gracias al teorema de no clonación)»
   > podes citar el/los papers si queres
 
-- [ ] **2.23** · pág. 14 · Figura 2.9 (SWAP con tres CNOT)
+- [x] **2.23** · pág. 14 · Figura 2.9 (SWAP con tres CNOT)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
 - [ ] **2.24** · pág. 15 · la explicación de las dos monedas («Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire...», todo el párrafo)
