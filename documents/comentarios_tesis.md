@@ -66,7 +66,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
   @inbook{Bellomo_Bosyk_2019, place={Cambridge}, title={Majorization, across the (Quantum) Universe}, booktitle={Quantum Worlds: Perspectives on the Ontology of Quantum Mechanics}, publisher={Cambridge University Press}, author={Bellomo, Guido and Bosyk, Gustavo M.}, editor={Lombardi, Olimpia and Fortin, Sebastian and López, Cristian and Holik, FedericoEditors}, year={2019}, pages={323–342}}
   ```
 
-- [ ] **2.16** · pág. 11 · Definición 2.3, Matriz de densidad [5]
+- [x] **2.16** · pág. 11 · Definición 2.3, Matriz de densidad [5]
   > nielsen
 
 - [x] **2.17** **[gbell]** · pág. 11 · «matriz de densidad»
