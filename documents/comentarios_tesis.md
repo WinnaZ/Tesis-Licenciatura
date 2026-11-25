@@ -124,7 +124,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.33** · pág. 17 · Figura 2.10 (versión clásica)
   > referncia
 
-- [ ] **2.34** · pág. 18 · Figura 2.11 (Deutsch-Jozsa)
+- [x] **2.34** · pág. 18 · Figura 2.11 (Deutsch-Jozsa)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
 - [ ] **2.35** · pág. 18 · Figura 2.12 (esquema de un algoritmo que repite $k$ veces $U_f$ y $U$)
