@@ -69,7 +69,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [ ] **2.16** · pág. 11 · Definición 2.3, Matriz de densidad [5]
   > nielsen
 
-- [ ] **2.17** **[gbell]** · pág. 11 · «matriz de densidad»
+- [x] **2.17** **[gbell]** · pág. 11 · «matriz de densidad»
   > me suena raro "matriz de densidad"... la terminología más usual es "matriz densidad" sin el "de"
 
 - [ ] **2.18** · pág. 11 · «La probabilidad de medir $x$ ahora es el elemento diagonal»
