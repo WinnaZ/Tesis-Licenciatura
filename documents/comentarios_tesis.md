@@ -83,7 +83,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
   >
   > En ausencia de mediciones y suponiendo que el sistema está aislado, su estado cuántico evoluciona de forma lineal. Por lo tanto, la evolución de un sistema de $n$ qubits puede representarse mediante una matriz de $2^n\times 2^n$ que actúa sobre el vector de amplitudes. Para que esta transformación preserve la normalización de todos los estados, es decir, para que las probabilidades de los posibles resultados sigan sumando 1, la matriz debe ser unitaria.
 
-- [ ] **2.21** · pág. 13 · Figura 2.7 (compuertas controladas)
+- [x] **2.21** · pág. 13 · Figura 2.7 (compuertas controladas)
   > referenciarla
 
 - [ ] **2.22** · pág. 14 · «(gracias al teorema de no clonación)»
