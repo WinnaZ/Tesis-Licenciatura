@@ -121,7 +121,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [ ] **2.32** · pág. 17 · «mientras que un algoritmo cuántico no lo es, porque la medición es probabilística»
   > necesariamente, pero hay algoritmos cuanticos deterministas tambien
 
-- [ ] **2.33** · pág. 17 · Figura 2.10 (versión clásica)
+- [x] **2.33** · pág. 17 · Figura 2.10 (versión clásica)
   > referncia
 
 - [ ] **2.34** · pág. 18 · Figura 2.11 (Deutsch-Jozsa)
