@@ -139,7 +139,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [ ] **2.38** · pág. 20 · $\alpha \longrightarrow 2\mu - \alpha$
   > lo mismo defini la media formalmente
 
-- [ ] **2.39** · pág. 21 · Figura 2.14 (amplitudes de Grover con 4 qubits)
+- [x] **2.39** · pág. 21 · Figura 2.14 (amplitudes de Grover con 4 qubits)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
 - [ ] **2.40** · págs. 21-22 · «De ahí sale, aproximadamente, la cantidad óptima de iteraciones,»
