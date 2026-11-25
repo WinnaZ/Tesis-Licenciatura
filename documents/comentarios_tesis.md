@@ -56,7 +56,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.13** · pág. 10 · «una forma muy útil de dibujar los estados»
   > representar
 
-- [ ] **2.14** · pág. 11 · Figura 2.6 (esfera de Bloch)
+- [x] **2.14** · pág. 11 · Figura 2.6 (esfera de Bloch)
   > referencia al texto
 
 - [ ] **2.15** · pág. 11 · «La medición es lo que conecta a los estados cuánticos con la mayorización.»
