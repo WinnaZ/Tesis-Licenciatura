@@ -175,7 +175,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [ ] **2.50** · pág. 24 · «una corrida puede fallar, y en ese caso la volvemos a correr.»
   > ojo que en principio no sabes si te dio la respuesta correcta salvo que verifiques y esot tien costo tambien. dirialago asi:... puede fallar. Por eso, se repite el algoritmo de manera independiente para aumentar la probabilidad de éxito.
 
-- [ ] **2.51** · pág. 25 · título de la Definición 2.11, «Ventaja cuántica»
+- [x] **2.51** · pág. 25 · título de la Definición 2.11, «Ventaja cuántica»
   > Ventaja cuántica en complejidad de consultas
 
 - [ ] **2.52** · pág. 25 · Definición 2.11, «$Q$ la cantidad de consultas que necesita el algoritmo clásico»
