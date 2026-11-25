@@ -53,7 +53,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.12** · pág. 10 · «lo único que podemos hacer es medirlos [5]»
   > por que esta refenrecia? pondir ale nielsen en todo caso
 
-- [ ] **2.13** · pág. 10 · «una forma muy útil de dibujar los estados»
+- [x] **2.13** · pág. 10 · «una forma muy útil de dibujar los estados»
   > representar
 
 - [ ] **2.14** · pág. 11 · Figura 2.6 (esfera de Bloch)
