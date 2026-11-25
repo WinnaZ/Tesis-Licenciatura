@@ -75,7 +75,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.18** · pág. 11 · «La probabilidad de medir $x$ ahora es el elemento diagonal»
   > en la base compultacional
 
-- [ ] **2.19** · pág. 12 · «La esfera de Bloch también sirve para los estados mixtos»
+- [x] **2.19** · pág. 12 · «La esfera de Bloch también sirve para los estados mixtos»
   > representar
 
 - [ ] **2.20** · pág. 12 · Sección 2.2.4, primer párrafo («Mientras no medimos, un estado cuántico evoluciona de forma lineal...»)
