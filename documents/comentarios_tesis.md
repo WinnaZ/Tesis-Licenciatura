@@ -72,7 +72,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.17** **[gbell]** · pág. 11 · «matriz de densidad»
   > me suena raro "matriz de densidad"... la terminología más usual es "matriz densidad" sin el "de"
 
-- [ ] **2.18** · pág. 11 · «La probabilidad de medir $x$ ahora es el elemento diagonal»
+- [x] **2.18** · pág. 11 · «La probabilidad de medir $x$ ahora es el elemento diagonal»
   > en la base compultacional
 
 - [ ] **2.19** · pág. 12 · «La esfera de Bloch también sirve para los estados mixtos»
