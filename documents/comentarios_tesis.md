@@ -163,7 +163,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [ ] **2.46** · pág. 23 · «se puede leer el número, igual que con las agujas de un reloj se lee la hora.»
   *Resaltado sin comentario.*
 
-- [ ] **2.47** · pág. 23 · Figura 2.16 (las tres agujas de QFT $|101\rangle$)
+- [x] **2.47** · pág. 23 · Figura 2.16 (las tres agujas de QFT $|101\rangle$)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
 - [ ] **2.48** **[gbell]** · pág. 24 · «Mirada con lo que vimos hasta ahora, la QFT sobre un estado de la base hace lo contrario de Grover. Arranca en una distribución determinista, la más concentrada de todas, y termina en la de máxima incertidumbre.»
