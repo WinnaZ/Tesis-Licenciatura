@@ -127,7 +127,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.34** · pág. 18 · Figura 2.11 (Deutsch-Jozsa)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
-- [ ] **2.35** · pág. 18 · Figura 2.12 (esquema de un algoritmo que repite $k$ veces $U_f$ y $U$)
+- [x] **2.35** · pág. 18 · Figura 2.12 (esquema de un algoritmo que repite $k$ veces $U_f$ y $U$)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
 - [ ] **2.36** · pág. 19 · el primer signo menos en $O|x\rangle = -(-1)^{f(x)}|x\rangle$
