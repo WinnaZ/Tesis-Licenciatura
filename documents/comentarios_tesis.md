@@ -142,10 +142,10 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.39** · pág. 21 · Figura 2.14 (amplitudes de Grover con 4 qubits)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
-- [ ] **2.40** · págs. 21-22 · «De ahí sale, aproximadamente, la cantidad óptima de iteraciones,»
+- [x] **2.40** · págs. 21-22 · «De ahí sale, aproximadamente, la cantidad óptima de iteraciones,»
   > no se si queres explayarte un poco mas en la aproximacion sin t approx t? sino poen referencia al nielsen
 
-- [ ] **2.41** · pág. 22 · el «=» en $k_{\text{opt}} = \lfloor \frac{\pi}{4}\sqrt{N/M} \rfloor$
+- [x] **2.41** · pág. 22 · el «=» en $k_{\text{opt}} = \lfloor \frac{\pi}{4}\sqrt{N/M} \rfloor$
   > aproxmiado
 
 - [ ] **2.42** · pág. 22 · Figura 2.15 (al pasarnos de la cantidad óptima de iteraciones)

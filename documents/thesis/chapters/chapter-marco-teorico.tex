@@ -818,9 +818,17 @@ después de $k$ iteraciones la probabilidad de medir una solución es
 \[
 P(k) = \sin^2\big((2k+1)\theta\big),
 \]
-que es máxima cuando $(2k+1)\theta$ se acerca a $\pi/2$. De ahí sale, aproximadamente, la cantidad óptima de iteraciones,
+que es máxima cuando $(2k+1)\theta$ se acerca a $\pi/2$\borradoamarillo{. De ahí sale, aproximadamente, la cantidad óptima de iteraciones,}\cambioamarillo{, o sea cuando}
 \[
-k_{\text{opt}} = \left\lfloor \frac{\pi}{4}\sqrt{\frac{N}{M}} \right\rfloor.
+k \approx \frac{\pi}{4\theta} - \frac{1}{2}.
+\]
+\cambioamarillo{Si hay pocas soluciones comparadas con el total, $\theta$ es chico, y para ángulos chicos vale que}
+\[
+\theta \approx \sin\theta = \sqrt{\frac{M}{N}}.
+\]
+\cambioamarillo{Reemplazando, y redondeando a un número entero de iteraciones, nos queda la cantidad óptima de iteraciones~\cite[p.~254]{nielsen2010quantum},}
+\[
+k_{\text{opt}} \approx \left\lfloor \frac{\pi}{4}\sqrt{\frac{N}{M}} \right\rfloor.
 \]
 En nuestro ejemplo, con $N = 16$ y $M = 2$, esto da $k_{\text{opt}} = \left\lfloor \frac{\pi}{4}\sqrt{8} \right\rfloor = 2$.
 
