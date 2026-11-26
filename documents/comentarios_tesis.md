@@ -59,7 +59,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.14** · pág. 11 · Figura 2.6 (esfera de Bloch)
   > referencia al texto
 
-- [ ] **2.15** · pág. 11 · «La medición es lo que conecta a los estados cuánticos con la mayorización.»
+- [x] **2.15** · pág. 11 · «La medición es lo que conecta a los estados cuánticos con la mayorización.»
   > la medicion es una de las formas que se conecta la mayorizacion con los estados cuanticos, hay otras por ejemplo las estuidadas aca:
 
   ```bibtex
