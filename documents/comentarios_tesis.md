@@ -86,7 +86,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.21** · pág. 13 · Figura 2.7 (compuertas controladas)
   > referenciarla
 
-- [ ] **2.22** · pág. 14 · «(gracias al teorema de no clonación)»
+- [x] **2.22** · pág. 14 · «(gracias al teorema de no clonación)»
   > podes citar el/los papers si queres
 
 - [x] **2.23** · pág. 14 · Figura 2.9 (SWAP con tres CNOT)
