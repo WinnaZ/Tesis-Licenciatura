@@ -166,7 +166,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.47** · pág. 23 · Figura 2.16 (las tres agujas de QFT $|101\rangle$)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
-- [ ] **2.48** **[gbell]** · pág. 24 · «Mirada con lo que vimos hasta ahora, la QFT sobre un estado de la base hace lo contrario de Grover. Arranca en una distribución determinista, la más concentrada de todas, y termina en la de máxima incertidumbre.»
+- [x] **2.48** **[gbell]** · pág. 24 · «Mirada con lo que vimos hasta ahora, la QFT sobre un estado de la base hace lo contrario de Grover. Arranca en una distribución determinista, la más concentrada de todas, y termina en la de máxima incertidumbre.»
   > Acá está bueno que dejás en claro que la analogía de las monedas valía si partimos de un estado de la base computacional, pero no en general
 
 - [ ] **2.49** **[gbell]** · pág. 24 · título «Ventaja cuántica»
