@@ -133,10 +133,10 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.36** · pág. 19 · el primer signo menos en $O|x\rangle = -(-1)^{f(x)}|x\rangle$
   > ?
 
-- [ ] **2.37** · pág. 20 · «ya que $|-\alpha|^2 = |\alpha|^2$»
+- [x] **2.37** · pág. 20 · «ya que $|-\alpha|^2 = |\alpha|^2$»
   > donde dijiste que es alpha?
 
-- [ ] **2.38** · pág. 20 · $\alpha \longrightarrow 2\mu - \alpha$
+- [x] **2.38** · pág. 20 · $\alpha \longrightarrow 2\mu - \alpha$
   > lo mismo defini la media formalmente
 
 - [x] **2.39** · pág. 21 · Figura 2.14 (amplitudes de Grover con 4 qubits)

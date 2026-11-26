@@ -718,9 +718,18 @@ Lo que explican las cuentas de arriba es cómo el oráculo cambia el signo de la
 \subsubsection{El difusor}
 \label{sec:difusor}
 
-La idea intuitiva del difusor es que hace una \emph{inversión sobre la media}. Luego de aplicar el oráculo, las soluciones quedan marcadas con amplitud negativa, pero esto por sí solo no cambia la probabilidad de medirlas, ya que $|{-\alpha}|^2 = |\alpha|^2$. Para arreglar eso, el difusor toma cada amplitud y la refleja respecto del promedio $\mu$ de todas las amplitudes, o sea
+La idea intuitiva del difusor es que hace una \emph{inversión sobre la media}. \borradoamarillo{Luego de aplicar el oráculo, las soluciones quedan marcadas con amplitud negativa, pero esto por sí solo no cambia la probabilidad de medirlas, ya que $|{-\alpha}|^2 = |\alpha|^2$. Para arreglar eso, el difusor toma cada amplitud y la refleja respecto del promedio $\mu$ de todas las amplitudes, o sea}
+\cambioamarillo{Escribamos el estado como en la Sección~\ref{sec:estados-medicion}, donde $\alpha_x$ es la amplitud de $|x\rangle$. Luego de aplicar el oráculo, la amplitud de cada solución pasa de $\alpha_x$ a $-\alpha_x$, pero esto por sí solo no cambia la probabilidad de medirla, ya que}
 \[
-\alpha \longrightarrow 2\mu - \alpha.
+|{-\alpha_x}|^2 = |\alpha_x|^2.
+\]
+\cambioamarillo{Para arreglar eso, el difusor toma cada amplitud y la refleja respecto del promedio de todas las amplitudes. Llamemos $\mu$ a ese promedio,}
+\[
+\mu = \frac{1}{2^n} \sum_{x \in \{0,1\}^n} \alpha_x,
+\]
+\cambioamarillo{y entonces el difusor hace}
+\[
+\alpha_x \longrightarrow 2\mu - \alpha_x.
 \]
 Las amplitudes de los estados que no son solución estaban cerca del promedio, por lo que casi no cambian, mientras que las de las soluciones, al haber quedado por debajo del promedio, terminan muy por encima de él. Así, el cambio de signo que hizo el oráculo se transforma en un aumento de la probabilidad de medir las soluciones.
 
