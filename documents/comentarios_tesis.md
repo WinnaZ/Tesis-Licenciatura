@@ -106,7 +106,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 
   *Lo de la analogía parece referirse al 2.24.*
 
-- [ ] **2.28** · pág. 16 · Definición 2.6, Norma $\ell_1$ de coherencia [17]
+- [x] **2.28** · pág. 16 · Definición 2.6, Norma $\ell_1$ de coherencia [17]
   > citar  Baumgratz, et al (es tu referncia 1)
 
 - [ ] **2.29** **[gbell]** · pág. 16 · Definición 2.6, «La norma $\ell_1$ de coherencia de un estado $\rho$ de $n$ qubits es la suma de los módulos de todos sus elementos fuera de la diagonal,»
