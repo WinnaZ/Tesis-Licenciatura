@@ -95,7 +95,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.24** · pág. 15 · la explicación de las dos monedas («Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire...», todo el párrafo)
   > Hace algna alcracion de que es una analogia: esta analogía tiene un límite importante: una moneda clásica siempre tiene una configuración definida, mientras que un qubit puede encontrarse en una superposición de los estados $|0\rangle$ y $|1\rangle$.
 
-- [ ] **2.25** · pág. 15 · «Entonces la coherencia es la parte de la incertidumbre que se puede deshacer con compuertas, la que viene de que la moneda todavía está girando y no de no saber cómo cayó.»
+- [x] **2.25** · pág. 15 · «Entonces la coherencia es la parte de la incertidumbre que se puede deshacer con compuertas, la que viene de que la moneda todavía está girando y no de no saber cómo cayó.»
   > Entonces, aunque $|+\rangle$ y $I/2$ tienen las mismas probabilidades de medición en la base computacional, no son físicamente equivalentes. El estado $|+\rangle$ tiene coherencia, y eso permite que sus amplitudes interfieran cuando aplicamos una compuerta como Hadamard. En cambio, $I/2$ representa una mezcla estadística de $|0\rangle$ y $|1\rangle$, sin coherencia entre ellos. La diferencia no está en las probabilidades iniciales, sino en cómo pueden combinarse las amplitudes y producir distintos resultados después de una transformación.
 
 - [ ] **2.26** · pág. 15 · «Un disclaimer importante es que la coherencia siempre se mide respecto de una base.»
