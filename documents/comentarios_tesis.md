@@ -202,7 +202,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.56** **[gbell]** · pág. 26 · «cualquier computadora cuántica va a tener ruido»
   > cita de nuevo a nielsen si querés, pero gawron no... sé que lo amás, pero es un montón jaja
 
-- [ ] **2.57** **[gbell]** · pág. 26 · «Para poder correr aplicaciones útiles haría falta llegar a un error cada $10^{12}$ operaciones, así que todavía hay que bajar la tasa de error unos nueve órdenes de magnitud.»
+- [x] **2.57** **[gbell]** · pág. 26 · «Para poder correr aplicaciones útiles haría falta llegar a un error cada $10^{12}$ operaciones, así que todavía hay que bajar la tasa de error unos nueve órdenes de magnitud.»
   > Acá revisaría la última afirmación, porque mezclás tasas de error físicas con lógicas creo. Googlee un poco y las tasas físicas que mencionás son razonables para compuertas de dos qubits en plataformas superconductoras avanzadas (por ejemplo, Google Quantum AI, Nature 638, 2025). Podés poner esa referencia como ejemplo reciente. Pero para computación tolerante a fallas no necesitamos reducirlas nueve órdenes de magnitud: los códigos de superficie tienen umbrales de error físico del orden del 1 % bajo ciertos modelos de ruido (Fowler et al., PRA 86, 032324, 2012), y permiten reducir los errores lógicos si aumentás el tamaño del código. Las tasas del orden de 10^-12 que mencionás creo que corresponden a requerimientos lógicos para algoritmos extensos. No sé si tenías alguna referencia de eso.
 
 - [ ] **2.58** · pág. 27 · espacio en blanco después de la Sección 2.5.3, Canales cuánticos
@@ -215,6 +215,8 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 
 - [ ] **3.2** · pág. 32 · «Un principio de diseño muy útil es el polimorfismo.»
   > alguna referencia?
+
+  *Posible referencia que pasó Zoe (para charlar): https://drive.google.com/file/d/1Sx74F6GENwQemwm1oUK_pOSlc2q7L1ht/view*
 
 - [ ] **3.3** · pág. 36 · «Para eso Aer tiene sus propios constructores de canales»
   > citar referencia
