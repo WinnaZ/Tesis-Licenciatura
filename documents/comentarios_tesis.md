@@ -160,7 +160,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.45** **[gbell]** · pág. 22 · «A diferencia de Grover, no resuelve un problema por sí sola, sino que es una pieza que aparece adentro de muchos otros algoritmos, como la estimación de fase o el algoritmo de Shor [12].»
   > No me convence del todo decir que la QFT no resuelve un problema por sí sola. Implementar eficientemente la transformada de Fourier sobre un estado cuántico ya es una tarea computacional bien definida. Diría más bien que es una transformación que aparece como subrutina en muchos algoritmos importantes.
 
-- [ ] **2.46** · pág. 23 · «se puede leer el número, igual que con las agujas de un reloj se lee la hora.»
+- [x] **2.46** · pág. 23 · «se puede leer el número, igual que con las agujas de un reloj se lee la hora.»
   *Resaltado sin comentario.*
 
 - [x] **2.47** · pág. 23 · Figura 2.16 (las tres agujas de QFT $|101\rangle$)

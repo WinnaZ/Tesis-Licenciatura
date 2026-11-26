@@ -881,7 +881,7 @@ Una primera explicación intuitiva vuelve a las monedas. Un estado de la base es
 
 Pero no giran todas igual. Como vimos en la Sección~\ref{sec:estados-medicion}, un qubit que da $0$ o $1$ con probabilidad $1/2$ está sobre el ecuador de la esfera de Bloch, y todavía le queda un ángulo, hacia dónde apunta sobre ese ecuador. La QFT guarda el número de entrada justamente en esos ángulos.
 
-Es como un reloj con varias agujas. Todas se mueven a medida que el número crece, pero cada una a una velocidad distinta. Una da media vuelta por cada unidad del número, otra un cuarto de vuelta, otra un octavo, y así. Mirando hacia dónde apuntan todas a la vez se puede leer el número, igual que con las agujas de un reloj se lee la hora.
+\borradoamarillo{Es como un reloj con varias agujas. Todas se mueven a medida que el número crece, pero cada una a una velocidad distinta. Una da media vuelta por cada unidad del número, otra un cuarto de vuelta, otra un octavo, y así. Mirando hacia dónde apuntan todas a la vez se puede leer el número, igual que con las agujas de un reloj se lee la hora.}
 
 Entonces, formalmente, leemos cada cadena de $n$ bits como el número entero que representa en binario, de $0$ a $N - 1$.
 
@@ -905,7 +905,7 @@ Lo que permite armarla con pocas compuertas es que el estado de salida se puede 
 \[
 \mathrm{QFT}\,|x\rangle = \frac{1}{\sqrt{N}} \Big(|0\rangle + e^{2\pi i\, x/2}\,|1\rangle\Big) \otimes \Big(|0\rangle + e^{2\pi i\, x/4}\,|1\rangle\Big) \otimes \cdots \otimes \Big(|0\rangle + e^{2\pi i\, x/2^n}\,|1\rangle\Big).
 \]
-Cada factor es un qubit sobre el ecuador, girado un ángulo $2\pi x / 2^k$ alrededor del eje $\ejez$. Esas son las agujas del reloj, el primer qubit gira media vuelta por cada unidad de $x$, el segundo un cuarto de vuelta, y el último apenas $1/2^n$ de vuelta.
+Cada factor es un qubit sobre el ecuador, girado un ángulo $2\pi x / 2^k$ alrededor del eje $\ejez$. \borradoamarillo{Esas son las agujas del reloj, el primer qubit} \cambioamarillo{Si pensamos a cada qubit como una aguja que marca su ángulo sobre el ecuador, el primero} gira media vuelta por cada unidad de $x$, el segundo un cuarto de vuelta, y el último apenas $1/2^n$ de vuelta.
 
 Por ejemplo, con $n = 3$ y la entrada $|101\rangle$, que es el número $5$, las tres agujas quedan como en la \borradoverde{figura de abajo} \cambioverde{Figura~\ref{fig:qft-agujas}}.
 
