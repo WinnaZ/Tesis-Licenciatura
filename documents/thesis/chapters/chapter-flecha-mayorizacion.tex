@@ -18,7 +18,7 @@ p^m \prec p^{m+1} \qquad \forall\, m = 0, 1, \dots, T-1.
 \]
 \end{definicion}
 
-Como la mayorización es transitiva, de acá sale que $p^0 \prec p^T$, o sea que el estado final está más concentrado que el inicial. Pero la flecha dice algo más fuerte, que la concentración crece paso a paso y nunca retrocede. En términos de curvas de Lorenz, es que la curva de cada paso queda por encima de la del paso anterior.
+Como la mayorización es transitiva, de acá sale que \borradoamarillo{$p^0 \prec p^T$} \cambioamarillo{$p^m \prec p^T$ para todo $m$}, o sea que el estado final está más concentrado que el inicial\cambioamarillo{ y que todos los intermedios}. Pero la flecha dice algo más fuerte, que la concentración crece paso a paso y nunca retrocede. En términos de curvas de Lorenz, es que la curva de cada paso queda por encima de la del paso anterior.
 
 ¿Y para qué nos sirve esto? La flecha es una forma de mirar si un algoritmo está funcionando mientras corre, paso por paso, sin esperar al resultado final. Además es una condición más fuerte que mirar la entropía, porque si un paso mayoriza al anterior entonces la entropía baja, pero que la entropía baje no alcanza para que haya mayorización.
 

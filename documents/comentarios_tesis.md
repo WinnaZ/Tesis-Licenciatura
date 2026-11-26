@@ -232,7 +232,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **4.2** **[gbell]** · pág. 41 · «Lo que encontraron es que, en todos los algoritmos cuánticos eficientes que se conocían hasta ese momento, la distribución se va concentrando, y no de cualquier manera, sino que cada paso mayoriza al anterior.»
   > Ojo, no probaron en TODOS los algoritmos conocidos hasta el momento. Tomaron algunos. Y además pronto vieron que no era un principio universal.
 
-- [ ] **4.3** · pág. 41 · «o sea que el estado final está más concentrado que el inicial.»
+- [x] **4.3** · pág. 41 · «o sea que el estado final está más concentrado que el inicial.»
   > y que todos los intemedios
 
 - [ ] **4.4** · pág. 43 · nota al final de la flecha de mayorización, debajo de «Todo esto vale para el Grover ideal, sin ruido [10].»
