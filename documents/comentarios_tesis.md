@@ -199,7 +199,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
   > Esta última posibilidad es válida porque estamos evaluando la probabilidad de dar una respuesta correcta, no necesariamente de verificarla.
   > para el ejemplo...Para alcanzar $C=0.95$, hacen falta como máximo 15 consultas clásicas: con 14, la probabilidad óptima es $15/16=0.9375$, mientras que con 15 se identifica la solución con certeza por descarte.
 
-- [ ] **2.56** **[gbell]** · pág. 26 · «cualquier computadora cuántica va a tener ruido»
+- [x] **2.56** **[gbell]** · pág. 26 · «cualquier computadora cuántica va a tener ruido»
   > cita de nuevo a nielsen si querés, pero gawron no... sé que lo amás, pero es un montón jaja
 
 - [ ] **2.57** **[gbell]** · pág. 26 · «Para poder correr aplicaciones útiles haría falta llegar a un error cada $10^{12}$ operaciones, así que todavía hay que bajar la tasa de error unos nueve órdenes de magnitud.»
