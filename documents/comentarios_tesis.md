@@ -101,7 +101,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.26** · pág. 15 · «Un disclaimer importante es que la coherencia siempre se mide respecto de una base.»
   > evita el uso de anglicismo salvo que sea necesario: podes decir aclaracion
 
-- [ ] **2.27** **[gbell]** · pág. 15 · «Entonces, un estado sin coherencia es uno que tiene todo cero fuera de la diagonal, o sea, que en la base computacional se escribe»
+- [x] **2.27** **[gbell]** · pág. 15 · «Entonces, un estado sin coherencia es uno que tiene todo cero fuera de la diagonal, o sea, que en la base computacional se escribe»
   > Coincido con las observaciones de Martín: cuidado con no abusar de la analogía sin aclarar sus limitaciones. Por otro lado, tené cuidado cuando decís que un estado es o no "coherente" (o incoherente) a secas. La coherencia se dice siempre respecto de una base prefijada: la base incoherente. Es una noción relativa a la base. Al menos una vez tenés que decirlo, algo así como que nosotros vamos a mirar siempre la coherencia de los estados respecto de la base computacional.
 
   *Lo de la analogía parece referirse al 2.24.*
