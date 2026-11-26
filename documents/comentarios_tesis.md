@@ -78,7 +78,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.19** · pág. 12 · «La esfera de Bloch también sirve para los estados mixtos»
   > representar
 
-- [ ] **2.20** · pág. 12 · Sección 2.2.4, primer párrafo («Mientras no medimos, un estado cuántico evoluciona de forma lineal...»)
+- [x] **2.20** · pág. 12 · Sección 2.2.4, primer párrafo («Mientras no medimos, un estado cuántico evoluciona de forma lineal...»)
   > Un poco mas preciso:
   >
   > En ausencia de mediciones y suponiendo que el sistema está aislado, su estado cuántico evoluciona de forma lineal. Por lo tanto, la evolución de un sistema de $n$ qubits puede representarse mediante una matriz de $2^n\times 2^n$ que actúa sobre el vector de amplitudes. Para que esta transformación preserve la normalización de todos los estados, es decir, para que las probabilidades de los posibles resultados sigan sumando 1, la matriz debe ser unitaria.
