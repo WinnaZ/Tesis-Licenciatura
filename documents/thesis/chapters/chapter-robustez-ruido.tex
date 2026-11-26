@@ -32,7 +32,7 @@ Sea un algoritmo cuántico que corre con un canal de ruido de intensidad $\delta
 \]
 \end{definicion}
 
-Y $\dadv$ va a ser el mínimo valor de ruido para el que Grover deja de tener ventaja cuántica, o sea, a partir del cual conviene más usar el algoritmo clásico.
+Y $\dadv$ va a ser el mínimo valor de ruido para el que Grover deja de tener ventaja cuántica\borradoamarillo{, o sea, a partir del cual conviene más usar el algoritmo clásico.}\cambioamarillo{ según nuestra definición de ventaja, la Definición~\ref{def:ventaja-cuantica}.}
 
 \begin{definicion}[$\dadv$ \cite{gawron2012noise}]
 \label{def:umbral-ventaja}
@@ -46,7 +46,7 @@ Sin ruido las dos flechas van juntas. Grover pasa solo por estados puros, y el T
 
 Con ruido el estado deja de ser puro y el teorema ya no aplica. Entonces nada obliga a que las dos flechas se rompan con el mismo ruido, y $\dmaj$ y $\dcoh$ pueden dar distinto.
 
-Si $\dmaj$ resulta ser más chico que $\dadv$, entonces la flecha de mayorización se rompe antes de que la ventaja se pierda, y eso la convierte en un aviso temprano de que el algoritmo se está degradando.
+Si $\dmaj$ resulta ser más chico que $\dadv$, entonces la flecha de mayorización se rompe antes de que la ventaja se pierda, y eso la convierte en un aviso temprano de que el algoritmo se está degradando. \cambioamarillo{Además, con el criterio más justo de la Sección~\ref{sec:ventaja-grover-gawron} $\dadv$ no puede ser más chico, porque el $\pmin$ que hace falta es menor, así que si $\dmaj$ es más chico que $\dadv$, también lo es con ese criterio.}
 
 \section{Dónde metemos el ruido}
 \label{sec:donde-ruido}

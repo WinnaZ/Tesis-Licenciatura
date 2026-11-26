@@ -1002,6 +1002,18 @@ Después de $k_{\text{opt}} = 3$ iteraciones la probabilidad de éxito de Grover
 \]
 que es más que $0.78$, así que Grover tiene ventaja cuántica.
 
+\cambioamarillo{Igual este es solo uno de los criterios posibles, el que usan Gawron et al.~\cite{gawron2012noise}. Para Grover pedimos confianza $C$ y para el clásico usamos su costo promedio, así que es más exigente con Grover, y que se cumpla alcanza para decir que hay ventaja, pero no hace falta.}
+
+\cambioamarillo{Si quisiéramos una comparación más justa, tendríamos que usar el mismo criterio para los dos, o sea, contar cuántas consultas necesita como mínimo el clásico para acertar con probabilidad al menos $C$. Supongamos que la solución puede estar en cualquier lugar con la misma probabilidad y que sabemos que hay exactamente una. Entonces, después de consultar $\textcolor{qblue}{b}$ elementos distintos todavía podemos arriesgar uno de los que quedan sin consultarlo, ya que lo que nos importa es dar la respuesta correcta y no verificarla, así que la probabilidad de acertar va a ser}
+\[
+P_{\mathrm{cl}}(\textcolor{qblue}{b}) = \min\left\{ \frac{\textcolor{qblue}{b}+1}{N},\ 1 \right\}.
+\]
+\cambioamarillo{Por ejemplo, con $N = 16$ y $C = 0.95$ vamos a necesitar $\textcolor{qblue}{15}$ consultas, porque con $\textcolor{qblue}{14}$ la probabilidad de acertar se queda en}
+\[
+P_{\mathrm{cl}}(\textcolor{qblue}{14}) = \frac{15}{16} = 0.9375.
+\]
+\cambioamarillo{En general esto da alrededor de $CN$ consultas, que para $C$ mayor que $1/2$ es más que $N/2$, así que el criterio justo es más fácil de cumplir. Entonces, si Grover tiene ventaja con el criterio de Gawron, también la va a tener con el más justo.}
+
 \section{Ruido Cuántico}
 \label{sec:ruido-cuantico}
 

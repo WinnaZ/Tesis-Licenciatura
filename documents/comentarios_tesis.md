@@ -169,7 +169,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.48** **[gbell]** · pág. 24 · «Mirada con lo que vimos hasta ahora, la QFT sobre un estado de la base hace lo contrario de Grover. Arranca en una distribución determinista, la más concentrada de todas, y termina en la de máxima incertidumbre.»
   > Acá está bueno que dejás en claro que la analogía de las monedas valía si partimos de un estado de la base computacional, pero no en general
 
-- [ ] **2.49** **[gbell]** · pág. 24 · título «Ventaja cuántica»
+- [x] **2.49** **[gbell]** · pág. 24 · título «Ventaja cuántica»
   > Acá hay una sutileza con el criterio de ventaja cuántica que usamos. Estamos comparando el costo clásico promedio (N/2 consultas) con el costo cuántico necesario para alcanzar una confianza del 95 %, así que la comparación no es del todo justa. Es más exigente para Grover y sirve como condición suficiente, pero no necesaria, para afirmar que hay ventaja cuántica.No creo que valga la pena las gráficas por esto. No es prioridad. De mínima, aclararía que estamos adoptando un criterio operacional particular, siguiendo a Gawron et al., y que \delta_adv indica cuándo deja de satisfacerse ese criterio, no necesariamente cuándo desaparece la ventaja cuántica. También matizaría un poco las conclusiones en ese sentido.
 
 - [ ] **2.50** · pág. 24 · «una corrida puede fallar, y en ese caso la volvemos a correr.»
@@ -178,18 +178,18 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.51** · pág. 25 · título de la Definición 2.11, «Ventaja cuántica»
   > Ventaja cuántica en complejidad de consultas
 
-- [ ] **2.52** · pág. 25 · Definición 2.11, «$Q$ la cantidad de consultas que necesita el algoritmo clásico»
+- [x] **2.52** · pág. 25 · Definición 2.11, «$Q$ la cantidad de consultas que necesita el algoritmo clásico»
   > tenes que suar el mismo criterio para el caso clasico: el número mínimo de consultas clásicas necesarias para obtener una respuesta correcta con probabilidad al menos $C$
 
-- [ ] **2.53** **[gbell]** · pág. 25 · Definición 2.11, «Dada una confianza $C \in (0, 1)$»
+- [x] **2.53** **[gbell]** · pág. 25 · Definición 2.11, «Dada una confianza $C \in (0, 1)$»
   > Esto que dice Martín es lo que decía más arriba, idealmente deberíamos tomar la misma C para ambos algoritmos. Pero de nuevo, en cualquier caso son criterios operacionales no únicos, y no vale la pena modificar mucho por eso.
 
   *Por la posición parece referirse al 2.52, y "lo que decía más arriba" al 2.49.*
 
-- [ ] **2.54** **[gbell]** · pág. 25 · Definición 2.11, «es decir, si $Rq \le Q$»
+- [x] **2.54** **[gbell]** · pág. 25 · Definición 2.11, «es decir, si $Rq \le Q$»
   > Si fuéramos más justos en la comparación, tendríamos que tomar $Q \approx C N$, como la cantidad de consultas clásicas para tener una confianza C.
 
-- [ ] **2.55** · pág. 25 · «Un algoritmo clásico no tiene otra opción que ir probando los elementos de a uno, [...] en promedio la encuentra después de revisar la mitad, así que $Q = N/2$»
+- [x] **2.55** · pág. 25 · «Un algoritmo clásico no tiene otra opción que ir probando los elementos de a uno, [...] en promedio la encuentra después de revisar la mitad, así que $Q = N/2$»
   > ojo tenes q usar el mismo criterio en el caso cuantico y calsico, aca esta usando un costo de confianza par ale cuantico y uno  de valro medio par ael clasico...  algo asi podes decir: Suponiendo que la solución está uniformemente distribuida entre los 16 elementos y que sabemos que existe exactamente una:
   >
   > Después de consultar $b$ elementos distintos, la probabilidad de haber encontrado la solución es $b/16$. Si además permitimos proponer uno de los elementos restantes sin consultarlo, la probabilidad de acierto aumenta a
