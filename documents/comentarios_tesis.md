@@ -109,7 +109,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.28** · pág. 16 · Definición 2.6, Norma $\ell_1$ de coherencia [17]
   > citar  Baumgratz, et al (es tu referncia 1)
 
-- [ ] **2.29** **[gbell]** · pág. 16 · Definición 2.6, «La norma $\ell_1$ de coherencia de un estado $\rho$ de $n$ qubits es la suma de los módulos de todos sus elementos fuera de la diagonal,»
+- [x] **2.29** **[gbell]** · pág. 16 · Definición 2.6, «La norma $\ell_1$ de coherencia de un estado $\rho$ de $n$ qubits es la suma de los módulos de todos sus elementos fuera de la diagonal,»
   > En esta definición también tendrías que aclarar que estás hablando de la coherencia respecto de la base computacional
 
 - [ ] **2.30** · pág. 17 · «la definición clásica de algoritmo, que es la que da Cormen et al.»
