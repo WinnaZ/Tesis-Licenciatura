@@ -218,7 +218,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 
   *Posible referencia que pasó Zoe (para charlar): https://drive.google.com/file/d/1Sx74F6GENwQemwm1oUK_pOSlc2q7L1ht/view*
 
-- [ ] **3.3** · pág. 36 · «Para eso Aer tiene sus propios constructores de canales»
+- [x] **3.3** · pág. 36 · «Para eso Aer tiene sus propios constructores de canales»
   > citar referencia
 
 - [ ] **3.4** · pág. 39 · «En cambio la coherencia relativa de entropía sale de la diagonal y de los autovalores»

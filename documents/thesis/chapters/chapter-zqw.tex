@@ -197,7 +197,7 @@ Los canales de ruido son objetos intercambiables, pero además cada canal está 
 
 Un canal queda definido por sus operadores de Kraus, que es la forma en que lo escribimos en el Capítulo~\ref{chap:marco-teorico}. Con eso alcanza para que el canal sepa escribirse adentro de un circuito, qubit por qubit, que es lo que hace cuando se lo pasamos a un algoritmo.
 
-Pero hay otra forma de meter ruido, que es dejar que el simulador lo inyecte después de cada compuerta que ejecuta. Para eso Aer tiene sus propios constructores de canales, y entonces el mismo objeto sabe devolver también esa versión de sí mismo. Un canal, dos caras, y el que lo usa pide la que necesita.
+Pero hay otra forma de meter ruido, que es dejar que el simulador lo inyecte después de cada compuerta que ejecuta. Para eso Aer tiene sus propios constructores de canales\cambioamarillo{~\cite{qiskitaer2026noise}}, y entonces el mismo objeto sabe devolver también esa versión de sí mismo. Un canal, dos caras, y el que lo usa pide la que necesita.
 
 Lo que importa es que las dos caras sean el mismo canal. Para cinco de los seis lo son, y la diferencia entre las dos representaciones queda en el orden de $10^{-15}$, que es precisión de punto flotante. El que se porta distinto es depolarizing, porque los operadores de Kraus lo escriben como
 \[
