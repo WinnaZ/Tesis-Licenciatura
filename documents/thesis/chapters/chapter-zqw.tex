@@ -1,7 +1,7 @@
 \chapter{zqw}
 \label{chap:zqw}
 
-Todos los números y todos los gráficos de esta tesis salen de zqw (\emph{Zoe's quantum workshop}), una herramienta hecha para correr algoritmos cuánticos y jugar con los resultados.
+Todos los números y todos los gráficos de esta tesis salen de zqw (\borradoamarillo{\emph{Zoe's quantum workshop}} \cambioamarillo{\emph{Zoe's Quantum Workspace}}), una herramienta hecha para correr algoritmos cuánticos y jugar con los resultados.
 
 zqw surgió porque resultaba más cómodo y más pedagógico que trabajar con scripts sueltos. Qiskit \cite{qiskit2024} hace el trabajo pesado de simular circuitos, y lo hace muy eficientemente, pero cada prueba terminaba siendo un script nuevo, con su propio armado, su propia simulación y su propio gráfico al final. Entre un script y otro se perdía la idea, y hacía falta un solo lugar donde probar cosas a mano, mirar una corrida paso por paso y volver a dibujar un gráfico sin reescribir el código que lo hizo.
 
@@ -9,7 +9,16 @@ La otra mitad es lo pedagógico. Escribir zqw obligó a separar las ideas en obj
 
 Lo que quedó es una terminal interactiva escrita en Python sobre Qiskit. Desde ahí podemos correr un algoritmo, meterle el canal de ruido que queramos, guardar la corrida entera con todos sus pasos y dibujar cualquiera de los gráficos de esta tesis, todo escribiendo comandos de una línea.
 
+% zqw startup screen, illustrative only (no caption, not cited)
+\begin{center}
+  \cambioimagen{\includegraphics[width=0.95\textwidth]{zqw_inicio}}
+\end{center}
+
+% no page break before the first section, it follows the intro (advisor 3.1)
+\let\zqwfirstbreak\sectionbreak
+\renewcommand{\sectionbreak}{}
 \section{Diseño polimórfico}
+\let\sectionbreak\zqwfirstbreak
 \label{sec:zqw-diseno}
 
 Un principio de diseño muy útil es el \emph{polimorfismo}. La idea es que cuando un objeto le manda un mensaje a otro, le dice qué operación quiere, pero no cómo hacerla.
