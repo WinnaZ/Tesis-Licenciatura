@@ -226,7 +226,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 
 ## Capítulo 4 · Flechas
 
-- [ ] **4.1** · pág. 41 · «cómo va cambiando la distribución de probabilidad del estado paso a paso [9]»
+- [x] **4.1** · pág. 41 · «cómo va cambiando la distribución de probabilidad del estado paso a paso [9]»
   > en un algoritmo cuantico
 
 - [ ] **4.2** **[gbell]** · pág. 41 · «Lo que encontraron es que, en todos los algoritmos cuánticos eficientes que se conocían hasta ese momento, la distribución se va concentrando, y no de cualquier manera, sino que cada paso mayoriza al anterior.»
