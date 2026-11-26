@@ -148,7 +148,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.41** · pág. 22 · el «=» en $k_{\text{opt}} = \lfloor \frac{\pi}{4}\sqrt{N/M} \rfloor$
   > aproxmiado
 
-- [ ] **2.42** · pág. 22 · Figura 2.15 (al pasarnos de la cantidad óptima de iteraciones)
+- [x] **2.42** · pág. 22 · Figura 2.15 (al pasarnos de la cantidad óptima de iteraciones)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
 - [ ] **2.43** · pág. 22 · subfiguras «(c) Iteración 4: oráculo» y «(d) Iteración 4: difusor»

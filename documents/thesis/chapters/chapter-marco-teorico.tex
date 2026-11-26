@@ -832,7 +832,7 @@ k_{\text{opt}} \approx \left\lfloor \frac{\pi}{4}\sqrt{\frac{N}{M}} \right\rfloo
 \]
 En nuestro ejemplo, con $N = 16$ y $M = 2$, esto da $k_{\text{opt}} = \left\lfloor \frac{\pi}{4}\sqrt{8} \right\rfloor = 2$.
 
-Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a bajar. Con $3$ iteraciones cae a $169/512$, más o menos un $33\%$, y con $4$ a poco más del $1\%$. Esto pasa porque cada iteración rota el estado un ángulo $2\theta$ hacia las soluciones, y si seguimos iterando el estado se pasa de largo y se empieza a alejar de ellas. Por eso $P(k)$ es periódica, y no alcanza con iterar muchas veces, sino que hay que frenar en el momento justo. Abajo se ve este comportamiento para nuestro ejemplo.
+Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a bajar. Con $3$ iteraciones cae a $169/512$, más o menos un $33\%$, y con $4$ a poco más del $1\%$. Esto pasa porque cada iteración rota el estado un ángulo $2\theta$ hacia las soluciones, y si seguimos iterando el estado se pasa de largo y se empieza a alejar de ellas. Por eso $P(k)$ es periódica, y no alcanza con iterar muchas veces, sino que hay que frenar en el momento justo. \borradoamarillo{Abajo} \cambioamarillo{En la Figura~\ref{fig:grover-4q-amplitud-pasado}} se ve este comportamiento para nuestro ejemplo.
 
 \begin{figure}[H]
   \centering
