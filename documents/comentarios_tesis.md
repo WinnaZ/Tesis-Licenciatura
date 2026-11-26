@@ -115,10 +115,10 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.30** · pág. 17 · «la definición clásica de algoritmo, que es la que da Cormen et al.»
   > citar
 
-- [ ] **2.31** **[gbell]** · pág. 17 · «La diferencia más grande con la definición clásica es el determinismo.»
+- [x] **2.31** **[gbell]** · pág. 17 · «La diferencia más grande con la definición clásica es el determinismo.»
   > Acá creo que te estás metiendo un poco en un lío. Los algoritmos clásicos no son necesariamente deterministas: también existen algoritmos probabilísticos, y de hecho hay clases de complejidad definidas a partir de ellos (como BPP). La diferencia fundamental con la computación cuántica no es el determinismo, sino cómo se procesan las amplitudes de probabilidad y la posibilidad de interferencia. De mínima, no pondría la palabra "determinismo" en negrita, jaja
 
-- [ ] **2.32** · pág. 17 · «mientras que un algoritmo cuántico no lo es, porque la medición es probabilística»
+- [x] **2.32** · pág. 17 · «mientras que un algoritmo cuántico no lo es, porque la medición es probabilística»
   > necesariamente, pero hay algoritmos cuanticos deterministas tambien
 
 - [x] **2.33** · pág. 17 · Figura 2.10 (versión clásica)

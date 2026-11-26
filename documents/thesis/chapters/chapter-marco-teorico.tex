@@ -585,7 +585,10 @@ Un algoritmo cuántico es la misma idea llevada al modelo de circuitos, donde lo
 Un \emph{algoritmo cuántico} es un circuito que prepara $n$ qubits en un estado de la base computacional, les aplica una secuencia de compuertas cuánticas y al final los mide en la base computacional, de forma que el resultado de la medición resuelve el problema con alta probabilidad.
 \end{definicion}
 
-La diferencia más grande con la definición clásica es el \textbf{determinismo}. Un algoritmo clásico es \emph{determinista}, o sea, para una misma entrada siempre da la misma salida, mientras que un algoritmo cuántico no lo es, porque la medición es probabilística. Si la probabilidad de éxito es alta, alcanza con correr el algoritmo unas pocas veces para encontrar la respuesta.
+\borradoamarillo{La diferencia más grande con la definición clásica es el \textbf{determinismo}. Un algoritmo clásico es \emph{determinista}, o sea, para una misma entrada siempre da la misma salida, mientras que un algoritmo cuántico no lo es, porque la medición es probabilística. Si la probabilidad de éxito es alta, alcanza con correr el algoritmo unas pocas veces para encontrar la respuesta.}
+\cambioamarillo{Una diferencia entre las dos definiciones es que en la cuántica pedimos que el algoritmo resuelva el problema con alta probabilidad, y no siempre. Igual eso no es algo propio de la computación cuántica, ya que también hay algoritmos clásicos probabilísticos, que usan azar y aciertan con alta probabilidad, y hay clases de complejidad definidas a partir de ellos, como BPP. Y al revés, hay algoritmos cuánticos que dan la respuesta correcta con probabilidad $1$.}
+
+\cambioamarillo{Lo que realmente distingue a un algoritmo cuántico es que trabaja con amplitudes en vez de probabilidades, y como las amplitudes pueden ser negativas o complejas, pueden interferir, o sea, sumarse o cancelarse, como vimos con $\PH|+\rangle$. Si la probabilidad de éxito es alta, alcanza con correr el algoritmo unas pocas veces para encontrar la respuesta.}
 
 ¿Y de dónde sale la ventaja frente a una computadora clásica? Veámoslo con un ejemplo.
 
