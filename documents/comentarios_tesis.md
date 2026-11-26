@@ -130,7 +130,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.35** · pág. 18 · Figura 2.12 (esquema de un algoritmo que repite $k$ veces $U_f$ y $U$)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
-- [ ] **2.36** · pág. 19 · el primer signo menos en $O|x\rangle = -(-1)^{f(x)}|x\rangle$
+- [x] **2.36** · pág. 19 · el primer signo menos en $O|x\rangle = -(-1)^{f(x)}|x\rangle$
   > ?
 
 - [ ] **2.37** · pág. 20 · «ya que $|-\alpha|^2 = |\alpha|^2$»
