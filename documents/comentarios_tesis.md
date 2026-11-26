@@ -92,7 +92,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.23** · pág. 14 · Figura 2.9 (SWAP con tres CNOT)
   *Resaltada sin comentario. Por el 2.2 se entiende que falta referenciarla en el texto.*
 
-- [ ] **2.24** · pág. 15 · la explicación de las dos monedas («Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire...», todo el párrafo)
+- [x] **2.24** · pág. 15 · la explicación de las dos monedas («Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire...», todo el párrafo)
   > Hace algna alcracion de que es una analogia: esta analogía tiene un límite importante: una moneda clásica siempre tiene una configuración definida, mientras que un qubit puede encontrarse en una superposición de los estados $|0\rangle$ y $|1\rangle$.
 
 - [ ] **2.25** · pág. 15 · «Entonces la coherencia es la parte de la incertidumbre que se puede deshacer con compuertas, la que viene de que la moneda todavía está girando y no de no saber cómo cayó.»
