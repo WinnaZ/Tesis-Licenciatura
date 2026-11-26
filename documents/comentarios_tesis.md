@@ -221,7 +221,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **3.3** · pág. 36 · «Para eso Aer tiene sus propios constructores de canales»
   > citar referencia
 
-- [ ] **3.4** · pág. 39 · «En cambio la coherencia relativa de entropía sale de la diagonal y de los autovalores»
+- [x] **3.4** · pág. 39 · «En cambio la coherencia relativa de entropía sale de la diagonal y de los autovalores»
   > esta no esta definida en el marco teorico
 
 ## Capítulo 4 · Flechas
