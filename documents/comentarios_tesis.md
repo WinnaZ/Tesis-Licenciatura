@@ -172,7 +172,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.49** **[gbell]** · pág. 24 · título «Ventaja cuántica»
   > Acá hay una sutileza con el criterio de ventaja cuántica que usamos. Estamos comparando el costo clásico promedio (N/2 consultas) con el costo cuántico necesario para alcanzar una confianza del 95 %, así que la comparación no es del todo justa. Es más exigente para Grover y sirve como condición suficiente, pero no necesaria, para afirmar que hay ventaja cuántica.No creo que valga la pena las gráficas por esto. No es prioridad. De mínima, aclararía que estamos adoptando un criterio operacional particular, siguiendo a Gawron et al., y que \delta_adv indica cuándo deja de satisfacerse ese criterio, no necesariamente cuándo desaparece la ventaja cuántica. También matizaría un poco las conclusiones en ese sentido.
 
-- [ ] **2.50** · pág. 24 · «una corrida puede fallar, y en ese caso la volvemos a correr.»
+- [x] **2.50** · pág. 24 · «una corrida puede fallar, y en ese caso la volvemos a correr.»
   > ojo que en principio no sabes si te dio la respuesta correcta salvo que verifiques y esot tien costo tambien. dirialago asi:... puede fallar. Por eso, se repite el algoritmo de manera independiente para aumentar la probabilidad de éxito.
 
 - [x] **2.51** · pág. 25 · título de la Definición 2.11, «Ventaja cuántica»

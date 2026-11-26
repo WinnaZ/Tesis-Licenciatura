@@ -959,7 +959,7 @@ Mirada con lo que vimos hasta ahora, la QFT sobre un estado de la base hace lo c
 
 Para decir que un algoritmo cuántico es mejor que uno clásico primero tenemos que ponernos de acuerdo en cómo medimos el costo. En un problema de búsqueda lo que se cuenta es la cantidad de veces que consultamos a la función $\textcolor{qfuchsia}{f}$, o sea, las llamadas al oráculo, porque es la única forma que tenemos de reconocer una solución \cite{nielsen2010quantum}.
 
-Además, como vimos en la Sección~\ref{sec:algoritmos-cuanticos}, los algoritmos cuánticos son probabilísticos, así que una corrida puede fallar, y en ese caso la volvemos a correr. Si una corrida encuentra la respuesta con probabilidad $p$, después de $R$ corridas la encontramos con probabilidad $1 - (1-p)^R$. Entonces, para tener la respuesta con una confianza $C$, lo tenemos que correr hasta que $1 - (1-p)^R \geq C$, o sea,
+Además, como vimos en la Sección~\ref{sec:algoritmos-cuanticos}, \borradoamarillo{los algoritmos cuánticos son probabilísticos, así que una corrida puede fallar, y en ese caso la volvemos a correr.} \cambioamarillo{un algoritmo cuántico como Grover encuentra la respuesta con alta probabilidad pero no siempre, así que una corrida puede fallar. Por eso, se repite el algoritmo de manera independiente para aumentar la probabilidad de éxito.} Si una corrida encuentra la respuesta con probabilidad $p$, después de $R$ corridas la encontramos con probabilidad $1 - (1-p)^R$. Entonces, para tener la respuesta con una confianza $C$, lo tenemos que correr hasta que $1 - (1-p)^R \geq C$, o sea,
 \[
 R = \left\lceil \frac{\ln(1-C)}{\ln(1-p)} \right\rceil
 \]
