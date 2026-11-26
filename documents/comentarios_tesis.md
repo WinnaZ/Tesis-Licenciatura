@@ -154,7 +154,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.43** · pág. 22 · subfiguras «(c) Iteración 4: oráculo» y «(d) Iteración 4: difusor»
   > estas figuras ni siquiera tiene numeracion
 
-- [ ] **2.44** · pág. 22 · «Otro algoritmo que conviene conocer es la transformada cuántica de Fourier»
+- [x] **2.44** · pág. 22 · «Otro algoritmo que conviene conocer es la transformada cuántica de Fourier»
   > por que? es my subjetivo?  en todo caso "que analizamos"
 
 - [ ] **2.45** **[gbell]** · pág. 22 · «A diferencia de Grover, no resuelve un problema por sí sola, sino que es una pieza que aparece adentro de muchos otros algoritmos, como la estimación de fase o el algoritmo de Shor [12].»
