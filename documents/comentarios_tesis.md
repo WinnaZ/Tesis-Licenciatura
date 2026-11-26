@@ -213,7 +213,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **3.1** · pág. 31 · espacio en blanco después de la introducción del capítulo
   > borra los saltos de paginas
 
-- [ ] **3.2** · pág. 32 · «Un principio de diseño muy útil es el polimorfismo.»
+- [x] **3.2** · pág. 32 · «Un principio de diseño muy útil es el polimorfismo.»
   > alguna referencia?
 
   *Posible referencia que pasó Zoe (para charlar): https://drive.google.com/file/d/1Sx74F6GENwQemwm1oUK_pOSlc2q7L1ht/view*

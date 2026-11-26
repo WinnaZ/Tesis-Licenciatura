@@ -21,19 +21,27 @@ Lo que quedó es una terminal interactiva escrita en Python sobre Qiskit. Desde 
 \let\sectionbreak\zqwfirstbreak
 \label{sec:zqw-diseno}
 
-Un principio de diseño muy útil es el \emph{polimorfismo}. La idea es que cuando un objeto le manda un mensaje a otro, le dice qué operación quiere, pero no cómo hacerla.
+\borradoamarillo{Un principio de diseño muy útil es el} \cambioamarillo{Si hubiera que quedarse con una sola idea de cómo está hecho zqw, sería el} \emph{polimorfismo}. \cambioamarillo{Wilkinson lo define así~\cite[p.~2]{wilkinson2018objetos},}
+\begin{quote}
+\cambioamarillo{\emph{Dos o más objetos son polimórficos entre sí para un conjunto de mensajes, si responden a dicho conjunto de mensajes semánticamente igual.}}
+\end{quote}
+\noindent\cambioamarillo{donde semánticamente igual quiere decir que hacen lo mismo, reciben objetos polimórficos y devuelven objetos polimórficos. Es como si hablaran el mismo idioma, así que cuando un objeto le manda un mensaje a otro le alcanza con decirle qué operación quiere, sin saber cómo funciona el otro.} \borradoamarillo{La idea es que cuando un objeto le manda un mensaje a otro, le dice qué operación quiere, pero no cómo hacerla.}
 
-Para ver por qué eso importa, pensemos en cómo sería sin polimorfismo. Un experimento que tiene que correr un algoritmo tendría que preguntarle primero de qué tipo es, y después decidir él mismo qué hacer en cada caso, con una rama por cada algoritmo que exista. El día que agregamos uno nuevo hay que volver a cada uno de esos lugares a agregar una rama más, o sea que para que ande algo nuevo hay que meter mano en todo lo que ya andaba.
+Para ver por qué eso importa, pensemos en cómo sería sin polimorfismo. Un experimento que tiene que correr un algoritmo tendría que preguntarle primero de qué tipo es, y después decidir él mismo qué hacer en cada caso, con una rama por cada algoritmo que exista\cambioamarillo{~\cite[p.~39]{wilkinson2018objetos}}. El día que agregamos uno nuevo hay que volver a cada uno de esos lugares a agregar una rama más, o sea que para que ande algo nuevo hay que meter mano en todo lo que ya andaba.
 
-El polimorfismo da vuelta esa relación. El que manda el mensaje no pregunta de qué tipo es el otro ni decide por él, simplemente pide la operación. El que la recibe es el que sabe cómo llevarla a cabo, porque es el que tiene la información para hacerlo, y es el único que la tiene.
+El polimorfismo da vuelta esa relación\borradoamarillo{. El} \cambioamarillo{, porque el} que manda el mensaje no pregunta de qué tipo es el otro ni decide por él, simplemente pide la operación. El que la recibe es el que sabe cómo \borradoamarillo{llevarla a cabo} \cambioamarillo{hacerla}, \borradoamarillo{porque} \cambioamarillo{ya que} es el que tiene la información para hacerlo, y es el único que la tiene. \cambioamarillo{Y por eso es una idea tan poderosa, porque gracias a ella un experimento puede correr cualquier algoritmo, con cualquier canal de ruido, y dejar el resultado listo para cualquier gráfico, sin que ninguna de esas piezas tenga que conocer a las demás por dentro.}
 
 Eso es lo que Ingalls pone como principio de diseño \cite{ingalls1981design},
 \begin{quote}
 \emph{El receptor es el que mejor sabe cómo llevar a cabo la operación.}
 \end{quote}
-Entonces distintos objetos pueden recibir el mismo mensaje y responder cada uno a su manera, sin que el que lo manda tenga que saber cuál de ellos es.
+\borradoamarillo{Entonces distintos objetos pueden recibir el mismo mensaje y responder cada uno a su manera, sin que el que lo manda tenga que saber cuál de ellos es.}
 
-La idea principal del diseño es polimórfica. De un lado están los algoritmos, del otro los experimentos y del otro los gráficos, y ninguno de los tres necesita saber con qué se lo va a combinar. La figura de abajo muestra el modelo completo de objetos.
+\borradoamarillo{La idea principal del diseño es polimórfica. De un lado están los algoritmos, del otro los experimentos y del otro los gráficos, y ninguno de los tres necesita saber con qué se lo va a combinar. La figura de abajo muestra el modelo completo de objetos.} \cambioamarillo{La Figura~\ref{fig:zqw-arbol} muestra el modelo completo de objetos, con cada familia en su rama.}
+
+Cada algoritmo es su propia clase y todas responden a las mismas preguntas, cuántos pasos tiene el algoritmo, cómo es su circuito con los primeros $k$ pasos y en qué estado queda después de cada uno. Un algoritmo sabe armar su circuito, correrlo paso a paso y devolver la historia de la corrida, y eso es todo lo que hay que saber para usarlo.
+
+Un experimento no sabe nada de ningún algoritmo en particular. Recibe uno ya construido y lo usa a través de esas mismas preguntas. Entonces, si mañana agregamos un algoritmo nuevo a zqw, no hay que tocar ningún experimento, alcanza con pasárselo y el mismo experimento corre sobre el algoritmo nuevo.
 
 \begin{figure}[H]
   \centering
@@ -80,10 +88,6 @@ La idea principal del diseño es polimórfica. De un lado están los algoritmos,
   \caption{El modelo de objetos de zqw. Cada rama es una familia y cada hoja un objeto concreto, y lo único que necesitan saber entre ellos es a qué familia pertenece el otro.}
   \label{fig:zqw-arbol}
 \end{figure}
-
-Cada algoritmo es su propia clase y todas responden a las mismas preguntas, cuántos pasos tiene el algoritmo, cómo es su circuito con los primeros $k$ pasos y en qué estado queda después de cada uno. Un algoritmo sabe armar su circuito, correrlo paso a paso y devolver la historia de la corrida, y eso es todo lo que hay que saber para usarlo.
-
-Un experimento no sabe nada de ningún algoritmo en particular. Recibe uno ya construido y lo usa a través de esas mismas preguntas. Entonces, si mañana agregamos un algoritmo nuevo a zqw, no hay que tocar ningún experimento, alcanza con pasárselo y el mismo experimento corre sobre el algoritmo nuevo.
 
 Los canales de ruido son otro objeto intercambiable. Cualquier algoritmo acepta uno, y ni el algoritmo ni el experimento cambian una línea según cuál sea.
 
