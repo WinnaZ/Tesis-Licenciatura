@@ -98,7 +98,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **2.25** · pág. 15 · «Entonces la coherencia es la parte de la incertidumbre que se puede deshacer con compuertas, la que viene de que la moneda todavía está girando y no de no saber cómo cayó.»
   > Entonces, aunque $|+\rangle$ y $I/2$ tienen las mismas probabilidades de medición en la base computacional, no son físicamente equivalentes. El estado $|+\rangle$ tiene coherencia, y eso permite que sus amplitudes interfieran cuando aplicamos una compuerta como Hadamard. En cambio, $I/2$ representa una mezcla estadística de $|0\rangle$ y $|1\rangle$, sin coherencia entre ellos. La diferencia no está en las probabilidades iniciales, sino en cómo pueden combinarse las amplitudes y producir distintos resultados después de una transformación.
 
-- [ ] **2.26** · pág. 15 · «Un disclaimer importante es que la coherencia siempre se mide respecto de una base.»
+- [x] **2.26** · pág. 15 · «Un disclaimer importante es que la coherencia siempre se mide respecto de una base.»
   > evita el uso de anglicismo salvo que sea necesario: podes decir aclaracion
 
 - [ ] **2.27** **[gbell]** · pág. 15 · «Entonces, un estado sin coherencia es uno que tiene todo cero fuera de la diagonal, o sea, que en la base computacional se escribe»
