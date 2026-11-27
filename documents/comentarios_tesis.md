@@ -312,5 +312,5 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **7.1** · pág. 71 · «en el Grover ideal, las dos flechas son la misma cosa. [...] el Teorema 4.2 dice que mientras se cumpla la flecha de mayorización también se cumple la de coherencia.»
   > este teoreman no vale so lo para Grover
 
-- [ ] **7.2** · pág. 72 · título de la Sección 7.1, Orden entre $\delta_{\text{maj}}$ y $\delta_{\text{adv}}$
+- [x] **7.2** · pág. 72 · título de la Sección 7.1, Orden entre $\delta_{\text{maj}}$ y $\delta_{\text{adv}}$
   > este analisis es de Grover solo?7.1 a 7.3 son osbervaciones de GRover, acalralo en el titulo porque sino confunde
