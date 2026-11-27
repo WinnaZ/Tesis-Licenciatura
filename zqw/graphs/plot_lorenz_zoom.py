@@ -21,7 +21,9 @@ class PlotLorenzZoom(Grapher):
 
     Takes a sweep (MultiRunHistory) and the δ to draw, or a single RunHistory.
     `points` > 0 zooms the first points of the curves, < 0 the last ones (where a
-    break by the tail of the distribution shows up), and 0 draws no zoom. By
+    break by the tail of the distribution shows up), and 0 draws no zoom.
+    `zoom='inset'` draws the zoom inside the main panel, in its empty lower right
+    corner, instead of as a second panel beside it. By
     default the zoom shows the steps around the transitions where the
     majorization arrow breaks. With a zoom it also writes `<name>_recuadros.tex`,
     two TikZ rectangles in fractions of the image: the zoomed region on the left
@@ -31,7 +33,10 @@ class PlotLorenzZoom(Grapher):
 
     def __init__(self, result: MultiRunHistory | RunHistory, source_name: str = '', o: str | None = None,
                  d: float = 0.0, steps: str = '', points: int = 3, names: str = '', title: str = '',
-                 word: str = 'step'):
+                 word: str = 'step', zoom: str = 'side'):
+        if zoom not in ('side', 'inset'):
+            raise ValueError(f"zoom must be 'side' or 'inset', got {zoom!r}")
+        self._zoom_mode = zoom
         if isinstance(result, MultiRunHistory):
             deltas = np.asarray(result.delta_values, dtype=float)
             i = int(np.argmin(np.abs(deltas - float(d))))
@@ -77,7 +82,13 @@ class PlotLorenzZoom(Grapher):
             curves = [self._lorenz(k) for k in range(K)]
             zoom = self._points != 0
 
-            if zoom:
+            inset = zoom and self._zoom_mode == 'inset'
+            if inset:
+                # every Lorenz curve runs on or above the diagonal, so a box whose
+                # top stays left of where it starts lies entirely below them
+                fig, left = plt.subplots(figsize=(9.5, 6.6))
+                right = left.inset_axes([0.53, 0.06, 0.44, 0.44])
+            elif zoom:
                 fig, (left, right) = plt.subplots(1, 2, figsize=(13.5, 5.6))
                 fig.subplots_adjust(wspace=0.32)
             else:
@@ -100,13 +111,21 @@ class PlotLorenzZoom(Grapher):
 
             if zoom:
                 self._draw_zoom(right, curves, colors, x, N)
+                if inset:
+                    # inside the main panel the zoom needs no title or axis names of its own
+                    right.set_title('')
+                    right.set_xlabel('')
+                    right.set_ylabel('')
+                    right.tick_params(labelsize=8)
+                    for text in right.texts:
+                        text.set_fontsize(9)
 
             if K <= _MAX_LEGEND:
-                left.legend(frameon=False, loc='lower right', fontsize=11)
+                left.legend(frameon=False, loc='upper left' if inset else 'lower right', fontsize=11)
             else:
                 sm = plt.cm.ScalarMappable(cmap='viridis', norm=plt.Normalize(0, K - 1))
-                axes = [left, right] if zoom else [left]
-                cb = fig.colorbar(sm, ax=axes, ticks=range(K), fraction=0.025 if zoom else 0.05, pad=0.02)
+                axes = [left, right] if zoom and not inset else [left]
+                cb = fig.colorbar(sm, ax=axes, ticks=range(K), fraction=0.025 if zoom and not inset else 0.05, pad=0.02)
                 cb.ax.set_yticklabels(self._names, fontsize=10)
                 cb.set_label(self._word)
 
