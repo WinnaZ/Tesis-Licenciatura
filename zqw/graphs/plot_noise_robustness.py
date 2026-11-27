@@ -22,6 +22,17 @@ _LOC_ALIASES = {
 }
 
 
+# The names the thesis uses for each channel, for the legends
+_NOISE_NAMES = {
+    'Depolarization':   'Depolarizing',
+    'AmplitudeDamping': 'Amplitude damping',
+    'PhaseDamping':     'Phase damping',
+    'BitFlip':          'Bit flip',
+    'PhaseFlip':        'Phase flip',
+    'BitPhaseFlip':     'Bit-phase flip',
+}
+
+
 def _noise_color(noise_type: str, index: int = 0) -> str:
     """The thesis color of a noise channel, or a neutral one for anything the thesis does not color."""
     return _NOISE_COLORS.get(noise_type, _FALLBACK_COLORS[index % len(_FALLBACK_COLORS)])
@@ -148,14 +159,14 @@ class PlotNoiseRobustness(Grapher):
             color = _noise_color(r.noise_type, i)
             deltas = np.array(r.delta_values)
             pmaxs = np.array(r.pmax_values)
-            noise_label = r.noise_type.replace('_', ' ')
+            noise_label = _NOISE_NAMES.get(r.noise_type, r.noise_type.replace('_', ' '))
 
             if self._show_info:
                 maj_str = rf'$\delta_{{\rm maj}}={_delta_label(r.delta_maj)}$' if r.delta_maj is not None else rf'$\delta_{{\rm maj}}=\varnothing$'
                 adv_str = rf'$\delta_{{\rm adv}}={_delta_label(r.delta_adv)}$' if r.delta_adv is not None else rf'$\delta_{{\rm adv}}=\varnothing$'
                 line_label = rf'$p_{{\max}}$ {noise_label} ({maj_str}, {adv_str})'
             else:
-                line_label = rf'$p_{{\max}}$ {noise_label}'
+                line_label = noise_label   # the axis already says p_max
             line, = ax.plot(deltas, pmaxs, color=color, linewidth=3,
                              label=line_label)
             noise_handles.append(line)
@@ -209,7 +220,7 @@ class PlotNoiseRobustness(Grapher):
         xlabel = ax.set_xlabel(rf'{self._results[0].rate_label} error rate $\delta$', fontsize=self._fs(fig, 28))
         # the QFT has no marked element: what is plotted is the most likely element at the
         # end, which with enough noise stops being the right answer
-        what = 'most likely element probability' if algo == 'QFT' else 'maximum success probability'
+        what = rf'$p_{{\max}}$ (most likely element)' if algo == 'QFT' else rf'$p_{{\max}}$ (success probability)'
         ylabel = ax.set_ylabel(what, fontsize=self._fs(fig, 28))
         ax.tick_params(labelsize=self._fs(fig, 30))
         ax.set_ylim(0, 1.05)

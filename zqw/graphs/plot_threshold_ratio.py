@@ -3,7 +3,7 @@ import os
 import numpy as np
 
 from graphs.grapher import Grapher
-from graphs.plot_noise_robustness import _noise_color
+from graphs.plot_noise_robustness import _NOISE_NAMES, _noise_color
 from models.run_history import MultiRunHistory
 
 _FILES_DIR = os.path.join(os.path.dirname(__file__), 'results')
@@ -39,12 +39,14 @@ class PlotThresholdRatio(Grapher):
     name = 'threshold_ratio'
 
     def __init__(self, result: list[MultiRunHistory], source_name: str = '', o: str | None = None,
-                 p: str = 'top-left'):
+                 p: str = 'top-left', title: str = ''):
         self._results = result if isinstance(result, list) else [result]
         self._custom_name = o
         if p not in _LOC_ALIASES:
             raise ValueError(f'p must be one of {sorted(_LOC_ALIASES)}, got {p!r}')
         self._loc = _LOC_ALIASES[p]
+        # 'none' leaves the plot without a title, when the caption already says it
+        self._title = title
 
     def _ratios(self) -> dict[str, dict[int, float]]:
         cases: dict[tuple[str, int], list[MultiRunHistory]] = {}
@@ -63,15 +65,18 @@ class PlotThresholdRatio(Grapher):
 
         fig, ax = plt.subplots(figsize=(14, 9))
 
-        for i, (noise, by_n) in enumerate(sorted(self._ratios().items())):
+        # the channels in the order and with the names the thesis uses
+        orden = {k: i for i, k in enumerate(_NOISE_NAMES)}
+        for i, (noise, by_n) in enumerate(sorted(self._ratios().items(), key=lambda kv: (orden.get(kv[0], len(orden)), kv[0]))):
             ns = sorted(by_n)
             ax.plot(ns, [by_n[n] for n in ns], color=_noise_color(noise, i), linewidth=3,
-                    marker='o', markersize=9, label=noise.replace('_', ' '))
+                    marker='o', markersize=9, label=_NOISE_NAMES.get(noise, noise.replace('_', ' ')))
 
         ax.axhline(1, color='gray', linewidth=2, linestyle='--', label=r'$\delta_{\rm adv}=\delta_{\rm maj}$')
 
         rate = self._results[0].rate_label
-        title = ax.set_title(f'Grover threshold ratio, {rate} noise', fontsize=self._fs(fig, 34))
+        title = None if self._title == 'none' else ax.set_title(
+            self._title or f'Grover threshold ratio, {rate} noise', fontsize=self._fs(fig, 34))
         xlabel = ax.set_xlabel('number of qubits $n$', fontsize=self._fs(fig, 28))
         ylabel = ax.set_ylabel(r'$\delta_{\rm adv}\,/\,\delta_{\rm maj}$', fontsize=self._fs(fig, 28))
         ax.tick_params(labelsize=self._fs(fig, 30))
@@ -81,8 +86,7 @@ class PlotThresholdRatio(Grapher):
         legend = ax.legend(fontsize=self._fs(fig, 22), loc=self._loc)
         plt.tight_layout()
 
-        self._install_responsive_fonts(fig, [
-            (title, 34),
+        self._install_responsive_fonts(fig, ([(title, 34)] if title is not None else []) + [
             (xlabel, 28),
             (ylabel, 28),
             (ax.get_xticklabels() + ax.get_yticklabels(), 30),

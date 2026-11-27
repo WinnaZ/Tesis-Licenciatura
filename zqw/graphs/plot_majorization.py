@@ -50,7 +50,8 @@ class PlotMajorization(Grapher):
     _MARKS = ('circle', 'snap', 'nprec')
 
     def __init__(self, result, source_name: str = '', o: str | None = None,
-                 d: str = '', names: str = '', title: str = '', mark: str = 'snap'):
+                 d: str = '', names: str = '', title: str = '', mark: str = 'snap',
+                 palette: str = 'viridis'):
         if mark not in self._MARKS:
             raise ValueError(f"mark must be one of {', '.join(self._MARKS)}, got {mark!r}")
         self._overlay = None
@@ -80,6 +81,11 @@ class PlotMajorization(Grapher):
         if len(labels) != len(runs):
             raise ValueError(f'names has {len(labels)} labels for {len(runs)} curves')
         self._overlay = (probs, labels, targets)
+        # 'viridis', or the curves in shades of a channel color ('channel' takes it from the sweep,
+        # or a noise class name such as 'Depolarization' for a list of runs): δ = 0 black, then light to full
+        self._palette = palette
+        self._deltas = [float(getattr(r, 'noise_delta', 0.0)) for r in runs]
+        self._noise = getattr(result, 'noise_type', '') if isinstance(result, MultiRunHistory) else ''
 
     def plot(self) -> None:
         if self._overlay is not None:
@@ -151,7 +157,11 @@ class PlotMajorization(Grapher):
         probs, labels, targets = self._overlay
         K = len(probs[0])
         steps = list(range(K))
-        colors = plt.cm.viridis(np.linspace(0, 0.85, len(probs)))
+        if self._palette == 'viridis':
+            colors = plt.cm.viridis(np.linspace(0, 0.85, len(probs)))
+        else:
+            from graphs.plot_noise_robustness import _channel_shades
+            colors = _channel_shades(self._noise if self._palette == 'channel' else self._palette, self._deltas)
 
         fig, ax = plt.subplots(figsize=(8, 5))
         snaps = []   # (p, k, color) of the segments drawn snapped once the layout is final
@@ -188,8 +198,9 @@ class PlotMajorization(Grapher):
 
         ax.set_xlabel('Iteration k', fontsize=16)
         ax.set_ylabel(r'$p_k$ (success probability)', fontsize=16)
-        ax.set_title(self._title or f'Success probability, {self._algo_name} ({self.run_history.n_qubits} qubits)',
-                     fontsize=15)
+        if self._title != 'none':   # 'none' leaves the plot without a title, when the caption already says it
+            ax.set_title(self._title or f'Success probability, {self._algo_name} ({self.run_history.n_qubits} qubits)',
+                         fontsize=15)
         ax.set_ylim(0, 1.05)
         ax.set_xlim(-0.3, K - 0.7)
         ax.set_xticks(steps)
