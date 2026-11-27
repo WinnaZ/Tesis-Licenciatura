@@ -170,13 +170,16 @@ class PlotNoiseRobustness(Grapher):
                 pmin_label = pmin_handle.get_label()
                 seen_pmins.add(r.p_min)
 
-        proxy = [
-            Line2D([0], [0], marker='o', color='gray', markerfacecolor='gray',
-                   markersize=11, linestyle='none', label=r'$\delta_{\rm maj}$'),
-            Line2D([0], [0], marker='s', color='gray', markerfacecolor='white',
-                   markersize=12, markeredgewidth=2.5, linestyle='none',
-                   label=r'$\delta_{\rm adv}$'),
-        ]
+        # a marker goes in the legend only if some curve has it, so a sweep without
+        # an advantage threshold (the QFT) does not show the δ_adv square
+        proxy = []
+        if any(r.delta_maj is not None for r in self._results):
+            proxy.append(Line2D([0], [0], marker='o', color='gray', markerfacecolor='gray',
+                                markersize=11, linestyle='none', label=r'$\delta_{\rm maj}$'))
+        if any(r.delta_adv is not None for r in self._results):
+            proxy.append(Line2D([0], [0], marker='s', color='gray', markerfacecolor='white',
+                                markersize=12, markeredgewidth=2.5, linestyle='none',
+                                label=r'$\delta_{\rm adv}$'))
         top_handles = ([pmin_handle] if pmin_handle is not None else []) + proxy
         top_labels = ([pmin_label] if pmin_label is not None else []) + [h.get_label() for h in proxy]
         legend = ax.legend(top_handles + noise_handles, top_labels + noise_labels,

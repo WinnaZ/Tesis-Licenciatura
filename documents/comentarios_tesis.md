@@ -304,7 +304,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **6.3** · pág. 66 · «el criterio de Gawron cuenta cuántas veces hay que repetir una búsqueda no estructurada para tener confianza en el resultado, y eso no tiene análogo acá.»
   > ojo que el citerio de ventaja sirve mas alla de grover, en el modelo oracular, asi la menos fue presentado en el marco teorico y no lo llamaste croerio de Gawron, es mas lo que usamos nosotros es una variante de el de el porque no consderabale mismo costo clasco/cuantico
 
-- [ ] **6.4** · pág. 68 · Figura 6.1, leyenda ($\delta_{\text{adv}}$)
+- [x] **6.4** · pág. 68 · Figura 6.1, leyenda ($\delta_{\text{adv}}$)
   > te quedo el delta de ventaja
 
 ## Capítulo 7 · Conclusiones
