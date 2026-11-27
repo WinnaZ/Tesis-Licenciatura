@@ -61,8 +61,9 @@ class PlotCoherenceArrow(Grapher):
 
         ax.set_xlabel(self._xlabel, fontsize=16)
         ax.set_ylabel(r'$\widetilde{C}_{\ell_1}(\rho_k)$ (normalized coherence)', fontsize=16)
-        ax.set_title(self._title or f'Coherence, {self._algo_name} ({self.run_history.n_qubits} qubits)',
-                     fontsize=15)
+        if self._title != 'none':   # 'none' leaves the plot without a title, when the caption already says it
+            ax.set_title(self._title or f'Coherence, {self._algo_name} ({self.run_history.n_qubits} qubits)',
+                         fontsize=15)
         ax.set_ylim(0, 1.05)
         ax.set_xlim(-0.3, K - 0.7)
         ax.set_xticks(steps)

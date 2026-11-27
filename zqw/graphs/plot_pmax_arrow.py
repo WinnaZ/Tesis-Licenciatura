@@ -65,8 +65,9 @@ class PlotPmaxArrow(Grapher):
         # most likely element of each step, which only is the answer at the end and without much noise
         what = 'success probability' if self._marked else 'most likely element'
         ax.set_ylabel(rf'$p_{{\max}}$ ({what})', fontsize=16)
-        ax.set_title(self._title or f'{what.capitalize()}, {self._algo_name} ({self.run_history.n_qubits} qubits)',
-                     fontsize=15)
+        if self._title != 'none':   # 'none' leaves the plot without a title, when the caption already says it
+            ax.set_title(self._title or f'{what.capitalize()}, {self._algo_name} ({self.run_history.n_qubits} qubits)',
+                         fontsize=15)
         # the QFT tops out at 4/π², so the axis follows the data instead of going to 1
         ax.set_ylim(0, 1.12 * max(max(c) for c in self._curves))
         ax.set_xlim(-0.3, K - 0.7)

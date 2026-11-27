@@ -64,7 +64,7 @@ class PlotNoiseRobustness(Grapher):
     name = 'robustness'
 
     def __init__(self, result: MultiRunHistory | list[MultiRunHistory], source_name: str = '', o: str | None = None,
-                 show_info: bool = True, p: str = 'bottom-left'):
+                 show_info: bool = True, p: str = 'bottom-left', title: str = ''):
         self._results = result if isinstance(result, list) else [result]
         self._multi = isinstance(result, list)
         self._custom_name = o
@@ -72,6 +72,8 @@ class PlotNoiseRobustness(Grapher):
         if p not in _LOC_ALIASES:
             raise ValueError(f'p must be one of {sorted(_LOC_ALIASES)}, got {p!r}')
         self._loc = _LOC_ALIASES[p]
+        # 'none' leaves the plot without a title, when the caption already says it
+        self._title = title
 
     def plot(self) -> None:
         if self._multi:
@@ -202,7 +204,8 @@ class PlotNoiseRobustness(Grapher):
         # barrido corre sobre cualquiera
         algo = self._results[0].runs[0].algorithm_name or 'algorithm'
         algo = {'qft': 'QFT'}.get(algo, algo.title())
-        title = ax.set_title(f'{algo} ($n={n_str}$) noise robustness comparison', fontsize=self._fs(fig, 34))
+        title = None if self._title == 'none' else ax.set_title(
+            self._title or f'{algo} ($n={n_str}$) noise robustness comparison', fontsize=self._fs(fig, 34))
         xlabel = ax.set_xlabel(rf'{self._results[0].rate_label} error rate $\delta$', fontsize=self._fs(fig, 28))
         # the QFT has no marked element: what is plotted is the most likely element at the
         # end, which with enough noise stops being the right answer
@@ -214,8 +217,7 @@ class PlotNoiseRobustness(Grapher):
         _tidy_rate_axis(ax)
         plt.tight_layout()
 
-        self._install_responsive_fonts(fig, [
-            (title, 34),
+        self._install_responsive_fonts(fig, ([(title, 34)] if title is not None else []) + [
             (xlabel, 28),
             (ylabel, 28),
             (ax.get_xticklabels() + ax.get_yticklabels(), 30),
