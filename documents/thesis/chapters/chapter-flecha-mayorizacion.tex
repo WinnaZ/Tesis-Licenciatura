@@ -6,7 +6,7 @@ En el Capítulo~\ref{chap:marco-teorico} vimos que a cada estado de $n$ qubits l
 \section{Flecha de Mayorización}
 \label{sec:flecha-mayorizacion}
 
-La idea es de Latorre y Martín-Delgado, que se preguntaron cómo va cambiando la distribución de probabilidad del estado paso a paso \cambioamarillo{en un algoritmo cuántico} \cite{latorre2002majorization}. Lo que encontraron es que, en \borradoamarillo{todos los algoritmos cuánticos eficientes que se conocían hasta ese momento} \cambioamarillo{los algoritmos cuánticos eficientes que estudiaron, como Grover y los de estimación de fase, entre ellos el de Shor}, la distribución se va concentrando, y no de cualquier manera, sino que cada paso mayoriza al anterior. A eso lo llamamos la \emph{flecha de mayorización}, porque el orden en el que avanza el algoritmo es el mismo que el orden que da la mayorización. \cambioamarillo{Más adelante se vio que no es un principio universal, porque la flecha también aparece en algoritmos que no son eficientes, así que en todo caso sería una condición necesaria, pero no suficiente \cite{orus2004systematic}.}
+La idea es de Latorre y Martín-Delgado, que se preguntaron cómo va cambiando la distribución de probabilidad del estado paso a paso \cambioamarillo{en un algoritmo cuántico} \cite{latorre2002majorization}. Lo que encontraron es que, en \borradoamarillo{todos los algoritmos cuánticos eficientes que se conocían hasta ese momento} \cambioamarillo{los algoritmos cuánticos eficientes que estudiaron, como Grover y los de estimación de fase, entre ellos el de Shor}, la distribución se va concentrando, y no de cualquier manera, sino que cada paso mayoriza al anterior. A eso lo llamamos la \emph{flecha de mayorización}, porque el orden en el que avanza el algoritmo es el mismo que el orden que da la mayorización. \cambioamarillo{Más adelante se vio que la flecha también aparece en algoritmos que no son eficientes, así que en todo caso sería una condición necesaria, pero no suficiente \cite{orus2004systematic}.}
 
 Para tener la intuición, pensemos en ordenar la ropa del armario. Supongamos que arranca un $60\%$ ordenado y que queremos terminar con todo $100\%$ ordenado. Lo primero que solemos hacer es sacar toda la ropa y tirarla arriba de la cama, así que si alguien entra justo en ese momento se encuentra con todo mucho más desordenado que al principio. Recién después, prenda por prenda, vamos doblando y guardando hasta llegar al $100\%$. Ese algoritmo no tiene flecha de mayorización, porque pasa por estados que están peor que el inicial. Los que sí la tienen son los que en cada paso nos acercan a la solución, o como mucho nos dejan igual, pero nunca nos alejan.
 
@@ -18,16 +18,16 @@ p^m \prec p^{m+1} \qquad \forall\, m = 0, 1, \dots, T-1.
 \]
 \end{definicion}
 
-Como la mayorización es transitiva, de acá sale que \borradoamarillo{$p^0 \prec p^T$} \cambioamarillo{$p^m \prec p^T$ para todo $m$}, o sea que el estado final está más concentrado que el inicial \cambioamarillo{y que todos los intermedios}. Pero la flecha dice algo más fuerte, que la concentración crece paso a paso y nunca retrocede. En términos de curvas de Lorenz, es que la curva de cada paso queda por encima de la del paso anterior.
+Como la mayorización es transitiva, de acá sale que \borradoamarillo{$p^0 \prec p^T$} \cambioamarillo{$p^m \prec p^T$ para todo $m$}, o sea que el estado final está más concentrado que el inicial \cambioamarillo{y que todos los intermedios}. Pero la flecha dice algo más fuerte, que la concentración crece paso a paso y nunca retrocede. En términos de curvas de Lorenz, es que la curva de cada paso \borradovioleta{queda por encima} \cambiovioleta{nunca queda por debajo} de la del paso anterior.
 
-¿Y para qué nos sirve esto? La flecha es una forma de mirar si un algoritmo está funcionando mientras corre, paso por paso, sin esperar al resultado final. Además es una condición más fuerte que mirar la entropía, porque si un paso mayoriza al anterior entonces la entropía baja, pero que la entropía baje no alcanza para que haya mayorización.
+¿Y para qué nos sirve esto? La flecha es una forma de mirar si un algoritmo está funcionando mientras corre, paso por paso, sin esperar al resultado final. Además es una condición más fuerte que mirar la entropía, porque si un paso mayoriza al anterior entonces la entropía \borradovioleta{baja} \cambiovioleta{no sube}, pero que la entropía baje no alcanza para que haya mayorización.
 
 Unos años después, Orús, Latorre y Martín-Delgado hicieron un análisis sistemático de esta idea sobre una lista larga de algoritmos \cite{orus2004systematic}. Encontraron que la flecha paso a paso aparece en los algoritmos rápidos, como la transformada de Fourier cuántica, Grover, la búsqueda por evolución adiabática y las caminatas cuánticas, y que no aparece en algoritmos que no dan ninguna ventaja, como el que determina la paridad. Por eso hablan de un principio de mayorización paso a paso, una especie de condición necesaria para que un algoritmo cuántico sea eficiente.
 
 \subsection{\texorpdfstring{\cambioamarillo{En Grover}}{En Grover}}
 \label{sec:flecha-en-grover}
 
-Grover es de los algoritmos ordenados, de los que nunca sacan toda la ropa afuera. En cada iteración la probabilidad de la solución sube y la de todos los demás resultados baja, así que nunca pasamos por un estado peor que el anterior. Esto lo demostraron Latorre y Martín-Delgado en 2001.
+Grover es de los algoritmos ordenados, de los que nunca sacan toda la ropa afuera. En cada iteración la probabilidad de la solución sube y la de todos los demás resultados baja, así que nunca pasamos por un estado peor que el anterior. Esto lo demostraron Latorre y Martín-Delgado en \borradovioleta{2001} \cambiovioleta{2002}.
 
 \begin{teorema}[Flecha de mayorización en Grover \cite{latorre2002majorization}]
 \label{teo:flecha-grover}
@@ -40,9 +40,9 @@ p^{\downarrow} = \Big(p,\ \frac{1-p}{N-1},\ \dots,\ \frac{1-p}{N-1}\Big),
 \]
 donde $p = P(k) = \sin^2\big((2k+1)\theta\big)$ es la probabilidad de medir la solución que calculamos en la Sección~\ref{sec:grover}. Entonces las sumas parciales quedan
 \[
-S_k = p + (k-1)\,\frac{1-p}{N-1} \qquad k = 1, \dots, N,
+S_j = p + (j-1)\,\frac{1-p}{N-1} \qquad j = 1, \dots, N,
 \]
-y como el factor que acompaña a $p$ es $1 - \frac{k-1}{N-1} \geq 0$, todas las sumas parciales crecen cuando crece $p$. Entonces, mientras $p$ siga creciendo, cada paso mayoriza al anterior.
+y como el factor que acompaña a $p$ es $1 - \frac{j-1}{N-1} \geq 0$, todas las sumas parciales crecen cuando crece $p$. Entonces, mientras $p$ siga creciendo, cada paso mayoriza al anterior. \cambiovioleta{Con $M$ soluciones el argumento es el mismo, porque todas las soluciones tienen la misma probabilidad y todos los demás estados también.}
 
 Si nos pasamos del paso óptimo, $p$ baja, las sumas parciales bajan con ella y la flecha se rompe.
 
@@ -101,7 +101,7 @@ La pregunta es si se la gasta de a poco, sin recuperar nunca nada, igual que la 
 
 \cambioamarillo{Para medir cuánta coherencia se gasta nos hace falta una idea más, que se entiende bien volviendo a las monedas. Hay operaciones que nunca hacen girar una moneda que ya cayó, o sea, que si les damos un estado incoherente devuelven otro estado incoherente, así que pueden mover la probabilidad de un resultado a otro pero no pueden crear coherencia.}
 
-\cambioamarillo{Formalmente, un canal cuántico (Definición~\ref{def:canal-cuantico}) es una \emph{operación incoherente} si cada uno de sus operadores de Kraus manda estados incoherentes a estados incoherentes~\cite{baumgratz2014quantifying}, y como cada uno de esos operadores es uno de los resultados posibles del canal, ninguno de ellos crea coherencia.}
+\cambioamarillo{Formalmente, un canal cuántico (Definición~\ref{def:canal-cuantico}) es una \emph{operación incoherente} si admite una representación de Kraus en la que cada operador manda estados incoherentes a estados incoherentes~\cite{baumgratz2014quantifying}, y como cada uno de esos operadores es uno de los resultados posibles del canal, ninguno de ellos crea coherencia.}
 
 \cambioamarillo{Estas operaciones son las que le dan sentido a medir coherencia, porque una medida de coherencia tiene que valer cero en los estados que no tienen coherencia y no puede crecer cuando aplicamos una operación incoherente, ya que esas operaciones no la crean.}
 
@@ -149,9 +149,13 @@ p^m \prec p^{m+1}.
 \]
 O sea, concentrar la distribución es exactamente lo que se puede hacer sin crear coherencia.
 
-Que (ii) implica (iii) sale directo\borradovioleta{. Si} \cambiovioleta{, porque si} cada paso es una operación incoherente, ninguna medida \borradoamarillo{que no crece con esas operaciones} \cambioamarillo{de coherencia} puede crecer en ningún paso.
+Que (ii) implica (iii) sale directo\borradoamarillo{. Si} \cambioamarillo{, porque si} cada paso es una operación incoherente, ninguna medida \borradoamarillo{que no crece con esas operaciones} \cambioamarillo{de coherencia} puede crecer en ningún paso.
 
-Y para volver de (iii) a (i) se usa que, para estados puros, las sumas parciales de la distribución ordenada, cambiadas de signo, también son medidas de ese tipo. Si todas ellas bajan en cada paso, todas las sumas parciales suben, y eso es justo que cada paso mayoriza al anterior.
+Y para volver de (iii) a (i) se usa que, para estados puros, \borradovioleta{las sumas parciales de la distribución ordenada, cambiadas de signo, también son medidas} \cambiovioleta{uno menos cada suma parcial de la distribución ordenada también es una medida} de ese tipo. \cambiovioleta{Llamemos $C_k$ a esas medidas,}
+\[
+C_k = 1 - \sum_{i=1}^{k} p_i^{\downarrow}, \qquad k = 1, \dots, N-1.
+\]
+\borradovioleta{Si todas ellas bajan} \cambiovioleta{Si todas las $C_k$ bajan} en cada paso, todas las sumas parciales suben, y eso es justo que cada paso mayoriza al anterior.
 
 Entonces, para estados puros, que un algoritmo tenga flecha de mayorización es lo mismo que decir que se va gastando la coherencia paso a paso, con operaciones que nunca la crean.
 

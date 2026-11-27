@@ -85,7 +85,7 @@ Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor
 \[
 \pa = (\textcolor{qorange}{0.3},\ \textcolor{qorange}{0.25},\ \textcolor{qorange}{0.45}), \qquad \pb = (\textcolor{qgreen}{0.15},\ \textcolor{qgreen}{0.35},\ \textcolor{qgreen}{0.50}).
 \]
-¿Cuál de las dos tiene menos incertidumbre ahora? Ya no es tan trivial compararlas\borradovioleta{. Si} \cambiovioleta{, porque si} miramos solo la probabilidad más grande\borradovioleta{,} $\pb$ parece más concentrada, pero nada nos asegura que eso siga valiendo cuando miramos el resto de las componentes. Entonces necesitamos una forma de comparar vectores de probabilidad completos, y ahí es donde entra la mayorización.
+¿Cuál de las dos tiene menos incertidumbre ahora? Ya no es tan trivial compararlas\borradoamarillo{. Si} \cambioamarillo{, porque si} miramos solo la probabilidad más grande\borradoamarillo{,} $\pb$ parece más concentrada, pero nada nos asegura que eso siga valiendo cuando miramos el resto de las componentes. Entonces necesitamos una forma de comparar vectores de probabilidad completos, y ahí es donde entra la mayorización.
 
 Lo primero a notar es que el nombre que le damos a cada resultado no debería cambiar cuánta incertidumbre tiene una distribución. Por eso, antes de comparar, ordenamos los vectores. Dado $x = (x_1, \dots, x_d)$, llamamos $x^\downarrow = (x_1^\downarrow, \dots, x_d^\downarrow)$ al mismo vector con sus componentes ordenadas de mayor a menor, es decir, $x_1^\downarrow \geq x_2^\downarrow \geq \dots \geq x_d^\downarrow$.
 
@@ -131,7 +131,7 @@ La uniforme está mayorizada por cualquier otra distribución, y la determinista
 \]
 Es decir, la uniforme es la de máxima incertidumbre y la determinista la de mínima, que es lo mismo que veíamos con las monedas.
 
-La mayorización es transitiva\borradovioleta{. Si} \cambiovioleta{, o sea que si} $x \prec y$ y $y \prec z$, entonces $x \prec z$. Pero no es un orden total, o sea, no siempre podemos comparar dos distribuciones. Por ejemplo, tomemos
+La mayorización es transitiva\borradoamarillo{. Si} \cambioamarillo{, o sea que si} $x \prec y$ y $y \prec z$, entonces $x \prec z$. Pero no es un orden total, o sea, no siempre podemos comparar dos distribuciones. Por ejemplo, tomemos
 \[
 \pap = (\textcolor{qred}{0.5},\ \textcolor{qred}{0.5},\ \textcolor{qred}{0}), \qquad \pbp = (\textcolor{qapple}{0.6},\ \textcolor{qapple}{0.2},\ \textcolor{qapple}{0.2}),
 \]
@@ -239,7 +239,7 @@ H(x) = -\sum_{i=1}^{d} x_i \log x_i.
 \]
 \end{definicion}
 
-Vale $0$ cuando el resultado es seguro, $H(\edet) = 0$, y es máxima en la uniforme, $H(\unif{d}) = \log d$. Todo lo demás queda en el medio, $0 \leq H(x) \leq \log d$.
+Vale $0$ cuando el resultado es seguro, $H(\edet) = 0$, \cambiovioleta{porque los términos con probabilidad cero no suman,} y es máxima en la uniforme, $H(\unif{d}) = \log d$. Todo lo demás queda en el medio, $0 \leq H(x) \leq \log d$.
 
 Las dos formas de medir van de la mano. Si $x \prec y$, o sea si $x$ está más desparramada que $y$, entonces $H(x) \geq H(y)$. Esto pasa porque la entropía es \emph{Schur-cóncava}, que es el nombre que se les da a las funciones que respetan el orden de la mayorización,
 \[
@@ -272,7 +272,7 @@ Lo que va adentro de $|\cdot\rangle$ es solo un símbolo que usamos para identif
 \[
 |0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad |1\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix},
 \]
-pero el $0$ y el $1$ son solo nombres, y podríamos llamarlos $|\text{primero}\rangle$ y $|\text{segundo}\rangle$ y sería lo mismo. Usar $0$ y $1$ es cómodo porque más adelante vamos a poder operar con esas etiquetas como si fueran bits.
+pero el $0$ y el $1$ son solo nombres, y podríamos llamarlos $|\text{primero}\rangle$ y $|\text{segundo}\rangle$ y sería lo mismo. Usar $0$ y $1$ es cómodo porque \borradovioleta{más adelante vamos a poder operar con esas etiquetas como si fueran bits} \cambiovioleta{esas etiquetas se pueden tratar como bits}.
 
 Por último, $|\phi\psi\rangle$ es una forma corta de escribir el producto tensorial $|\phi\rangle \otimes |\psi\rangle$.
 
@@ -396,8 +396,8 @@ Las compuertas de un qubit que más vamos a usar son las tres compuertas de Paul
 \end{gather*}
 y sobre la base computacional actúan así,
 \begin{alignat*}{4}
-\PX|0\rangle &= |1\rangle, \qquad & \PY|0\rangle &= i|1\rangle, \qquad & \PZ|0\rangle &= |0\rangle, \qquad & \PH|0\rangle &= \frac{|0\rangle + |1\rangle}{\sqrt{2}}, \\
-\PX|1\rangle &= |0\rangle, \qquad & \PY|1\rangle &= -i|0\rangle, \qquad & \PZ|1\rangle &= -|1\rangle, \qquad & \PH|1\rangle &= \frac{|0\rangle - |1\rangle}{\sqrt{2}}.
+\PX|0\rangle &= |1\rangle, \qquad & \PY|0\rangle &= i|1\rangle, \qquad & \PZ|0\rangle &= |0\rangle, \qquad & \PH|0\rangle &= \frac{|0\rangle + |1\rangle}{\sqrt{2}} \;\text{\cambiovioleta{$= |+\rangle$}}, \\
+\PX|1\rangle &= |0\rangle, \qquad & \PY|1\rangle &= -i|0\rangle, \qquad & \PZ|1\rangle &= -|1\rangle, \qquad & \PH|1\rangle &= \frac{|0\rangle - |1\rangle}{\sqrt{2}} \;\text{\cambiovioleta{$= |-\rangle$}}.
 \end{alignat*}
 O sea, $\PX$ es el NOT cuántico, $\PZ$ le cambia el signo a $|1\rangle$, $\PY$ hace las dos cosas a la vez, porque $\PY = i\PX\PZ$, y $\PH$ lleva cada estado base a una superposición de los dos. Como $\PH^2 = I$, aplicar $\PH$ dos veces no hace nada.
 
@@ -418,7 +418,7 @@ La compuerta de dos qubits más importante es la \emph{controlled-NOT}, o CNOT. 
 \end{align*}
 que se puede resumir como $|a, b\rangle \longrightarrow |a,\ a \oplus b\rangle$, donde $\oplus$ es la suma módulo $2$.
 
-Esto se generaliza a cualquier compuerta $U$\borradovioleta{. La compuerta} \cambiovioleta{con la compuerta} \emph{controlled-}$U$ \cambioverde{(Figura~\ref{fig:compuertas-controladas})}\cambiovioleta{, que} aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = \PX$. También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
+Esto se generaliza a cualquier compuerta $U$\borradoamarillo{. La compuerta} \cambioamarillo{con la compuerta} \emph{controlled-}$U$ \cambioverde{(Figura~\ref{fig:compuertas-controladas})}\cambioamarillo{, que} aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = \PX$. También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
 
 \begin{figure}[H]
   \centering
@@ -496,7 +496,7 @@ Los circuitos cuánticos son el lenguaje estándar para describir algoritmos cu�
 
 En la Sección~\ref{sec:matrices-densidad} vimos que $|+\rangle$ y la moneda clásica $I/2$ tienen la misma \textcolor{qorange}{diagonal}, y que lo único que las separa son los \textcolor{qgreen}{elementos fuera de la diagonal}. Eso que tiene $|+\rangle$ y le falta a la moneda es lo que llamamos \emph{coherencia}.
 
-Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire. La primera ya cayó\borradovioleta{,} y la tapamos sin mirar\borradovioleta{. La} \cambiovioleta{, mientras que la} segunda todavía está girando. Si destapamos la primera y esperamos a que caiga la segunda, en las dos sale cara o ceca con probabilidad $1/2$, así que mirando solo el resultado no hay forma de distinguirlas.
+Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire. La primera ya cayó\borradoamarillo{,} y la tapamos sin mirar\borradoamarillo{. La} \cambioamarillo{, mientras que la} segunda todavía está girando. Si destapamos la primera y esperamos a que caiga la segunda, en las dos sale cara o ceca con probabilidad $1/2$, así que mirando solo el resultado no hay forma de distinguirlas.
 
 La diferencia está en por qué no sabemos qué va a salir. La moneda tapada ya tiene un resultado, y lo único que nos falta es saber cuál. La que gira todavía no tiene ninguno, está en cara y en ceca a la vez, y el resultado recién se decide cuando cae.
 
@@ -582,7 +582,7 @@ Un algoritmo cuántico es la misma idea llevada al modelo de circuitos, donde lo
 
 \begin{definicion}[Algoritmo cuántico \cite{nielsen2010quantum}]
 \label{def:algoritmo-cuantico}
-Un \emph{algoritmo cuántico} es un circuito que prepara $n$ qubits en un estado de la base computacional, les aplica una secuencia de compuertas cuánticas y al final los mide en la base computacional, de forma que el resultado de la medición resuelve el problema con alta probabilidad.
+Un \emph{algoritmo cuántico} es un circuito que prepara $n$ qubits en un estado de la base computacional, les aplica una secuencia de compuertas cuánticas y al final \borradovioleta{los mide} \cambiovioleta{mide algunos de ellos} en la base computacional, de forma que el resultado de la medición resuelve el problema con alta probabilidad.
 \end{definicion}
 
 \borradoamarillo{La diferencia más grande con la definición clásica es el \textbf{determinismo}. Un algoritmo clásico es \emph{determinista}, o sea, para una misma entrada siempre da la misma salida, mientras que un algoritmo cuántico no lo es, porque la medición es probabilística. Si la probabilidad de éxito es alta, alcanza con correr el algoritmo unas pocas veces para encontrar la respuesta.}
@@ -673,7 +673,7 @@ Mirado desde las distribuciones de probabilidad, el algoritmo arranca en la de m
 
 El algoritmo de Grover lleva el apellido de su creador, Lov K. Grover, que lo publicó en 1996 \cite{grover1996fast}. Grover resuelve un problema muy general, la búsqueda en un conjunto sin ninguna estructura. Con $n$ qubits, ese espacio de búsqueda son los $N = 2^n$ estados de la base computacional, entre los cuales hay un conjunto $S$ de $M = |S|$ soluciones, siendo $1 \leq M \leq N$. Clásicamente, para buscar entre esos $N$ elementos necesitamos $O(N)$ consultas, porque en el peor caso hay que revisar los elementos uno por uno, mientras que Grover usa solo $O(\sqrt{N})$. Es un algoritmo particularmente relevante porque muchos otros problemas algorítmicos pueden ser reducidos a una búsqueda.
 
-Una primera explicación intuitiva de Grover es que en cada paso se van aumentando las probabilidades de los estados que estamos buscando, y luego de una cantidad definida óptima de pasos, el o los elementos que queríamos encontrar van a tener una probabilidad tan grande que el estado cuántico colapsa a uno de ellos. Como vimos en la Sección~\ref{sec:algoritmos-cuanticos}, los algoritmos cuánticos son probabilísticos, pero Grover devuelve la respuesta correcta con una probabilidad muy alta.
+Una primera explicación intuitiva de Grover es que en cada paso se van aumentando las probabilidades de los estados que estamos buscando, y luego de una cantidad \borradovioleta{definida} óptima de pasos, el o los elementos que queríamos encontrar \borradovioleta{van a tener} \cambiovioleta{tienen} una probabilidad tan grande que \borradovioleta{el estado cuántico colapsa a uno de ellos. Como vimos en la Sección~\ref{sec:algoritmos-cuanticos}, los algoritmos cuánticos son probabilísticos,} \cambiovioleta{al medir obtenemos uno de ellos casi siempre. A diferencia de Deutsch-Jozsa, Grover no siempre acierta,} pero devuelve la respuesta correcta con una probabilidad muy alta.
 
 Entonces, formalmente, el problema que estamos queriendo resolver es encontrar alguna solución de $S$ usando la función $\textcolor{qfuchsia}{f} : \{0,1\}^n \to \{0,1\}$,
 \[
@@ -762,7 +762,7 @@ Para ver esto en acción, tomemos un ejemplo con $4$ qubits, o sea $N = 16$ esta
 
 Arrancamos con todas las amplitudes en $1/4$. El oráculo les cambia el signo a las dos soluciones, que quedan en $-1/4$, pero la probabilidad de medirlas sigue siendo la misma que al principio. Recién cuando aplicamos el difusor se nota la diferencia, porque las soluciones pasan a $-5/8$ y el resto a $-1/8$, y la probabilidad de medir una solución sube de $1/8$ a $25/32$.
 
-En la segunda iteración pasa lo mismo\borradovioleta{. El} \cambiovioleta{, el} oráculo vuelve a cambiar el signo de las soluciones y el difusor las lleva a $11/16$, dejando al resto en $-1/16$. Con solo dos iteraciones ya tenemos casi un $95\%$ de probabilidad de medir una de las soluciones.
+En la segunda iteración pasa lo mismo\borradoamarillo{. El} \cambioamarillo{, el} oráculo vuelve a cambiar el signo de las soluciones y el difusor las lleva a $11/16$, dejando al resto en $-1/16$. Con solo dos iteraciones ya tenemos casi un $95\%$ de probabilidad de medir una de las soluciones.
 
 \begin{figure}[H]
   \centering
@@ -879,7 +879,7 @@ Otro algoritmo que \borradoamarillo{conviene conocer} \cambioamarillo{analizamos
 
 Una primera explicación intuitiva vuelve a las monedas. Un estado de la base es como un conjunto de monedas que ya cayeron, cada qubit en cara o en \borradoamarillo{seca} \cambioamarillo{ceca}. La QFT las vuelve a tirar a todas, y cada una queda girando, así que al medir cualquier resultado sale con la misma probabilidad.
 
-Pero no giran todas igual\borradovioleta{. Como vimos en la Sección~\ref{sec:estados-medicion},} \cambiovioleta{, ya que} un qubit que da $0$ o $1$ con probabilidad $1/2$ está sobre el ecuador de la esfera de Bloch\cambiovioleta{, como vimos en la Sección~\ref{sec:estados-medicion},} y todavía le queda un ángulo, hacia dónde apunta sobre ese ecuador. La QFT guarda el número de entrada justamente en esos ángulos.
+Pero no giran todas igual\borradoamarillo{. Como vimos en la Sección~\ref{sec:estados-medicion},} \cambioamarillo{, ya que} un qubit que da $0$ o $1$ con probabilidad $1/2$ está sobre el ecuador de la esfera de Bloch\cambioamarillo{, como vimos en la Sección~\ref{sec:estados-medicion},} y todavía le queda un ángulo, hacia dónde apunta sobre ese ecuador. La QFT guarda el número de entrada justamente en esos ángulos.
 
 \borradoamarillo{Es como un reloj con varias agujas. Todas se mueven a medida que el número crece, pero cada una a una velocidad distinta. Una da media vuelta por cada unidad del número, otra un cuarto de vuelta, otra un octavo, y así. Mirando hacia dónde apuntan todas a la vez se puede leer el número, igual que con las agujas de un reloj se lee la hora.}
 
@@ -992,7 +992,7 @@ r = \left\lfloor \frac{N/2}{\frac{\pi}{4}\sqrt{N}} \right\rfloor = \left\lfloor 
 \]
 corridas de Grover.
 
-Por ejemplo, con $N = 16$ entran $r = 2$ corridas\borradovioleta{. Si} \cambiovioleta{, así que si} pedimos una confianza $C = 0.95$, cada una tiene que tener éxito con probabilidad al menos
+Por ejemplo, con $N = 16$ entran $r = 2$ corridas\borradoamarillo{. Si} \cambioamarillo{, así que si} pedimos una confianza $C = 0.95$, cada una tiene que tener éxito con probabilidad al menos
 \[
 p_{\min} = 1 - 0.05^{1/2} \approx 0.78.
 \]
@@ -1030,7 +1030,7 @@ Las entradas de $\Eruido$ son las probabilidades de pasar de cada valor a cada o
 
 En la práctica, en una computadora clásica este ruido es muy poco frecuente. Un estudio sobre los servidores de Google midió entre $25\,000$ y $70\,000$ errores de memoria por cada mil millones de horas de uso y por megabit \cite{schroeder2009dram}, lo que da una probabilidad de que un bit dado se invierta en un año de entre $2 \cdot 10^{-7}$ y $6 \cdot 10^{-7}$, o sea, de alrededor de $0.00002\%$ a $0.00006\%$. Aun así, como una computadora tiene miles de millones de bits, estos errores terminan pasando, y por eso las memorias y los discos usan bits de paridad y códigos de corrección de errores para detectarlos y corregirlos \cite{silberschatz2009operating}.
 
-Lo importante de este ejemplo es de dónde sale el ruido, que es la interacción del sistema con un entorno que no controlamos. Eso vale tanto para los sistemas clásicos como para los cuánticos, y la matriz $\Eruido$ va a tener su versión cuántica en los canales cuánticos.
+Lo importante de este ejemplo es de dónde sale el ruido, que es la interacción del sistema con un entorno que no controlamos. Eso vale tanto para los sistemas clásicos como para los cuánticos\borradovioleta{, y la matriz $\Eruido$ va a tener su versión cuántica en los canales cuánticos}.
 
 \subsection{Ruido cuántico}
 \label{sec:ruido-cuantico-intro}
@@ -1145,3 +1145,5 @@ Con probabilidad $\delta$ le aplica $\PY$, que hace las dos cosas a la vez. En l
     \kraus{0} &= \sqrt{1-\delta} \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, & \kraus{1} &= \sqrt{\delta}\, \PYm
   }
 \end{ruido}
+
+\cambiovioleta{En algunos canales un $\delta$ más grande no siempre es más ruido, ya que en los tres de tipo flip el factor $1 - 2\delta$ llega a cero en $\delta = 1/2$ y de ahí en más vuelve a crecer en módulo, hasta que en $\delta = 1$ el canal es directamente una compuerta de Pauli fija que no achica nada. Con \cdep{} pasa algo parecido, porque el factor $1 - 4\delta/3$ llega a cero en $\delta = 3/4$ y en $\delta = 1$ vale $-1/3$.}

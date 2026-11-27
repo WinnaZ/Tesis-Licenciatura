@@ -7,7 +7,7 @@ Esa equivalencia se apoya enteramente en que el estado sea puro, y el ruido es j
 
 Lo que encontramos es que las dos flechas se separan, pero nunca de cualquier manera.
 
-Lo que sigue no tiene todo el mismo peso, así que conviene decir de entrada cuánto vale cada cosa. Hay tres resultados que quedan medidos en todos los tamaños y canales, pero medidos y no demostrados. Hay dos cuentas que explican los números y los vuelven predecibles. Y hay una hipótesis que dos algoritmos sostienen y que no alcanza para afirmar.
+\borradovioleta{Lo que sigue no tiene todo el mismo peso, así que conviene decir de entrada cuánto vale cada cosa. Hay} \cambiovioleta{No todo lo que encontramos tiene el mismo peso, ya que hay} tres resultados que quedan medidos en todos los tamaños y canales, pero medidos y no demostrados. Hay dos cuentas que explican los números y los vuelven predecibles. Y hay una hipótesis que dos algoritmos sostienen y que no alcanza para afirmar.
 
 \section{\texorpdfstring{Orden entre $\dmaj$ y $\dadv$ \cambioamarillo{en Grover}}{Orden entre delta maj y delta adv en Grover}}
 \label{sec:conc-avisa}
@@ -16,7 +16,7 @@ Un algoritmo con ruido se degrada, y hay dos formas de darse cuenta. Una es mira
 
 De $n = 6$ en adelante, la primera siempre avisa antes. En los $48$ casos que miramos, seis canales por cuatro tamaños por los dos modelos de ruido, $\dmaj$ resultó más chico que $\dadv$ sin una sola excepción. \cambioamarillo{Hay que tener en cuenta que $\dadv$ marca dónde desaparece la ventaja según nuestra definición, que es la de Gawron et al. y es exigente con Grover. Con un criterio más justo $\dadv$ no puede ser más chico, así que este orden se mantiene.}
 
-Y no avisa por poco\borradovioleta{. En} \cambiovioleta{, porque en} $n = 9$ la flecha se rompe entre $8.6$ y $9.4$ veces antes con ruido por compuerta, y entre $7.5$ y $16.7$ veces antes con ruido por iteración.
+Y no avisa por poco\borradoamarillo{. En} \cambioamarillo{, porque en} $n = 9$ la flecha se rompe entre $8.6$ y $9.4$ veces antes con ruido por compuerta, y entre $7.5$ y $16.7$ veces antes con ruido por iteración.
 
 Lo más útil es que la brecha crece con el tamaño del problema. O sea que el aviso es más temprano justamente en los problemas grandes, que son los que importan.
 
@@ -40,14 +40,14 @@ C_{\ell_1} = \Big(\sqrt{p} + \sqrt{(N-1)(1-p)}\Big)^2 - 1.
 
 Entonces las dos flechas son dos lecturas del mismo número. Mientras $p$ crece, todas las sumas parciales de la curva de Lorenz crecen con ella, así que la distribución se concentra y la flecha de mayorización se cumple. Y al mismo tiempo $C_{\ell_1}$ baja, así que la de coherencia también.
 
-Van para lados contrarios pero están pegadas\borradovioleta{. Grover} \cambiovioleta{, o sea que Grover} va cambiando coherencia por concentración, y lo hace a un ritmo que $p$ fija entero.
+Van para lados contrarios pero están pegadas\borradoamarillo{. Grover} \cambioamarillo{, o sea que Grover} va cambiando coherencia por concentración, y lo hace a un ritmo que $p$ fija entero.
 
-Por eso se rompen juntas\borradovioleta{. Si} \cambiovioleta{, ya que si} nos pasamos del paso óptimo $p$ baja, las sumas parciales bajan con ella y $C_{\ell_1}$ vuelve a subir, las dos cosas en el mismo paso. En el algoritmo ideal la pregunta de cuál se rompe antes directamente no existe.
+Por eso se rompen juntas\borradoamarillo{. Si} \cambioamarillo{, ya que si} nos pasamos del paso óptimo $p$ baja, las sumas parciales bajan con ella y $C_{\ell_1}$ vuelve a subir, las dos cosas en el mismo paso. En el algoritmo ideal la pregunta de cuál se rompe antes directamente no existe.
 
 \bloque{Qué sostiene esa equivalencia}
 Lo que sostiene todo eso es que el estado sea puro. En un estado puro las amplitudes quedan determinadas por $p$, y con ellas lo que está fuera de la diagonal, que es de donde sale la coherencia.
 
-Un estado \borradovioleta{mezclado} \cambiovioleta{mixto} rompe esa atadura\borradovioleta{. La} \cambiovioleta{, porque la} diagonal y lo de afuera pasan a moverse por separado, y el ejemplo extremo es \cpdm{}, que achica lo de afuera de la diagonal sin tocar la diagonal, o sea que cambia la coherencia dejando $p$ exactamente igual.
+Un estado \borradovioleta{mezclado} \cambiovioleta{mixto} rompe esa atadura\borradoamarillo{. La} \cambioamarillo{, porque la} diagonal y lo de afuera pasan a moverse por separado, y el ejemplo extremo es \cpdm{}, que achica lo de afuera de la diagonal sin tocar la diagonal, o sea que cambia la coherencia dejando $p$ exactamente igual.
 
 Ahí es donde las dos flechas dejan de ser la misma cosa.
 
@@ -55,14 +55,14 @@ Ahí es donde las dos flechas dejan de ser la misma cosa.
 
 Con ruido el estado se mezcla, el teorema deja de aplicar y las dos flechas quedan libres de romperse en cualquier orden.
 
-Pero no lo hacen\borradovioleta{. De} \cambiovioleta{, como se ve en} los $72$ casos de Grover que corrimos, \cambiovioleta{donde} la flecha de coherencia se rompe en $19$\borradovioleta{,} y en los $19$ la de mayorización ya se había roto antes\borradovioleta{. Ninguno} \cambiovioleta{, sin ninguno} al revés.
+Pero no lo hacen\borradoamarillo{. De} \cambioamarillo{, como se ve en} los $72$ casos de Grover que corrimos, \cambioamarillo{donde} la flecha de coherencia se rompe en $19$\borradoamarillo{,} y en los $19$ la de mayorización ya se había roto antes\borradoamarillo{. Ninguno} \cambioamarillo{, sin ninguno} al revés.
 
-En la QFT pasa lo mismo\borradovioleta{. Ahí} \cambiovioleta{, donde} la flecha de coherencia se rompe con \camp{} en los seis tamaños y con \cbfl{} en $n = 9$, y siempre después que la de mayorización, entre $4.6$ y $16$ veces después.
+En la QFT pasa lo mismo\borradoamarillo{. Ahí} \cambioamarillo{, donde} la flecha de coherencia se rompe con \camp{} en los seis tamaños y con \cbfl{} en $n = 9$, y siempre después que la de mayorización, entre $4.6$ y $16$ veces después.
 
-Y casi siempre el orden vale también paso por paso. Con los cinco canales unitales en los dos algoritmos, y con \camp{} en la QFT, no hay un solo paso en el que la flecha de mayorización se cumpla y la coherencia suba. La excepción es \camp{} en Grover\borradovioleta{. Con} \cambiovioleta{, donde con} ruido por compuerta pasa en todos los tamaños, por ejemplo en $n = 7$ en un tercio de los pasos del barrido grueso, y con ruido por iteración pasa en $n = 9$.
+Y casi siempre el orden vale también paso por paso. Con los cinco canales unitales en los dos algoritmos, y con \camp{} en la QFT, no hay un solo paso en el que la flecha de mayorización se cumpla y la coherencia suba. La excepción es \camp{} en Grover\borradoamarillo{. Con} \cambioamarillo{, donde con} ruido por compuerta pasa en todos los tamaños, por ejemplo en $n = 7$ en un tercio de los pasos del barrido grueso, y con ruido por iteración pasa en $n = 9$.
 
 \bloque{Por qué cede primero la de mayorización}
-Hay una razón que lo hace esperable\borradovioleta{. Los} \cambiovioleta{, y es que los} seis canales son operaciones incoherentes, así que lo único que pueden hacerle a la coherencia es bajarla, que es justo lo que esa flecha pide. A la de mayorización, en cambio, la perjudican, porque desparraman la probabilidad.
+Hay una razón que lo hace esperable\borradoamarillo{. Los} \cambioamarillo{, y es que los} seis canales son operaciones incoherentes, así que lo único que pueden hacerle a la coherencia es bajarla, que es justo lo que esa flecha pide. A la de mayorización, en cambio, la perjudican, porque desparraman la probabilidad.
 
 Entonces el ruido empuja a favor de una flecha y en contra de la otra.
 
@@ -98,14 +98,15 @@ La segunda explica el zigzag, o sea que $n = 5$ y $n = 7$ aguanten más ruido qu
 \]
 con $c$ propio de cada canal pero igual en todos los tamaños.
 
-El zigzag está en $g$\borradovioleta{. Las} \cambiovioleta{, ya que las} iteraciones tienen que ser un número entero, así que según el tamaño la última cae más cerca o más lejos del máximo y suma más o menos. Dividiendo por $g$, la secuencia se aplana.
+El zigzag está en $g$\borradoamarillo{. Las} \cambioamarillo{, ya que las} iteraciones tienen que ser un número entero, así que según el tamaño la última cae más cerca o más lejos del máximo y suma más o menos. Dividiendo por $g$, la secuencia se aplana.
 
 Las dos cuentas dicen lo mismo de dos maneras. El umbral no es una propiedad misteriosa del canal, es el margen que le queda a la última iteración contra el daño que el ruido le acumuló.
 
-Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajustar $c$ con los tamaños chicos, que cuestan minutos, y usarlo para estimar el umbral de un tamaño que costaría días. Ajustando $c$ con los tamaños de $4$ a $8$ y prediciendo el de $9$, que es el que tarda ocho días y medio, da \borradovioleta{esto} \cambiovioleta{lo que está en la Tabla~\ref{tab:conc-prediccion}}.
+Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajustar $c$ con los tamaños chicos, que cuestan minutos, y usarlo para estimar el umbral de un tamaño que costaría días. Ajustando $c$ con los tamaños de $4$ a $8$\cambiovioleta{, sin los casos que en la Tabla~\ref{tab:ley-escala} están en gris,} y prediciendo el de $9$, que es el que tarda ocho días y medio, da \borradovioleta{esto} \cambiovioleta{lo que está en la Tabla~\ref{tab:conc-prediccion}}.
 
 \begin{table}[H]
   \centering
+  \cambioimagenvioleta{%
   \begin{tabularx}{0.8\textwidth}{l*{4}{C}}
     \toprule
     Canal & $c$ & $\dmaj$ predicho & $\dmaj$ medido & error \\
@@ -113,18 +114,18 @@ Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajust
     \textcolor{ndepolarizing}{Depolarizing} & 1.53 & 0.00203 & 0.00200 & $1.3\%$ \\
     \textcolor{nbitflip}{Bit flip} & 2.15 & 0.00285 & 0.00280 & $1.8\%$ \\
     \textcolor{nbitphaseflip}{Bit-phase flip} & 1.08 & 0.00143 & 0.00140 & $1.9\%$ \\
-    \textcolor{nphasedamping}{Phase damping} & 7.63 & 0.01010 & 0.00960 & $5.3\%$ \\
-    \textcolor{nphaseflip}{Phase flip} & 1.95 & 0.00258 & 0.00240 & $7.7\%$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 3.72 & 0.00492 & 0.00360 & \fondo{nampdamping}$36.8\%$ \\
+    \textcolor{nphasedamping}{Phase damping} & 8.31 & 0.01101 & 0.00960 & \fondo{nphasedamping}$14.7\%$ \\
+    \textcolor{nphaseflip}{Phase flip} & 2.13 & 0.00282 & 0.00240 & \fondo{nphaseflip}$17.4\%$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 4.09 & 0.00542 & 0.00360 & \fondo{nampdamping}$50.5\%$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{El umbral de $n = 9$ predicho con la constante ajustada en los tamaños de $4$ a $8$, contra el medido. Con fondo, el canal en que la predicción falla.}
+  \end{tabularx}}
+  \caption{El umbral de $n = 9$ predicho con la constante ajustada en los tamaños de $4$ a $8$ \cambiovioleta{en que la cuenta vale}, contra el medido. Con fondo, \borradovioleta{el canal en que la predicción falla} \cambiovioleta{los canales en que la predicción falla, que son los tres en que en $n = 9$ la flecha no se rompe en el estado marcado de la última iteración}.}
   \label{tab:conc-prediccion}
 \end{table}
 
-\Camp{} es el único que falla, y falla donde tenía que fallar. La cuenta supone que la flecha se rompe en la última iteración, y con ese canal, de $n = 7$ en adelante, se rompe en la segunda.
+\borradovioleta{\Camp{} es el único que falla, y falla donde tenía que fallar. La cuenta supone que la flecha se rompe en la última iteración, y con ese canal, de $n = 7$ en adelante, se rompe en la segunda.} \cambiovioleta{Fallan \camp{}, \cpdm{} y \cpfl{}, y fallan donde tenían que fallar, ya que la cuenta supone que la flecha se rompe en el estado marcado de la última iteración. Con \camp{}, de $n = 7$ en adelante, se rompe en la segunda iteración, y con \cpdm{} y \cpfl{}, en $n = 9$, se rompe por la cola de la distribución.}
 
-Eso lo vuelve la excepción de siempre\borradovioleta{. Es} \cambiovioleta{,} el único canal que no es unital\borradovioleta{, y es} \cambiovioleta{y} el que tiene las cuatro rarezas que le fuimos encontrando, que rompa la flecha de coherencia donde los otros no, que la de mayorización se le rompa en la segunda iteración, que su coherencia final crezca con el ruido en vez de bajar, y que se escape de esta cuenta.
+\borradovioleta{Eso lo vuelve} \cambiovioleta{Igual \camp{} sigue siendo} la excepción de siempre\borradoamarillo{. Es} \cambioamarillo{,} el único canal que no es unital\borradoamarillo{, y es} \cambioamarillo{y} el que tiene las cuatro rarezas que le fuimos encontrando, que rompa la flecha de coherencia donde los otros no, que la de mayorización se le rompa en la segunda iteración, que su coherencia final crezca con el ruido en vez de bajar, y que se escape de esta cuenta.
 
 \section{Grover vs QFT}
 \label{sec:conc-qft}
@@ -133,32 +134,32 @@ Grover no es el único algoritmo con flecha de mayorización, así que la pregun
 
 Con la flecha de mayorización la QFT resultó ser más robusta que Grover en todo lo que medimos menos un caso. En los veinticuatro tamaños y canales donde las dos rompen la flecha, la QFT aguanta más en veintitrés, y además hay doce casos donde rompe Grover y la QFT no.
 
-Con la flecha de coherencia los canales que la rompen cambian de un algoritmo al otro. En Grover con ruido por iteración la rompen \cpdm{} y \cpfl{}, y en la QFT esos dos no la rompen nunca. En la QFT la rompen \camp{} en todos los tamaños y \cbfl{} en $n = 9$, siempre en el paso del último qubit. Y \cbfl{} en $n = 9$ es el único caso en que la QFT la rompe y Grover no. Lo que no cambia es el orden\borradovioleta{. En} \cambiovioleta{, y en} los dos algoritmos la de mayorización se rompe primero.
+Con la flecha de coherencia los canales que la rompen cambian de un algoritmo al otro. En Grover con ruido por iteración la rompen \cpdm{} y \cpfl{}, y en la QFT esos dos no la rompen nunca. En la QFT la rompen \camp{} en todos los tamaños y \cbfl{} en $n = 9$, siempre en el paso del último qubit. Y \cbfl{} en $n = 9$ es el único caso en que la QFT la rompe y Grover no. Lo que no cambia es el orden\borradoamarillo{. En} \cambioamarillo{, y en} los dos algoritmos la de mayorización se rompe primero.
 
-Y hay dos canales, \cpdm{} y \cpfl{}, que a la QFT no le rompen ninguna de las dos flechas en ningún tamaño. A la de mayorización no la pueden romper porque no mueven las poblaciones.
+Y hay dos canales, \cpdm{} y \cpfl{}, que a la QFT no le rompen ninguna de las dos flechas en ningún tamaño. A la de mayorización no la pueden romper porque no mueven las poblaciones\cambiovioleta{, y en la QFT cada paso solo mueve probabilidad en un qubit que llega con sus dos valores igual de probables}.
 
 \bloque{Una explicación posible}
 Eso deja una explicación posible, que es cómo concentra cada uno.
 
-Grover concentra con rendimientos decrecientes\borradovioleta{. La} \cambiovioleta{, o sea que la} probabilidad del estado marcado sube rápido al principio y se aplana al llegar al óptimo, así que la última iteración es la que menos suma y, por la cuenta de la Sección~\ref{sec:conc-contando}, la más frágil. Hay un cuello de botella y el ruido lo encuentra.
+Grover concentra con rendimientos decrecientes\borradoamarillo{. La} \cambioamarillo{, o sea que la} probabilidad del estado marcado sube rápido al principio y se aplana al llegar al óptimo, así que la última iteración es la que menos suma y, por la cuenta de la Sección~\ref{sec:conc-contando}, la más frágil. Hay un cuello de botella y el ruido lo encuentra.
 
-La QFT concentra parejo\borradovioleta{. El} \cambiovioleta{, ya que el} máximo se duplica en cada paso hasta llegar a $4/\pi^2$, así que \borradovioleta{ningún paso es el débil y no hay dónde apretar} \cambiovioleta{sin ruido ningún paso gana menos que los otros. Aun así, con ruido su flecha también se rompe al final, en el paso del último qubit o en el anterior, así que la forma de concentrar puede explicar que la QFT aguante más, pero no dónde se rompe}.
+La QFT concentra parejo\borradoamarillo{. El} \cambioamarillo{, ya que el} máximo se duplica en cada paso hasta llegar a $4/\pi^2$, así que \borradoamarillo{ningún paso es el débil y no hay dónde apretar} \cambioamarillo{sin ruido ningún paso gana menos que los otros. Aun así, con ruido su flecha también se rompe al final, en el paso del último qubit o en el anterior, así que la forma de concentrar puede explicar que la QFT aguante más, pero no dónde se rompe}.
 
 Entonces la fragilidad de la flecha no dependería del algoritmo sino de su perfil de concentración, y un algoritmo que reparte la ganancia pareja entre sus pasos sería más robusto que uno que la agota al final. Con dos algoritmos no alcanza para afirmarlo, pero es la hipótesis que los dos sostienen y la que más fácil se puede poner a prueba.
 
 \bloque{Lo que de la QFT no se puede decir}
-\borradovioleta{Hay algo que de la QFT no se puede decir.} \borradovioleta{El criterio de ventaja cuenta cuántas veces hay que repetir una búsqueda no estructurada, así que no tiene análogo acá, y} \cambiovioleta{El criterio de ventaja de la Definición~\ref{def:ventaja-cuantica} sirve para algoritmos del modelo oracular, como Grover, y la QFT no consulta a ningún oráculo, así que} de la QFT solo se pueden estudiar las flechas y no la ventaja. La comparación entre $\dmaj$ y $\dadv$, que es el resultado central de esta tesis, es por ahora un resultado sobre Grover.
+\borradoamarillo{Hay algo que de la QFT no se puede decir.} \borradoamarillo{El criterio de ventaja cuenta cuántas veces hay que repetir una búsqueda no estructurada, así que no tiene análogo acá, y} \cambioamarillo{El criterio de ventaja de la Definición~\ref{def:ventaja-cuantica} sirve para algoritmos del modelo oracular, como Grover, y la QFT no consulta a ningún oráculo, así que} de la QFT solo se pueden estudiar las flechas y no la ventaja. La comparación entre $\dmaj$ y $\dadv$, que es el resultado central de esta tesis, es por ahora un resultado sobre Grover.
 
 \section{Trabajo futuro}
 \label{sec:conc-abierto}
 
-\borradovioleta{Lo primero es el tamaño. Todo esto está medido hasta $n = 9$, y la tendencia de que la brecha crece se sostiene en los seis tamaños, pero sigue siendo una tendencia medida y no un resultado demostrado. Llegar a $n = 10$ con ruido por compuerta cuesta semanas de cómputo, así que el camino no es correr más sino demostrar.} \cambiovioleta{El primer límite es el tamaño, ya que todo lo medido llega hasta $n = 9$, y aunque en los seis tamaños la brecha entre $\dmaj$ y $\dadv$ crece, eso es una tendencia medida y no un resultado demostrado. Correr $n = 10$ con ruido por compuerta llevaría semanas de cómputo, así que para confirmarla habría que demostrarla.}
+\borradoamarillo{Lo primero es el tamaño. Todo esto está medido hasta $n = 9$, y la tendencia de que la brecha crece se sostiene en los seis tamaños, pero sigue siendo una tendencia medida y no un resultado demostrado. Llegar a $n = 10$ con ruido por compuerta cuesta semanas de cómputo, así que el camino no es correr más sino demostrar.} \cambioamarillo{El primer límite es el tamaño, ya que todo lo medido llega hasta $n = 9$, y aunque en los seis tamaños la brecha entre $\dmaj$ y $\dadv$ crece, eso es una tendencia medida y no un resultado demostrado. Correr $n = 10$ con ruido por compuerta llevaría semanas de cómputo, así que para confirmarla habría que demostrarla.}
 
 En ese sentido, la ley de escala de la Sección~\ref{sec:zigzag} es la pista más concreta que dejamos. Si se pudiera calcular analíticamente la constante $c$ de cada canal, el umbral quedaría predicho sin correr nada, y con él la brecha para cualquier tamaño.
 
-\borradovioleta{Después está la generalidad. Dos} \cambiovioleta{El segundo límite es la generalidad, ya que dos} algoritmos no son una regla, y lo que vimos puede ser de los algoritmos que concentran y no de todos los que tienen flecha. Las caminatas cuánticas y la búsqueda adiabática, que Orús, Latorre y Martín-Delgado también encontraron con flecha \cite{orus2004systematic}, son los candidatos naturales para seguir.
+\borradoamarillo{Después está la generalidad. Dos} \cambioamarillo{El segundo límite es la generalidad, ya que dos} algoritmos no son una regla, y lo que vimos puede ser de los algoritmos que concentran y no de todos los que tienen flecha. Las caminatas cuánticas y la búsqueda adiabática, que Orús, Latorre y Martín-Delgado también encontraron con flecha \cite{orus2004systematic}, son los candidatos naturales para seguir.
 
-\borradovioleta{También falta} \cambiovioleta{El tercer límite es que falta} la demostración para estados mixtos\borradovioleta{. En} \cambiovioleta{, ya que en} todo lo que se midió para esta tesis, con un canal unital, si un paso cumple la flecha de mayorización, en ese paso la coherencia no sube\borradovioleta{. Con} \cambiovioleta{, mientras que con} \camp{} en Grover eso no vale.
+\borradoamarillo{También falta} \cambioamarillo{El tercer límite es que falta} la demostración para estados mixtos\borradoamarillo{. En} \cambioamarillo{, ya que en} \borradovioleta{todo lo que se midió para esta tesis} \cambiovioleta{los barridos de los Capítulos~\ref{chap:robustez-ruido} y~\ref{chap:robustez-qft}}, con un canal unital, si un paso cumple la flecha de mayorización, en ese paso la coherencia no sube\borradoamarillo{. Con} \cambioamarillo{, mientras que con} \camp{} en Grover eso no vale.
 
 Pero que el canal sea unital no alcanza. En una corrida aparte de la QFT, con el ruido después de cada compuerta en vez de después de cada paso, \cpdm{} en $n = 9$ sube la coherencia en el paso del último qubit desde $\delta = 0.1316$, hasta $9.4 \cdot 10^{-6}$, y en ese paso la flecha de mayorización se cumple. Así que una demostración tendría que usar algo más que el canal, y todavía no está claro qué.
 

@@ -3,14 +3,14 @@
 
 En el Capítulo~\ref{chap:flecha-mayorizacion} vimos que Grover tiene flecha de mayorización, que cada iteración concentra la distribución un poco más que la anterior, y flecha de coherencia, que después de cada iteración queda un poco menos de coherencia que antes. Eso vale para el algoritmo ideal, el que corre sin ruido.
 
-Las computadoras cuánticas reales son ruidosas\borradovioleta{. El} \cambiovioleta{, y el} ruido empuja al estado hacia la distribución uniforme, que es justo la dirección contraria a la que lo empuja el algoritmo, así que en cada iteración las dos cosas compiten. Lo que nos preguntamos acá es qué le pasa a cada flecha en esa pelea, con cuánto ruido se rompe, y qué tiene que ver ese punto con el punto en el que Grover deja de tener ventaja cuántica.
+Las computadoras cuánticas reales son ruidosas\borradoamarillo{. El} \cambioamarillo{, y el} ruido \cambiovioleta{en general} empuja al estado hacia la distribución uniforme, que es justo la dirección contraria a la que lo empuja el algoritmo, así que en cada iteración las dos cosas compiten. Lo que nos preguntamos acá es qué le pasa a cada flecha en esa pelea, con cuánto ruido se rompe, y qué tiene que ver ese punto con el punto en el que Grover deja de tener ventaja cuántica.
 
 Este capítulo extiende un trabajo previo \cite{marino2026majorization}, donde se estudió la flecha de mayorización en Grover con dos canales de ruido, tres tamaños y un solo modelo de ruido. Acá son los seis canales de la Sección~\ref{sec:modelos-ruido}, de cuatro a nueve qubits, y los dos modelos de ruido. Y además de la flecha de mayorización se mide la de coherencia, que en aquel trabajo quedó planteada pero no medida.
 
 \section{Tres umbrales de ruido}
 \label{sec:umbrales}
 
-Para responder eso alcanza con tres números\borradovioleta{. Los tres} \cambiovioleta{, que} miran la misma corrida y preguntan cosas distintas.
+Para responder eso alcanza con tres números\borradoamarillo{. Los tres} \cambioamarillo{, que} miran la misma corrida y preguntan cosas distintas.
 
 Pensemos que vamos subiendo el ruido de a poco y que, para cada valor, corremos Grover entero. Entonces $\dmaj$ va a ser el mínimo valor de ruido para el que se rompe la flecha de mayorización.
 
@@ -42,7 +42,7 @@ Sea $\pmax(\delta)$ la probabilidad de éxito más alta que alcanza la corrida c
 \]
 \end{definicion}
 
-Sin ruido las dos flechas van juntas\borradovioleta{. Grover} \cambiovioleta{, ya que Grover} pasa solo por estados puros\borradovioleta{,} y el Teorema~\ref{teo:flechas-equivalentes} dice que, para estados puros, mientras se mantenga la flecha de mayorización también se mantiene la de coherencia.
+Sin ruido las dos flechas van juntas\borradoamarillo{. Grover} \cambioamarillo{, ya que Grover} pasa solo por estados puros\borradoamarillo{,} y el Teorema~\ref{teo:flechas-equivalentes} dice que, para estados puros, mientras se mantenga la flecha de mayorización también se mantiene la de coherencia.
 
 Con ruido el estado deja de ser puro y el teorema ya no aplica. Entonces nada obliga a que las dos flechas se rompan con el mismo ruido, y $\dmaj$ y $\dcoh$ pueden dar distinto.
 
@@ -170,7 +170,7 @@ De cada tamaño hace falta tener a mano tres números, que son los mismos para l
   \label{tab:tamanos}
 \end{table}
 
-Sin ruido Grover acierta casi siempre\borradovioleta{. En cambio} \cambiovioleta{, mientras que} $\pmin$ baja a medida que crece $n$, porque cuanto más grande es el problema más consultas necesita el algoritmo clásico, y entonces al cuántico le alcanza con acertar menos para seguir ganando.
+Sin ruido Grover acierta casi siempre\borradoamarillo{. En cambio} \cambioamarillo{, mientras que} $\pmin$ baja a medida que crece $n$, porque cuanto más grande es el problema más consultas necesita el algoritmo clásico, y entonces al cuántico le alcanza con acertar menos para seguir ganando.
 
 En $n = 3$ Grover no tiene ventaja ni siquiera sin ruido, porque acierta con probabilidad $0.945$ y para tener ventaja necesita $0.950$. \\
 Recién a partir de $n = 4$ hay una ventaja que el ruido pueda hacer perder, y por eso los barridos de este capítulo arrancan en $n = 4$.
@@ -203,7 +203,7 @@ Entonces se volvió a correr el mismo barrido ahí, sobre $\delta$ de $0$ a $0.0
   \label{tab:tiempos-por-compuerta}
 \end{table}
 
-En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:por-compuerta-n6-zoom}} cada umbral queda con entre $79$ y $402$ puntos de grilla por debajo en vez de uno.
+En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:por-compuerta-n6-zoom}} cada umbral queda con \borradovioleta{entre $79$ y $402$} \cambiovioleta{al menos $79$} puntos de grilla por debajo en vez de uno.
 
 \begin{figure}[H]
   \centering
@@ -212,7 +212,7 @@ En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:por-comp
   \label{fig:por-compuerta-n6-zoom}
 \end{figure}
 
-\borradovioleta{Miremos} \cambiovioleta{Si miramos} \cdep{}, en rosa\borradovioleta{. El} \cambiovioleta{, el} círculo marca $\dmaj$, donde se rompe la flecha de mayorización, y el cuadrado marca $\dadv$, donde la probabilidad de éxito cruza $\pmin$. La flecha de mayorización se rompe con unas cuatro veces menos ruido del que hace falta para perder la ventaja, cuando Grover todavía acierta con probabilidad $0.80$.
+\borradoamarillo{Miremos} \cambioamarillo{Si miramos} \cdep{}, en rosa\borradoamarillo{. El} \cambioamarillo{, el} círculo marca $\dmaj$, donde se rompe la flecha de mayorización, y el cuadrado marca $\dadv$, donde la probabilidad de éxito cruza $\pmin$. La flecha de mayorización se rompe con unas cuatro veces menos ruido del que hace falta para perder la ventaja, cuando Grover todavía acierta con probabilidad $0.80$.
 
 Y se rompe como esperábamos en la Sección~\ref{sec:donde-ruido}, en la última iteración y en el estado marcado. Justo antes de $\dmaj$, la última iteración todavía le suma un poco al estado marcado, que pasa de $0.80150$ a $0.80154$. En $\dmaj$ ya le resta, y pasa de $0.80026$ a $0.80007$.
 
@@ -307,9 +307,9 @@ Para comparar $\dmaj$ con $\dadv$ conviene mirar cuántas veces más ruido hace 
 
 De $n = 6$ en adelante la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales, y en $n = 9$ entre $8.65$ y $9.41$ veces antes. Entonces, en problemas de ese tamaño, mirar la flecha de mayorización avisa que el algoritmo se está degradando bastante antes de que deje de servir.
 
-En $n = 4$ y $n = 5$ no siempre pasa\borradovioleta{. Con} \cambiovioleta{, y con} \cpdm{} y \cpfl{} la ventaja se pierde antes de que se rompa la flecha de mayorización en los dos tamaños, y con \cdep{} en $n = 5$. \Cbfl{} en $n = 5$ queda prácticamente empatado, la flecha de mayorización se rompe en $707$ y la ventaja se pierde en $708$.
+En $n = 4$ y $n = 5$ no siempre pasa\borradoamarillo{. Con} \cambioamarillo{, y con} \cpdm{} y \cpfl{} la ventaja se pierde antes de que se rompa la flecha de mayorización en los dos tamaños, y con \cdep{} en $n = 5$. \Cbfl{} en $n = 5$ queda prácticamente empatado, la flecha de mayorización se rompe en $707$ y la ventaja se pierde en $708$.
 
-El cociente crece con $n$, pero no en todos los pasos. En $n = 5$ y en $n = 7$ baja respecto del tamaño anterior, y en los seis canales a la vez. Con tres tamaños esa bajada no se ve, y por eso en el trabajo previo el cociente parecía crecer parejo \cite{marino2026majorization}.
+El cociente crece con $n$, pero no en todos los pasos. En $n = 5$ y en $n = 7$ baja respecto del tamaño anterior, y en los seis canales a la vez. \borradovioleta{Con tres tamaños esa bajada no se ve, y por eso en el trabajo previo el cociente parecía crecer parejo \cite{marino2026majorization}.}
 
 En los $36$ casos la flecha de mayorización se rompe en la última iteración y en el estado marcado, igual que en el ejemplo de $n = 6$.
 
@@ -333,7 +333,7 @@ La flecha de coherencia, con este modelo, solo se rompe con \camp{}. En todos lo
 
 La razón está en hacia dónde empuja cada canal. Cinco de los seis son unitales, o sea que dejan quieto al estado \borradovioleta{maximamente mezclado} \cambiovioleta{máximamente mixto}. Ese estado no tiene nada fuera de la diagonal, así que su coherencia es cero, y además ninguna compuerta lo mueve de ahí. Entonces, con esos cinco canales, cuanto más ruido hay más se acerca la corrida a ese estado, y la coherencia puede bajar paso a paso hasta cero sin encontrar piso.
 
-\borradovioleta{Se ve en los números, por ejemplo en $n = 6$ con $\delta = 0.005$, donde la coherencia del último paso queda en $0.0013$ con \cdep{}, $0.0005$ con \cbfl{}, $0.0016$ con \cpfl{} y $0.0001$ con \cbpf{}, y la probabilidad de cada resultado queda en $0.0158$, contra el $0.0156$ del estado maximamente mezclado.} \cambiovioleta{Se ve en la Tabla~\ref{tab:coherencia-final-compuerta}, donde con los canales unitales la coherencia del último paso baja hasta casi cero, con \cpdm{} más despacio, y con $\delta = 0.005$ la distribución final de los otros cuatro ya es prácticamente la uniforme.}
+\borradovioleta{Se ve en los números, por ejemplo en $n = 6$ con $\delta = 0.005$, donde la coherencia del último paso queda en $0.0013$ con \cdep{}, $0.0005$ con \cbfl{}, $0.0016$ con \cpfl{} y $0.0001$ con \cbpf{}, y la probabilidad de cada resultado queda en $0.0158$, contra el $0.0156$ del estado maximamente mezclado.} \cambiovioleta{Se ve en la Tabla~\ref{tab:coherencia-final-compuerta}, donde con poco ruido la coherencia del último paso queda incluso por encima de la de sin ruido, que es muy baja porque sin ruido casi toda la probabilidad termina en el estado marcado. Después, a medida que crece $\delta$, baja hasta casi cero, y con $\delta = 0.005$ la distribución final ya es prácticamente la uniforme. La excepción es \cpdm{}, que tarda más en bajar y en la tabla todavía no llega.}
 
 \begin{table}[H]
   \centering
@@ -359,7 +359,7 @@ La razón está en hacia dónde empuja cada canal. Cinco de los seis son unitale
 
 \Camp{} es el único que no es unital. Su punto fijo no es el estado \borradovioleta{maximamente mezclado} \cambiovioleta{máximamente mixto} sino $|0\cdots0\rangle$, así que la corrida no termina de mezclarse del todo y se queda en un estado que todavía tiene coherencia. La coherencia deja de bajar, se planta en un valor y ahí es donde se rompe la flecha.
 
-Por eso la ruptura es chiquita\borradovioleta{. En} \cambiovioleta{, y en} $n = 6$, justo en $\dcoh$, la coherencia va \borradovioleta{$0.9957$, $0.4825$, $0.2102$, $0.0838$, $0.0354$, $0.0266$ y $0.0266$,}
+Por eso la ruptura es chiquita\borradoamarillo{. En} \cambioamarillo{, y en} $n = 6$, justo en $\dcoh$, la coherencia va \borradovioleta{$0.9957$, $0.4825$, $0.2102$, $0.0838$, $0.0354$, $0.0266$ y $0.0266$,}
 \[
 \begin{tikzpicture}[baseline=(c1.base),
     salto/.style={-{Stealth[length=4pt]}, bend left=60, shorten <=1pt, shorten >=1pt},
@@ -487,7 +487,7 @@ De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de m
   \label{fig:por-iteracion-n9}
 \end{figure}
 
-Acá las excepciones son otras\borradovioleta{. En} \cambiovioleta{, ya que en} $n = 4$ y $n = 5$ el único canal que pierde la ventaja antes de romper la flecha de mayorización es \cbfl{}, con $0.0249$ contra $0.0271$ y $0.0336$ contra $0.0453$. Son $22$ y $117$ pasos del barrido, así que no es un problema de resolución.
+Acá las excepciones son otras\borradoamarillo{. En} \cambioamarillo{, ya que en} $n = 4$ y $n = 5$ el único canal que pierde la ventaja antes de romper la flecha de mayorización es \cbfl{}, con $0.0249$ contra $0.0271$ y $0.0336$ contra $0.0453$. Son $22$ y $117$ pasos del barrido, así que no es un problema de resolución.
 
 Igual que con ruido por compuerta, la flecha de mayorización se rompe en la última iteración y en el estado marcado, salvo en algunos casos. Son \camp{} en $n$ de $7$ a $9$, que se rompe en la segunda iteración, y \cpdm{} y \cpfl{} en $n = 4$ y en $n = 9$, que se rompen en la última iteración pero por la cola de la distribución, o sea, en los últimos puntos de la curva de Lorenz, los de las probabilidades más chicas.
 
@@ -645,11 +645,11 @@ La primera fila es la cuenta de recién hecha para cada $n$, o sea lo que tendr�
     \fondo{nbitphaseflip}\textcolor{nbitphaseflip}{Bit-phase flip} & \fondo{nbitphaseflip}21 & \fondo{nbitphaseflip}44 & \fondo{nbitphaseflip}73 & \fondo{nbitphaseflip}109 & \fondo{nbitphaseflip}135 & \fondo{nbitphaseflip}156 \\
     \bottomrule
   \end{tabularx}
-  \caption{Cuántas veces más chico es $\dmaj$ con ruido por compuerta que con ruido por iteración. La primera fila es lo que se espera contando cuántas veces aplica el canal cada modelo, y las otras lo que se midió en cada canal. Con fondo de color, los dos canales en que la cuenta da casi exacto, y en gris la fila contra la que se compara.}
+  \caption{Cuántas veces más chico es $\dmaj$ con ruido por compuerta que con ruido por iteración. La primera fila es lo que se espera contando cuántas veces aplica el canal cada modelo, y las otras lo que se midió en cada canal. Con fondo de color, los dos canales en que la cuenta da \borradovioleta{casi exacto} \cambiovioleta{muy cerca}, y en gris la fila contra la que se compara.}
   \label{tab:factor-modelos}
 \end{table}
 
-En \cdep{} y \cbpf{} la cuenta da casi exacto. En los otros canales acierta el orden de magnitud pero se aleja hasta un factor $2$, sobre todo en \camp{}, que es el único canal que no empuja hacia la distribución uniforme sino hacia $|0\cdots0\rangle$. Entonces la diferencia entre los dos modelos sale, sobre todo, de cuántas veces se aplica el canal.
+En \cdep{} y \cbpf{} la cuenta da \borradovioleta{casi exacto} \cambiovioleta{muy cerca}. En los otros canales acierta el orden de magnitud pero se aleja hasta un factor $2$, sobre todo en \camp{}, que es el único canal que no empuja hacia la distribución uniforme sino hacia $|0\cdots0\rangle$. Entonces la diferencia entre los dos modelos sale, sobre todo, de cuántas veces se aplica el canal.
 
 \subsection{Una ley de escala para \texorpdfstring{$\dmaj$}{delta maj}}
 \label{sec:zigzag}
@@ -667,7 +667,7 @@ Llamemos $g$ a lo que la última iteración le suma al estado marcado sin ruido,
 \]
 donde $c$ es un número que depende del canal pero no de $n$.
 
-\borradovioleta{Lo que hace el zigzag es $g$. La} \cambiovioleta{El zigzag lo hace $g$, lo que suma la última iteración, ya que la} cantidad de iteraciones tiene que ser un número entero, y según $n$ la última iteración cae más cerca o más lejos del máximo de la probabilidad, así que le suma más o menos. En $n = 5$ y $n = 7$ la última iteración suma más que en los tamaños de al lado, y por eso ahí la flecha aguanta más.
+\borradoamarillo{Lo que hace el zigzag es $g$. La} \cambioamarillo{El zigzag lo hace $g$, lo que suma la última iteración, ya que la} cantidad de iteraciones tiene que ser un número entero, y según $n$ la última iteración cae más cerca o más lejos del máximo de la probabilidad, así que le suma más o menos. En $n = 5$ y $n = 7$ la última iteración suma más que en los tamaños de al lado, y por eso ahí la flecha aguanta más.
 
 Para comprobarlo alcanza con calcular $\dmaj \, a / g$, que tendría que dar siempre el mismo $c$. La \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:ley-escala}} lo muestra con ruido por iteración, donde $a = n$.
 
@@ -710,27 +710,27 @@ En \cdep{}, \cbfl{} y \cbpf{} el producto casi no se mueve. Por ejemplo, en \cde
 
 En \cpdm{} y \cpfl{}, que son el mismo canal, también, salvo en $n = 4$ y $n = 9$. Son justo los casos en que la flecha de mayorización no se rompe en el estado marcado sino por la cola de la distribución, así que la cuenta no tiene por qué valer.
 
-\Camp{} es el que más se aleja\borradovioleta{. En} \cambiovioleta{, y es que en} $n$ de $7$ a $9$ se rompe en la segunda iteración y no en la última, así que ahí la cuenta tampoco tiene por qué valer.
+\Camp{} es el que más se aleja\borradoamarillo{. En} \cambioamarillo{, y es que en} $n$ de $7$ a $9$ se rompe en la segunda iteración y no en la última, así que ahí la cuenta tampoco tiene por qué valer.
 
-Con ruido por compuerta pasa lo mismo, tomando como $a$ la cantidad de compuertas por iteración. El producto varía como mucho un $29\%$ entre tamaños, mientras que $\dmaj$ cambia cientos de veces.
+Con ruido por compuerta pasa lo mismo, tomando como $a$ la cantidad de compuertas por iteración. El producto varía como mucho un \borradovioleta{$29\%$} \cambiovioleta{$30\%$} entre tamaños, mientras que $\dmaj$ cambia \borradovioleta{cientos de veces} \cambiovioleta{unas cien veces}.
 
 Entonces el zigzag no tiene que ver con el tamaño del problema, sino con cuánto le suma la última iteración al estado marcado.
 
 \subsection{La distancia entre las dos flechas}
 \label{sec:coherencia-aguanta}
 
-En los dos modelos pasa lo mismo\borradovioleta{. En} \cambiovioleta{, en} los $19$ casos en que se rompe la flecha de coherencia\borradovioleta{,} la de mayorización ya se había roto antes, y \cdep{}, \cbfl{} y \cbpf{} no la rompen nunca. Sin ruido las dos flechas van juntas por el Teorema~\ref{teo:flechas-equivalentes}, y con ruido se separan, pero siempre para el mismo lado.
+En los dos modelos pasa lo mismo\borradoamarillo{. En} \cambioamarillo{, en} los $19$ casos en que se rompe la flecha de coherencia\borradoamarillo{,} la de mayorización ya se había roto antes, y \cdep{}, \cbfl{} y \cbpf{} no la rompen nunca. Sin ruido las dos flechas van juntas por el Teorema~\ref{teo:flechas-equivalentes}, y con ruido se separan, pero siempre para el mismo lado.
 
-La razón está en \borradovioleta{el ruido. Los} \cambiovioleta{que los} seis canales de la Sección~\ref{sec:modelos-ruido} son operaciones incoherentes, porque cada uno de sus operadores de Kraus manda un estado de la base a otro estado de la base, a lo sumo multiplicado por un número. Por ejemplo, \cbfl{} cambia $|0\rangle$ por $|1\rangle$, \cpfl{} solo le cambia el signo a $|1\rangle$, y \camp{} manda $|1\rangle$ a $|0\rangle$. Y como vimos en la Sección~\ref{sec:flecha-coherencia}, con una operación incoherente la coherencia no puede crecer.
+La razón está en \borradoamarillo{el ruido. Los} \cambioamarillo{que los} seis canales de la Sección~\ref{sec:modelos-ruido} son operaciones incoherentes, porque cada uno de sus operadores de Kraus manda un estado de la base a otro estado de la base, a lo sumo multiplicado por un número. Por ejemplo, \cbfl{} cambia $|0\rangle$ por $|1\rangle$, \cpfl{} solo le cambia el signo a $|1\rangle$, y \camp{} manda $|1\rangle$ a $|0\rangle$. Y como vimos en la Sección~\ref{sec:flecha-coherencia}, con una operación incoherente la coherencia no puede crecer.
 
-Entonces el ruido empuja a las dos flechas para lados distintos. A la de coherencia la ayuda, porque siempre baja la coherencia, que es justo lo que esa flecha pide. A la de mayorización la perjudica, porque desparrama la probabilidad, que es lo contrario de concentrarla.
+Entonces el ruido empuja a las dos flechas para lados distintos. A la de coherencia la ayuda, porque siempre baja la coherencia, que es justo lo que esa flecha pide. A la de mayorización la perjudica, porque \cambiovioleta{en general} desparrama la probabilidad, que es lo contrario de concentrarla.
 
-Así que la flecha de coherencia solo se puede romper si la iteración de Grover, actuando sobre un estado que ya no es puro, deja más coherencia de la que había. Y cuando pasa, pasa por muy poco y siempre en la última iteración. En los $19$ casos la coherencia sube entre $10^{-6}$ y $10^{-3}$. Por ejemplo, con \cpfl{} por iteración y $n = 6$ pasa de $0.0785$ a $0.0786$.
+Así que la flecha de coherencia solo se puede romper si la iteración de Grover, actuando sobre un estado que ya no es puro, deja más coherencia de la que había. Y \borradovioleta{cuando pasa, pasa} \cambiovioleta{en $\dcoh$, donde se rompe por primera vez, se rompe} por muy poco y siempre en la última iteración. En los $19$ casos la coherencia sube entre $10^{-6}$ y $10^{-3}$. Por ejemplo, con \cpfl{} por iteración y $n = 6$ pasa de $0.0785$ a $0.0786$.
 
-Esto encaja con lo que se sabe de Grover. La coherencia se va gastando a medida que el algoritmo concentra la probabilidad en el estado marcado \cite{shi2017coherence}, y Pan, Situ y Zheng mostraron que la probabilidad de éxito y la coherencia normalizada suman aproximadamente $1$, con ruido o sin ruido \cite{pan2022complementarity}. O sea, la coherencia baja porque la probabilidad de éxito sube, y en la última iteración, que es la que menos le suma al estado marcado, es donde menos tiene que bajar.
+Esto encaja con lo que se sabe de Grover. La coherencia se va gastando a medida que el algoritmo concentra la probabilidad en el estado marcado \cite{shi2017coherence}, y Pan, Situ y Zheng mostraron que \cambiovioleta{sin ruido} la probabilidad de éxito y la coherencia normalizada suman aproximadamente $1$\borradovioleta{, con ruido o sin ruido} \cite{pan2022complementarity}. O sea, la coherencia baja porque la probabilidad de éxito sube, y en la última iteración, que es la que menos le suma al estado marcado, es donde menos tiene que bajar.
 
 El orden también vale iteración por iteración, salvo con un canal. Con los cinco canales unitales, en los dos modelos y en todos los tamaños, no hay una sola iteración en la que la flecha de mayorización se cumpla y la coherencia suba. Cada vez que la coherencia sube en una iteración, en esa misma iteración la mayorización ya estaba rota.
 
-La excepción es \camp{}\borradovioleta{. Con ruido por compuerta hay} \cambiovioleta{, que con ruido por compuerta tiene} iteraciones donde la mayorización se cumple y la coherencia sube, en todos los tamaños. Por ejemplo, en $n = 7$ pasa en un tercio de todas las iteraciones del barrido grueso, contando todos los $\delta$. Con ruido por iteración pasa solo en $n = 9$.
+La excepción es \camp{}\borradoamarillo{. Con ruido por compuerta hay} \cambioamarillo{, que con ruido por compuerta tiene} iteraciones donde la mayorización se cumple y la coherencia sube, en todos los tamaños. Por ejemplo, en $n = 7$ pasa en un tercio de todas las iteraciones del barrido grueso, contando todos los $\delta$. Con ruido por iteración pasa solo en $n = 9$.
 
-Una explicación posible sale de la Sección~\ref{sec:compuerta-coherencia}\borradovioleta{. El} \cambiovioleta{, donde vimos que el} punto fijo de \camp{} es $|0\cdots0\rangle$, que es la distribución más concentrada que hay, así que con ese canal la distribución se puede concentrar por el ruido y no por la iteración.
+Una explicación posible sale de la Sección~\ref{sec:compuerta-coherencia}\borradoamarillo{. El} \cambioamarillo{, donde vimos que el} punto fijo de \camp{} es $|0\cdots0\rangle$, que es la distribución más concentrada que hay, así que con ese canal la distribución se puede concentrar por el ruido y no por la iteración.
