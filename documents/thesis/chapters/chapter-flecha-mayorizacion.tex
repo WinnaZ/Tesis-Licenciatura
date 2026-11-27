@@ -6,7 +6,7 @@ En el Capítulo~\ref{chap:marco-teorico} vimos que a cada estado de $n$ qubits l
 \section{Flecha de Mayorización}
 \label{sec:flecha-mayorizacion}
 
-La idea es de Latorre y Martín-Delgado, que se preguntaron cómo va cambiando la distribución de probabilidad del estado paso a paso\cambioamarillo{ en un algoritmo cuántico} \cite{latorre2002majorization}. Lo que encontraron es que, en \borradoamarillo{todos los algoritmos cuánticos eficientes que se conocían hasta ese momento} \cambioamarillo{los algoritmos cuánticos eficientes que estudiaron, como Grover y los de estimación de fase, entre ellos el de Shor}, la distribución se va concentrando, y no de cualquier manera, sino que cada paso mayoriza al anterior. A eso lo llamamos la \emph{flecha de mayorización}, porque el orden en el que avanza el algoritmo es el mismo que el orden que da la mayorización. \cambioamarillo{Más adelante se vio que no es un principio universal, porque la flecha también aparece en algoritmos que no son eficientes, así que en todo caso sería una condición necesaria, pero no suficiente \cite{orus2004systematic}.}
+La idea es de Latorre y Martín-Delgado, que se preguntaron cómo va cambiando la distribución de probabilidad del estado paso a paso \cambioamarillo{en un algoritmo cuántico} \cite{latorre2002majorization}. Lo que encontraron es que, en \borradoamarillo{todos los algoritmos cuánticos eficientes que se conocían hasta ese momento} \cambioamarillo{los algoritmos cuánticos eficientes que estudiaron, como Grover y los de estimación de fase, entre ellos el de Shor}, la distribución se va concentrando, y no de cualquier manera, sino que cada paso mayoriza al anterior. A eso lo llamamos la \emph{flecha de mayorización}, porque el orden en el que avanza el algoritmo es el mismo que el orden que da la mayorización. \cambioamarillo{Más adelante se vio que no es un principio universal, porque la flecha también aparece en algoritmos que no son eficientes, así que en todo caso sería una condición necesaria, pero no suficiente \cite{orus2004systematic}.}
 
 Para tener la intuición, pensemos en ordenar la ropa del armario. Supongamos que arranca un $60\%$ ordenado y que queremos terminar con todo $100\%$ ordenado. Lo primero que solemos hacer es sacar toda la ropa y tirarla arriba de la cama, así que si alguien entra justo en ese momento se encuentra con todo mucho más desordenado que al principio. Recién después, prenda por prenda, vamos doblando y guardando hasta llegar al $100\%$. Ese algoritmo no tiene flecha de mayorización, porque pasa por estados que están peor que el inicial. Los que sí la tienen son los que en cada paso nos acercan a la solución, o como mucho nos dejan igual, pero nunca nos alejan.
 
@@ -18,7 +18,7 @@ p^m \prec p^{m+1} \qquad \forall\, m = 0, 1, \dots, T-1.
 \]
 \end{definicion}
 
-Como la mayorización es transitiva, de acá sale que \borradoamarillo{$p^0 \prec p^T$} \cambioamarillo{$p^m \prec p^T$ para todo $m$}, o sea que el estado final está más concentrado que el inicial\cambioamarillo{ y que todos los intermedios}. Pero la flecha dice algo más fuerte, que la concentración crece paso a paso y nunca retrocede. En términos de curvas de Lorenz, es que la curva de cada paso queda por encima de la del paso anterior.
+Como la mayorización es transitiva, de acá sale que \borradoamarillo{$p^0 \prec p^T$} \cambioamarillo{$p^m \prec p^T$ para todo $m$}, o sea que el estado final está más concentrado que el inicial \cambioamarillo{y que todos los intermedios}. Pero la flecha dice algo más fuerte, que la concentración crece paso a paso y nunca retrocede. En términos de curvas de Lorenz, es que la curva de cada paso queda por encima de la del paso anterior.
 
 ¿Y para qué nos sirve esto? La flecha es una forma de mirar si un algoritmo está funcionando mientras corre, paso por paso, sin esperar al resultado final. Además es una condición más fuerte que mirar la entropía, porque si un paso mayoriza al anterior entonces la entropía baja, pero que la entropía baje no alcanza para que haya mayorización.
 
@@ -99,9 +99,26 @@ En la Sección~\ref{sec:coherencia-cuantica} vimos que la superposición uniform
 
 La pregunta es si se la gasta de a poco, sin recuperar nunca nada, igual que la distribución se va concentrando sin retroceder en la flecha de mayorización.
 
+\cambioamarillo{Para medir cuánta coherencia se gasta nos hace falta una idea más. Volviendo a las monedas, hay operaciones que nunca hacen girar una moneda que ya cayó, o sea, que si les damos un estado incoherente devuelven otro estado incoherente. Pueden mover la probabilidad de un resultado a otro, pero no pueden crear coherencia.}
+
+\cambioamarillo{Formalmente, un canal cuántico (Definición~\ref{def:canal-cuantico}) es una \emph{operación incoherente} si cada uno de sus operadores de Kraus manda estados incoherentes a estados incoherentes \cite{baumgratz2014quantifying}. Como cada operador de Kraus es uno de los resultados posibles del canal, esto quiere decir que ninguno de ellos crea coherencia.}
+
+\cambioamarillo{Lo que hace útiles a estas operaciones es que nos dicen qué quiere decir medir coherencia. Una medida de coherencia tiene que valer cero en los estados que no tienen coherencia, y no puede crecer cuando aplicamos una operación incoherente, porque esas operaciones no crean coherencia.}
+
+\begin{definicion}[Medida de coherencia \cite{baumgratz2014quantifying}]
+\label{def:medida-coherencia}
+\cambioamarillo{Una \emph{medida de coherencia} es una función $C$ que a cada estado $\rho$ le asigna un número $C(\rho) \geq 0$, que vale $0$ en los estados incoherentes y que no crece con operaciones incoherentes, es decir,}
+\[
+C\big(\Lambda(\rho)\big) \leq C(\rho)
+\]
+\cambioamarillo{para toda operación incoherente $\Lambda$.}
+\end{definicion}
+
+\cambioamarillo{La norma $\ell_1$ de la Definición~\ref{def:coherencia-l1} es un ejemplo de medida de coherencia~\cite{baumgratz2014quantifying}.}
+
 \begin{definicion}[Flecha de coherencia \cite{marino2026majorization}]
 \label{def:flecha-coherencia}
-Sea un algoritmo cuántico que pasa por los estados $|\Psi_m\rangle$, con $m = 0, 1, \dots, T$, sea $\rho_m$ la matriz de densidad del paso $m$, y sea $C$ una medida de coherencia. Decimos que el algoritmo tiene una \emph{flecha de coherencia} para $C$ si
+Sea un algoritmo cuántico que pasa por los estados $|\Psi_m\rangle$, con $m = 0, 1, \dots, T$, sea $\rho_m$ la matriz de densidad del paso $m$, y sea $C$ una medida de coherencia \cambioamarillo{(Definición~\ref{def:medida-coherencia})}. Decimos que el algoritmo tiene una \emph{flecha de coherencia} para $C$ si
 \[
 C(\rho_m) \geq C(\rho_{m+1}) \qquad \forall\, m = 0, 1, \dots, T-1.
 \]
@@ -109,18 +126,18 @@ C(\rho_m) \geq C(\rho_{m+1}) \qquad \forall\, m = 0, 1, \dots, T-1.
 
 Es la misma idea que la flecha de mayorización, pero mirando la coherencia en lugar de la distribución. Y va para el otro lado, la concentración sube paso a paso y la coherencia baja.
 
-Para conectar las dos flechas nos hace falta una idea más. Volviendo a las monedas, hay operaciones que nunca hacen girar una moneda que ya cayó, o sea, que si les damos un estado incoherente devuelven otro estado incoherente. Pueden mover la probabilidad de un resultado a otro, pero no pueden crear coherencia.
+\borradoamarillo{Para conectar las dos flechas nos hace falta una idea más. Volviendo a las monedas, hay operaciones que nunca hacen girar una moneda que ya cayó, o sea, que si les damos un estado incoherente devuelven otro estado incoherente. Pueden mover la probabilidad de un resultado a otro, pero no pueden crear coherencia.}
 
-Formalmente, un canal cuántico (Definición~\ref{def:canal-cuantico}) es una \emph{operación incoherente} si cada uno de sus operadores de Kraus manda estados incoherentes a estados incoherentes \cite{baumgratz2014quantifying}. Como cada operador de Kraus es uno de los resultados posibles del canal, esto quiere decir que ninguno de ellos crea coherencia.
+\borradoamarillo{Formalmente, un canal cuántico (Definición~\ref{def:canal-cuantico}) es una \emph{operación incoherente} si cada uno de sus operadores de Kraus manda estados incoherentes a estados incoherentes \cite{baumgratz2014quantifying}. Como cada operador de Kraus es uno de los resultados posibles del canal, esto quiere decir que ninguno de ellos crea coherencia.}
 
-Lo que hace útiles a estas operaciones es que la coherencia no puede crecer con ellas. De hecho, una de las cosas que se le piden a una medida de coherencia es que nunca crezca al aplicar una operación incoherente, y $C_{\ell_1}$ lo cumple.
+\borradoamarillo{Lo que hace útiles a estas operaciones es que la coherencia no puede crecer con ellas. De hecho, una de las cosas que se le piden a una medida de coherencia es que nunca crezca al aplicar una operación incoherente, y $C_{\ell_1}$ lo cumple.}
 
 \begin{teorema}[Flecha de mayorización y flecha de coherencia \cite{marino2026majorization}]
 \label{teo:flechas-equivalentes}
 Sea un algoritmo cuántico que pasa por estados puros $|\Psi_0\rangle, \dots, |\Psi_T\rangle$. Las siguientes tres afirmaciones son equivalentes. \\
 (i) El algoritmo tiene flecha de mayorización. \\
 (ii) Cada paso $|\Psi_m\rangle \to |\Psi_{m+1}\rangle$ se puede hacer con una operación incoherente. \\
-(iii) El algoritmo tiene flecha de coherencia para toda medida de coherencia que no crece con operaciones incoherentes.
+(iii) El algoritmo tiene flecha de coherencia para toda medida de coherencia\borradoamarillo{ que no crece con operaciones incoherentes}.
 \end{teorema}
 
 La parte más importante es que (i) y (ii) son equivalentes, y eso sale de un resultado de Du, Bai y Guo \cite{du2015conditions}. Para estados puros, se puede pasar de $|\Psi_m\rangle$ a $|\Psi_{m+1}\rangle$ con una operación incoherente si y solo si la distribución del segundo mayoriza a la del primero,
@@ -129,7 +146,7 @@ p^m \prec p^{m+1}.
 \]
 O sea, concentrar la distribución es exactamente lo que se puede hacer sin crear coherencia.
 
-Que (ii) implica (iii) sale directo. Si cada paso es una operación incoherente, ninguna medida que no crece con esas operaciones puede crecer en ningún paso.
+Que (ii) implica (iii) sale directo. Si cada paso es una operación incoherente, ninguna medida \borradoamarillo{que no crece con esas operaciones} \cambioamarillo{de coherencia} puede crecer en ningún paso.
 
 Y para volver de (iii) a (i) se usa que, para estados puros, las sumas parciales de la distribución ordenada, cambiadas de signo, también son medidas de ese tipo. Si todas ellas bajan en cada paso, todas las sumas parciales suben, y eso es justo que cada paso mayoriza al anterior.
 

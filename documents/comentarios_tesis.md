@@ -238,10 +238,10 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **4.4** · pág. 43 · nota al final de la flecha de mayorización, debajo de «Todo esto vale para el Grover ideal, sin ruido [10].»
   > Aca no faltaria la flecha en QFT?
 
-- [ ] **4.5** **[gbell]** · pág. 44 · justo antes de la Definición 4.2 («sin retroceder en la flecha de mayorización.»)
+- [x] **4.5** **[gbell]** · pág. 44 · justo antes de la Definición 4.2 («sin retroceder en la flecha de mayorización.»)
   > Acá, en algún lugar, creo que falta introducir un poco mejor qué entendemos por una medida de coherencia en general. En la sección 2.3 definiste directamente la norma l1, pero no explicaste que una propiedad fundamental de las medidas de coherencia es la monotonía bajo operaciones incoherentes. Entonces acá aparece C como una medida arbitraria y esa propiedad se usa enseguida en el teorema, sin haber sido presentada formalmente. Agregaría un párrafo breve antes de la Definición 4.2 que introduzca las medidas de coherencia en general y su propiedad de monotonía, aclarando que la norma l1 es un ejemplo. Me explico mejor, hace falta explicar que una medida de coherencia es "buena" si es monótona respecto de la transformaciones incoherentes. Porque esas son las medidas que dan sentido al teorema después.
 
-- [ ] **4.6** **[gbell]** · pág. 44 · en el teorema, «El algoritmo tiene flecha de coherencia para toda medida de coherencia que no crece con operaciones incoherentes.»
+- [x] **4.6** **[gbell]** · pág. 44 · en el teorema, «El algoritmo tiene flecha de coherencia para toda medida de coherencia que no crece con operaciones incoherentes.»
   > Esto es lo que mencionaba antes, pero explicarlo dentro del mismo teorema me parece que complica la lectura
 
 - [ ] **4.7** · pág. 45 · nota al final de la flecha de coherencia, debajo de «Igual que con la flecha de mayorización, todo esto vale para estados puros, o sea, para el Grover ideal.»
