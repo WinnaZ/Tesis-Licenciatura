@@ -298,7 +298,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **6.1** · pág. 66 · título de la Sección 6.2, Dónde metemos el ruido
   > por que no hace un grafico como en Grover de donde esta el ruido?
 
-- [ ] **6.2** · pág. 66 · «En Grover la flecha se rompe en la última iteración porque es la que menos le suma al estado marcado, o sea que hay un paso más débil que los demás y el ruido lo encuentra.»
+- [x] **6.2** · pág. 66 · «En Grover la flecha se rompe en la última iteración porque es la que menos le suma al estado marcado, o sea que hay un paso más débil que los demás y el ruido lo encuentra.»
   > esto estrai bueno que lo muestres con lagun graficp en la capitulo anterror
 
 - [ ] **6.3** · pág. 66 · «el criterio de Gawron cuenta cuántas veces hay que repetir una búsqueda no estructurada para tener confianza en el resultado, y eso no tiene análogo acá.»
