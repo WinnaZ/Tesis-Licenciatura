@@ -63,7 +63,19 @@ que es la cota conocida de la estimación de fase.
 
 Acá hay un solo modelo. El circuito de la QFT procesa un qubit por vez, y después de cada uno de esos pasos se aplica el canal una vez sobre cada qubit. Son $n$ pasos y $n$ aplicaciones en cada paso.
 
-La capa de \textcolor{qnavy}{SWAP} del final queda sin ruido, porque el canal va adentro del bucle de pasos de qubit.
+La capa de \textcolor{qnavy}{SWAP} del final queda sin ruido, porque el canal va adentro del bucle de pasos de qubit. \cambioamarillo{En la Figura~\ref{fig:qft-ruido} está el circuito con $n = 3$.}
+
+\begin{figure}[H]
+  \centering
+  \cambioimagen{%
+  \begin{quantikz}[row sep={0.9cm,between origins}, column sep=0.4cm]
+    \lstick[3]{$|\psi\rangle$} & \gate{\PH}\gategroup[3,steps=3,style={dashed,rounded corners,inner xsep=3pt}]{paso 1} & \gate{R_2} & \gate{R_3} & \gate[3,style={draw=qcrimson, fill=qcrimson!8, minimum width=1.1cm}]{\canal_\delta^{\otimes 3}} & \qw\gategroup[3,steps=2,style={dashed,rounded corners,inner xsep=3pt}]{paso 2} & \qw & \gate[3,style={draw=qcrimson, fill=qcrimson!8, minimum width=1.1cm}]{\canal_\delta^{\otimes 3}} & \qw\gategroup[3,steps=1,style={dashed,rounded corners,inner xsep=3pt}]{paso 3} & \gate[3,style={draw=qcrimson, fill=qcrimson!8, minimum width=1.1cm}]{\canal_\delta^{\otimes 3}} & \swap{2} & \qw \\
+    & \qw & \ctrl{-1} & \qw & & \gate{\PH} & \gate{R_2} & & \qw & & \qw & \qw \\
+    & \qw & \qw & \ctrl{-2} & & \qw & \ctrl{-1} & & \gate{\PH} & & \targX{} & \qw
+  \end{quantikz}}
+  \caption{\cambioamarillo{Ruido en la QFT, con $n = 3$. El canal $\canal_\delta$ se aplica sobre todos los qubits después de cada paso, y la capa de SWAP del final queda sin ruido.}}
+  \label{fig:qft-ruido}
+\end{figure}
 
 \bloque[qnavy]{Qué esperamos que le pase a la flecha}
 Antes de mirar los números conviene decir qué esperamos. En Grover la flecha se rompe en la última iteración porque es la que menos le suma al estado marcado, o sea que hay un paso más débil que los demás y el ruido lo encuentra. La QFT no tiene esa forma. Cada paso duplica la probabilidad del elemento más probable, así que ningún paso es el flojo, y lo esperable es que aguante más ruido que Grover.
