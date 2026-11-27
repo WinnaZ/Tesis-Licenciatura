@@ -204,7 +204,10 @@ class PlotNoiseRobustness(Grapher):
         algo = {'qft': 'QFT'}.get(algo, algo.title())
         title = ax.set_title(f'{algo} ($n={n_str}$) noise robustness comparison', fontsize=self._fs(fig, 34))
         xlabel = ax.set_xlabel(rf'{self._results[0].rate_label} error rate $\delta$', fontsize=self._fs(fig, 28))
-        ylabel = ax.set_ylabel('maximum success probability', fontsize=self._fs(fig, 28))
+        # the QFT has no marked element: what is plotted is the most likely element at the
+        # end, which with enough noise stops being the right answer
+        what = 'most likely element probability' if algo == 'QFT' else 'maximum success probability'
+        ylabel = ax.set_ylabel(what, fontsize=self._fs(fig, 28))
         ax.tick_params(labelsize=self._fs(fig, 30))
         ax.set_ylim(0, 1.05)
         ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
