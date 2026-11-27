@@ -27,6 +27,17 @@ def _noise_color(noise_type: str, index: int = 0) -> str:
     return _NOISE_COLORS.get(noise_type, _FALLBACK_COLORS[index % len(_FALLBACK_COLORS)])
 
 
+def _channel_shades(noise_type: str, deltas) -> list:
+    """Colors for the curves of one channel at several δ: black for δ = 0, and the channel
+    color from 40 % to full as δ grows, like the light and dark arrows of the thesis tables."""
+    from matplotlib.colors import to_rgb
+    base = np.array(to_rgb(_noise_color(noise_type)))
+    noisy = sorted({float(d) for d in deltas if float(d) > 0})
+    ts = np.linspace(0.4, 1.0, len(noisy)) if len(noisy) > 1 else [1.0]
+    shade = {d: tuple(1 - t * (1 - base)) for d, t in zip(noisy, ts)}
+    return [(0.0, 0.0, 0.0) if float(d) == 0 else shade[float(d)] for d in deltas]
+
+
 def _delta_label(value: float) -> str:
     """A critical δ with enough decimals to be worth reading.
 

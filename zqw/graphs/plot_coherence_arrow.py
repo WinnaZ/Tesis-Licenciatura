@@ -2,6 +2,7 @@ import numpy as np
 
 from graphs.grapher import Grapher
 from graphs.plot_majorization import PlotMajorization, _SnapHandler
+from graphs.plot_noise_robustness import _channel_shades
 from models.run_history import MultiRunHistory
 
 # a step breaks the coherence arrow when the normalized l1 coherence grows by more than this
@@ -20,7 +21,7 @@ class PlotCoherenceArrow(Grapher):
     name = 'coherence_arrow'
 
     def __init__(self, result, source_name: str = '', o: str | None = None,
-                 d: str = '', names: str = '', title: str = ''):
+                 d: str = '', names: str = '', title: str = '', palette: str = 'viridis'):
         if not isinstance(result, MultiRunHistory) or not str(d):
             raise ValueError('coherence_arrow needs a sweep and d=δ1,δ2,...')
         deltas = np.asarray(result.delta_values, dtype=float)
@@ -32,6 +33,12 @@ class PlotCoherenceArrow(Grapher):
         if len(self._labels) != len(runs):
             raise ValueError(f'names has {len(self._labels)} labels for {len(runs)} curves')
         self._title = title
+        # 'channel' draws δ = 0 in black and the rest in shades of the channel color
+        if palette not in ('viridis', 'channel'):
+            raise ValueError(f"palette must be viridis or channel, got {palette!r}")
+        self._colors = _channel_shades(result.noise_type, [deltas[i] for i in picked]) if palette == 'channel' else None
+        # the QFT sweeps are per step, not per iteration
+        self._xlabel = 'Step k' if getattr(result, 'rate_label', '') == 'per-step' else 'Iteration k'
 
     def plot(self) -> None:
         import matplotlib.pyplot as plt
@@ -39,7 +46,7 @@ class PlotCoherenceArrow(Grapher):
 
         K = len(self._curves[0])
         steps = list(range(K))
-        colors = plt.cm.viridis(np.linspace(0, 0.85, len(self._curves)))
+        colors = self._colors or plt.cm.viridis(np.linspace(0, 0.85, len(self._curves)))
 
         fig, ax = plt.subplots(figsize=(8, 5))
         snaps = []   # (c, k, color) of the segments drawn snapped once the layout is final
@@ -52,7 +59,7 @@ class PlotCoherenceArrow(Grapher):
                 else:
                     ax.plot([k - 1, k], [c[k - 1], c[k]], color=color, linewidth=2)
 
-        ax.set_xlabel('Iteration k', fontsize=16)
+        ax.set_xlabel(self._xlabel, fontsize=16)
         ax.set_ylabel(r'$\widetilde{C}_{\ell_1}(\rho_k)$ (normalized coherence)', fontsize=16)
         ax.set_title(self._title or f'Coherence, {self._algo_name} ({self.run_history.n_qubits} qubits)',
                      fontsize=15)
