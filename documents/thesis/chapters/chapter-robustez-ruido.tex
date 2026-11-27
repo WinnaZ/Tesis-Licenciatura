@@ -129,7 +129,7 @@ Para este experimento zqw usa como backend a Aer, el simulador de Qiskit. El cir
 
 Esa última decisión, la de aplicar un canal independiente a cada qubit de la CNOT en lugar de un único canal de dos qubits, hace que el ruido acumulado no sea el mismo que en el trabajo previo \cite{marino2026majorization}. Entonces los umbrales de este capítulo no son directamente comparables con los de ahí, y la diferencia se nota sobre todo en \cdep{}, que es el canal cuya versión de dos qubits más se aparta de aplicar dos veces la de uno.
 
-Para cada valor de $\delta$ se corrió Grover con un solo estado marcado, paso por paso hasta la iteración óptima. Después de cada iteración se guardó la matriz de densidad exacta, sin medir, y de esas matrices salen los tres umbrales. Los parámetros del barrido son los de la siguiente tabla.
+Para cada valor de $\delta$ se corrió Grover con un solo estado marcado, paso por paso hasta la iteración óptima. Después de cada iteración se guardó la matriz de densidad exacta, sin medir, y de esas matrices salen los tres umbrales. Los parámetros del barrido \borradoamarillo{son los de la siguiente tabla} \cambioamarillo{están en la Tabla~\ref{tab:parametros-por-compuerta}}.
 
 \begin{table}[H]
   \centering
@@ -148,7 +148,7 @@ Para cada valor de $\delta$ se corrió Grover con un solo estado marcado, paso p
   \label{tab:parametros-por-compuerta}
 \end{table}
 
-De cada tamaño hace falta tener a mano tres números, que son los mismos para los dos modelos de ruido. Cuántas iteraciones hace Grover, con qué probabilidad acierta sin ruido, y $\pmin$, la probabilidad con la que tiene que acertar para tener ventaja. Están en la tabla de abajo.
+De cada tamaño hace falta tener a mano tres números, que son los mismos para los dos modelos de ruido. Cuántas iteraciones hace Grover, con qué probabilidad acierta sin ruido, y $\pmin$, la probabilidad con la que tiene que acertar para tener ventaja. Están en la \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:tamanos}}.
 
 \begin{table}[H]
   \centering
@@ -189,7 +189,7 @@ Empecemos por un caso, $n = 6$. Primero se corrió el barrido grueso, todo el ra
 
 Para este tamaño los umbrales de mayorización caen entre $7.9 \cdot 10^{-5}$ y $4.0 \cdot 10^{-4}$, y los de ventaja entre $3.4 \cdot 10^{-4}$ y $1.6 \cdot 10^{-3}$. O sea que todo lo que estamos analizando pasa en el primer $0.6\%$ del rango, que con paso $10^{-4}$ son dieciséis puntos de grilla.
 
-Entonces se volvió a correr el mismo barrido ahí, sobre $\delta$ de $0$ a $0.005$ y con paso $10^{-6}$, cien veces más fino. En la tabla de abajo está cuánto tardó cada barrido.
+Entonces se volvió a correr el mismo barrido ahí, sobre $\delta$ de $0$ a $0.005$ y con paso $10^{-6}$, cien veces más fino. En la \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:tiempos-por-compuerta}} está cuánto tardó cada barrido.
 
 \begin{table}[H]
   \centering
@@ -244,9 +244,9 @@ Las curvas tienen quiebres, y cada quiebre es un valor de $\delta$ donde la mejo
 \subsection{Todos los tamaños}
 \label{sec:compuerta-tamanos}
 
-La tabla de abajo tiene los tres umbrales de todos los tamaños. En cada canal están uno debajo del otro, así que en cada columna se puede comparar directamente el $\dmaj$ con el $\dadv$ del mismo canal. Si $\dmaj$ es más chico, la flecha de mayorización se rompe antes de que se pierda la ventaja, que es lo que queremos ver. Los casos donde pasa al revés tienen fondo, y ahí la flecha de abajo está partida.
+La \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:por-compuerta}} tiene los tres umbrales de todos los tamaños. En cada canal están uno debajo del otro, así que en cada columna se puede comparar directamente el $\dmaj$ con el $\dadv$ del mismo canal. Si $\dmaj$ es más chico, la flecha de mayorización se rompe antes de que se pierda la ventaja, que es lo que queremos ver. Los casos donde pasa al revés tienen fondo, y ahí la flecha de abajo está partida.
 
-Con este modelo los umbrales son muy chicos, así que en la tabla de abajo están en unidades de $10^{-6}$. Por ejemplo, el $920$ de \cdep{} en $n = 4$ quiere decir que la flecha de mayorización se rompe con
+Con este modelo los umbrales son muy chicos, así que \borradoamarillo{en la tabla de abajo} \cambioamarillo{ahí} están en unidades de $10^{-6}$. Por ejemplo, el $920$ de \cdep{} en $n = 4$ quiere decir que la flecha de mayorización se rompe con
 \[
 \delta = 920 \cdot 10^{-6} = 0.00092.
 \]
@@ -352,7 +352,7 @@ Y cuanto más ruido se le mete, más alto queda ese piso. Con \camp{} la coheren
 
 Para este experimento zqw aplica los seis canales con sus operadores de Kraus de la Sección~\ref{sec:modelos-ruido}, una vez sobre cada qubit al final de cada iteración. Igual que en el otro modelo, después de cada iteración se guardó la matriz de densidad exacta.
 
-Acá el canal se aplica muchas menos veces, así que los umbrales son mucho más grandes y alcanza con un solo barrido. Los parámetros están en la siguiente tabla.
+Acá el canal se aplica muchas menos veces, así que los umbrales son mucho más grandes y alcanza con un solo barrido. Los parámetros están en la \borradoamarillo{siguiente tabla} \cambioamarillo{Tabla~\ref{tab:parametros-por-iteracion}}.
 
 \begin{table}[H]
   \centering
@@ -386,7 +386,7 @@ La figura de abajo muestra el mismo caso que antes, $n = 6$, ahora con ruido por
 
 Las curvas caen mucho más despacio que con ruido por compuerta, y los umbrales quedan entre $0.006$ y $0.19$. \Cpdm{} vuelve a ser la que más tarda en caer, por la misma razón de escala que con ruido por compuerta.
 
-La tabla de abajo tiene los tres umbrales, ordenados igual que con ruido por compuerta. En cada columna hay que comparar el $\dmaj$ de cada canal con el $\dadv$ que tiene abajo, y con fondo y la flecha partida están los casos donde la ventaja se pierde primero.
+La \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:por-iteracion}} tiene los tres umbrales, ordenados igual que con ruido por compuerta. En cada columna hay que comparar el $\dmaj$ de cada canal con el $\dadv$ que tiene abajo, y con fondo y la flecha partida están los casos donde la ventaja se pierde primero.
 
 \begin{table}[H]
   \centering
@@ -496,7 +496,7 @@ Con ruido por compuerta los umbrales dan mucho más chicos que con ruido por ite
 \]
 veces más chico.
 
-Lo que se midió está en la tabla de abajo. Cada número es cuántas veces más chico dio $\dmaj$ con ruido por compuerta que con ruido por iteración. Por ejemplo, el $191$ de \cdep{} en $n = 9$ quiere decir que por compuerta la flecha se rompe con $191$ veces menos ruido.
+Lo que se midió está en la \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:factor-modelos}}. Cada número es cuántas veces más chico dio $\dmaj$ con ruido por compuerta que con ruido por iteración. Por ejemplo, el $191$ de \cdep{} en $n = 9$ quiere decir que por compuerta la flecha se rompe con $191$ veces menos ruido.
 
 La primera fila es la cuenta de recién hecha para cada $n$, o sea lo que tendría que dar si lo único que importara fuera cuántas veces se aplica el canal.
 
@@ -542,7 +542,7 @@ donde $c$ es un número que depende del canal pero no de $n$.
 
 Lo que hace el zigzag es $g$. La cantidad de iteraciones tiene que ser un número entero, y según $n$ la última iteración cae más cerca o más lejos del máximo de la probabilidad, así que le suma más o menos. En $n = 5$ y $n = 7$ la última iteración suma más que en los tamaños de al lado, y por eso ahí la flecha aguanta más.
 
-Para comprobarlo alcanza con calcular $\dmaj \, a / g$, que tendría que dar siempre el mismo $c$. La tabla de abajo lo muestra con ruido por iteración, donde $a = n$.
+Para comprobarlo alcanza con calcular $\dmaj \, a / g$, que tendría que dar siempre el mismo $c$. La \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:ley-escala}} lo muestra con ruido por iteración, donde $a = n$.
 
 \begin{table}[H]
   \centering

@@ -253,7 +253,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 
 ## Capítulo 5 · Robustez de las Flechas en Grover con Ruido
 
-- [ ] **5.1** · pág. 50 · Tabla 5.1 (parámetros del barrido con ruido por compuerta)
+- [x] **5.1** · pág. 50 · Tabla 5.1 (parámetros del barrido con ruido por compuerta)
   > igual q con las figuras todas la tablas tiene que ser refeerenceadas en el texto
 
 - [ ] **5.2** · pág. 50 · «que son los mismos para los dos modelos de ruido.»
@@ -266,8 +266,18 @@ El Capítulo 1 y el apéndice no tienen comentarios.
   > cuanto vale C?
 
 - [ ] **5.5** · pág. 51 · Figura 5.3, nota sobre los puntos pegados a $\delta = 0$
-  > que son estos puntos, capaz te convien hacer un inset (zoom mas adelante se entiende mejor)
+  > esto en realidad no tiene mucha gracia mostrarlo, directamente hablemos del experimento con el zoom
 
+- [ ] **5.5.1** . cap 5 
+- > analizar que esta pasando en el rango entre que se rompe la mayorizacion pero no la ventaja. Pararse en ese punto y graficar las curvas de lorenz de uno o dos ruidos. Elegir la curva antes de que rompa, la que se rompe y la de despues que se rompe.
+
+- [ ] **5.5.2** . pág 51. Titulo 5.3.1 
+- > pensar cambiar anatomia por mecanismo o estudio de ruptura
+
+- [ ] **5.5.3** . 
+- > Vamos a graficar tambien, para 2 modelos de ruido interesantes, fijamos el delta maj  eje y: probabilidad, eje x: paso K.  
+- Subcapitulo autopsia.
+  
 - [ ] **5.6** · pág. 51 · Figura 5.3, segunda nota (sobre las curvas, debajo de la línea de $p_{\min}$)
   > para el pmin ten que decir cuanto vale C
 
