@@ -5,7 +5,7 @@ Todos los números y todos los gráficos de esta tesis salen de zqw (\borradoama
 
 zqw surgió porque resultaba más cómodo y más pedagógico que trabajar con scripts sueltos. Qiskit \cite{qiskit2024} hace el trabajo pesado de simular circuitos, y lo hace muy eficientemente, pero cada prueba terminaba siendo un script nuevo, con su propio armado, su propia simulación y su propio gráfico al final. Entre un script y otro se perdía la idea, y hacía falta un solo lugar donde probar cosas a mano, mirar una corrida paso por paso y volver a dibujar un gráfico sin reescribir el código que lo hizo.
 
-La otra mitad es lo pedagógico. Escribir zqw obligó a separar las ideas en objetos y a decidir cuál es cuál. Un algoritmo es un objeto, un canal de ruido es otro, la historia de una corrida es otro y un gráfico es otro. Cada cosa que se fue aprendiendo quedó guardada ahí como algo que se puede volver a usar, y no como un script que se corrió una vez.
+La otra mitad es lo pedagógico\borradovioleta{. Escribir} \cambiovioleta{, porque escribir} zqw obligó a separar las ideas en objetos y a decidir cuál es cuál. Un algoritmo es un objeto, un canal de ruido es otro, la historia de una corrida es otro y un gráfico es otro. Cada cosa que se fue aprendiendo quedó guardada ahí como algo que se puede volver a usar, y no como un script que se corrió una vez.
 
 Lo que quedó es una terminal interactiva escrita en Python sobre Qiskit. Desde ahí podemos correr un algoritmo, meterle el canal de ruido que queramos, guardar la corrida entera con todos sus pasos y dibujar cualquiera de los gráficos de esta tesis, todo escribiendo comandos de una línea.
 
@@ -91,7 +91,7 @@ Un experimento no sabe nada de ningún algoritmo en particular. Recibe uno ya co
 
 Los canales de ruido son otro objeto intercambiable. Cualquier algoritmo acepta uno, y ni el algoritmo ni el experimento cambian una línea según cuál sea.
 
-Los gráficos cierran la idea. Toda corrida, venga de un algoritmo o de un experimento, devuelve el mismo objeto, la historia de la corrida, que es la lista de los estados por los que se fue pasando. Un gráfico recibe una historia y la dibuja, sin preguntar quién la generó.
+Los gráficos cierran la idea\borradovioleta{. Toda} \cambiovioleta{, y es que toda} corrida, venga de un algoritmo o de un experimento, devuelve el mismo objeto, la historia de la corrida, que es la lista de los estados por los que se fue pasando. Un gráfico recibe una historia y la dibuja, sin preguntar quién la generó.
 
 \needspace{5cm}
 Esos cuatro tipos de objeto tienen cada uno su color, y es el mismo código de colores en toda la terminal. Los comandos van en \zqwcmd{verde}, los algoritmos en \zqwalgo{turquesa}, los experimentos en \zqwexp{violeta} y los gráficos en \zqwgraph{fucsia}. Las tres familias se corren con el mismo comando, así que apretando TAB después de \zqwcmd{run} aparecen las tres juntas, cada una en su color\cambiovioleta{, como se ve en la Figura~\ref{fig:zqw-run-tab}}.

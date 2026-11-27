@@ -149,7 +149,7 @@ p^m \prec p^{m+1}.
 \]
 O sea, concentrar la distribución es exactamente lo que se puede hacer sin crear coherencia.
 
-Que (ii) implica (iii) sale directo. Si cada paso es una operación incoherente, ninguna medida \borradoamarillo{que no crece con esas operaciones} \cambioamarillo{de coherencia} puede crecer en ningún paso.
+Que (ii) implica (iii) sale directo\borradovioleta{. Si} \cambiovioleta{, porque si} cada paso es una operación incoherente, ninguna medida \borradoamarillo{que no crece con esas operaciones} \cambioamarillo{de coherencia} puede crecer en ningún paso.
 
 Y para volver de (iii) a (i) se usa que, para estados puros, las sumas parciales de la distribución ordenada, cambiadas de signo, también son medidas de ese tipo. Si todas ellas bajan en cada paso, todas las sumas parciales suben, y eso es justo que cada paso mayoriza al anterior.
 
@@ -183,7 +183,7 @@ Igual que con la flecha de mayorización, todo esto vale para estados puros, o s
 \subsection{\texorpdfstring{\cambioamarillo{En QFT}}{En QFT}}
 \label{sec:coherencia-en-qft}
 
-\cambioamarillo{Con la QFT pasa lo mismo. Sobre el estado que deja la estimación de fase sus estados son puros y tiene flecha de mayorización (Teorema~\ref{teo:flecha-qft}), así que el Teorema~\ref{teo:flechas-equivalentes} le da también la flecha de coherencia, y se va gastando la coherencia paso a paso. Esto encaja con lo que encontraron Liu, Shang y Zhang, que en Grover, en Deutsch-Jozsa y en Shor la coherencia termina en el mínimo cuando el algoritmo termina bien, y que en Shor el paso que la gasta es justamente la transformada de Fourier~\cite{liu2019coherence}.}
+\cambioamarillo{Lo mismo pasa con la QFT, que sobre el estado que deja la estimación de fase pasa solo por estados puros y tiene flecha de mayorización (Teorema~\ref{teo:flecha-qft}), así que el Teorema~\ref{teo:flechas-equivalentes} le da también la flecha de coherencia, y se va gastando la coherencia paso a paso. Esto encaja con lo que encontraron Liu, Shang y Zhang, que en Grover, en Deutsch-Jozsa y en Shor la coherencia termina en el mínimo cuando el algoritmo termina bien, y que en Shor el paso que la gasta es justamente la transformada de Fourier~\cite{liu2019coherence}.}
 
 \cambioamarillo{En el ejemplo de la Figura~\ref{fig:lorenz-qft}, con $4$ qubits, $C_{\ell_1}$ baja de $15$, que es el máximo para $N = 16$, a $6.44$, y se queda igual en los mismos dos pasos en los que la distribución no cambia.}
 

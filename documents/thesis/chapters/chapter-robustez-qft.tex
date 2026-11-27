@@ -3,12 +3,12 @@
 
 Todo lo del capítulo anterior fue sobre Grover. Ahora vamos a hacer lo mismo con la transformada cuántica de Fourier, que es el otro algoritmo donde Orús, Latorre y Martín-Delgado encontraron la flecha de mayorización \cite{orus2004systematic}.
 
-La pregunta es la misma. Con cuánto ruido se rompe cada flecha, y si las dos se rompen en el mismo orden que en Grover.
+La pregunta es la misma\borradovioleta{. Con} \cambiovioleta{, con} cuánto ruido se rompe cada flecha\borradovioleta{,} y si las dos se rompen en el mismo orden que en Grover.
 
 \section{El estado de entrada}
 \label{sec:qft-entrada}
 
-La QFT no concentra siempre. Sobre un estado de la base computacional devuelve amplitudes de módulo constante, o sea que desparrama la probabilidad en vez de juntarla, y ahí la flecha de mayorización creciente no tiene nada que decir.
+La QFT no concentra siempre\borradovioleta{. Sobre} \cambiovioleta{, y sobre} un estado de la base computacional devuelve amplitudes de módulo constante, o sea que desparrama la probabilidad en vez de juntarla, y ahí la flecha de mayorización creciente no tiene nada que decir.
 
 Donde sí concentra es sobre el estado que le deja la estimación de fase. Ese estado tiene todas las amplitudes del mismo módulo pero con una fase que avanza parejo,
 \[
@@ -39,12 +39,12 @@ En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:lorenz-f
   \label{fig:lorenz-fase}
 \end{figure}
 
-Con la coherencia pasa lo mismo. Los \textcolor{qhadamard}{Hadamard} la llevan de $0$ al máximo, así que también rompen la flecha de coherencia, las controladas no la cambian, y la QFT la gasta.
+Con la coherencia pasa lo mismo\borradovioleta{. Los} \cambiovioleta{, los} \textcolor{qhadamard}{Hadamard} la llevan de $0$ al máximo, así que también rompen la flecha de coherencia, las controladas no la cambian, y la QFT la gasta.
 
 Entonces la flecha de mayorización es una propiedad de la QFT y no del algoritmo que la usa \cite{marino2026majorization}. El algoritmo primero desparrama la probabilidad y después la QFT la junta.
 
 \bloque[qnavy]{La elección de la fase}
-Falta elegir $\varphi$. Con $n$ qubits la QFT puede escribir exactamente las fases de la forma $j/2^n$, así que si $\varphi$ es una de esas, la probabilidad se junta entera en un solo elemento y el algoritmo acierta con probabilidad $1$. Si no, se reparte entre los dos vecinos y el máximo baja.
+Falta elegir $\varphi$\borradovioleta{. Con} \cambiovioleta{, y la elección importa porque con} $n$ qubits la QFT puede escribir exactamente las fases de la forma $j/2^n$, así que si $\varphi$ es una de esas, la probabilidad se junta entera en un solo elemento y el algoritmo acierta con probabilidad $1$. Si no, se reparte entre los dos vecinos y el máximo baja.
 
 Entonces la probabilidad de éxito depende de qué tan lejos cayó $\varphi$ de la grilla, y eso ensuciaría la comparación entre tamaños. Para que no pase, se la eligió justo en el medio entre dos puntos de la grilla,
 \[
@@ -61,7 +61,7 @@ que es la cota conocida de la estimación de fase.
 \section{Dónde metemos el ruido}
 \label{sec:qft-donde-ruido}
 
-Acá hay un solo modelo. El circuito de la QFT procesa un qubit por vez, y después de cada uno de esos pasos se aplica el canal una vez sobre cada qubit. Son $n$ pasos y $n$ aplicaciones en cada paso.
+Acá hay un solo modelo\borradovioleta{. El} \cambiovioleta{, en el que el} circuito de la QFT procesa un qubit por vez\borradovioleta{,} y después de cada uno de esos pasos se aplica el canal una vez sobre cada qubit\borradovioleta{. Son} \cambiovioleta{, o sea que son} $n$ pasos y $n$ aplicaciones en cada paso.
 
 La capa de \textcolor{qnavy}{SWAP} del final queda sin ruido, porque el canal va adentro del bucle de pasos de qubit. \cambioamarillo{En la Figura~\ref{fig:qft-ruido} está el circuito con $n = 3$.}
 
@@ -78,7 +78,7 @@ La capa de \textcolor{qnavy}{SWAP} del final queda sin ruido, porque el canal va
 \end{figure}
 
 \bloque[qnavy]{Qué esperamos que le pase a la flecha}
-Antes de mirar los números conviene decir qué esperamos. En Grover la flecha se rompe en la última iteración porque es la que menos le suma al estado marcado, o sea que hay un paso más débil que los demás y el ruido lo encuentra. La QFT no tiene esa forma. Cada paso duplica la probabilidad del elemento más probable, así que ningún paso es el flojo, y lo esperable es que aguante más ruido que Grover.
+Antes de mirar los números conviene decir qué esperamos. En Grover la flecha se rompe en la última iteración porque es la que menos le suma al estado marcado, o sea que hay un paso más débil que los demás y el ruido lo encuentra. \borradovioleta{La QFT no tiene esa forma. Cada paso duplica} \cambiovioleta{La QFT, en cambio, duplica en cada paso} la probabilidad del elemento más probable, así que ningún paso es el flojo, y lo esperable es que aguante más ruido que Grover.
 
 Hay una diferencia importante con el capítulo anterior\borradoamarillo{. De} \cambioamarillo{, y es que de} la QFT se puede hablar de las dos flechas pero no de la ventaja\borradoamarillo{, porque el criterio de Gawron cuenta cuántas veces hay que repetir una búsqueda no estructurada para tener confianza en el resultado, y eso no tiene análogo acá} \cambioamarillo{, porque el criterio de ventaja cuántica de la Definición~\ref{def:ventaja-cuantica} sirve para cualquier algoritmo del modelo oracular, como Grover, y lo que compara es cuántas veces consultan al oráculo el algoritmo cuántico y el clásico. La QFT no consulta a ningún oráculo y lo que entrega es un estado, no una respuesta que se mide, así que no hay consultas para contar ni una probabilidad de éxito para comparar con $\pmin$.} Entonces en este capítulo hay dos umbrales y no tres.
 
@@ -109,9 +109,9 @@ Hay una diferencia importante con el capítulo anterior\borradoamarillo{. De} \c
 
 Antes de mirar los umbrales hay que sacar del medio dos pasos donde la flecha se cumple con igualdad exacta. Los dos salen de la estructura del circuito y no del ruido.
 
-El primero es el paso inicial. La fase a mitad de grilla hace que el primer \textcolor{qhadamard}{Hadamard} deje la distribución exactamente uniforme. El motivo es que ese \textcolor{qhadamard}{Hadamard} combina las amplitudes $k$ y $k + N/2$, que valen $a$ y $a\,\textcolor{qviolet}{e^{i\pi\varphi N}}$. Con $\varphi N = K + \tfrac{1}{2}$ ese factor vale $\textcolor{qviolet}{+i}$ o $\textcolor{qviolet}{-i}$, así que las dos salidas, $(a + \textcolor{qviolet}{i}a)/\sqrt{2}$ y $(a - \textcolor{qviolet}{i}a)/\sqrt{2}$, tienen el mismo módulo que $a$. Medido, la dispersión de las probabilidades después de ese paso es $2.9 \cdot 10^{-17}$.
+El primero es el paso inicial\borradovioleta{. La} \cambiovioleta{, donde la} fase a mitad de grilla hace que el primer \textcolor{qhadamard}{Hadamard} deje la distribución exactamente uniforme. El motivo es que ese \textcolor{qhadamard}{Hadamard} combina las amplitudes $k$ y $k + N/2$, que valen $a$ y $a\,\textcolor{qviolet}{e^{i\pi\varphi N}}$. Con $\varphi N = K + \tfrac{1}{2}$ ese factor vale $\textcolor{qviolet}{+i}$ o $\textcolor{qviolet}{-i}$, así que las dos salidas, $(a + \textcolor{qviolet}{i}a)/\sqrt{2}$ y $(a - \textcolor{qviolet}{i}a)/\sqrt{2}$, tienen el mismo módulo que $a$. Medido, la dispersión de las probabilidades después de ese paso es $2.9 \cdot 10^{-17}$.
 
-El segundo es el paso final. La capa de \textcolor{qnavy}{SWAP} es una permutación, así que no cambia el multiconjunto de probabilidades. Entonces $M$ vale exactamente cero y la coherencia tampoco se mueve.
+El segundo es el paso final\borradovioleta{. La} \cambiovioleta{, donde la} capa de \textcolor{qnavy}{SWAP} es una permutación, así que no cambia el multiconjunto de probabilidades. Entonces $M$ vale exactamente cero y la coherencia tampoco se mueve.
 
 Las dos igualdades se ven en la coherencia paso a paso sin ruido. Para $n = 8$ va
 \[
@@ -246,7 +246,7 @@ Los otros cuatro no la rompen en todo el rango, y \cbfl{} tampoco de $n = 4$ a $
 
 \Cbfl{} en $n = 9$ es el único caso de la QFT en que un canal unital rompe la flecha de coherencia\borradoamarillo{. Se rompe en $0.2283$, unas $16$ veces después que la de mayorización, que se rompe en $0.0143$} \cambioamarillo{, y la rompe unas $16$ veces después que la de mayorización}.
 
-Es una ruptura chica. En el peor paso del barrido la coherencia sube \borradoamarillo{$1.4 \cdot 10^{-5}$, y con \camp{} en el mismo tamaño sube $4.5 \cdot 10^{-4}$, unas treinta veces más} \cambioamarillo{unas treinta veces menos que con \camp{} en el mismo tamaño}.
+Es una ruptura chica\borradovioleta{. En} \cambiovioleta{, ya que en} el peor paso del barrido la coherencia sube \borradoamarillo{$1.4 \cdot 10^{-5}$, y con \camp{} en el mismo tamaño sube $4.5 \cdot 10^{-4}$, unas treinta veces más} \cambioamarillo{unas treinta veces menos que con \camp{} en el mismo tamaño}.
 
 Como es el único caso, se recalculó con una simulación escrita aparte, sin zqw ni Qiskit, y la ruptura aparece en el mismo $\delta$ y en el mismo paso.
 
