@@ -290,7 +290,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **5.9** · pág. 56 · Figura 5.6 (ruido por iteración, $n = 6$)
   > fijate que aca me mostras dirctamente le grafico que sirve
 
-- [ ] **5.10** · pág. 59 · título de la Sección 5.4.2, La flecha de coherencia
+- [x] **5.10** · pág. 59 · título de la Sección 5.4.2, La flecha de coherencia
   > no algun grafico modelo para mostrar?
 
 ## Capítulo 6 · Robustez de las Flechas en QFT con Ruido

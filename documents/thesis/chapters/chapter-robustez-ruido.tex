@@ -477,6 +477,15 @@ El $\dadv$ de \cpdm{} en $n = 5$ da $0.2035$, que coincide con el valor que repo
 
 La flecha de coherencia, con este modelo, se rompe con \cpdm{} y \cpfl{} en todos los tamaños, y con \camp{} solo en $n = 9$. \Cdep{}, \cbfl{} y \cbpf{} no la rompen en todo el rango. En los trece casos se rompe después que la de mayorización, y salvo \cpdm{} y \cpfl{} en $n = 5$, antes de que se pierda la ventaja.
 
+\cambioamarillo{En la Figura~\ref{fig:coherencia-iteracion} está un caso modelo, \cpdm{} con $n = 6$. Sin ruido la coherencia baja en cada iteración hasta casi cero, y con ruido baja más rápido al principio pero se planta al final, hasta que en $\dcoh$ la última iteración deja de bajarla y con más ruido la hace subir.}
+
+\begin{figure}[H]
+\centering
+\cambioimagen{\includegraphics[width=0.75\textwidth]{zqw_coherencia_iteracion_phasedamping_n6}}
+\caption{\cambioamarillo{Coherencia $\ell_1$ normalizada contra la iteración con ruido por iteración y \cpdm{}, para $n = 6$, sin ruido y en tres valores de $\delta$. El tramo partido marca cada paso en que se rompe la flecha de coherencia.}}
+\label{fig:coherencia-iteracion}
+\end{figure}
+
 \section{\texorpdfstring{\cambioamarillo{Autopsia de la ruptura}}{Autopsia de la ruptura}}
 \label{sec:autopsia}
 
