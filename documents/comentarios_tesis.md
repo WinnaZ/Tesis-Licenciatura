@@ -235,7 +235,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **4.3** · pág. 41 · «o sea que el estado final está más concentrado que el inicial.»
   > y que todos los intemedios
 
-- [ ] **4.4** · pág. 43 · nota al final de la flecha de mayorización, debajo de «Todo esto vale para el Grover ideal, sin ruido [10].»
+- [x] **4.4** · pág. 43 · nota al final de la flecha de mayorización, debajo de «Todo esto vale para el Grover ideal, sin ruido [10].»
   > Aca no faltaria la flecha en QFT?
 
 - [ ] **4.5** **[gbell]** · pág. 44 · justo antes de la Definición 4.2 («sin retroceder en la flecha de mayorización.»)

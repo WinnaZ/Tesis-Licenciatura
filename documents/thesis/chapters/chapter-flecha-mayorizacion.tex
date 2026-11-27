@@ -24,7 +24,7 @@ Como la mayorización es transitiva, de acá sale que \borradoamarillo{$p^0 \pre
 
 Unos años después, Orús, Latorre y Martín-Delgado hicieron un análisis sistemático de esta idea sobre una lista larga de algoritmos \cite{orus2004systematic}. Encontraron que la flecha paso a paso aparece en los algoritmos rápidos, como la transformada de Fourier cuántica, Grover, la búsqueda por evolución adiabática y las caminatas cuánticas, y que no aparece en algoritmos que no dan ninguna ventaja, como el que determina la paridad. Por eso hablan de un principio de mayorización paso a paso, una especie de condición necesaria para que un algoritmo cuántico sea eficiente.
 
-\subsection{Flecha en Grover}
+\subsection{\texorpdfstring{Flecha \cambioamarillo{de mayorización} en Grover}{Flecha de mayorización en Grover}}
 \label{sec:flecha-en-grover}
 
 Grover es de los algoritmos ordenados, de los que nunca sacan toda la ropa afuera. En cada iteración la probabilidad de la solución sube y la de todos los demás resultados baja, así que nunca pasamos por un estado peor que el anterior. Esto lo demostraron Latorre y Martín-Delgado en 2001.
@@ -65,6 +65,32 @@ Y en la que sigue está la corrida completa, con las cuatro iteraciones. Las cur
 \end{figure}
 
 Todo esto vale para el Grover ideal, sin ruido \cite{marino2026majorization}.
+
+\subsection{\texorpdfstring{\cambioamarillo{Flecha de mayorización en QFT}}{Flecha de mayorización en QFT}}
+\label{sec:flecha-en-qft}
+
+\cambioamarillo{La QFT también es de los algoritmos ordenados, pero solo si arranca con la ropa correcta. Como vimos en la Sección~\ref{sec:qft}, sobre un estado de la base desparrama la probabilidad en vez de juntarla, y de hecho ahí cada paso está mayorizado por el anterior, que es la flecha al revés~\cite{orus2004systematic}. Donde sí concentra es sobre el estado que le deja la estimación de fase, que tiene todas las amplitudes del mismo módulo y una fase que avanza parejo,}
+\[
+|\psi\rangle = \frac{1}{\sqrt{N}} \sum_{k=0}^{N-1} e^{2\pi i \varphi k}\, |k\rangle.
+\]
+
+\begin{teorema}[Flecha de mayorización en QFT \cite{orus2002natural}]
+\label{teo:flecha-qft}
+\cambioamarillo{Si la QFT se aplica sobre el estado que deja la estimación de fase, las probabilidades de medir cada uno de los $N$ resultados están mayorizadas paso a paso.}
+\end{teorema}
+
+\cambioamarillo{La razón es que, en cualquier paso de la QFT, los estados que mezcla cada Hadamard difieren solo en una fase. Entonces los Hadamard son los que van ordenando la distribución, y las fases controladas no cambian ninguna probabilidad, así que tampoco la pueden desordenar.}
+
+\cambioamarillo{En la Figura~\ref{fig:lorenz-qft} se ve la flecha con $4$ qubits. Cada curva queda por encima de la anterior o coincide con ella, porque con esta fase el primer paso deja la distribución uniforme igual, y el SWAP del final solo reordena los resultados.}
+
+\begin{figure}[H]
+  \centering
+  \cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_lorenz_qft_4q_flecha}}
+  \caption{\cambioamarillo{Curvas de Lorenz de la QFT aplicada al estado de la estimación de fase, con $4$ qubits y $\varphi = 0.28125$, una por paso. Cada una queda por encima de la anterior o coincide con ella.}}
+  \label{fig:lorenz-qft}
+\end{figure}
+
+\cambioamarillo{Todo esto vale para la QFT ideal, sin ruido~\cite{marino2026majorization}.}
 
 \section{Flecha de Coherencia}
 \label{sec:flecha-coherencia}
