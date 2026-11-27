@@ -70,6 +70,7 @@
 \definecolor{cambio}{HTML}{E00000}
 \definecolor{cambioamarillo}{HTML}{FFF176}
 \definecolor{cambioverde}{HTML}{C8E6C9}
+\definecolor{cambiovioleta}{HTML}{E1BEE7}
 \newif\ifcambios
 \cambiostrue
 \ifcambios
@@ -81,6 +82,10 @@
   \NewDocumentCommand{\borradoamarillo}{m}{\highLight[cambioamarillo]{{\color{black}\strikeThrough{#1}}}}
   \NewDocumentCommand{\cambioverde}{m}{\highLight[cambioverde]{{\color{black}#1}}}
   \NewDocumentCommand{\borradoverde}{m}{\highLight[cambioverde]{{\color{black}\strikeThrough{#1}}}}
+  % \cambiovioleta{...}, \borradovioleta{...} and \cambioimagenvioleta{...}: the changes of the format pass over tables and figures (2026-11-27)
+  \NewDocumentCommand{\cambiovioleta}{m}{\highLight[cambiovioleta]{{\color{black}#1}}}
+  \NewDocumentCommand{\borradovioleta}{m}{\highLight[cambiovioleta]{{\color{black}\strikeThrough{#1}}}}
+  \NewDocumentCommand{\cambioimagenvioleta}{m}{{\setlength{\fboxrule}{4pt}\setlength{\fboxsep}{0pt}\fcolorbox{cambiovioleta}{white}{#1}}}
   % \cambioimagen{...}: a yellow frame around a new image, the same change color as the text marks
   \NewDocumentCommand{\cambioimagen}{m}{{\setlength{\fboxrule}{4pt}\setlength{\fboxsep}{0pt}\fcolorbox{cambioamarillo}{white}{#1}}}
 \else
@@ -91,6 +96,9 @@
   \NewDocumentCommand{\borradoamarillo}{m}{\ignorespaces}
   \NewDocumentCommand{\cambioverde}{m}{#1}
   \NewDocumentCommand{\borradoverde}{m}{\ignorespaces}
+  \NewDocumentCommand{\cambiovioleta}{m}{#1}
+  \NewDocumentCommand{\borradovioleta}{m}{\ignorespaces}
+  \NewDocumentCommand{\cambioimagenvioleta}{m}{#1}
   \NewDocumentCommand{\cambioimagen}{m}{#1}
 \fi
 \newcommand{\PX}{\textcolor{qpaulix}{X}}

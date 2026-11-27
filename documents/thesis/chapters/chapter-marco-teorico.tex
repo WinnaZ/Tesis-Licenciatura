@@ -454,7 +454,7 @@ Un \emph{circuito cuántico} es una secuencia de compuertas cuánticas aplicadas
 
 Cada línea horizontal del circuito representa un qubit, y cada caja es una compuerta que actúa sobre los qubits por los que pasa. Por convención, el estado de entrada es un estado de la base computacional, casi siempre $|0 \dots 0\rangle$ \cite{nielsen2010quantum}. La medición la dibujamos con el símbolo de un medidor, y como su resultado ya es un bit clásico, a partir de ahí el cable se dibuja con una línea doble.
 
-Veamos un ejemplo muy simple. Preparamos un qubit en $|0\rangle$, le aplicamos $\PH$ y medimos.
+Veamos un ejemplo muy simple. Preparamos un qubit en $|0\rangle$, le aplicamos $\PH$ y medimos\cambiovioleta{, como en la Figura~\ref{fig:circuito-moneda}}.
 
 \begin{figure}[H]
   \centering
@@ -744,7 +744,7 @@ D = \PH^{\otimes n}\left(\mathbb{I} - 2|0\rangle\langle 0|\right)\PH^{\otimes n}
 \]
 que es la inversión sobre la media, $2|\psi\rangle\langle\psi| - \mathbb{I}$, con un signo global de más. Ese signo no cambia ninguna probabilidad, pero por eso en el ejemplo de abajo las amplitudes quedan negativas después de aplicar el difusor.
 
-Entonces el circuito de Grover aplica $\PH^{\otimes n}$ y después repite $k$ veces el oráculo y el difusor, que es el esquema de la Figura~\ref{fig:algoritmo-generico} con $\Uf = O$ y $U = D$.
+Entonces el circuito de Grover aplica $\PH^{\otimes n}$ y después repite $k$ veces el oráculo y el difusor, que es el esquema de la Figura~\ref{fig:algoritmo-generico} con $\Uf = O$ y $U = D$\cambiovioleta{, y queda el circuito de la Figura~\ref{fig:grover-circuito}}.
 
 \begin{figure}[H]
   \centering
@@ -935,7 +935,7 @@ R_k = \begin{pmatrix} 1 & 0 \\ 0 & e^{2\pi i/2^k} \end{pmatrix},
 \]
 que en la esfera de Bloch es una rotación alrededor del eje $\ejez$, como $\PZ$ pero de una fracción de vuelta. De hecho, $R_1 = \PZ$.
 
-Al primer qubit se le aplica $\PH$, que lo pone a girar según su propio bit, y después una $R_k$ controlada por cada uno de los qubits de abajo, que le van sumando ángulo según los bits que siguen. Con el segundo qubit se hace lo mismo con los que le quedan, y así hasta el último. Como el resultado sale con los qubits en el orden inverso, al final se los da vuelta con intercambios como el de la Sección~\ref{sec:circuitos}. Abajo está el circuito para $n = 3$, con los tres pasos marcados, uno por qubit.
+Al primer qubit se le aplica $\PH$, que lo pone a girar según su propio bit, y después una $R_k$ controlada por cada uno de los qubits de abajo, que le van sumando ángulo según los bits que siguen. Con el segundo qubit se hace lo mismo con los que le quedan, y así hasta el último. Como el resultado sale con los qubits en el orden inverso, al final se los da vuelta con intercambios como el de la Sección~\ref{sec:circuitos}. \borradovioleta{Abajo} \cambiovioleta{En la Figura~\ref{fig:qft-circuito}} está el circuito para $n = 3$, con los tres pasos marcados, uno por qubit.
 
 \begin{figure}[H]
   \centering

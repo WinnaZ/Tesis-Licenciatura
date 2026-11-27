@@ -94,7 +94,7 @@ Los canales de ruido son otro objeto intercambiable. Cualquier algoritmo acepta 
 Los gráficos cierran la idea. Toda corrida, venga de un algoritmo o de un experimento, devuelve el mismo objeto, la historia de la corrida, que es la lista de los estados por los que se fue pasando. Un gráfico recibe una historia y la dibuja, sin preguntar quién la generó.
 
 \needspace{5cm}
-Esos cuatro tipos de objeto tienen cada uno su color, y es el mismo código de colores en toda la terminal. Los comandos van en \zqwcmd{verde}, los algoritmos en \zqwalgo{turquesa}, los experimentos en \zqwexp{violeta} y los gráficos en \zqwgraph{fucsia}. Las tres familias se corren con el mismo comando, así que apretando TAB después de \zqwcmd{run} aparecen las tres juntas, cada una en su color.
+Esos cuatro tipos de objeto tienen cada uno su color, y es el mismo código de colores en toda la terminal. Los comandos van en \zqwcmd{verde}, los algoritmos en \zqwalgo{turquesa}, los experimentos en \zqwexp{violeta} y los gráficos en \zqwgraph{fucsia}. Las tres familias se corren con el mismo comando, así que apretando TAB después de \zqwcmd{run} aparecen las tres juntas, cada una en su color\cambiovioleta{, como se ve en la Figura~\ref{fig:zqw-run-tab}}.
 
 \begin{figure}[H]
   \centering
@@ -109,7 +109,7 @@ Esos cuatro tipos de objeto tienen cada uno su color, y es el mismo código de c
 \let\sectionbreak\zqwsectionbreak
 \label{sec:zqw-corrida}
 
-Los tres algoritmos que están escritos hoy son Grover, Deutsch-Jozsa y QFT. Veamos zqw funcionando con el primero, el mismo Grover de cuatro qubits que venimos usando. El comando \zqwcmd{run} \zqwalgo{grover} \zqwarg{n=4 m=1} corre el algoritmo solo, con $n$ la cantidad de qubits y $m$ la cantidad de soluciones, y muestra qué pasa en cada iteración.
+Los tres algoritmos que están escritos hoy son Grover, Deutsch-Jozsa y QFT. Veamos zqw funcionando con el primero, el mismo Grover de cuatro qubits que venimos usando. El comando \zqwcmd{run} \zqwalgo{grover} \zqwarg{n=4 m=1} corre el algoritmo solo, con $n$ la cantidad de qubits y $m$ la cantidad de soluciones, y muestra qué pasa en cada iteración. \cambiovioleta{La salida está en la Figura~\ref{fig:zqw-run-grover}.}
 
 \begin{figure}[H]
   \centering
@@ -120,7 +120,7 @@ Los tres algoritmos que están escritos hoy son Grover, Deutsch-Jozsa y QFT. Vea
 
 El estado marcado se elige por default y en esta corrida fue $|0101\rangle$, y las iteraciones óptimas son tres. El oráculo no cambia la probabilidad, porque lo único que hace es invertir el signo de la amplitud marcada, y la difusión es la que convierte ese signo en probabilidad. Por eso las barras suben de a pares, de $0.0625$ a $0.4727$, después a $0.9084$ y al final a $0.9613$. La corrida queda guardada con el nombre \zqwarg{grover\_history}.
 
-Ahora la misma instancia de Grover, pero adentro de un experimento. El comando \zqwcmd{run} \zqwexp{shots} \zqwarg{algo=Grover(n=4,m=1) s=1024} construye el algoritmo y se lo pasa al experimento, que lo corre con $1024$ mediciones por paso.
+Ahora la misma instancia de Grover, pero adentro de un experimento. El comando \zqwcmd{run} \zqwexp{shots} \zqwarg{algo=Grover(n=4,m=1) s=1024} construye el algoritmo y se lo pasa al experimento, que lo corre con $1024$ mediciones por paso\cambiovioleta{, y lo que devuelve está en la Figura~\ref{fig:zqw-run-shots}}.
 
 \begin{figure}[H]
   \centering
@@ -131,7 +131,7 @@ Ahora la misma instancia de Grover, pero adentro de un experimento. El comando \
 
 El experimento no menciona a Grover en ningún lado. Lo único que hace es pedirle al algoritmo su versión con $k$ pasos, correrla con $1024$ mediciones y guardar el estado que sale de ahí. Las probabilidades ya no son exactas sino frecuencias, por eso el último paso da $0.9736$ y no $0.9613$, y la diferencia se achica si pedimos más mediciones.
 
-Si además queremos ruido, el canal va adentro del algoritmo, y ni el experimento ni el gráfico se enteran de que algo cambió.
+Si además queremos ruido, el canal va adentro del algoritmo, y ni el experimento ni el gráfico se enteran de que algo cambió\cambiovioleta{, que es lo que muestra la Figura~\ref{fig:zqw-run-shots-noise}}.
 
 \begin{figure}[H]
   \centering
@@ -143,7 +143,7 @@ Si además queremos ruido, el canal va adentro del algoritmo, y ni el experiment
 La última línea de la figura es el comando \zqwcmd{run} \zqwgraph{lorenz\_curves} \zqwarg{shots\_history}, que agarra la historia que acabamos de generar y dibuja las curvas de Lorenz de cada paso. Es el comando que dibuja las curvas de Lorenz de cualquier corrida.
 
 \needspace{7cm}
-Lo que no podemos pedirle a esa corrida es un gráfico de amplitudes. Cada objeto sabe con qué datos puede trabajar, y de las mediciones salen frecuencias y no amplitudes, así que zqw se niega y sugiere otro gráfico en vez de dibujar cualquier cosa.
+Lo que no podemos pedirle a esa corrida es un gráfico de amplitudes. Cada objeto sabe con qué datos puede trabajar, y de las mediciones salen frecuencias y no amplitudes, así que zqw se niega y sugiere otro gráfico en vez de dibujar cualquier cosa\cambiovioleta{, como en la Figura~\ref{fig:zqw-error}}.
 
 \begin{figure}[H]
   \centering
@@ -152,7 +152,7 @@ Lo que no podemos pedirle a esa corrida es un gráfico de amplitudes. Cada objet
   \label{fig:zqw-error}
 \end{figure}
 
-Todo lo que va quedando en la terminal es un objeto con nombre, así que le podemos poner el nombre que queramos y preguntarle qué sabe dar.
+Todo lo que va quedando en la terminal es un objeto con nombre, así que le podemos poner el nombre que queramos y preguntarle qué sabe dar. \cambiovioleta{La Figura~\ref{fig:zqw-rename} lo hace con la corrida de recién.}
 
 \begin{figure}[H]
   \centering
@@ -162,7 +162,7 @@ Todo lo que va quedando en la terminal es un objeto con nombre, así que le pode
 \end{figure}
 
 \needspace{7cm}
-Con \zqwcmd{save} esa corrida se escribe en disco, y con \zqwcmd{load} vuelve en cualquier otra sesión, con el mismo nombre y sin volver a simular. Eso es lo que hace que un barrido largo se corra una sola vez, porque después alcanza con cargarlo y volver a dibujarlo.
+Con \zqwcmd{save} esa corrida se escribe en disco, y con \zqwcmd{load} vuelve en cualquier otra sesión, con el mismo nombre y sin volver a simular. Eso es lo que hace que un barrido largo se corra una sola vez, porque después alcanza con cargarlo y volver a dibujarlo. \cambiovioleta{En la Figura~\ref{fig:zqw-save-load} se guarda esa misma corrida y se vuelve a cargar.}
 
 \begin{figure}[H]
   \centering
@@ -179,7 +179,7 @@ En la sección anterior dijimos que un experimento no necesita saber sobre qué 
 \subsection{Desacoplar experimentos sobre algoritmos}
 \label{sec:zqw-mismo-experimento}
 
-El experimento \zqwexp{shots} de la sección anterior corrió sobre Grover, y su código no nombra a Grover en ningún lado. Entonces se lo podemos pasar a otro algoritmo cambiando una sola palabra del comando.
+El experimento \zqwexp{shots} de la sección anterior corrió sobre Grover, y su código no nombra a Grover en ningún lado. Entonces se lo podemos pasar a otro algoritmo cambiando una sola palabra del comando\cambiovioleta{, como en la Figura~\ref{fig:zqw-shots-qft}}.
 
 \begin{figure}[H]
   \centering
@@ -228,7 +228,7 @@ Ahora, de todo lo que le preguntamos después a esa corrida, lo único que neces
 
 Entonces el archivo se escribe en dos partes, primero la versión liviana de la corrida y después la completa. Cada parte queda autocontenida, así que leer la liviana nunca toca los gigabytes que vienen atrás. Ese mismo barrido de siete qubits que pesa $5.9$ GB tiene una parte liviana de $26$ MB, y levantarla no cuesta nada. Los tamaños más grandes directamente se corrieron sin guardar la matriz, así que de esos $4$ TB quedaron $88.8$ GB en disco. Y de esos $88.8$ GB, lo único que leemos para sacar cualquier número de esta tesis son los $6.3$ GB de partes livianas.
 
-Cada experimento de robustez recibe un parámetro \zqwarg{lighten} que decide esto. Con \zqwarg{lighten=True}, que es lo que hace por defecto, de cada paso se guardan solo las probabilidades y los números que se leen de la matriz, y la matriz se tira. Con \zqwarg{lighten=False} se guarda también la matriz entera. En la figura de abajo está el mismo barrido corrido de las dos maneras, Grover con $n = 6$ y phase damping, y después guardado y vuelto a cargar.
+Cada experimento de robustez recibe un parámetro \zqwarg{lighten} que decide esto. Con \zqwarg{lighten=True}, que es lo que hace por defecto, de cada paso se guardan solo las probabilidades y los números que se leen de la matriz, y la matriz se tira. Con \zqwarg{lighten=False} se guarda también la matriz entera. En la \borradovioleta{figura de abajo} \cambiovioleta{Figura~\ref{fig:zqw-lighten}} está el mismo barrido corrido de las dos maneras, Grover con $n = 6$ y phase damping, y después guardado y vuelto a cargar.
 
 \begin{figure}[H]
   \centering

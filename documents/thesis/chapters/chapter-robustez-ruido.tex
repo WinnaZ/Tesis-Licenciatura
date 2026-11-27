@@ -55,7 +55,7 @@ El ruido se puede meter en el circuito de más de una manera, y según cuál use
 
 \vspace{8pt}
 \noindent{\bfseries\color{qgreen}Por compuerta}\par\nopagebreak\vspace{3pt}
-\noindent En la primera el canal de ruido va después de cada compuerta elemental del circuito, como se puede ver en la siguiente figura:
+\noindent En la primera el canal de ruido va después de cada compuerta elemental del circuito, como se puede ver en la \borradovioleta{siguiente figura:} \cambiovioleta{Figura~\ref{fig:ruido-por-compuerta}.}
 
 \begin{figure}[H]
   \centering
@@ -93,7 +93,7 @@ Esto genera que, cuantas más compuertas tenga el circuito, más error se acumul
 
 \vspace{8pt}
 \noindent{\bfseries\color{qnavy}Por iteración}\par\nopagebreak\vspace{3pt}
-\noindent En la segunda el canal de ruido se aplica una sola vez por iteración, sobre todos los qubits, después del oráculo y el difusor. Acá el ruido no depende de cómo estén implementados esos dos por dentro, solo de cuántas iteraciones hicimos, y es el modelo de Gawron \cite{gawron2012noise}.
+\noindent En la segunda el canal de ruido se aplica una sola vez por iteración, sobre todos los qubits, después del oráculo y el difusor. Acá el ruido no depende de cómo estén implementados esos dos por dentro, solo de cuántas iteraciones hicimos, y es el modelo de Gawron \cite{gawron2012noise}. \cambiovioleta{En la Figura~\ref{fig:ruido-por-iteracion} está el circuito.}
 
 \begin{figure}[H]
   \centering
@@ -207,7 +207,7 @@ En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:por-comp
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{zqw_robustez_compuerta_n6_zoom}
+  \cambioimagenvioleta{\includegraphics[width=0.85\textwidth]{zqw_robustez_compuerta_n6_zoom}}
   \caption{\borradoamarillo{La misma corrida, ampliada en la franja donde caen los umbrales.} \cambioamarillo{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para los seis canales y $n = 6$, en la franja donde caen los umbrales. La línea punteada roja es $\pmin$, con $C = 0.95$.}}
   \label{fig:por-compuerta-n6-zoom}
 \end{figure}
@@ -220,12 +220,13 @@ En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:compuert
 
 \begin{figure}[H]
   \centering
+  \cambioimagenvioleta{%
   \begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
-    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.9\textwidth]{zqw_lorenz_grover_n6_compuerta}};
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\dimexpr\textwidth-8pt\relax]{zqw_lorenz_grover_n6_compuerta}};
     \begin{scope}[x={(img.south east)}, y={(img.north west)}]
       \input{images/zqw_lorenz_grover_n6_compuerta_recuadros}
     \end{scope}
-  \end{tikzpicture}
+  \end{tikzpicture}}
   \caption{Curvas de Lorenz de Grover con ruido por compuerta y \cdep{}, para $n = 6$ y $\delta = \dmaj$, una por iteración. A la derecha está ampliada la parte del recuadro rojo.}
   \label{fig:compuerta-lorenz-ruptura}
 \end{figure}
@@ -295,11 +296,11 @@ Con este modelo los umbrales son muy chicos, así que \borradoamarillo{en la tab
   \label{tab:por-compuerta}
 \end{table}
 
-Para comparar $\dmaj$ con $\dadv$ conviene mirar cuántas veces más ruido hace falta para perder la ventaja que para romper la flecha de mayorización, o sea, el cociente $\dadv / \dmaj$. Si es mayor que $1$, la flecha de mayorización se rompe primero. La figura de abajo lo muestra para cada canal y cada tamaño.
+Para comparar $\dmaj$ con $\dadv$ conviene mirar cuántas veces más ruido hace falta para perder la ventaja que para romper la flecha de mayorización, o sea, el cociente $\dadv / \dmaj$. Si es mayor que $1$, la flecha de mayorización se rompe primero. La \borradovioleta{figura de abajo} \cambiovioleta{Figura~\ref{fig:cociente-compuerta}} lo muestra para cada canal y cada tamaño.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{zqw_cociente_compuerta}
+  \cambioimagenvioleta{\includegraphics[width=0.85\textwidth]{zqw_cociente_compuerta}}
   \caption{Cuántas veces más ruido hace falta para perder la ventaja que para romper la flecha de mayorización, $\dadv / \dmaj$, con ruido por compuerta. Arriba de la línea gris de rayas la flecha de mayorización se rompe primero.}
   \label{fig:cociente-compuerta}
 \end{figure}
@@ -368,11 +369,11 @@ En este modelo, igual que en el trabajo de Gawron \cite{gawron2012noise}, la pro
 \subsection{Los umbrales}
 \label{sec:iteracion-umbrales}
 
-La figura de abajo muestra el mismo caso que antes, $n = 6$, ahora con ruido por iteración.
+La \borradovioleta{figura de abajo} \cambiovioleta{Figura~\ref{fig:por-iteracion-n6}} muestra el mismo caso que antes, $n = 6$, ahora con ruido por iteración.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{zqw_robustez_iteracion_n6}
+  \cambioimagenvioleta{\includegraphics[width=0.85\textwidth]{zqw_robustez_iteracion_n6}}
   \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para los seis canales y $n = 6$. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$, cada uno del color de su canal.}
   \label{fig:por-iteracion-n6}
 \end{figure}
@@ -434,7 +435,7 @@ La \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:por-iteracion
 
 Las filas de \cpdm{} y \cpfl{} vuelven a ser el mismo canal en otra escala. Por ejemplo, el $\dmaj$ de \cpdm{} en $n = 9$ es $0.0096$, que en la escala de \cpfl{} da $0.0024$, el mismo valor que tiene \cpfl{}.
 
-La figura de abajo muestra el cociente $\dadv / \dmaj$, igual que para ruido por compuerta.
+La \borradovioleta{figura de abajo} \cambiovioleta{Figura~\ref{fig:cociente-iteracion}} muestra el cociente $\dadv / \dmaj$, igual que para ruido por compuerta.
 
 \begin{figure}[H]
   \centering
@@ -443,11 +444,11 @@ La figura de abajo muestra el cociente $\dadv / \dmaj$, igual que para ruido por
   \label{fig:cociente-iteracion}
 \end{figure}
 
-De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales. En $n = 9$ el cociente va de $7.54$ a $16.67$, y el más grande es el de \camp{}, donde la flecha de mayorización se rompe casi diecisiete veces antes. En la figura de abajo se ve, los círculos quedan todos pegados a la izquierda, mientras que los cuadrados están bastante más a la derecha.
+De $n = 6$ en adelante pasa lo mismo que con ruido por compuerta, la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales. En $n = 9$ el cociente va de $7.54$ a $16.67$, y el más grande es el de \camp{}, donde la flecha de mayorización se rompe casi diecisiete veces antes. En la \borradovioleta{figura de abajo} \cambiovioleta{Figura~\ref{fig:por-iteracion-n9}} se ve, los círculos quedan todos pegados a la izquierda, mientras que los cuadrados están bastante más a la derecha.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{zqw_robustez_iteracion_n9}
+  \cambioimagenvioleta{\includegraphics[width=0.85\textwidth]{zqw_robustez_iteracion_n9}}
   \caption{Probabilidad de éxito contra intensidad del ruido con ruido por iteración, para los seis canales y $n = 9$. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$, cada uno del color de su canal.}
   \label{fig:por-iteracion-n9}
 \end{figure}
@@ -456,7 +457,7 @@ Acá las excepciones son otras. En $n = 4$ y $n = 5$ el único canal que pierde 
 
 Igual que con ruido por compuerta, la flecha de mayorización se rompe en la última iteración y en el estado marcado, salvo en algunos casos. Son \camp{} en $n$ de $7$ a $9$, que se rompe en la segunda iteración, y \cpdm{} y \cpfl{} en $n = 4$ y en $n = 9$, que se rompen en la última iteración pero por la cola de la distribución, o sea, en los últimos puntos de la curva de Lorenz, los de las probabilidades más chicas.
 
-En la figura de abajo está uno de esos casos, \cpfl{} en $n = 4$ con $\delta = \dmaj$. La curva de la iteración $3$ queda por debajo de la de la $2$ solo en el anteúltimo punto, por $9.3 \cdot 10^{-6}$. En el ampliado se ve que la cruza justo antes de ese punto.
+En la \borradovioleta{figura de abajo} \cambiovioleta{Figura~\ref{fig:iteracion-lorenz-cola}} está uno de esos casos, \cpfl{} en $n = 4$ con $\delta = \dmaj$. La curva de la iteración $3$ queda por debajo de la de la $2$ solo en el anteúltimo punto, por $9.3 \cdot 10^{-6}$. En el ampliado se ve que la cruza justo antes de ese punto.
 
 \begin{figure}[H]
   \centering
@@ -481,7 +482,7 @@ La flecha de coherencia, con este modelo, se rompe con \cpdm{} y \cpfl{} en todo
 
 \begin{figure}[H]
 \centering
-\cambioimagen{\includegraphics[width=0.75\textwidth]{zqw_coherencia_iteracion_phasedamping_n6}}
+\cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_coherencia_iteracion_phasedamping_n6}}
 \caption{\cambioamarillo{Coherencia $\ell_1$ normalizada contra la iteración con ruido por iteración y \cpdm{}, para $n = 6$, sin ruido y en tres valores de $\delta$. El tramo partido marca cada paso en que se rompe la flecha de coherencia.}}
 \label{fig:coherencia-iteracion}
 \end{figure}
@@ -544,7 +545,7 @@ p^{k-1} \not\prec p^{k},
 
 \begin{figure}[H]
 \centering
-\cambioimagen{\includegraphics[width=0.75\textwidth]{zqw_autopsia_prob_iteracion_depolarizing}}
+\cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_autopsia_prob_iteracion_depolarizing}}
 \caption{\cambioamarillo{Probabilidad de éxito contra la iteración con ruido por iteración y \cdep{}, para $n = 6$, sin ruido y en tres valores de la ventana. El tramo partido marca cada paso en que se rompe la flecha de mayorización.}}
 \label{fig:autopsia-prob-iteracion-dep}
 \end{figure}
@@ -557,7 +558,7 @@ p^{k-1} \not\prec p^{k},
 
 \begin{figure}[H]
 \centering
-\cambioimagen{\includegraphics[width=0.75\textwidth]{zqw_autopsia_prob_iteracion_amplitude_damping}}
+\cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_autopsia_prob_iteracion_amplitude_damping}}
 \caption{\cambioamarillo{Probabilidad de éxito contra la iteración con ruido por iteración y \camp{}, para $n = 6$, sin ruido y en tres valores de la ventana. El tramo partido marca cada paso en que se rompe la flecha de mayorización.}}
 \label{fig:autopsia-prob-iteracion-amp}
 \end{figure}
@@ -571,7 +572,7 @@ p^{k-1} \not\prec p^{k},
 
 \begin{figure}[H]
 \centering
-\cambioimagen{\includegraphics[width=0.75\textwidth]{zqw_autopsia_prob_compuerta_depolarizing}}
+\cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_autopsia_prob_compuerta_depolarizing}}
 \caption{\cambioamarillo{Probabilidad de éxito contra la iteración con ruido por compuerta y \cdep{}, para $n = 6$, sin ruido y en tres valores de la ventana. El tramo partido marca cada paso en que se rompe la flecha de mayorización.}}
 \label{fig:autopsia-prob-compuerta-dep}
 \end{figure}
