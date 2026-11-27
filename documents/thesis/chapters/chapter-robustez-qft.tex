@@ -184,41 +184,18 @@ Con \cpdm{} eso incluye $\delta = 1$, que es el defasaje total. Con \cpfl{} la m
 
 Son los dos canales que no mueven las poblaciones, porque dejan quieta la diagonal y solo achican lo que está fuera de ella. Y como la flecha de mayorización mira justamente la distribución de probabilidad, un canal que no la toca directamente no la puede romper.
 
-Lo segundo es cómo baja el umbral con el tamaño. \borradoamarillo{Con \cbfl{} va $0.1629$, $0.0461$, $0.0315$, $0.0226$, $0.0179$ y $0.0143$ de $n = 4$ a $n = 9$, o sea factores de $3.53$, $1.46$, $1.39$, $1.26$ y $1.25$. Baja} \cambioamarillo{En el $\dmaj$ de \cbfl{} de la Tabla~\ref{tab:qft-umbrales} se ve que baja}, pero cada vez más despacio, así que no es una potencia del tamaño.
+Lo segundo es cómo baja el umbral con el tamaño. \borradoamarillo{Con \cbfl{} va $0.1629$, $0.0461$, $0.0315$, $0.0226$, $0.0179$ y $0.0143$ de $n = 4$ a $n = 9$, o sea factores de $3.53$, $1.46$, $1.39$, $1.26$ y $1.25$. Baja} \cambioamarillo{En el $\dmaj$ de \cbfl{} de la Tabla~\ref{tab:qft-umbrales} se ve que baja}, pero cada vez más despacio, así que no es una potencia \borradoamarillo{del tamaño} \cambioamarillo{de $N$, porque en ese caso cada qubit de más lo dividiría por el mismo factor}.
 
 \begin{figure}[H]
   \centering
-  \cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_robustez_qft_n6}}
-  \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para los seis canales y $n = 6$. Los círculos marcan $\dmaj$, y los dos canales que no tienen círculo son los que no rompen la flecha.}
+  \cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_robustez_qft_n8}}
+  \caption{\borradoamarillo{Probabilidad de éxito contra intensidad del ruido en la QFT, para los seis canales y $n = 6$.} \cambioamarillo{Probabilidad del elemento más probable al final de la QFT contra intensidad del ruido, para los seis canales y $n = 8$. Con \camp{} desde $\delta = 0.1748$ y con \cbpf{} desde $\delta = 0.2231$, el elemento más probable ya no es la respuesta.} Los círculos marcan $\dmaj$, y los dos canales que no tienen círculo son los que no rompen la flecha.}
   \label{fig:qft-n6}
 \end{figure}
 
-Dónde se rompe también es distinto de Grover. En $n = 8$, que tiene nueve pasos, la ruptura cae en el paso $8$ para \cdep{}, \camp{} y \cbfl{}, y en el $7$ para \cbpf{}. Nunca en el último, por la permutación, y nunca en el primero, por el \textcolor{qhadamard}{Hadamard}. \cambioamarillo{En la Figura~\ref{fig:qft-probabilidad-pasos} está la probabilidad del elemento más probable paso a paso con \camp{} en $n = 8$, y los tramos partidos no caen ni en el primer paso ni en el último.}
+\borradoamarillo{Dónde se rompe también es distinto de Grover.} \cambioamarillo{Dónde se rompe se parece a Grover, porque es siempre al final.} En $n = 8$, que tiene nueve pasos, la ruptura cae en el paso $8$ para \cdep{}, \camp{} y \cbfl{}, y en el $7$ para \cbpf{}\cambioamarillo{, y en los otros tamaños pasa lo mismo, siempre en el paso del último qubit o en el anterior}. Nunca en el último, por la permutación, y nunca en el primero, por el \textcolor{qhadamard}{Hadamard}.
 
-\begin{figure}[H]
-\centering
-\cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_probabilidad_qft_amplitudedamping_n8}}
-\caption{\cambioamarillo{Probabilidad del elemento más probable contra el paso en la QFT con \camp{}, para $n = 8$, sin ruido, en $\dmaj$ y en dos valores más de $\delta$. El tramo partido marca cada paso en que se rompe la flecha de mayorización.}}
-\label{fig:qft-probabilidad-pasos}
-\end{figure}
-
-\cambioamarillo{Con ruido las curvas arrancan por encima de la de sin ruido, pero eso no quiere decir que la QFT se acerque antes a la respuesta. Sin ruido, hasta el paso $6$ el máximo lo comparten muchos elementos, entre ellos $|0\dots0\rangle$, y cada paso deja la mitad que el anterior. \Camp{} empuja cada qubit hacia $|0\rangle$, así que desempata a favor de $|0\dots0\rangle$, y lo que sube es la probabilidad de ese elemento. La respuesta recién es el elemento más probable al final, y con $\delta = 0.2$ ni siquiera, porque gana un resultado equivocado.}
-
-En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:qft-lorenz-ruptura}} se ve una ruptura de cerca, con \camp{} en $n = 6$ y $\delta = 0.2$. A simple vista las curvas parecen ordenadas, pero ampliando el principio se ve que la del paso $5$ queda por debajo de la del $4$ en el primer punto, y la del $6$ por debajo de la del $5$. La flecha se rompe en esos dos pasos, y no en el primero ni en el último.
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
-    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\textwidth]{zqw_lorenz_qft_n6}};
-    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
-      \input{images/zqw_lorenz_qft_n6_recuadros}
-    \end{scope}
-  \end{tikzpicture}
-  \caption{Curvas de Lorenz de la QFT con \camp{}, para $n = 6$ y $\delta = 0.2$, una por paso. A la derecha está ampliada la parte del recuadro rojo.}
-  \label{fig:qft-lorenz-ruptura}
-\end{figure}
-
-La razón de fondo es que la QFT concentra parejo. La probabilidad del elemento más probable arranca en $1/N$, no se mueve en el primer paso, y de ahí en más se duplica en cada paso hasta llegar a $4/\pi^2$. Para $n = 8$ va
+\borradoamarillo{La razón de fondo es que} \cambioamarillo{Esto no es lo que esperábamos, porque} la QFT concentra parejo. La probabilidad del elemento más probable arranca en $1/N$, no se mueve en el primer paso, y de ahí en más se duplica en cada paso hasta llegar a $4/\pi^2$. Para $n = 8$ va
 \[
 \begin{tikzpicture}[baseline=(p1.base),
     salto/.style={-{Stealth[length=4pt]}, bend left=60, shorten <=1pt, shorten >=1pt},
@@ -230,7 +207,33 @@ La razón de fondo es que la QFT concentra parejo. La probabilidad del elemento 
   \node[anchor=base west, inner sep=0pt] at ([xshift=-2pt]p10.base east) {.};
 \end{tikzpicture}
 \]
-Es lo contrario de Grover, donde la ganancia por paso se achica al acercarse al óptimo y por eso la última iteración es siempre la más frágil. Acá no hay un único paso que haga de cuello de botella.
+Es lo contrario de Grover, donde la ganancia por paso se achica al acercarse al óptimo y por eso la última iteración es siempre la más frágil. \borradoamarillo{Acá no hay un único paso que haga de cuello de botella.} \cambioamarillo{Acá ningún paso gana menos que los otros, y aun así con ruido la flecha se rompe al final. Por qué cae justo en esos pasos queda sin explicar.}
+
+\cambioamarillo{En la Figura~\ref{fig:qft-probabilidad-pasos} está la probabilidad del elemento más probable paso a paso con \camp{} en $n = 8$, y los tramos partidos no caen ni en el primer paso ni en el último.}
+
+\begin{figure}[H]
+\centering
+\cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_probabilidad_qft_amplitudedamping_n8}}
+\caption{\cambioamarillo{Probabilidad del elemento más probable contra el paso en la QFT con \camp{}, para $n = 8$, sin ruido, en $\dmaj$ y en dos valores más de $\delta$. El tramo partido marca cada paso en que se rompe la flecha de mayorización.}}
+\label{fig:qft-probabilidad-pasos}
+\end{figure}
+
+\cambioamarillo{Con ruido las curvas arrancan por encima de la de sin ruido, pero eso no quiere decir que la QFT se acerque antes a la respuesta. Sin ruido, hasta el paso $6$ el máximo lo comparten muchos elementos, entre ellos $|0\dots0\rangle$, y cada paso deja la mitad que el anterior. \Camp{} empuja cada qubit hacia $|0\rangle$, así que desempata a favor de $|0\dots0\rangle$, y lo que sube es la probabilidad de ese elemento. La respuesta recién es el elemento más probable al final, y con $\delta = 0.2$ ni siquiera, porque gana un resultado equivocado.}
+
+En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:qft-lorenz-ruptura}} se ve una ruptura de cerca, con \camp{} en \borradoamarillo{$n = 6$} \cambioamarillo{$n = 8$} y $\delta = 0.2$. A simple vista las curvas parecen ordenadas, pero ampliando el principio se ve que la del paso \borradoamarillo{$5$ queda por debajo de la del $4$ en el primer punto, y la del $6$ por debajo de la del $5$} \cambioamarillo{$7$ queda por debajo de la del $6$ en el primer punto, y la del $8$ por debajo de la del $7$ en los tres primeros}. La flecha se rompe en esos dos pasos, y no en el primero ni en el último.
+
+\begin{figure}[H]
+  \centering
+  \cambioimagen{%
+  \begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\dimexpr\textwidth-8pt\relax]{zqw_lorenz_qft_n8}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \input{images/zqw_lorenz_qft_n8_recuadros}
+    \end{scope}
+  \end{tikzpicture}}
+  \caption{Curvas de Lorenz de la QFT con \camp{}, para \borradoamarillo{$n = 6$} \cambioamarillo{$n = 8$} y $\delta = 0.2$, una por paso. A la derecha está ampliada la parte del recuadro rojo.}
+  \label{fig:qft-lorenz-ruptura}
+\end{figure}
 
 \subsection{La flecha de coherencia}
 \label{sec:qft-coherencia}
@@ -284,15 +287,13 @@ Los dos barridos aplican el mismo canal una vez por bloque, con el mismo paso de
     \midrule
     \textcolor{ndepolarizing}{Depolarizing} & QFT & 0.0858 & 0.0491 & 0.0371 & 0.0299 & 0.0251 & 0.0216 \\
      & Grover & 0.0204 & 0.0313 & 0.0084 & 0.0117 & 0.0033 & 0.0020 \\
-    \cmidrule(l){2-8}
-     & QFT / Grover & 4.21 & 1.57 & 4.42 & 2.56 & 7.61 & 10.80 \\
     & & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechap{ndepolarizing} \\[1pt]
+     & QFT / Grover & 4.21 & 1.57 & 4.42 & 2.56 & 7.61 & 10.80 \\
     \addlinespace[10pt]
     \textcolor{nampdamping}{Amplitude damping} & QFT & 0.1353 & \fondo{nampdamping}0.0691 & 0.0574 & 0.0439 & 0.0335 & 0.0332 \\
      & Grover & 0.0503 & \fondo{nampdamping}0.0838 & 0.0241 & 0.0194 & 0.0082 & 0.0036 \\
-    \cmidrule(l){2-8}
-     & QFT / Grover & 2.69 & \fondo{nampdamping}0.82 & 2.38 & 2.26 & 4.09 & 9.22 \\
     & & \flechae{nampdamping} & \fondo{nampdamping}\flechar{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechap{nampdamping} \\[1pt]
+     & QFT / Grover & 2.69 & \fondo{nampdamping}0.82 & 2.38 & 2.26 & 4.09 & 9.22 \\
     \addlinespace[10pt]
     \textcolor{nphasedamping}{Phase damping} & QFT & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
      & Grover & 0.0648 & 0.1645 & 0.0450 & 0.0666 & 0.0181 & 0.0096 \\
@@ -300,9 +301,8 @@ Los dos barridos aplican el mismo canal una vez por bloque, con el mismo paso de
     \addlinespace[10pt]
     \textcolor{nbitflip}{Bit flip} & QFT & 0.1629 & 0.0461 & 0.0315 & 0.0226 & 0.0179 & 0.0143 \\
      & Grover & 0.0271 & 0.0453 & 0.0116 & 0.0174 & 0.0046 & 0.0028 \\
-    \cmidrule(l){2-8}
-     & QFT / Grover & 6.01 & 1.02 & 2.72 & 1.30 & 3.89 & 5.11 \\
     & & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechap{nbitflip} \\[1pt]
+     & QFT / Grover & 6.01 & 1.02 & 2.72 & 1.30 & 3.89 & 5.11 \\
     \addlinespace[10pt]
     \textcolor{nphaseflip}{Phase flip} & QFT & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
      & Grover & 0.0165 & 0.0430 & 0.0114 & 0.0170 & 0.0046 & 0.0024 \\
@@ -310,9 +310,8 @@ Los dos barridos aplican el mismo canal una vez por bloque, con el mismo paso de
     \addlinespace[10pt]
     \textcolor{nbitphaseflip}{Bit-phase flip} & QFT & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 & 0.0190 \\
      & Grover & 0.0144 & 0.0225 & 0.0058 & 0.0083 & 0.0023 & 0.0014 \\
-    \cmidrule(l){2-8}
-     & QFT / Grover & 8.08 & 2.80 & 7.07 & 3.59 & 10.13 & 13.57 \\
     & & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechap{nbitphaseflip} \\[1pt]
+     & QFT / Grover & 8.08 & 2.80 & 7.07 & 3.59 & 10.13 & 13.57 \\
     \bottomrule
   \end{tabularx}}
   \caption{El $\dmaj$ de la QFT, el de Grover con ruido por iteración y el cociente entre los dos. Un cociente mayor que $1$ es que la QFT aguanta más. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido. Con fondo, el único caso en que Grover aguanta más.\cambioamarillo{ La flecha de color está entera donde la QFT aguanta más y partida donde aguanta más Grover.}}
