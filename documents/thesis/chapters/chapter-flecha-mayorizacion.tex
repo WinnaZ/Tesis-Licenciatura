@@ -24,7 +24,7 @@ Como la mayorización es transitiva, de acá sale que \borradoamarillo{$p^0 \pre
 
 Unos años después, Orús, Latorre y Martín-Delgado hicieron un análisis sistemático de esta idea sobre una lista larga de algoritmos \cite{orus2004systematic}. Encontraron que la flecha paso a paso aparece en los algoritmos rápidos, como la transformada de Fourier cuántica, Grover, la búsqueda por evolución adiabática y las caminatas cuánticas, y que no aparece en algoritmos que no dan ninguna ventaja, como el que determina la paridad. Por eso hablan de un principio de mayorización paso a paso, una especie de condición necesaria para que un algoritmo cuántico sea eficiente.
 
-\subsection{\texorpdfstring{Flecha \cambioamarillo{de mayorización} en Grover}{Flecha de mayorización en Grover}}
+\subsection{\texorpdfstring{\cambioamarillo{En Grover}}{En Grover}}
 \label{sec:flecha-en-grover}
 
 Grover es de los algoritmos ordenados, de los que nunca sacan toda la ropa afuera. En cada iteración la probabilidad de la solución sube y la de todos los demás resultados baja, así que nunca pasamos por un estado peor que el anterior. Esto lo demostraron Latorre y Martín-Delgado en 2001.
@@ -66,7 +66,7 @@ Y en la que sigue está la corrida completa, con las cuatro iteraciones. Las cur
 
 Todo esto vale para el Grover ideal, sin ruido \cite{marino2026majorization}.
 
-\subsection{\texorpdfstring{\cambioamarillo{Flecha de mayorización en QFT}}{Flecha de mayorización en QFT}}
+\subsection{\texorpdfstring{\cambioamarillo{En QFT}}{En QFT}}
 \label{sec:flecha-en-qft}
 
 \cambioamarillo{La QFT también es de los algoritmos ordenados, pero solo si arranca con la ropa correcta. Como vimos en la Sección~\ref{sec:qft}, sobre un estado de la base desparrama la probabilidad en vez de juntarla, y de hecho ahí cada paso está mayorizado por el anterior, que es la flecha al revés~\cite{orus2004systematic}. Donde sí concentra es sobre el estado que le deja la estimación de fase, que tiene todas las amplitudes del mismo módulo y una fase que avanza parejo,}
@@ -95,23 +95,26 @@ Todo esto vale para el Grover ideal, sin ruido \cite{marino2026majorization}.
 \section{Flecha de Coherencia}
 \label{sec:flecha-coherencia}
 
-En la Sección~\ref{sec:coherencia-cuantica} vimos que la superposición uniforme es el estado con más coherencia, mientras que los estados de la base no tienen nada. Grover arranca justo en la superposición uniforme y, si hay una sola solución, termina muy cerca de un estado de la base. Entonces, mientras corre, Grover se va gastando la coherencia.
+En la Sección~\ref{sec:coherencia-cuantica} vimos que la superposición uniforme es el estado con más coherencia, mientras que los estados de la base no tienen nada. Grover arranca justo en la superposición uniforme y, si hay una sola solución, termina muy cerca de un estado de la base\borradoamarillo{. Entonces, mientras corre, Grover} \cambioamarillo{, así que mientras corre} se va gastando la coherencia.
 
 La pregunta es si se la gasta de a poco, sin recuperar nunca nada, igual que la distribución se va concentrando sin retroceder en la flecha de mayorización.
 
-\cambioamarillo{Para medir cuánta coherencia se gasta nos hace falta una idea más. Volviendo a las monedas, hay operaciones que nunca hacen girar una moneda que ya cayó, o sea, que si les damos un estado incoherente devuelven otro estado incoherente. Pueden mover la probabilidad de un resultado a otro, pero no pueden crear coherencia.}
+\cambioamarillo{Para medir cuánta coherencia se gasta nos hace falta una idea más, que se entiende bien volviendo a las monedas. Hay operaciones que nunca hacen girar una moneda que ya cayó, o sea, que si les damos un estado incoherente devuelven otro estado incoherente, así que pueden mover la probabilidad de un resultado a otro pero no pueden crear coherencia.}
 
-\cambioamarillo{Formalmente, un canal cuántico (Definición~\ref{def:canal-cuantico}) es una \emph{operación incoherente} si cada uno de sus operadores de Kraus manda estados incoherentes a estados incoherentes \cite{baumgratz2014quantifying}. Como cada operador de Kraus es uno de los resultados posibles del canal, esto quiere decir que ninguno de ellos crea coherencia.}
+\cambioamarillo{Formalmente, un canal cuántico (Definición~\ref{def:canal-cuantico}) es una \emph{operación incoherente} si cada uno de sus operadores de Kraus manda estados incoherentes a estados incoherentes~\cite{baumgratz2014quantifying}, y como cada uno de esos operadores es uno de los resultados posibles del canal, ninguno de ellos crea coherencia.}
 
-\cambioamarillo{Lo que hace útiles a estas operaciones es que nos dicen qué quiere decir medir coherencia. Una medida de coherencia tiene que valer cero en los estados que no tienen coherencia, y no puede crecer cuando aplicamos una operación incoherente, porque esas operaciones no crean coherencia.}
+\cambioamarillo{Estas operaciones son las que le dan sentido a medir coherencia, porque una medida de coherencia tiene que valer cero en los estados que no tienen coherencia y no puede crecer cuando aplicamos una operación incoherente, ya que esas operaciones no la crean.}
 
 \begin{definicion}[Medida de coherencia \cite{baumgratz2014quantifying}]
 \label{def:medida-coherencia}
-\cambioamarillo{Una \emph{medida de coherencia} es una función $C$ que a cada estado $\rho$ le asigna un número $C(\rho) \geq 0$, que vale $0$ en los estados incoherentes y que no crece con operaciones incoherentes, es decir,}
+\cambioamarillo{Una \emph{medida de coherencia} es una función $C$ que a cada estado $\rho$ le asigna un número}
 \[
-C\big(\Lambda(\rho)\big) \leq C(\rho)
+C(\rho)\ \begin{cases} = 0 & \text{si } \rho \text{ es incoherente}, \\ \geq 0 & \text{si no}, \end{cases}
 \]
-\cambioamarillo{para toda operación incoherente $\Lambda$.}
+\cambioamarillo{y que no crece con operaciones incoherentes,}
+\[
+C\big(\Lambda(\rho)\big) \leq C(\rho) \qquad \text{para toda operación incoherente } \Lambda.
+\]
 \end{definicion}
 
 \cambioamarillo{La norma $\ell_1$ de la Definición~\ref{def:coherencia-l1} es un ejemplo de medida de coherencia~\cite{baumgratz2014quantifying}.}
@@ -124,7 +127,7 @@ C(\rho_m) \geq C(\rho_{m+1}) \qquad \forall\, m = 0, 1, \dots, T-1.
 \]
 \end{definicion}
 
-Es la misma idea que la flecha de mayorización, pero mirando la coherencia en lugar de la distribución. Y va para el otro lado, la concentración sube paso a paso y la coherencia baja.
+Es la misma idea que la flecha de mayorización, pero mirando la coherencia en lugar de la distribución\borradoamarillo{. Y} \cambioamarillo{, y} va para el otro lado\borradoamarillo{,} \cambioamarillo{, porque} la concentración sube paso a paso y la coherencia baja.
 
 \borradoamarillo{Para conectar las dos flechas nos hace falta una idea más. Volviendo a las monedas, hay operaciones que nunca hacen girar una moneda que ya cayó, o sea, que si les damos un estado incoherente devuelven otro estado incoherente. Pueden mover la probabilidad de un resultado a otro, pero no pueden crear coherencia.}
 
@@ -152,7 +155,10 @@ Y para volver de (iii) a (i) se usa que, para estados puros, las sumas parciales
 
 Entonces, para estados puros, que un algoritmo tenga flecha de mayorización es lo mismo que decir que se va gastando la coherencia paso a paso, con operaciones que nunca la crean.
 
-Como los estados de Grover sin ruido son puros, el Teorema~\ref{teo:flecha-grover} nos da también la flecha de coherencia, y en particular $C_{\ell_1}$ baja en cada iteración hasta el paso óptimo. En Grover esto se puede ver con una cuenta directa.
+\subsection{\texorpdfstring{\cambioamarillo{En Grover}}{En Grover}}
+\label{sec:coherencia-en-grover}
+
+Como los estados de Grover sin ruido son puros, el Teorema~\ref{teo:flecha-grover} nos da también la flecha de coherencia, y en particular $C_{\ell_1}$ baja en cada iteración hasta el paso óptimo\cambioamarillo{, que es lo que encontraron Shi et al.~\cite{shi2017coherence}}. En Grover esto se puede ver con una cuenta directa.
 
 En un estado puro con amplitudes $a_x$, cada elemento de la matriz de densidad es $a_x a_y^*$, así que su módulo queda fijado por la diagonal,
 \[
@@ -173,3 +179,12 @@ Al principio la probabilidad de la solución es $1/N$, y da $N - 1$, que es la c
 Si nos pasamos del paso óptimo, $p$ baja, $C_{\ell_1}$ vuelve a subir, y la flecha de coherencia se rompe en el mismo paso que la de mayorización.
 
 Igual que con la flecha de mayorización, todo esto vale para estados puros, o sea, para el Grover ideal.
+
+\subsection{\texorpdfstring{\cambioamarillo{En QFT}}{En QFT}}
+\label{sec:coherencia-en-qft}
+
+\cambioamarillo{Con la QFT pasa lo mismo. Sobre el estado que deja la estimación de fase sus estados son puros y tiene flecha de mayorización (Teorema~\ref{teo:flecha-qft}), así que el Teorema~\ref{teo:flechas-equivalentes} le da también la flecha de coherencia, y se va gastando la coherencia paso a paso. Esto encaja con lo que encontraron Liu, Shang y Zhang, que en Grover, en Deutsch-Jozsa y en Shor la coherencia termina en el mínimo cuando el algoritmo termina bien, y que en Shor el paso que la gasta es justamente la transformada de Fourier~\cite{liu2019coherence}.}
+
+\cambioamarillo{En el ejemplo de la Figura~\ref{fig:lorenz-qft}, con $4$ qubits, $C_{\ell_1}$ baja de $15$, que es el máximo para $N = 16$, a $6.44$, y se queda igual en los mismos dos pasos en los que la distribución no cambia.}
+
+\cambioamarillo{Igual que antes, todo esto vale para la QFT ideal, sin ruido.}

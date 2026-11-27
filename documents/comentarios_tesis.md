@@ -244,7 +244,7 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **4.6** **[gbell]** · pág. 44 · en el teorema, «El algoritmo tiene flecha de coherencia para toda medida de coherencia que no crece con operaciones incoherentes.»
   > Esto es lo que mencionaba antes, pero explicarlo dentro del mismo teorema me parece que complica la lectura
 
-- [ ] **4.7** · pág. 45 · nota al final de la flecha de coherencia, debajo de «Igual que con la flecha de mayorización, todo esto vale para estados puros, o sea, para el Grover ideal.»
+- [x] **4.7** · pág. 45 · nota al final de la flecha de coherencia, debajo de «Igual que con la flecha de mayorización, todo esto vale para estados puros, o sea, para el Grover ideal.»
   > aca lo mismo que pasa con QFT?
   > cunado hablas de flecha decoherenceia en Groer tenes que citar est trabjo https://journals.aps.org/pra/abstract/10.1103/PhysRevA.95.032307
   > para otros alogrimos poder ver: file:///home/gbosyk/Descargas/entropy-21-00260.pdf
