@@ -30,7 +30,7 @@ Y recién después entra la QFT, que es la parte que concentra. Por ejemplo, par
 \underbrace{1,\ 0.0039,\ 0.0039}_{\text{antes de la QFT}},\ \underbrace{0.0039,\ 0.0067,\ 0.0128,\ \dots,\ 0.2027,\ 0.4053,\ 0.4053}_{\text{QFT}}.
 \]
 
-En la figura de abajo están las curvas de Lorenz de todo el circuito. La de $|0\rangle$ es la más alta que puede haber, los \textcolor{qhadamard}{Hadamard} la bajan a la diagonal, las controladas la dejan ahí, y recién la QFT la vuelve a subir.
+En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:lorenz-fase}} están las curvas de Lorenz de todo el circuito. La de $|0\rangle$ es la más alta que puede haber, los \textcolor{qhadamard}{Hadamard} la bajan a la diagonal, las controladas la dejan ahí, y recién la QFT la vuelve a subir.
 
 \begin{figure}[H]
   \centering
@@ -99,7 +99,7 @@ Hay una diferencia importante con el capítulo anterior\borradoamarillo{. De} \c
   \label{tab:parametros-qft}
 \end{table}
 
-Los tamaños arrancan en $n = 4$, igual que en Grover.
+\borradoamarillo{Los} \cambioamarillo{Los parámetros del barrido están en la Tabla~\ref{tab:parametros-qft}, y los} tamaños arrancan en $n = 4$, igual que en Grover.
 
 \section{Ruido por paso}
 \label{sec:qft-ruido-por-paso}
@@ -134,48 +134,77 @@ Y sale algo más, que es una trampa al leer los datos. Como $M$ vale exactamente
 \subsection{Umbrales de mayorización}
 \label{sec:qft-umbrales}
 
-Lo primero es chequear que la elección de la fase haya hecho lo que tenía que hacer. La primera fila de la tabla de abajo es la probabilidad de éxito sin ruido, que converge a la cota de la Sección~\ref{sec:qft-entrada} y deja de depender del tamaño a partir de $n = 7$.
+Lo primero es chequear que la elección de la fase haya hecho lo que tenía que hacer. La primera fila de la \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:qft-umbrales}} es la probabilidad de éxito sin ruido, que converge a la cota de la Sección~\ref{sec:qft-entrada} y deja de depender del tamaño a partir de $n = 7$.
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \cambioimagen{%
+  \begin{tabularx}{\dimexpr\textwidth-8pt\relax}{ll*{6}{C}}
     \toprule
-    & \multicolumn{6}{c}{$n$} \\
-    \cmidrule(lr){2-7}
-    & 4 & 5 & 6 & 7 & 8 & 9 \\
+    & & \multicolumn{6}{c}{$n$} \\
+    \cmidrule(lr){3-8}
+    Canal & Umbral & 4 & 5 & 6 & 7 & 8 & 9 \\
     \midrule
-    Éxito sin ruido & 0.4066 & 0.4056 & 0.4054 & 0.4053 & 0.4053 & 0.4053 \\
+    \multicolumn{2}{l}{Éxito sin ruido} & 0.4066 & 0.4056 & 0.4054 & 0.4053 & 0.4053 & 0.4053 \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0858 & 0.0491 & 0.0371 & 0.0299 & 0.0251 & 0.0216 \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.1353 & 0.0691 & 0.0574 & 0.0439 & 0.0335 & 0.0332 \\
-    \fondo{nphasedamping}\textcolor{nphasedamping}{Phase damping} & \fondo{nphasedamping}$\varnothing$ & \fondo{nphasedamping}$\varnothing$ & \fondo{nphasedamping}$\varnothing$ & \fondo{nphasedamping}$\varnothing$ & \fondo{nphasedamping}$\varnothing$ & \fondo{nphasedamping}$\varnothing$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.1629 & 0.0461 & 0.0315 & 0.0226 & 0.0179 & 0.0143 \\
-    \fondo{nphaseflip}\textcolor{nphaseflip}{Phase flip} & \fondo{nphaseflip}$\varnothing$ & \fondo{nphaseflip}$\varnothing$ & \fondo{nphaseflip}$\varnothing$ & \fondo{nphaseflip}$\varnothing$ & \fondo{nphaseflip}$\varnothing$ & \fondo{nphaseflip}$\varnothing$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 & 0.0190 \\
+    \textcolor{ndepolarizing}{Depolarizing} & $\dmaj$ & 0.0858 & 0.0491 & 0.0371 & 0.0299 & 0.0251 & 0.0216 \\
+    & & \flechar{ndepolarizing} & \flechar{ndepolarizing} & \flechar{ndepolarizing} & \flechar{ndepolarizing} & \flechar{ndepolarizing} & \flechapr{ndepolarizing} \\[1pt]
+     & $\dcoh$ & \flechae{ndepolarizing!45} & \flechae{ndepolarizing!45} & \flechae{ndepolarizing!45} & \flechae{ndepolarizing!45} & \flechae{ndepolarizing!45} & \flechap{ndepolarizing!45} \\[3pt]
+    \addlinespace[5pt]
+    \textcolor{nampdamping}{Amplitude damping} & $\dmaj$ & 0.1353 & 0.0691 & 0.0574 & 0.0439 & 0.0335 & 0.0332 \\
+    & & \flechar{nampdamping} & \flechar{nampdamping} & \flechar{nampdamping} & \flechar{nampdamping} & \flechar{nampdamping} & \flechapr{nampdamping} \\[1pt]
+     & $\dcoh$ & 0.6285 & 0.4601 & 0.3658 & 0.3048 & 0.2617 & 0.2294 \\
+    & & \flechar{nampdamping!45} & \flechar{nampdamping!45} & \flechar{nampdamping!45} & \flechar{nampdamping!45} & \flechar{nampdamping!45} & \flechapr{nampdamping!45} \\[1pt]
+    \addlinespace[5pt]
+    \textcolor{nphasedamping}{Phase damping} & $\dmaj$ & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechap{nphasedamping} \\[3pt]
+     & $\dcoh$ & \flechae{nphasedamping!45} & \flechae{nphasedamping!45} & \flechae{nphasedamping!45} & \flechae{nphasedamping!45} & \flechae{nphasedamping!45} & \flechap{nphasedamping!45} \\[3pt]
+    \addlinespace[5pt]
+    \textcolor{nbitflip}{Bit flip} & $\dmaj$ & 0.1629 & 0.0461 & 0.0315 & 0.0226 & 0.0179 & 0.0143 \\
+    & & \flechar{nbitflip} & \flechar{nbitflip} & \flechar{nbitflip} & \flechar{nbitflip} & \flechar{nbitflip} & \flechapr{nbitflip} \\[1pt]
+     & $\dcoh$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & 0.2283 \\
+    & & \flechae{nbitflip!45} & \flechae{nbitflip!45} & \flechae{nbitflip!45} & \flechae{nbitflip!45} & \flechae{nbitflip!45} & \flechapr{nbitflip!45} \\[1pt]
+    \addlinespace[5pt]
+    \textcolor{nphaseflip}{Phase flip} & $\dmaj$ & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechap{nphaseflip} \\[3pt]
+     & $\dcoh$ & \flechae{nphaseflip!45} & \flechae{nphaseflip!45} & \flechae{nphaseflip!45} & \flechae{nphaseflip!45} & \flechae{nphaseflip!45} & \flechap{nphaseflip!45} \\[3pt]
+    \addlinespace[5pt]
+    \textcolor{nbitphaseflip}{Bit-phase flip} & $\dmaj$ & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 & 0.0190 \\
+    & & \flechar{nbitphaseflip} & \flechar{nbitphaseflip} & \flechar{nbitphaseflip} & \flechar{nbitphaseflip} & \flechar{nbitphaseflip} & \flechapr{nbitphaseflip} \\[1pt]
+     & $\dcoh$ & \flechae{nbitphaseflip!45} & \flechae{nbitphaseflip!45} & \flechae{nbitphaseflip!45} & \flechae{nbitphaseflip!45} & \flechae{nbitphaseflip!45} & \flechap{nbitphaseflip!45} \\[3pt]
     \bottomrule
-  \end{tabularx}
-  \caption{Probabilidad de éxito sin ruido y $\dmaj$ de cada canal en la QFT. Con fondo, los dos canales que no rompen la flecha en ningún tamaño. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido, que de $n = 4$ a $n = 8$ llega hasta $\delta = 1$ y en $n = 9$ hasta $0.25$.}
+  \end{tabularx}}
+  \caption{\borradoamarillo{Probabilidad de éxito sin ruido y $\dmaj$ de cada canal en la QFT. Con fondo, los dos canales que no rompen la flecha en ningún tamaño. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido, que de $n = 4$ a $n = 8$ llega hasta $\delta = 1$ y en $n = 9$ hasta $0.25$.} \cambioamarillo{Probabilidad de éxito sin ruido y los dos umbrales de cada canal en la QFT. La flecha de color es la de mayorización y la más clara la de coherencia, y cada una está partida en los tamaños donde se rompe. Donde no hay números, y donde está el $\varnothing$, la flecha no se rompe en todo el rango barrido, que de $n = 4$ a $n = 8$ llega hasta $\delta = 1$ y en $n = 9$ hasta $0.25$.}}
   \label{tab:qft-umbrales}
 \end{table}
 
-Lo primero que salta es que hay dos canales que nunca rompen la flecha. \Cpfl{} y \cpdm{} la dejan entera en los seis tamaños y en todo el rango de $\delta$, con el $M$ más negativo de los dos en $-1.2 \cdot 10^{-14}$, que es cero numérico.
+Lo primero que salta es que hay dos canales que nunca rompen la flecha\cambioamarillo{, que en la Figura~\ref{fig:qft-n6} son las dos curvas sin círculo}. \Cpfl{} y \cpdm{} la dejan entera en los seis tamaños y en todo el rango de $\delta$, con el $M$ más negativo de los dos en $-1.2 \cdot 10^{-14}$, que es cero numérico.
 
 Con \cpdm{} eso incluye $\delta = 1$, que es el defasaje total. Con \cpfl{} la mitad de arriba del rango no es más ruido, porque arriba de $\delta = 1/2$ el canal es el mismo que con intensidad $1 - \delta$ seguido de una $\PZ$ fija, y en $\delta = 1$ es directamente una $\PZ$.
 
 Son los dos canales que no mueven las poblaciones, porque dejan quieta la diagonal y solo achican lo que está fuera de ella. Y como la flecha de mayorización mira justamente la distribución de probabilidad, un canal que no la toca directamente no la puede romper.
 
-Lo segundo es cómo baja el umbral con el tamaño. Con \cbfl{} va $0.1629$, $0.0461$, $0.0315$, $0.0226$, $0.0179$ y $0.0143$ de $n = 4$ a $n = 9$, o sea factores de $3.53$, $1.46$, $1.39$, $1.26$ y $1.25$. Baja, pero cada vez más despacio, así que no es una potencia del tamaño.
+Lo segundo es cómo baja el umbral con el tamaño. \borradoamarillo{Con \cbfl{} va $0.1629$, $0.0461$, $0.0315$, $0.0226$, $0.0179$ y $0.0143$ de $n = 4$ a $n = 9$, o sea factores de $3.53$, $1.46$, $1.39$, $1.26$ y $1.25$. Baja} \cambioamarillo{En el $\dmaj$ de \cbfl{} de la Tabla~\ref{tab:qft-umbrales} se ve que baja}, pero cada vez más despacio, así que no es una potencia del tamaño.
 
 \begin{figure}[H]
   \centering
-  \cambioimagen{\includegraphics[width=\dimexpr\textwidth-8pt\relax]{zqw_robustez_qft_n6}}
+  \cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_robustez_qft_n6}}
   \caption{Probabilidad de éxito contra intensidad del ruido en la QFT, para los seis canales y $n = 6$. Los círculos marcan $\dmaj$, y los dos canales que no tienen círculo son los que no rompen la flecha.}
   \label{fig:qft-n6}
 \end{figure}
 
-Dónde se rompe también es distinto de Grover. En $n = 8$, que tiene nueve pasos, la ruptura cae en el paso $8$ para \cdep{}, \camp{} y \cbfl{}, y en el $7$ para \cbpf{}. Nunca en el último, por la permutación, y nunca en el primero, por el \textcolor{qhadamard}{Hadamard}.
+Dónde se rompe también es distinto de Grover. En $n = 8$, que tiene nueve pasos, la ruptura cae en el paso $8$ para \cdep{}, \camp{} y \cbfl{}, y en el $7$ para \cbpf{}. Nunca en el último, por la permutación, y nunca en el primero, por el \textcolor{qhadamard}{Hadamard}. \cambioamarillo{En la Figura~\ref{fig:qft-probabilidad-pasos} está la probabilidad del elemento más probable paso a paso con \camp{} en $n = 8$, y los tramos partidos no caen ni en el primer paso ni en el último.}
 
-En la figura de abajo se ve una ruptura de cerca, con \camp{} en $n = 6$ y $\delta = 0.2$. A simple vista las curvas parecen ordenadas, pero ampliando el principio se ve que la del paso $5$ queda por debajo de la del $4$ en el primer punto, y la del $6$ por debajo de la del $5$. La flecha se rompe en esos dos pasos, y no en el primero ni en el último.
+\begin{figure}[H]
+\centering
+\cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_probabilidad_qft_amplitudedamping_n8}}
+\caption{\cambioamarillo{Probabilidad del elemento más probable contra el paso en la QFT con \camp{}, para $n = 8$, sin ruido, en $\dmaj$ y en dos valores más de $\delta$. El tramo partido marca cada paso en que se rompe la flecha de mayorización.}}
+\label{fig:qft-probabilidad-pasos}
+\end{figure}
+
+\cambioamarillo{Con ruido las curvas arrancan por encima de la de sin ruido, pero eso no quiere decir que la QFT se acerque antes a la respuesta. Sin ruido, hasta el paso $6$ el máximo lo comparten muchos elementos, entre ellos $|0\dots0\rangle$, y cada paso deja la mitad que el anterior. \Camp{} empuja cada qubit hacia $|0\rangle$, así que desempata a favor de $|0\dots0\rangle$, y lo que sube es la probabilidad de ese elemento. La respuesta recién es el elemento más probable al final, y con $\delta = 0.2$ ni siquiera, porque gana un resultado equivocado.}
+
+En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:qft-lorenz-ruptura}} se ve una ruptura de cerca, con \camp{} en $n = 6$ y $\delta = 0.2$. A simple vista las curvas parecen ordenadas, pero ampliando el principio se ve que la del paso $5$ queda por debajo de la del $4$ en el primer punto, y la del $6$ por debajo de la del $5$. La flecha se rompe en esos dos pasos, y no en el primero ni en el último.
 
 \begin{figure}[H]
   \centering
@@ -191,45 +220,43 @@ En la figura de abajo se ve una ruptura de cerca, con \camp{} en $n = 6$ y $\del
 
 La razón de fondo es que la QFT concentra parejo. La probabilidad del elemento más probable arranca en $1/N$, no se mueve en el primer paso, y de ahí en más se duplica en cada paso hasta llegar a $4/\pi^2$. Para $n = 8$ va
 \[
-0.0039,\ 0.0039,\ 0.0067,\ 0.0128,\ 0.0254,\ 0.0507,\ 0.1013,\ 0.2027,\ 0.4053,\ 0.4053.
+\begin{tikzpicture}[baseline=(p1.base),
+    salto/.style={-{Stealth[length=4pt]}, bend left=60, shorten <=1pt, shorten >=1pt},
+    dif/.style={above, font=\scriptsize, inner sep=1.5pt}]
+  \foreach \c [count=\i] in {0.0039, 0.0039, 0.0067, 0.0128, 0.0254, 0.0507, 0.1013, 0.2027, 0.4053, 0.4053}
+    \node[inner sep=2pt] (p\i) at (1.52*\i, 0) {$\c$};
+  \foreach \col/\d [count=\i, evaluate=\i as \j using int(\i+1)] in {qhadamard/1, black/1.71, black/1.92, black/1.98, black/2.00, black/2.00, black/2.00, black/2.00, qnavy/1}
+    \draw[salto, \col] ([xshift=2.5pt]p\i.north) to node[dif] {$\times \d$} ([xshift=-2.5pt]p\j.north);
+  \node[anchor=base west, inner sep=0pt] at ([xshift=-2pt]p10.base east) {.};
+\end{tikzpicture}
 \]
 Es lo contrario de Grover, donde la ganancia por paso se achica al acercarse al óptimo y por eso la última iteración es siempre la más frágil. Acá no hay un único paso que haga de cuello de botella.
 
 \subsection{La flecha de coherencia}
 \label{sec:qft-coherencia}
 
-La flecha de coherencia se rompe con dos canales, \camp{} en todos los tamaños y \cbfl{} solo en $n = 9$, y en los dos casos con mucho más ruido que la de mayorización.
+La flecha de coherencia se rompe con dos canales, \camp{} en todos los tamaños y \cbfl{} solo en $n = 9$, y en los dos casos con mucho más ruido que la de mayorización\cambioamarillo{, como se ve en la Tabla~\ref{tab:qft-umbrales}}.
 
 Los otros cuatro no la rompen en todo el rango, y \cbfl{} tampoco de $n = 4$ a $n = 8$. Con ellos, el valor más negativo que toma la diferencia entre dos pasos consecutivos es $-2.2 \cdot 10^{-16}$, que es cero numérico.
 
-\begin{table}[H]
-  \centering
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
-    \toprule
-    & \multicolumn{6}{c}{$n$} \\
-    \cmidrule(lr){2-7}
-    & 4 & 5 & 6 & 7 & 8 & 9 \\
-    \midrule
-    $\dmaj$ & 0.1353 & 0.0691 & 0.0574 & 0.0439 & 0.0335 & 0.0332 \\
-    $\dcoh$ & 0.6285 & 0.4601 & 0.3658 & 0.3048 & 0.2617 & 0.2294 \\
-    $\dcoh / \dmaj$ & 4.65 & 6.66 & 6.37 & 6.94 & 7.81 & 6.91 \\
-    \bottomrule
-  \end{tabular*}
-  \caption{Los dos umbrales de \camp{} en la QFT.}
-  \label{tab:qft-coherencia}
-\end{table}
+\borradoamarillo{En} \cambioamarillo{Con \camp{}, en} los seis tamaños la de coherencia se rompe \borradoamarillo{después que la de mayorización, entre $4.6$ y $7.8$ veces después} \cambioamarillo{entre cuatro y ocho veces después que la de mayorización}, igual que en Grover.
 
-En los seis tamaños la de coherencia se rompe después que la de mayorización, entre $4.6$ y $7.8$ veces después, igual que en Grover.
+\Cbfl{} en $n = 9$ es el único caso de la QFT en que un canal unital rompe la flecha de coherencia\borradoamarillo{. Se rompe en $0.2283$, unas $16$ veces después que la de mayorización, que se rompe en $0.0143$} \cambioamarillo{, y la rompe unas $16$ veces después que la de mayorización}.
 
-\Cbfl{} en $n = 9$ es el único caso de la QFT en que un canal unital rompe la flecha de coherencia. Se rompe en $0.2283$, unas $16$ veces después que la de mayorización, que se rompe en $0.0143$.
-
-Es una ruptura chica. En el peor paso del barrido la coherencia sube $1.4 \cdot 10^{-5}$, y con \camp{} en el mismo tamaño sube $4.5 \cdot 10^{-4}$, unas treinta veces más.
+Es una ruptura chica. En el peor paso del barrido la coherencia sube \borradoamarillo{$1.4 \cdot 10^{-5}$, y con \camp{} en el mismo tamaño sube $4.5 \cdot 10^{-4}$, unas treinta veces más} \cambioamarillo{unas treinta veces menos que con \camp{} en el mismo tamaño}.
 
 Como es el único caso, se recalculó con una simulación escrita aparte, sin zqw ni Qiskit, y la ruptura aparece en el mismo $\delta$ y en el mismo paso.
 
 En $n = 8$, en cambio, \cbfl{} no la rompe en todo el rango, hasta $\delta = 1$. Y el barrido de $n = 9$ llega hasta $0.25$, así que más arriba no se sabe qué pasa.
 
-Con los dos canales la flecha se rompe siempre en el mismo lugar, el paso del último qubit.
+Con los dos canales la flecha se rompe siempre en el mismo lugar, el paso del último qubit\cambioamarillo{, como se ve en la Figura~\ref{fig:qft-coherencia-pasos} con \camp{} en $n = 8$}.
+
+\begin{figure}[H]
+\centering
+\cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_coherencia_qft_amplitudedamping_n8}}
+\caption{\cambioamarillo{Coherencia $\ell_1$ normalizada contra el paso en la QFT con \camp{}, para $n = 8$, sin ruido, en $\dmaj$, en $\dcoh$ y en el doble de $\dcoh$. El tramo partido marca cada paso en que se rompe la flecha de coherencia.}}
+\label{fig:qft-coherencia-pasos}
+\end{figure}
 
 Lo que se puede decir es qué puede subir la coherencia en un paso. Las fases controladas cambian la fase de lo que está fuera de la diagonal pero no su tamaño, así que no la mueven. La capa de \textcolor{qnavy}{SWAP} es una permutación, así que tampoco. Y los seis canales son operaciones incoherentes, así que solo la pueden bajar. Lo único que la puede subir es el \textcolor{qhadamard}{Hadamard}.
 
@@ -242,13 +269,14 @@ Entonces en la QFT se rompen las dos flechas, y siempre primero la de mayorizaci
 \section{Comparación con Grover}
 \label{sec:qft-vs-grover}
 
-Los dos barridos aplican el mismo canal una vez por bloque, con el mismo paso de $10^{-4}$, así que los umbrales se pueden comparar directo.
+Los dos barridos aplican el mismo canal una vez por bloque, con el mismo paso de $10^{-4}$, así que los umbrales se pueden comparar directo\cambioamarillo{, y en la Tabla~\ref{tab:qft-vs-grover} están uno al lado del otro}.
 
 \begin{table}[H]
   \centering
   \small
   \setlength{\tabcolsep}{5pt}
-  \begin{tabularx}{\textwidth}{ll*{6}{C}}
+  \cambioimagen{%
+  \begin{tabularx}{\dimexpr\textwidth-8pt\relax}{ll*{6}{C}}
     \toprule
     & & \multicolumn{6}{c}{$n$} \\
     \cmidrule(lr){3-8}
@@ -258,34 +286,40 @@ Los dos barridos aplican el mismo canal una vez por bloque, con el mismo paso de
      & Grover & 0.0204 & 0.0313 & 0.0084 & 0.0117 & 0.0033 & 0.0020 \\
     \cmidrule(l){2-8}
      & QFT / Grover & 4.21 & 1.57 & 4.42 & 2.56 & 7.61 & 10.80 \\
+    & & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechap{ndepolarizing} \\[1pt]
     \addlinespace[10pt]
     \textcolor{nampdamping}{Amplitude damping} & QFT & 0.1353 & \fondo{nampdamping}0.0691 & 0.0574 & 0.0439 & 0.0335 & 0.0332 \\
      & Grover & 0.0503 & \fondo{nampdamping}0.0838 & 0.0241 & 0.0194 & 0.0082 & 0.0036 \\
     \cmidrule(l){2-8}
      & QFT / Grover & 2.69 & \fondo{nampdamping}0.82 & 2.38 & 2.26 & 4.09 & 9.22 \\
+    & & \flechae{nampdamping} & \fondo{nampdamping}\flechar{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechap{nampdamping} \\[1pt]
     \addlinespace[10pt]
     \textcolor{nphasedamping}{Phase damping} & QFT & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
      & Grover & 0.0648 & 0.1645 & 0.0450 & 0.0666 & 0.0181 & 0.0096 \\
+    & & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechap{nphasedamping} \\[1pt]
     \addlinespace[10pt]
     \textcolor{nbitflip}{Bit flip} & QFT & 0.1629 & 0.0461 & 0.0315 & 0.0226 & 0.0179 & 0.0143 \\
      & Grover & 0.0271 & 0.0453 & 0.0116 & 0.0174 & 0.0046 & 0.0028 \\
     \cmidrule(l){2-8}
      & QFT / Grover & 6.01 & 1.02 & 2.72 & 1.30 & 3.89 & 5.11 \\
+    & & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechap{nbitflip} \\[1pt]
     \addlinespace[10pt]
     \textcolor{nphaseflip}{Phase flip} & QFT & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ \\
      & Grover & 0.0165 & 0.0430 & 0.0114 & 0.0170 & 0.0046 & 0.0024 \\
+    & & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechap{nphaseflip} \\[1pt]
     \addlinespace[10pt]
     \textcolor{nbitphaseflip}{Bit-phase flip} & QFT & 0.1163 & 0.0630 & 0.0410 & 0.0298 & 0.0233 & 0.0190 \\
      & Grover & 0.0144 & 0.0225 & 0.0058 & 0.0083 & 0.0023 & 0.0014 \\
     \cmidrule(l){2-8}
      & QFT / Grover & 8.08 & 2.80 & 7.07 & 3.59 & 10.13 & 13.57 \\
+    & & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechap{nbitphaseflip} \\[1pt]
     \bottomrule
-  \end{tabularx}
-  \caption{El $\dmaj$ de la QFT, el de Grover con ruido por iteración y el cociente entre los dos. Un cociente mayor que $1$ es que la QFT aguanta más. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido. Con fondo, el único caso en que Grover aguanta más.}
+  \end{tabularx}}
+  \caption{El $\dmaj$ de la QFT, el de Grover con ruido por iteración y el cociente entre los dos. Un cociente mayor que $1$ es que la QFT aguanta más. El $\varnothing$ es que la flecha no se rompe en todo el rango barrido. Con fondo, el único caso en que Grover aguanta más.\cambioamarillo{ La flecha de color está entera donde la QFT aguanta más y partida donde aguanta más Grover.}}
   \label{tab:qft-vs-grover}
 \end{table}
 
-En los $24$ casos donde las dos rompen la flecha, la QFT aguanta más en $23$, con cocientes de $1.02$ a $13.57$. El único donde no es \camp{} en $n = 5$, con $0.82$.
+En los $24$ casos donde las dos rompen la flecha, la QFT aguanta más en $23$\borradoamarillo{, con cocientes de $1.02$ a $13.57$. El único donde no es \camp{} en $n = 5$, con $0.82$} \cambioamarillo{, y el único donde no es \camp{} en $n = 5$, que es el que está con fondo}.
 
 A eso hay que sumarle los $12$ casos donde rompe Grover y la QFT no, y ninguno al revés. Son los dos canales de defasaje en todos los tamaños.
 
@@ -295,4 +329,4 @@ El cociente no crece parejo, hace zigzag con caídas en $n = 5$ y $n = 7$. Ese z
 
 Con la flecha de coherencia los canales que la rompen son otros en cada algoritmo. En Grover con ruido por iteración la rompen \cpdm{} y \cpfl{} en todos los tamaños, y en la QFT esos dos no la rompen nunca. En la QFT la rompe \camp{}, y de $n = 4$ a $n = 8$ siempre con más de $0.25$, que es hasta donde llega el barrido de Grover, así que ahí no se puede decir cuál aguanta más.
 
-En $n = 9$ sí se puede, porque los dos umbrales de coherencia de la QFT caen antes de $0.25$. Con \camp{} Grover la rompe en $0.0224$ y la QFT en $0.2294$, así que la QFT aguanta $10.24$ veces más. Con \cbfl{} es al revés. La QFT la rompe en $0.2283$ y Grover no la rompe en todo el barrido.
+En $n = 9$ sí se puede, porque los dos umbrales de coherencia de la QFT caen antes de $0.25$. Con \camp{} \borradoamarillo{Grover la rompe en $0.0224$ y la QFT en $0.2294$, así que la QFT aguanta $10.24$ veces más} \cambioamarillo{la QFT aguanta unas diez veces más que Grover, comparando la Tabla~\ref{tab:qft-umbrales} con la Tabla~\ref{tab:por-iteracion}}. Con \cbfl{} es al revés\borradoamarillo{. La QFT la rompe en $0.2283$} \cambioamarillo{, la QFT la rompe} y Grover no la rompe en todo el barrido.
