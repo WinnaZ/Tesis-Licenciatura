@@ -57,7 +57,7 @@ Con ruido el estado se mezcla, el teorema deja de aplicar y las dos flechas qued
 
 Pero no lo hacen. De los $72$ casos de Grover que corrimos, la flecha de coherencia se rompe en $19$, y en los $19$ la de mayorización ya se había roto antes. Ninguno al revés.
 
-En la QFT pasa lo mismo. Ahí la flecha de coherencia se rompe \borrado{solo con \camp{}, en los cinco tamaños,} \cambio{con \camp{} en los seis tamaños y con \cbfl{} en $n = 9$,} y siempre después que la de mayorización, entre $4.6$ y \borrado{$7.8$} \cambio{$16$} veces después.
+En la QFT pasa lo mismo. Ahí la flecha de coherencia se rompe con \camp{} en los seis tamaños y con \cbfl{} en $n = 9$, y siempre después que la de mayorización, entre $4.6$ y $16$ veces después.
 
 Y casi siempre el orden vale también paso por paso. Con los cinco canales unitales en los dos algoritmos, y con \camp{} en la QFT, no hay un solo paso en el que la flecha de mayorización se cumpla y la coherencia suba. La excepción es \camp{} en Grover. Con ruido por compuerta pasa en todos los tamaños, por ejemplo en $n = 7$ en un tercio de los pasos del barrido grueso, y con ruido por iteración pasa en $n = 9$.
 
@@ -66,7 +66,7 @@ Hay una razón que lo hace esperable. Los seis canales son operaciones incoheren
 
 Entonces el ruido empuja a favor de una flecha y en contra de la otra.
 
-Pero eso no alcanza para que la dirección esté forzada, y la QFT lo muestra. El canal no puede subir la coherencia, pero el paso siguiente del algoritmo sí. \borrado{Con \camp{} el canal empuja cada qubit hacia $|0\rangle$ sin subir nada, y es el \textcolor{qhadamard}{Hadamard} del paso siguiente el que convierte eso en coherencia nueva.} \cambio{En la QFT lo único que la puede subir es el \textcolor{qhadamard}{Hadamard}, y la sube con \camp{} en todos los tamaños y con \cbfl{} en $n = 9$.}
+Pero eso no alcanza para que la dirección esté forzada, y la QFT lo muestra. El canal no puede subir la coherencia, pero el paso siguiente del algoritmo sí. En la QFT lo único que la puede subir es el \textcolor{qhadamard}{Hadamard}, y la sube con \camp{} en todos los tamaños y con \cbfl{} en $n = 9$.
 
 Así que la de mayorización cede primero en todos los casos medidos, pero eso no se sigue solo de que el ruido sea incoherente.
 
@@ -75,7 +75,7 @@ Es un resultado que no era el esperable. De las dos, la coherencia es la que sue
 \bloque{Lo que queda cerrado y lo que queda abierto}
 El Teorema~\ref{teo:flechas-equivalentes} vale para estados puros, y su generalización a estados mixtos había quedado planteada como problema abierto \cite{marino2026majorization}. Lo que se aporta acá es qué parte del teorema sobrevive al ruido.
 
-Que se cumpla la flecha de mayorización sigue implicando que se cumpla la de coherencia. En los umbrales vale en los \borrado{$24$} \cambio{$26$} casos en que se rompe la de coherencia, $19$ de Grover y \borrado{$5$} \cambio{$7$} de la QFT. Y paso por paso vale en todos, salvo con \camp{} en Grover.
+Que se cumpla la flecha de mayorización sigue implicando que se cumpla la de coherencia. En los umbrales vale en los $26$ casos en que se rompe la de coherencia, $19$ de Grover y $7$ de la QFT. Y paso por paso vale en todos, salvo con \camp{} en Grover.
 
 Lo que falta es la demostración para estados mixtos, y no se sigue de lo anterior, porque el resultado de Du, Bai y Guo en el que se apoya el teorema es para estados puros \cite{du2015conditions}.
 
@@ -124,18 +124,18 @@ Y como $c$ no depende del tamaño, la cuenta sirve para predecir. Se puede ajust
 
 \Camp{} es el único que falla, y falla donde tenía que fallar. La cuenta supone que la flecha se rompe en la última iteración, y con ese canal, de $n = 7$ en adelante, se rompe en la segunda.
 
-Eso lo vuelve la excepción de siempre. Es el único canal que no es unital, y \borrado{esa sola propiedad explica} \cambio{es el que tiene} las cuatro rarezas que le fuimos encontrando, que rompa la flecha de coherencia donde los otros no, que la de mayorización se le rompa en la segunda iteración, que su coherencia final crezca con el ruido en vez de bajar, y que se escape de esta cuenta.
+Eso lo vuelve la excepción de siempre. Es el único canal que no es unital, y es el que tiene las cuatro rarezas que le fuimos encontrando, que rompa la flecha de coherencia donde los otros no, que la de mayorización se le rompa en la segunda iteración, que su coherencia final crezca con el ruido en vez de bajar, y que se escape de esta cuenta.
 
 \section{Grover vs QFT}
 \label{sec:conc-qft}
 
 Grover no es el único algoritmo con flecha de mayorización, así que la pregunta siguiente fue si lo que encontramos era de Grover o de la flecha.
 
-\borrado{La} \cambio{Con la flecha de mayorización la} QFT resultó ser más robusta que Grover en todo lo que medimos menos un caso. En los \borrado{veinte} \cambio{veinticuatro} tamaños y canales donde las dos rompen la flecha, la QFT aguanta más en \borrado{diecinueve,} \cambio{veintitrés,} y además hay \borrado{diez} \cambio{doce} casos donde rompe Grover y la QFT no.
+Con la flecha de mayorización la QFT resultó ser más robusta que Grover en todo lo que medimos menos un caso. En los veinticuatro tamaños y canales donde las dos rompen la flecha, la QFT aguanta más en veintitrés, y además hay doce casos donde rompe Grover y la QFT no.
 
-Con la flecha de coherencia los canales que la rompen cambian de un algoritmo al otro. En Grover con ruido por iteración la rompen \cpdm{} y \cpfl{}, y en la QFT esos dos no la rompen nunca. En la QFT la \borrado{rompe solo \camp{}, siempre con más de $0.25$ y} \cambio{rompen \camp{} en todos los tamaños y \cbfl{} en $n = 9$, siempre} en el paso del último qubit. \cambio{Y \cbfl{} en $n = 9$ es el único caso en que la QFT la rompe y Grover no.} Lo que no cambia es el orden. En los dos algoritmos la de mayorización se rompe primero.
+Con la flecha de coherencia los canales que la rompen cambian de un algoritmo al otro. En Grover con ruido por iteración la rompen \cpdm{} y \cpfl{}, y en la QFT esos dos no la rompen nunca. En la QFT la rompen \camp{} en todos los tamaños y \cbfl{} en $n = 9$, siempre en el paso del último qubit. Y \cbfl{} en $n = 9$ es el único caso en que la QFT la rompe y Grover no. Lo que no cambia es el orden. En los dos algoritmos la de mayorización se rompe primero.
 
-Y hay dos canales, \cpdm{} y \cpfl{}, que a la QFT no le rompen ninguna de las dos flechas en ningún tamaño. A la de mayorización no la pueden romper porque no mueven las poblaciones\borrado{, y a la de coherencia porque no le cambian a ningún qubit la diferencia entre $|0\rangle$ y $|1\rangle$, que es lo que el \textcolor{qhadamard}{Hadamard} convierte en coherencia}.
+Y hay dos canales, \cpdm{} y \cpfl{}, que a la QFT no le rompen ninguna de las dos flechas en ningún tamaño. A la de mayorización no la pueden romper porque no mueven las poblaciones.
 
 \bloque{Una explicación posible}
 Eso deja una explicación posible, que es cómo concentra cada uno.
@@ -158,8 +158,8 @@ En ese sentido, la ley de escala de la Sección~\ref{sec:zigzag} es la pista má
 
 Después está la generalidad. Dos algoritmos no son una regla, y lo que vimos puede ser de los algoritmos que concentran y no de todos los que tienen flecha. Las caminatas cuánticas y la búsqueda adiabática, que Orús, Latorre y Martín-Delgado también encontraron con flecha \cite{orus2004systematic}, son los candidatos naturales para seguir.
 
-También falta la demostración para estados mixtos. \borrado{Lo medido sugiere qué habría que demostrar, que} \cambio{En todo lo que se midió para esta tesis,} con un canal unital, si un paso cumple la flecha de mayorización, en ese paso la coherencia no sube. Con \camp{} en Grover eso no \borrado{vale, así que una demostración tendría que usar que el canal sea unital.} \cambio{vale.}
+También falta la demostración para estados mixtos. En todo lo que se midió para esta tesis, con un canal unital, si un paso cumple la flecha de mayorización, en ese paso la coherencia no sube. Con \camp{} en Grover eso no vale.
 
-\cambio{Pero que el canal sea unital no alcanza. En una corrida aparte de la QFT, con el ruido después de cada compuerta en vez de después de cada paso, \cpdm{} en $n = 9$ sube la coherencia en el paso del último qubit desde $\delta = 0.1316$, hasta $9.4 \cdot 10^{-6}$, y en ese paso la flecha de mayorización se cumple. Así que una demostración tendría que usar algo más que el canal, y todavía no está claro qué.}
+Pero que el canal sea unital no alcanza. En una corrida aparte de la QFT, con el ruido después de cada compuerta en vez de después de cada paso, \cpdm{} en $n = 9$ sube la coherencia en el paso del último qubit desde $\delta = 0.1316$, hasta $9.4 \cdot 10^{-6}$, y en ese paso la flecha de mayorización se cumple. Así que una demostración tendría que usar algo más que el canal, y todavía no está claro qué.
 
 Y queda la pregunta de la que salió todo esto. Si la flecha de mayorización avisa antes que cualquier otra cosa que sepamos medir, entonces podría servir para decidir en una máquina real si un algoritmo todavía está haciendo lo que tiene que hacer, sin tener que conocer la respuesta de antemano para comprobarlo.
