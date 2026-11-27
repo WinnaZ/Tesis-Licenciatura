@@ -256,38 +256,38 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 - [x] **5.1** · pág. 50 · Tabla 5.1 (parámetros del barrido con ruido por compuerta)
   > igual q con las figuras todas la tablas tiene que ser refeerenceadas en el texto
 
-- [ ] **5.2** · pág. 50 · «que son los mismos para los dos modelos de ruido.»
+- [x] **5.2** · pág. 50 · «que son los mismos para los dos modelos de ruido.»
   > aca te refris a por compuerta y por iteracion? aclara porque puedeo confundir con canles de ruido
 
-- [ ] **5.3** · pág. 50 · columna $p_{\min}$ de la tabla de iteraciones óptimas
+- [x] **5.3** · pág. 50 · columna $p_{\min}$ de la tabla de iteraciones óptimas
   > C?
 
-- [ ] **5.4** · pág. 50 · «En cambio $p_{\min}$ baja a medida que crece $n$»
+- [x] **5.4** · pág. 50 · «En cambio $p_{\min}$ baja a medida que crece $n$»
   > cuanto vale C?
 
-- [ ] **5.5** · pág. 51 · Figura 5.3, nota sobre los puntos pegados a $\delta = 0$
+- [x] **5.5** · pág. 51 · Figura 5.3, nota sobre los puntos pegados a $\delta = 0$
   > esto en realidad no tiene mucha gracia mostrarlo, directamente hablemos del experimento con el zoom
 
-- [ ] **5.5.1** . cap 5 
+- [x] **5.5.1** . cap 5 
 - > analizar que esta pasando en el rango entre que se rompe la mayorizacion pero no la ventaja. Pararse en ese punto y graficar las curvas de lorenz de uno o dos ruidos. Elegir la curva antes de que rompa, la que se rompe y la de despues que se rompe.
 
-- [ ] **5.5.2** . pág 51. Titulo 5.3.1 
+- [x] **5.5.2** . pág 51. Titulo 5.3.1 
 - > pensar cambiar anatomia por mecanismo o estudio de ruptura
 
-- [ ] **5.5.3** . 
+- [x] **5.5.3** . 
 - > Vamos a graficar tambien, para 2 modelos de ruido interesantes, fijamos el delta maj  eje y: probabilidad, eje x: paso K.  
 - Subcapitulo autopsia.
   
-- [ ] **5.6** · pág. 51 · Figura 5.3, segunda nota (sobre las curvas, debajo de la línea de $p_{\min}$)
+- [x] **5.6** · pág. 51 · Figura 5.3, segunda nota (sobre las curvas, debajo de la línea de $p_{\min}$)
   > para el pmin ten que decir cuanto vale C
 
-- [ ] **5.7** · pág. 52 · Figura 5.4 (la misma corrida, ampliada en la franja de los umbrales)
+- [x] **5.7** · pág. 52 · Figura 5.4 (la misma corrida, ampliada en la franja de los umbrales)
   > por que no dejas este grafico solametne y borras el otro? sino queda muy cuaderno de laboratorio, en la tesis reporta los resultados, los inermedios no hace falta
 
-- [ ] **5.8** · pág. 55 · título de la Sección 5.3.4, La flecha de coherencia
+- [x] **5.8** · pág. 55 · título de la Sección 5.3.4, La flecha de coherencia
   > solo miraste con la nomra 1 de cohrencia no? porque en algun lados habias mencionado la entropia relativa de ocherncia
 
-- [ ] **5.9** · pág. 56 · Figura 5.6 (ruido por iteración, $n = 6$)
+- [x] **5.9** · pág. 56 · Figura 5.6 (ruido por iteración, $n = 6$)
   > fijate que aca me mostras dirctamente le grafico que sirve
 
 - [ ] **5.10** · pág. 59 · título de la Sección 5.4.2, La flecha de coherencia

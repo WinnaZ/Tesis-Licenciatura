@@ -22,7 +22,7 @@ Sea un algoritmo cuántico que corre con un canal de ruido de intensidad $\delta
 \]
 \end{definicion}
 
-Con la misma idea, $\dcoh$ va a ser el mínimo valor de ruido para el que se rompe la flecha de coherencia.
+Con la misma idea, $\dcoh$ va a ser el mínimo valor de ruido para el que se rompe la flecha de coherencia\cambioamarillo{, medida con la norma $\ell_1$, que es la única medida de coherencia que se usa en esta tesis}.
 
 \begin{definicion}[$\dcoh$]
 \label{def:umbral-coherencia}
@@ -148,14 +148,14 @@ Para cada valor de $\delta$ se corrió Grover con un solo estado marcado, paso p
   \label{tab:parametros-por-compuerta}
 \end{table}
 
-De cada tamaño hace falta tener a mano tres números, que son los mismos para los dos modelos de ruido. Cuántas iteraciones hace Grover, con qué probabilidad acierta sin ruido, y $\pmin$, la probabilidad con la que tiene que acertar para tener ventaja. Están en la \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:tamanos}}.
+De cada tamaño hace falta tener a mano tres números, que son los mismos para los dos modelos de ruido\cambioamarillo{, por compuerta y por iteración}. Cuántas iteraciones hace Grover, con qué probabilidad acierta sin ruido, y $\pmin$, la probabilidad con la que tiene que acertar para tener ventaja \cambioamarillo{con una confianza $C = 0.95$, como en la Definición~\ref{def:ventaja-cuantica}}. Están en la \borradoamarillo{tabla de abajo} \cambioamarillo{Tabla~\ref{tab:tamanos}}.
 
 \begin{table}[H]
   \centering
   \renewcommand{\arraystretch}{1.2}
   \begin{tabularx}{0.8\textwidth}{*{4}{C}}
     \toprule
-    $n$ & Iteraciones óptimas & Éxito sin ruido & $\pmin$ \\
+    $n$ & Iteraciones óptimas & Éxito sin ruido & $\pmin$ \cambioamarillo{($C = 0.95$)} \\
     \midrule
     \fondogris 3 & \fondogris 2 & \fondogris 0.945 & \fondogris 0.950 \\
     4 & 3 & 0.961 & 0.776 \\
@@ -175,17 +175,10 @@ Sin ruido Grover acierta casi siempre. En cambio $\pmin$ baja a medida que crece
 En $n = 3$ Grover no tiene ventaja ni siquiera sin ruido, porque acierta con probabilidad $0.945$ y para tener ventaja necesita $0.950$. \\
 Recién a partir de $n = 4$ hay una ventaja que el ruido pueda hacer perder, y por eso los barridos de este capítulo arrancan en $n = 4$.
 
-\subsection{Anatomía de una ruptura}
+\subsection{\texorpdfstring{\borradoamarillo{Anatomía de una ruptura} \cambioamarillo{Diagnóstico}}{Diagnóstico}}
 \label{sec:compuerta-caso}
 
-Empecemos por un caso, $n = 6$. Primero se corrió el barrido grueso, todo el rango de $\delta$ de $0$ a $0.25$ con paso $10^{-4}$. Ahí no se llega a ver nada de lo que queremos analizar. El ruido por compuerta se acumula tanto que ya en el primer punto de la grilla, $\delta = 10^{-4}$, la probabilidad de éxito bajó de $0.997$ a entre $0.769$ y $0.941$ según el canal, y en todo el resto del rango la curva se va pegando a cero, como se observa en la siguiente figura.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\textwidth]{zqw_robustez_compuerta_n6_rango}
-  \caption{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para los seis canales y $n = 6$, en todo el rango barrido.}
-  \label{fig:por-compuerta-n6-rango}
-\end{figure}
+Empecemos por un caso, $n = 6$. Primero se corrió el barrido grueso, todo el rango de $\delta$ de $0$ a $0.25$ con paso $10^{-4}$. Ahí no se llega a ver nada de lo que queremos analizar. El ruido por compuerta se acumula tanto que ya en el primer punto de la grilla, $\delta = 10^{-4}$, la probabilidad de éxito bajó de $0.997$ a entre $0.769$ y $0.941$ según el canal, y en todo el resto del rango la curva se va pegando a cero\borradoamarillo{, como se observa en la siguiente figura}.
 
 Para este tamaño los umbrales de mayorización caen entre $7.9 \cdot 10^{-5}$ y $4.0 \cdot 10^{-4}$, y los de ventaja entre $3.4 \cdot 10^{-4}$ y $1.6 \cdot 10^{-3}$. O sea que todo lo que estamos analizando pasa en el primer $0.6\%$ del rango, que con paso $10^{-4}$ son dieciséis puntos de grilla.
 
@@ -210,12 +203,12 @@ Entonces se volvió a correr el mismo barrido ahí, sobre $\delta$ de $0$ a $0.0
   \label{tab:tiempos-por-compuerta}
 \end{table}
 
-En la figura de abajo cada umbral queda con entre $79$ y $402$ puntos de grilla por debajo en vez de uno.
+En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:por-compuerta-n6-zoom}} cada umbral queda con entre $79$ y $402$ puntos de grilla por debajo en vez de uno.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{zqw_robustez_compuerta_n6_zoom}
-  \caption{La misma corrida, ampliada en la franja donde caen los umbrales.}
+  \caption{\borradoamarillo{La misma corrida, ampliada en la franja donde caen los umbrales.} \cambioamarillo{Probabilidad de éxito contra intensidad del ruido con ruido por compuerta, para los seis canales y $n = 6$, en la franja donde caen los umbrales. La línea punteada roja es $\pmin$, con $C = 0.95$.}}
   \label{fig:por-compuerta-n6-zoom}
 \end{figure}
 
@@ -223,7 +216,7 @@ Miremos \cdep{}, en rosa. El círculo marca $\dmaj$, donde se rompe la flecha de
 
 Y se rompe como esperábamos en la Sección~\ref{sec:donde-ruido}, en la última iteración y en el estado marcado. Justo antes de $\dmaj$, la última iteración todavía le suma un poco al estado marcado, que pasa de $0.80150$ a $0.80154$. En $\dmaj$ ya le resta, y pasa de $0.80026$ a $0.80007$.
 
-En la figura de abajo está esa ruptura en las curvas de Lorenz. Las de las dos últimas iteraciones casi se pisan, y la ruptura está toda en el primer punto, el del estado marcado, donde la de la iteración $6$ queda $1.9 \cdot 10^{-4}$ por debajo de la de la $5$. En el ampliado se ve que enseguida la vuelve a cruzar, y de ahí en más queda por encima.
+En la \borradoamarillo{figura de abajo} \cambioamarillo{Figura~\ref{fig:compuerta-lorenz-ruptura}} está esa ruptura en las curvas de Lorenz. Las de las dos últimas iteraciones casi se pisan, y la ruptura está toda en el primer punto, el del estado marcado, donde la de la iteración $6$ queda $1.9 \cdot 10^{-4}$ por debajo de la de la $5$. En el ampliado se ve que enseguida la vuelve a cruzar, y de ahí en más queda por encima.
 
 \begin{figure}[H]
   \centering
@@ -483,6 +476,96 @@ El $\dadv$ de \cpdm{} en $n = 5$ da $0.2035$, que coincide con el valor que repo
 \label{sec:iteracion-coherencia}
 
 La flecha de coherencia, con este modelo, se rompe con \cpdm{} y \cpfl{} en todos los tamaños, y con \camp{} solo en $n = 9$. \Cdep{}, \cbfl{} y \cbpf{} no la rompen en todo el rango. En los trece casos se rompe después que la de mayorización, y salvo \cpdm{} y \cpfl{} en $n = 5$, antes de que se pierda la ventaja.
+
+\section{\texorpdfstring{\cambioamarillo{Autopsia de la ruptura}}{Autopsia de la ruptura}}
+\label{sec:autopsia}
+
+\cambioamarillo{Para cada canal hay una franja de ruido en la que la flecha de mayorización ya se rompió pero Grover todavía tiene ventaja, la que va de $\dmaj$ a $\dadv$. Llamemos a esa franja la \emph{ventana}.}
+
+\cambioamarillo{¿Qué pasa adentro de la ventana? ¿Cómo se ve la flecha justo cuando se rompe, y cómo se ve cuando ya estamos por perder la ventaja?}
+
+\cambioamarillo{Para verlo se tomó $n = 6$, con \cdep{} y \camp{}. Con $n = 6$ Grover hace seis iteraciones, así que la sexta es la última, la que sin ruido deja a la solución en su máximo. En cada modelo de ruido se tomaron tres valores de $\delta$, al principio, en el medio y al final de la ventana. El del principio es $\dmaj$, donde se rompe la flecha, y el del final es el punto de la grilla anterior a $\dadv$, o sea el $\delta$ más grande con el que todavía hay ventaja.}
+
+\cambioamarillo{En cada uno se compararon las curvas de Lorenz de la iteración en la que se rompe la flecha y de la anterior. Que la curva de la iteración $k$ quede por debajo de la de la $k-1$ en algún punto es justamente que}
+\[
+p^{k-1} \not\prec p^{k},
+\]
+\cambioamarillo{y lo que queremos ver es si las dos curvas se cruzan o si la nueva queda entera por debajo de la anterior. Además se graficó la probabilidad de éxito contra la iteración, sin ruido y en esos tres valores, y para que se vea dónde está el máximo las curvas siguen dos iteraciones más allá de la última.}
+
+\subsection[Ruido por iteración]{\cambioamarillo{\textcolor{qnavy}{Ruido por iteración}}}
+\label{sec:autopsia-iteracion}
+
+\cambioamarillo{Entre la anteúltima iteración y la última pasan dos cosas a la vez. Grover sigue haciendo lo suyo, le saca probabilidad a los estados que no son solución y se la pasa a la solución, y el ruido hace lo contrario, porque cada vez que \cdep{} da vuelta un qubit de la solución manda esa probabilidad a un estado que difiere de ella en un bit.}
+
+\cambioamarillo{En $\dmaj$ las dos cosas se empatan. La solución pierde con el ruido apenas más de lo que gana con Grover, y lo que pierde queda en sus vecinos, así que la curva nueva solo queda abajo en el punto de la solución, y en el siguiente ya la cruza.}
+
+\cambioamarillo{Con más ruido la solución pierde más, y lo que pierde llega a estados más lejanos, que difieren en dos bits, así que la curva nueva tiene que sumar más estados para recuperarlo y cruza más tarde. Pero a los estados más lejanos no les llega nada, porque Grover les sigue sacando probabilidad, y al final de la curva la nueva siempre va arriba. Las dos situaciones están en la Figura~\ref{fig:autopsia-lorenz}.}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+{\small \cambioamarillo{En el momento en que se rompe}}\\[2pt]
+\cambioimagen{\begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
+  \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{zqw_autopsia_lorenz_inicio}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \input{images/zqw_autopsia_lorenz_inicio_recuadros}
+  \end{scope}
+\end{tikzpicture}}
+\caption{}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+{\small \cambioamarillo{Justo antes de perder la ventaja}}\\[2pt]
+\cambioimagen{\begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
+  \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{zqw_autopsia_lorenz_final}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \input{images/zqw_autopsia_lorenz_final_recuadros}
+  \end{scope}
+\end{tikzpicture}}
+\caption{}
+\end{subfigure}
+\caption{\cambioamarillo{Curvas de Lorenz de Grover con ruido por iteración y \cdep{}, para $n = 6$, una por iteración. (a) En $\dmaj$. (b) En el último $\delta$ de la grilla antes de $\dadv$. Abajo a la derecha de cada una está ampliada la parte del recuadro rojo.}}
+\label{fig:autopsia-lorenz}
+\end{figure}
+
+\cambioamarillo{En la probabilidad de éxito eso se ve como un máximo que se adelanta, en la Figura~\ref{fig:autopsia-prob-iteracion-dep}. Sin ruido la solución llega a su máximo en la última iteración, y si seguimos iterando nos pasamos y baja, pero adentro de la ventana el máximo ya está en la anteúltima, porque la última le saca a la solución más de lo que le da.}
+
+\cambioamarillo{Igual todavía hay ventaja. Con ruido por iteración la ventaja se mide en la última iteración, y aunque ahí la solución ya bajó, hasta $\dadv$ sigue por encima de $\pmin$.}
+
+\begin{figure}[H]
+\centering
+\cambioimagen{\includegraphics[width=0.75\textwidth]{zqw_autopsia_prob_iteracion_depolarizing}}
+\caption{\cambioamarillo{Probabilidad de éxito contra la iteración con ruido por iteración y \cdep{}, para $n = 6$, sin ruido y en tres valores de la ventana. El tramo partido marca cada paso en que se rompe la flecha de mayorización.}}
+\label{fig:autopsia-prob-iteracion-dep}
+\end{figure}
+
+\cambioamarillo{Con \camp{} la última iteración se rompe igual, pero lo que pierde la solución va a un solo vecino. El canal solo baja qubits de $1$ a $0$, y la solución, $|100000\rangle$, tiene un solo qubit en $1$, así que lo que pierde va a $|000000\rangle$. Ese estado ya es el segundo más probable, entonces la curva nueva lo recupera todo en el segundo punto, y en toda la ventana la ruptura no pasa del punto de la solución.}
+
+\cambioamarillo{Y con \camp{} aparece una ruptura que la probabilidad de éxito no muestra. Desde un poco antes de la mitad de la ventana se rompe también la segunda iteración, aunque ahí la solución sigue ganando, como se ve en el tramo partido de la Figura~\ref{fig:autopsia-prob-iteracion-amp}.}
+
+\cambioamarillo{Lo que la rompe está en la otra punta de la distribución. Los estados menos probables, los que tienen más unos y que el canal dejó casi vacíos, en la segunda iteración suben un poco, y la curva nueva queda por debajo al final. Es la misma ruptura que de $n = 7$ en adelante aparece ya en $\dmaj$.}
+
+\begin{figure}[H]
+\centering
+\cambioimagen{\includegraphics[width=0.75\textwidth]{zqw_autopsia_prob_iteracion_amplitude_damping}}
+\caption{\cambioamarillo{Probabilidad de éxito contra la iteración con ruido por iteración y \camp{}, para $n = 6$, sin ruido y en tres valores de la ventana. El tramo partido marca cada paso en que se rompe la flecha de mayorización.}}
+\label{fig:autopsia-prob-iteracion-amp}
+\end{figure}
+
+\subsection[Ruido por compuerta]{\cambioamarillo{\textcolor{qgreen}{Ruido por compuerta}}}
+\label{sec:autopsia-compuerta}
+
+\cambioamarillo{Con ruido por compuerta pasa lo mismo, con dos diferencias. La primera es que la ventana está mucho más abajo, porque el canal se aplica después de cada compuerta y no una vez por iteración. La segunda es que lo que pierde la solución llega mucho más lejos, ya que justo antes de perder la ventaja llega hasta los estados que difieren en tres bits, y un poco a los que difieren en cuatro, así que la curva nueva tiene que sumar casi todos esos estados para recuperarlo y cruza recién pasada la mitad.}
+
+\cambioamarillo{En la probabilidad de éxito el máximo también se adelanta a la anteúltima iteración, en la Figura~\ref{fig:autopsia-prob-compuerta-dep}, pero cambia cómo se mide la ventaja. Con ruido por compuerta se mide con la mejor iteración de la corrida y no con la última, así que se puede frenar en la anteúltima, que en toda la ventana es la mejor. Eso estira la ventana, porque midiendo con la última la ventaja se perdería antes, en $328 \cdot 10^{-6}$ en vez de $371 \cdot 10^{-6}$.}
+
+\begin{figure}[H]
+\centering
+\cambioimagen{\includegraphics[width=0.75\textwidth]{zqw_autopsia_prob_compuerta_depolarizing}}
+\caption{\cambioamarillo{Probabilidad de éxito contra la iteración con ruido por compuerta y \cdep{}, para $n = 6$, sin ruido y en tres valores de la ventana. El tramo partido marca cada paso en que se rompe la flecha de mayorización.}}
+\label{fig:autopsia-prob-compuerta-dep}
+\end{figure}
 
 \section{Cómo el ruido corrompe las flechas para Grover}
 \label{sec:como-corrompe}
