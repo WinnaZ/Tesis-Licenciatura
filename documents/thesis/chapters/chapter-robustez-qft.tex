@@ -80,7 +80,7 @@ La capa de \textcolor{qnavy}{SWAP} del final queda sin ruido, porque el canal va
 \bloque[qnavy]{Qué esperamos que le pase a la flecha}
 Antes de mirar los números conviene decir qué esperamos. En Grover la flecha se rompe en la última iteración porque es la que menos le suma al estado marcado, o sea que hay un paso más débil que los demás y el ruido lo encuentra. La QFT no tiene esa forma. Cada paso duplica la probabilidad del elemento más probable, así que ningún paso es el flojo, y lo esperable es que aguante más ruido que Grover.
 
-Hay una diferencia importante con el capítulo anterior. De la QFT se puede hablar de las dos flechas pero no de la ventaja, porque el criterio de Gawron cuenta cuántas veces hay que repetir una búsqueda no estructurada para tener confianza en el resultado, y eso no tiene análogo acá. Entonces en este capítulo hay dos umbrales y no tres.
+Hay una diferencia importante con el capítulo anterior\borradoamarillo{. De} \cambioamarillo{, y es que de} la QFT se puede hablar de las dos flechas pero no de la ventaja\borradoamarillo{, porque el criterio de Gawron cuenta cuántas veces hay que repetir una búsqueda no estructurada para tener confianza en el resultado, y eso no tiene análogo acá} \cambioamarillo{, porque el criterio de ventaja cuántica de la Definición~\ref{def:ventaja-cuantica} sirve para cualquier algoritmo del modelo oracular, como Grover, y lo que compara es cuántas veces consultan al oráculo el algoritmo cuántico y el clásico. La QFT no consulta a ningún oráculo y lo que entrega es un estado, no una respuesta que se mide, así que no hay consultas para contar ni una probabilidad de éxito para comparar con $\pmin$.} Entonces en este capítulo hay dos umbrales y no tres.
 
 \begin{table}[H]
   \centering
