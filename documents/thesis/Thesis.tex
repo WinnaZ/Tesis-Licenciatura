@@ -71,20 +71,22 @@
 \definecolor{cambioamarillo}{HTML}{FFF176}
 \definecolor{cambioverde}{HTML}{C8E6C9}
 \definecolor{cambiovioleta}{HTML}{E1BEE7}
+\newcommand{\colormarca}{\color{black}}
 \newif\ifcambios
 \cambiostrue
 \ifcambios
   \NewDocumentCommand{\cambio}{m}{\textcolor{cambio}{#1}}
   \NewDocumentCommand{\borrado}{m}{\textcolor{cambio}{\strikeThrough{#1}}}
   \NewDocumentCommand{\todonuevo}{}{\color{cambio}}
-  % black text and strike line on the yellow, so marks inside white headers (definition titles) stay readable
-  \NewDocumentCommand{\cambioamarillo}{m}{\highLight[cambioamarillo]{{\color{black}#1}}}
-  \NewDocumentCommand{\borradoamarillo}{m}{\highLight[cambioamarillo]{{\color{black}\strikeThrough{#1}}}}
-  \NewDocumentCommand{\cambioverde}{m}{\highLight[cambioverde]{{\color{black}#1}}}
-  \NewDocumentCommand{\borradoverde}{m}{\highLight[cambioverde]{{\color{black}\strikeThrough{#1}}}}
+  % black text and strike line on the highlight, so marks inside white headers (definition titles) stay readable;
+  % chapter and section titles turn \colormarca off and keep their own color
+  \NewDocumentCommand{\cambioamarillo}{m}{\highLight[cambioamarillo]{{\colormarca#1}}}
+  \NewDocumentCommand{\borradoamarillo}{m}{\highLight[cambioamarillo]{{\colormarca\strikeThrough{#1}}}}
+  \NewDocumentCommand{\cambioverde}{m}{\highLight[cambioverde]{{\colormarca#1}}}
+  \NewDocumentCommand{\borradoverde}{m}{\highLight[cambioverde]{{\colormarca\strikeThrough{#1}}}}
   % \cambiovioleta{...}, \borradovioleta{...} and \cambioimagenvioleta{...}: the changes of the format pass over tables and figures (2026-11-27)
-  \NewDocumentCommand{\cambiovioleta}{m}{\highLight[cambiovioleta]{{\color{black}#1}}}
-  \NewDocumentCommand{\borradovioleta}{m}{\highLight[cambiovioleta]{{\color{black}\strikeThrough{#1}}}}
+  \NewDocumentCommand{\cambiovioleta}{m}{\highLight[cambiovioleta]{{\colormarca#1}}}
+  \NewDocumentCommand{\borradovioleta}{m}{\highLight[cambiovioleta]{{\colormarca\strikeThrough{#1}}}}
   \NewDocumentCommand{\cambioimagenvioleta}{m}{{\setlength{\fboxrule}{4pt}\setlength{\fboxsep}{0pt}\fcolorbox{cambiovioleta}{white}{#1}}}
   % \cambioimagen{...}: a yellow frame around a new image, the same change color as the text marks
   \NewDocumentCommand{\cambioimagen}{m}{{\setlength{\fboxrule}{4pt}\setlength{\fboxsep}{0pt}\fcolorbox{cambioamarillo}{white}{#1}}}
@@ -126,7 +128,7 @@
 % separar "Por compuerta" de "Por iteracion", ahora como macro, para cortar
 % las secciones largas donde cambia el tema
 \newcommand{\bloque}[2][qdark]{%
-  \par\vspace{11pt}\noindent{\bfseries\color{#1}#2}%
+  \par\vspace{11pt}\noindent{\bfseries\color{#1}\let\colormarca\relax#2}%
   \par\nopagebreak\vspace{3pt}\noindent\ignorespaces}
 \newcommand{\PHm}{\textcolor{qhadamard}{\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}}}
 
@@ -190,17 +192,17 @@
 % ---- Chapter / section styling -----------------------------------------------
 \usepackage{titlesec}
 \titleformat{\chapter}[display]
-  {\normalfont\bfseries\color{qteal}\Huge}
+  {\normalfont\bfseries\color{qteal}\Huge\let\colormarca\relax}
   {\chaptertitlename\ \thechapter}{16pt}{}
 \titleformat{\section}
-  {\normalfont\bfseries\color{qviolet}\fontsize{16pt}{19pt}\selectfont}{\thesection}{1em}{}
+  {\normalfont\bfseries\color{qviolet}\fontsize{16pt}{19pt}\selectfont\let\colormarca\relax}{\thesection}{1em}{}
 % every section (2.1, 2.2, ...) starts on a new page, except the first one of each chapter,
 % which stays under the chapter title (the counter is still 0 when \sectionbreak runs)
 \newcommand{\sectionbreak}{\ifnum\value{section}>0 \clearpage\fi}
 \titleformat{\subsection}
-  {\normalfont\bfseries\color{qfuchsia}\fontsize{14pt}{17pt}\selectfont}{\thesubsection}{1em}{}
+  {\normalfont\bfseries\color{qfuchsia}\fontsize{14pt}{17pt}\selectfont\let\colormarca\relax}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}
-  {\normalfont\bfseries\color{qviolet}\normalsize}{\thesubsubsection}{1em}{}
+  {\normalfont\bfseries\color{qviolet}\normalsize\let\colormarca\relax}{\thesubsubsection}{1em}{}
 
 % ---- Figures ------------------------------------------------------------------
 \usepackage{graphicx}

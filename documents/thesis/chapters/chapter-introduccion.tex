@@ -1,4 +1,47 @@
 \chapter{Introducción}
 \label{chap:introduccion}
 
-% TODO: escribir la introducción.
+\cambioamarillo{Al diseñar un algoritmo clásico podemos apoyarnos en las técnicas de diseño de algoritmos \cite{cormen2022introduction}, que según cómo sea el problema proponen dividir y conquistar si se puede partir en problemas más chicos e independientes, programación dinámica si esos problemas más chicos se repiten, un algoritmo greedy si elegir lo mejor en cada paso alcanza para llegar a la mejor solución, o modelarlo como un problema de flujo si se puede pensar como algo que circula por una red con capacidades. Ninguna garantiza que el algoritmo salga, pero dan un lugar por donde empezar a buscarlo.}
+
+\cambioamarillo{Para los algoritmos cuánticos todavía no hay técnicas así, y aunque se conocen algunos que le ganan a los mejores algoritmos clásicos, como el de Grover para buscar en un conjunto sin ninguna estructura \cite{grover1996fast} o el de Shor para factorizar números enteros \cite{shor1997polynomial}, cada uno salió de una idea propia y no queda claro cómo llegar a uno nuevo.}
+
+\cambioamarillo{Entonces, ¿hay alguna propiedad que compartan los algoritmos cuánticos que tienen ventaja sobre sus versiones clásicas, y que sirva para entenderlos o, por lo menos, para saber qué buscar en uno nuevo?}
+
+\section*{\cambioamarillo{La flecha de mayorización}}
+\cambioamarillo{Un lugar por donde empezar a mirar es analizar cómo terminan los algoritmos cuánticos que funcionan, y es que al final todos tienen que medir, y medir es como tirar un dado cargado, que devuelve un solo resultado y favorece a los que tienen más probabilidad. Así que, para que el algoritmo sirva, al final el dado tiene que estar cargado hacia la respuesta correcta.}
+
+\cambioamarillo{Y en general el algoritmo no arranca así, por ejemplo Grover arranca en la superposición uniforme, donde todos los resultados son igual de probables, y termina con casi toda la probabilidad en el elemento que estamos buscando. En el medio, de alguna forma, va juntando la probabilidad.}
+
+\cambioamarillo{¿Y cómo la junta? Latorre y Martín-Delgado miraron la distribución de probabilidad paso a paso, y encontraron que, en los algoritmos que estudiaron, la concentración no aparece de golpe al final, sino que cada paso deja la distribución más concentrada que el anterior, en el sentido preciso que da la mayorización \cite{latorre2002majorization}. A eso se lo llama la \emph{flecha de mayorización}.}
+
+\cambioamarillo{Después Orús, Latorre y Martín-Delgado la encontraron también en la transformada cuántica de Fourier (QFT), que es la parte de Shor que lee el período, y en otros algoritmos, pero también en algunos que no tienen ventaja \cite{orus2004systematic}. Así que la flecha sola no alcanza para que un algoritmo tenga ventaja, pero aparece justo en los algoritmos con ventaja más conocidos, y eso la vuelve una buena candidata a la propiedad que estamos buscando.}
+
+\section*{\cambioamarillo{La flecha de coherencia}}
+\cambioamarillo{Para juntar la probabilidad, el algoritmo aprovecha que el estado está en superposición de muchos resultados a la vez, ya que es la interferencia entre sus amplitudes la que hace crecer la de la respuesta y achica las demás. Cuánta superposición tiene un estado es lo que mide la \emph{coherencia}, y en la teoría de recursos cuánticos es un recurso, porque con las operaciones que se toman como gratis no se puede crear, solo gastar \cite{baumgratz2014quantifying}. En Grover, de hecho, se sabe que se va gastando a medida que la probabilidad se junta en el estado marcado \cite{shi2017coherence}.}
+
+\cambioamarillo{Entonces hay dos formas de mirar a un algoritmo mientras corre, la flecha de mayorización, que pide que la distribución se concentre paso a paso, y la \emph{flecha de coherencia}, que pide que la coherencia baje paso a paso. En un algoritmo que pasa solo por estados puros, como Grover sin ruido, las dos van juntas, porque mientras se cumpla la flecha de mayorización también se cumple la de coherencia \cite{marino2026majorization}.}
+
+\section*{\cambioamarillo{Ruido y ventaja cuántica}}
+\cambioamarillo{Todo eso vale mientras el estado sea puro, y en una computadora cuántica real eso no dura, porque los qubits no solo se entrelazan entre sí, que es parte de lo que le da su potencia a la computadora, sino también con lo que los rodea, que no controlamos ni podemos medir. Entonces, si miramos solo los qubits, una parte de la información quedó afuera, en el entorno, y el estado que nos queda es mixto.}
+
+\cambioamarillo{A ese efecto del entorno lo llamamos ruido, y en general juega en contra del algoritmo, ya que desparrama la probabilidad que el algoritmo intenta juntar. Y además, con el estado mixto, la equivalencia entre las dos flechas deja de valer y cada una queda libre de romperse por su lado.}
+
+\cambioamarillo{De ahí salen las preguntas de esta tesis, con cuánto ruido se rompe cada flecha, si se rompen juntas o una antes que la otra, y qué tiene que ver ese punto con el punto en el que el algoritmo deja de tener ventaja cuántica.}
+
+\cambioamarillo{Para decir cuándo se pierde la ventaja se usa el criterio de Gawron et al.~\cite{gawron2012noise}, donde, como Grover a veces falla, se cuenta cuántas veces hay que correrlo para encontrar la respuesta con cierta confianza, y hay ventaja mientras todas esas corridas juntas consulten al oráculo menos veces que el algoritmo clásico.}
+
+\cambioamarillo{La última pregunta tiene un costado práctico, y es que para saber si un algoritmo perdió la ventaja hay que estimar su probabilidad de éxito, y para eso hay que saber cuál es la respuesta correcta, mientras que la flecha solo compara la distribución de un paso con la del siguiente. Si se rompiera antes de que se pierda la ventaja, serviría como aviso de que el algoritmo se está degradando, sin necesidad de conocer la respuesta de antemano.}
+
+\section*{\cambioamarillo{Alcance de esta tesis}}
+\cambioamarillo{Esta tesis parte de un trabajo previo \cite{marino2026majorization}, donde se estudió la flecha de mayorización en Grover con dos canales de ruido, tres tamaños y un solo modelo de ruido, y se vio que se rompía antes de que se perdiera la ventaja. Ahí quedaron abiertas dos cosas, medir qué le pasa a la flecha de coherencia con ruido y ver qué parte de la equivalencia entre las dos flechas sobrevive cuando el estado deja de ser puro.}
+
+\cambioamarillo{Acá ese estudio se extiende a seis canales de ruido, a tamaños de cuatro a nueve qubits y a dos modelos de ruido, uno que aplica el canal después de cada compuerta del circuito y otro que lo aplica una vez por iteración. Además de la flecha de mayorización se mide la de coherencia, y todo se repite con la QFT para ver si lo que pasa es de Grover o de la flecha.}
+
+\cambioamarillo{Para correr todo eso se desarrolló zqw, una terminal interactiva escrita en Python sobre Qiskit, donde se puede correr un algoritmo, meterle el canal de ruido que queramos, guardar la corrida entera paso por paso y dibujar sus gráficos con un comando. Todas las corridas de esta tesis se hicieron ahí, y algunas tardaron días, como la de Grover con nueve qubits y ruido después de cada compuerta, que tardó más de diez.}
+
+\section*{\cambioamarillo{Resultados principales}}
+\cambioamarillo{Lo principal es que, en Grover, la flecha de mayorización avisa antes, ya que de seis qubits en adelante se rompe antes de que se pierda la ventaja con los seis canales y en los dos modelos de ruido, y en nueve qubits lo hace con varias veces menos ruido.}
+
+\cambioamarillo{Además, con ruido, tanto en Grover como en la QFT, la flecha de mayorización siempre se rompe antes que la de coherencia.}
+
+\cambioamarillo{Y entre los dos algoritmos, la QFT resultó más robusta que Grover en casi todos los casos, y una explicación posible es que Grover concentra cada vez menos a medida que se acerca al óptimo, así que su última iteración es la más frágil.}
