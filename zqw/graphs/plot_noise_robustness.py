@@ -6,7 +6,7 @@ from graphs.grapher import Grapher
 from models.run_history import MultiRunHistory
 
 _FILES_DIR = os.path.join(os.path.dirname(__file__), 'results')
-# Same hex values as the noise colors in Thesis.tex (nbitflip, nphaseflip, ...), keyed by noise class name
+# Same hex values as the noise colors in documents/thesis/changes_thesis.tex (nbitflip, nphaseflip, ...), keyed by noise class name
 _NOISE_COLORS = {
     'BitFlip':          '#FF8C00',
     'PhaseFlip':        '#8B4513',

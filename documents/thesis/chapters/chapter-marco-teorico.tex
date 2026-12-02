@@ -85,7 +85,7 @@ Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor
 \[
 \pa = (\textcolor{qorange}{0.3},\ \textcolor{qorange}{0.25},\ \textcolor{qorange}{0.45}), \qquad \pb = (\textcolor{qgreen}{0.15},\ \textcolor{qgreen}{0.35},\ \textcolor{qgreen}{0.50}).
 \]
-¿Cuál de las dos tiene menos incertidumbre ahora? Ya no es tan trivial compararlas\borradoamarillo{. Si} \cambioamarillo{, porque si} miramos solo la probabilidad más grande\borradoamarillo{,} $\pb$ parece más concentrada, pero nada nos asegura que eso siga valiendo cuando miramos el resto de las componentes. Entonces necesitamos una forma de comparar vectores de probabilidad completos, y ahí es donde entra la mayorización.
+¿Cuál de las dos tiene menos incertidumbre ahora? Ya no es tan trivial compararlas\borradoamarillo{. Si} \cambioamarillo{, porque si} miramos solo la probabilidad más grande\borradoamarillo*{,} $\pb$ parece más concentrada, pero nada nos asegura que eso siga valiendo cuando miramos el resto de las componentes. Entonces necesitamos una forma de comparar vectores de probabilidad completos, y ahí es donde entra la mayorización.
 
 Lo primero a notar es que el nombre que le damos a cada resultado no debería cambiar cuánta incertidumbre tiene una distribución. Por eso, antes de comparar, ordenamos los vectores. Dado $x = (x_1, \dots, x_d)$, llamamos $x^\downarrow = (x_1^\downarrow, \dots, x_d^\downarrow)$ al mismo vector con sus componentes ordenadas de mayor a menor, es decir, $x_1^\downarrow \geq x_2^\downarrow \geq \dots \geq x_d^\downarrow$.
 
@@ -418,7 +418,7 @@ La compuerta de dos qubits más importante es la \emph{controlled-NOT}, o CNOT. 
 \end{align*}
 que se puede resumir como $|a, b\rangle \longrightarrow |a,\ a \oplus b\rangle$, donde $\oplus$ es la suma módulo $2$.
 
-Esto se generaliza a cualquier compuerta $U$\borradoamarillo{. La compuerta} \cambioamarillo{con la compuerta} \emph{controlled-}$U$ \cambioverde{(Figura~\ref{fig:compuertas-controladas})}\cambioamarillo{, que} aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = \PX$. También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
+Esto se generaliza a cualquier compuerta $U$\borradoamarillo*{. La compuerta} \cambioamarillo{con la compuerta} \emph{controlled-}$U$ \cambioverde{(Figura~\ref{fig:compuertas-controladas})}\cambioamarillo{, que} aplica $U$ sobre los qubits objetivo solo si el qubit de control está en $1$, y la CNOT es justamente el caso $U = \PX$. También podemos usar varios qubits de control, y en ese caso $U$ se aplica solo si todos están en $1$. Algo notable es que cualquier compuerta sobre muchos qubits se puede armar combinando CNOT y compuertas de un qubit \cite{nielsen2010quantum}.
 
 \begin{figure}[H]
   \centering
@@ -496,7 +496,7 @@ Los circuitos cuánticos son el lenguaje estándar para describir algoritmos cu�
 
 En la Sección~\ref{sec:matrices-densidad} vimos que $|+\rangle$ y la moneda clásica $I/2$ tienen la misma \textcolor{qorange}{diagonal}, y que lo único que las separa son los \textcolor{qgreen}{elementos fuera de la diagonal}. Eso que tiene $|+\rangle$ y le falta a la moneda es lo que llamamos \emph{coherencia}.
 
-Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire. La primera ya cayó\borradoamarillo{,} y la tapamos sin mirar\borradoamarillo{. La} \cambioamarillo{, mientras que la} segunda todavía está girando. Si destapamos la primera y esperamos a que caiga la segunda, en las dos sale cara o ceca con probabilidad $1/2$, así que mirando solo el resultado no hay forma de distinguirlas.
+Una primera explicación intuitiva es pensar en dos monedas que tiramos al aire. La primera ya cayó\borradoamarillo*{,} y la tapamos sin mirar\borradoamarillo{. La} \cambioamarillo{, mientras que la} segunda todavía está girando. Si destapamos la primera y esperamos a que caiga la segunda, en las dos sale cara o ceca con probabilidad $1/2$, así que mirando solo el resultado no hay forma de distinguirlas.
 
 La diferencia está en por qué no sabemos qué va a salir. La moneda tapada ya tiene un resultado, y lo único que nos falta es saber cuál. La que gira todavía no tiene ninguno, está en cara y en ceca a la vez, y el resultado recién se decide cuando cae.
 

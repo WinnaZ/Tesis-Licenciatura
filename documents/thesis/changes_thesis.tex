@@ -1,0 +1,563 @@
+% !TEX program = lualatex
+% !BIB program = biber
+% =============================================================================
+%  Tesis de Licenciatura -- Zoe Marino -- Universidad de Buenos Aires
+%
+%  This is a plain, single-file LaTeX setup: no template framework, no DSL.
+%  Everything that affects how the document looks lives right here, top to
+%  bottom. The actual writing lives in chapters/*.tex (plain \input files).
+%
+%  Build: VS Code (LaTeX Workshop) picks up the two magic comments above and
+%  runs lualatex, biber, lualatex, lualatex. By hand, run the same sequence.
+% =============================================================================
+
+\documentclass[11pt, a4paper]{report}
+
+% ---- Fonts (requires LuaLaTeX or XeLaTeX, not pdfLaTeX) --------------------
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Schola}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+\usepackage{amsmath, amssymb}
+\usepackage{amsthm} % before newtxmath, as newtx asks
+\usepackage[scaled=1.075,ncf,vvarbb]{newtxmath} % math font paired with Schola
+
+% ---- Language ---------------------------------------------------------------
+\usepackage[spanish, es-nodecimaldot, es-tabla]{babel} % keep 0.45, not 0,45 (vectors use commas); "Tabla", not "Cuadro"
+
+% ---- Page geometry -----------------------------------------------------------
+\usepackage[margin=2.7cm]{geometry}
+
+% ---- Colors (matches Thesis_Slides.tex) -------------------------------------
+\usepackage{xcolor}
+\definecolor{qteal}{HTML}{008080}
+\definecolor{qviolet}{HTML}{800080}
+\definecolor{qfuchsia}{HTML}{D61F92}
+\definecolor{qdark}{HTML}{1c1c2e}
+\definecolor{qgreen}{HTML}{046307}
+\definecolor{qorange}{HTML}{DF5A00}
+\definecolor{qgold}{HTML}{B8860B}
+\definecolor{qlightgreen}{HTML}{4C9A2A} % |x> in Grover, lighter than qgreen (p_b, coin b)
+\definecolor{qlightviolet}{HTML}{9966CC} % |psi_i> in a mixture, lighter than qviolet (pure |psi>)
+% time slices t0, t1, t2 in circuits (distinct from the state colors)
+\definecolor{qnavy}{HTML}{1F4E9B}
+\definecolor{qcrimson}{HTML}{9E1B32}
+\definecolor{qolive}{HTML}{9A8C00}
+\definecolor{qblue}{HTML}{0277BD}  % b, classical queries in the fair advantage comparison
+\definecolor{qred}{HTML}{C1121F}   % p_{a'}, the incomparable example (was qorange as p_d)
+\definecolor{qapple}{HTML}{8DB600} % p_{b'}, apple green (was qgreen as p_e)
+
+% Pauli gates in the colors of the GeoGebra 3D axes (X red, Y green, Z blue), which are also
+% the colors of the Bloch sphere axes, and Hadamard in yellow; same color for the letter and
+% its matrix
+\definecolor{qpaulix}{HTML}{C8321F} % GeoGebra x axis red
+\definecolor{qpauliy}{HTML}{2A6E12} % GeoGebra y axis green
+\definecolor{qpauliz}{HTML}{1F1FD0} % GeoGebra z axis blue
+\definecolor{qhadamard}{HTML}{D4A000} % yellow for H, as dark as it can go and still read yellow
+
+% ---- Changes since the version the advisors read (commit 3ffa427) ------------
+% \cambio{...} is new text, in red. \borrado{...} is removed text, in red and struck
+% through. \todonuevo, at the top of a new table, turns its cells and rules red; the
+% caption resets the color, so it needs its own \cambio.
+% The clean version is Thesis.tex, which reads this same file with \cambiosfalse: new text
+% goes back to its own color and removed text disappears
+% \cambioamarillo{...} and \borradoamarillo{...} mark the changes made after the advisors'
+% comments (from 2026-11-18 on) with a yellow highlighter; removed text is also struck
+% through. The same switch turns them off
+% In the clean version a deletion also takes the space after it, so "a \borradoamarillo{b} c"
+% reads "a c". When the deleted text is glued to the word before, as in "$19$\borradoamarillo{,} y",
+% that space is needed: the starred \borradoamarillo*{...} keeps it (same for \borradoverde*,
+% \borradovioleta* and \borrado*)
+% \cambioverde{...} and \borradoverde{...} work the same way with a green highlighter
+\usepackage{luacolor} % lua-ul needs it for the colored highlight
+\usepackage{lua-ul}
+\definecolor{cambio}{HTML}{E00000}
+\definecolor{cambioamarillo}{HTML}{FFF176}
+\definecolor{cambioverde}{HTML}{C8E6C9}
+\definecolor{cambiovioleta}{HTML}{E1BEE7}
+\newcommand{\colormarca}{\color{black}}
+\newif\ifcambios
+% Thesis.tex defines \versionlimpia before reading this file, so it gets the clean version
+\ifdefined\versionlimpia \cambiosfalse \else \cambiostrue \fi
+\ifcambios
+  \NewDocumentCommand{\cambio}{m}{\textcolor{cambio}{#1}}
+  \NewDocumentCommand{\borrado}{sm}{\textcolor{cambio}{\strikeThrough{#2}}}
+  \NewDocumentCommand{\todonuevo}{}{\color{cambio}}
+  % black text and strike line on the highlight, so marks inside white headers (definition titles) stay readable;
+  % chapter and section titles turn \colormarca off and keep their own color
+  \NewDocumentCommand{\cambioamarillo}{m}{\highLight[cambioamarillo]{{\colormarca#1}}}
+  \NewDocumentCommand{\borradoamarillo}{sm}{\highLight[cambioamarillo]{{\colormarca\strikeThrough{#2}}}}
+  \NewDocumentCommand{\cambioverde}{m}{\highLight[cambioverde]{{\colormarca#1}}}
+  \NewDocumentCommand{\borradoverde}{sm}{\highLight[cambioverde]{{\colormarca\strikeThrough{#2}}}}
+  % \cambiovioleta{...}, \borradovioleta{...} and \cambioimagenvioleta{...}: the changes of the format pass over tables and figures (2026-11-27)
+  \NewDocumentCommand{\cambiovioleta}{m}{\highLight[cambiovioleta]{{\colormarca#1}}}
+  \NewDocumentCommand{\borradovioleta}{sm}{\highLight[cambiovioleta]{{\colormarca\strikeThrough{#2}}}}
+  \NewDocumentCommand{\cambioimagenvioleta}{m}{{\setlength{\fboxrule}{4pt}\setlength{\fboxsep}{0pt}\fcolorbox{cambiovioleta}{white}{#1}}}
+  % \cambioimagen{...}: a yellow frame around a new image, the same change color as the text marks
+  \NewDocumentCommand{\cambioimagen}{m}{{\setlength{\fboxrule}{4pt}\setlength{\fboxsep}{0pt}\fcolorbox{cambioamarillo}{white}{#1}}}
+\else
+  \NewDocumentCommand{\cambio}{m}{#1}
+  \NewDocumentCommand{\borrado}{sm}{\IfBooleanF{#1}{\ignorespaces}}
+  \NewDocumentCommand{\todonuevo}{}{}
+  \NewDocumentCommand{\cambioamarillo}{m}{#1}
+  \NewDocumentCommand{\borradoamarillo}{sm}{\IfBooleanF{#1}{\ignorespaces}}
+  \NewDocumentCommand{\cambioverde}{m}{#1}
+  \NewDocumentCommand{\borradoverde}{sm}{\IfBooleanF{#1}{\ignorespaces}}
+  \NewDocumentCommand{\cambiovioleta}{m}{#1}
+  \NewDocumentCommand{\borradovioleta}{sm}{\IfBooleanF{#1}{\ignorespaces}}
+  \NewDocumentCommand{\cambioimagenvioleta}{m}{#1}
+  \NewDocumentCommand{\cambioimagen}{m}{#1}
+\fi
+\newcommand{\PX}{\textcolor{qpaulix}{X}}
+\newcommand{\PY}{\textcolor{qpauliy}{Y}}
+\newcommand{\PZ}{\textcolor{qpauliz}{Z}}
+\newcommand{\PXm}{\textcolor{qpaulix}{\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}}}
+\newcommand{\PYm}{\textcolor{qpauliy}{\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}}}
+\newcommand{\PZm}{\textcolor{qpauliz}{\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}}}
+\newcommand{\PH}{\textcolor{qhadamard}{H}}
+% los seis canales de ruido, para que en la prosa lleven el mismo color
+% que en las tablas y en las figuras
+\newcommand{\cdep}{\textcolor{ndepolarizing}{depolarizing}}
+\newcommand{\camp}{\textcolor{nampdamping}{amplitude damping}}
+\newcommand{\cpdm}{\textcolor{nphasedamping}{phase damping}}
+\newcommand{\cbfl}{\textcolor{nbitflip}{bit flip}}
+\newcommand{\cpfl}{\textcolor{nphaseflip}{phase flip}}
+\newcommand{\cbpf}{\textcolor{nbitphaseflip}{bit-phase flip}}
+\newcommand{\Cdep}{\textcolor{ndepolarizing}{Depolarizing}}
+\newcommand{\Camp}{\textcolor{nampdamping}{Amplitude damping}}
+\newcommand{\Cpdm}{\textcolor{nphasedamping}{Phase damping}}
+\newcommand{\Cbfl}{\textcolor{nbitflip}{Bit flip}}
+\newcommand{\Cpfl}{\textcolor{nphaseflip}{Phase flip}}
+\newcommand{\Cbpf}{\textcolor{nbitphaseflip}{Bit-phase flip}}
+% \bloque[color]{titulo}: el subtitulo en negrita que ya se usaba a mano para
+% separar "Por compuerta" de "Por iteracion", ahora como macro, para cortar
+% las secciones largas donde cambia el tema
+\newcommand{\bloque}[2][qdark]{%
+  \par\vspace{11pt}\noindent{\bfseries\color{#1}\let\colormarca\relax#2}%
+  \par\nopagebreak\vspace{3pt}\noindent\ignorespaces}
+\newcommand{\PHm}{\textcolor{qhadamard}{\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}}}
+
+% The oracle function f in fuchsia (math mode): the f and its parentheses always fuchsia, the
+% argument in its own color (black unless it is colored). \fof{arg} is f(arg), \fx is f(x)
+\newcommand{\fof}[1]{\textcolor{qfuchsia}{f(}#1\textcolor{qfuchsia}{)}}
+\newcommand{\fx}{\fof{x}}
+\newcommand{\Uf}{U_{\textcolor{qfuchsia}{f}}} % oracle gate, f in fuchsia like f(x)
+
+% Majorization examples: each distribution keeps its color in text and figures,
+% same scheme as Thesis_Slides.tex (math mode)
+\newcommand{\pa}{\textcolor{qorange}{p_a}}
+\newcommand{\pb}{\textcolor{qgreen}{p_b}}
+\newcommand{\pd}{\textcolor{qorange}{p_d}}
+\newcommand{\pe}{\textcolor{qgreen}{p_e}}
+\newcommand{\pap}{\textcolor{qred}{p_{a'}}}
+\newcommand{\pbp}{\textcolor{qapple}{p_{b'}}}
+\newcommand{\unif}[1]{\textcolor{qfuchsia}{u_{#1}}}
+\newcommand{\edet}{\textcolor{qgold}{e_1}}
+
+% Classical noise: the evolution matrix E (and its stages E_1, E_2) in crimson (math mode)
+\newcommand{\Eruido}[1][]{\textcolor{qcrimson}{E_{#1}}}
+% Quantum channel (N&C notation); its Kraus operators E_k are the quantum version of E,
+% so they get the crimson: \kraus{k} is E_k, \kraus[\dagger]{k} is E_k^dagger (math mode)
+\newcommand{\canal}{\mathcal{E}}
+\newcommand{\kraus}[2][]{\textcolor{qcrimson}{E_{#2}^{#1}}}
+
+% ---- Definitions (numbered per chapter: Definición 2.1) ------------------------
+% \begin{definicion}[name] ... \end{definicion}: a teal box with a title bar that says
+% "Definición 2.1 name [ref]", with only the name in bold (a \cite at the end of the name
+% switches back to normal weight). A \label inside refers to its number. Citations in the
+% title keep the usual citation color
+\usepackage[skins, breakable]{tcolorbox}
+\newcounter{definicion}[chapter]
+\renewcommand{\thedefinicion}{\thechapter.\arabic{definicion}}
+\newenvironment{definicion}[1][]{%
+  \refstepcounter{definicion}%
+  \begin{tcolorbox}[enhanced, colback=qteal!4, colframe=qteal,
+      colbacktitle=qteal, coltitle=white,
+      boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+      before skip=10pt, after skip=10pt,
+      title={%
+        \let\definicioncite\cite\def\cite{\mdseries\definicioncite}%
+        Definición~\thedefinicion\if\relax\detokenize{#1}\relax\else\ \textbf{#1}\fi}]%
+}{\end{tcolorbox}}
+
+% \begin{teorema}[name] ... \end{teorema}: same box as the definitions, for results we quote
+\newcounter{teorema}[chapter]
+\renewcommand{\theteorema}{\thechapter.\arabic{teorema}}
+\newenvironment{teorema}[1][]{%
+  \refstepcounter{teorema}%
+  \begin{tcolorbox}[enhanced, breakable, colback=qteal!4, colframe=qteal,
+      colbacktitle=qteal, coltitle=white,
+      boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+      before skip=10pt, after skip=10pt,
+      title={%
+        \let\teoremacite\cite\def\cite{\mdseries\teoremacite}%
+        Teorema~\theteorema\if\relax\detokenize{#1}\relax\else\ \textbf{#1}\fi}]%
+}{\end{tcolorbox}}
+
+% ---- Chapter / section styling -----------------------------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{qteal}\Huge\let\colormarca\relax}
+  {\chaptertitlename\ \thechapter}{16pt}{}
+\titleformat{\section}
+  {\normalfont\bfseries\color{qviolet}\fontsize{16pt}{19pt}\selectfont\let\colormarca\relax}{\thesection}{1em}{}
+% every section (2.1, 2.2, ...) starts on a new page, except the first one of each chapter,
+% which stays under the chapter title (the counter is still 0 when \sectionbreak runs)
+\newcommand{\sectionbreak}{\ifnum\value{section}>0 \clearpage\fi}
+\titleformat{\subsection}
+  {\normalfont\bfseries\color{qfuchsia}\fontsize{14pt}{17pt}\selectfont\let\colormarca\relax}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\color{qviolet}\normalsize\let\colormarca\relax}{\thesubsubsection}{1em}{}
+
+% ---- Figures ------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{subcaption}
+\captionsetup{font=footnotesize}  % figure captions smaller than body text
+\captionsetup[sub]{font=scriptsize}
+\usepackage{float} % [H]: keep a figure right where the text talks about it
+\usepackage{booktabs} % \toprule, \midrule, \bottomrule in tables
+\usepackage{needspace}
+\graphicspath{{images/}}
+
+% ---- Cover seals (used inside the titlepage below) ---------------------------
+\usepackage{tikz}
+\usetikzlibrary{babel} % keeps babel-spanish active chars (< >) from breaking TikZ arrows
+
+% ---- Plots (Lorenz curves) ---------------------------------------------------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% ---- Bloch sphere (noise models) ---------------------------------------------
+% Noise channel colors, same as Thesis_Slides.tex and zqw's noise robustness graphs
+\definecolor{nbitflip}{HTML}{FF8C00}      % matplotlib 'darkorange'
+\definecolor{nphaseflip}{HTML}{8B4513}    % matplotlib 'saddlebrown'
+\definecolor{nbitphaseflip}{HTML}{228B22} % matplotlib 'forestgreen'
+\definecolor{ndepolarizing}{HTML}{DB7093} % matplotlib 'palevioletred' (the slides still use 'magenta')
+\definecolor{nampdamping}{HTML}{008080}   % matplotlib 'teal'
+\definecolor{nphasedamping}{HTML}{9370DB} % matplotlib 'mediumpurple'
+% \begin{ruido}[space]{color}{name}: each noise model, with its name as a bold colored title a
+% bit bigger than the text, and the content not indented. space goes before the title (51.4pt by
+% default, the gap between depolarizing and amplitude damping on their page; \fill pushes the
+% block to the bottom of the page). The first needspace keeps the
+% whole block (title, explanation and \ruidofigura) together, breaking the page before the space
+% so it gets dropped there, and the second one checks again after the space. \ruidocolor keeps
+% the color for \canalbox
+\newenvironment{ruido}[3][14pt]{%
+  \def\ruidocolor{#2}%
+  \par\needspace{7cm}\vspace{#1}\needspace{7cm}%
+  \noindent{\fontsize{11.75pt}{14pt}\selectfont\bfseries\color{#2}\let\colormarca\relax#3}%
+  \par\nopagebreak\vspace{4pt}\noindent\ignorespaces}{\par}
+% \canalbox{math}: the formula of each channel, in a box titled "Canal" with the color of the
+% noise, muted with some gray (the \mbox keeps the centered line from stretching its spaces).
+% \krausbox{rows}: its Kraus operators, in a grey box titled "Operadores de Kraus", with the
+% rows written as in an aligned environment.
+% Both take the full width of the column they are in
+\tcbset{caja ruido/.style={enhanced, halign=center, fonttitle=\bfseries\small,
+  colback=gray!6, colframe=gray!55, colbacktitle=gray!55, coltitle=white,
+  boxrule=0.6pt, arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt,
+  before skip=0pt, after skip=0pt}}
+\newcommand{\canalbox}[1]{%
+  \begin{tcolorbox}[caja ruido, title=Canal, colframe=\ruidocolor!35!gray,
+      colback=\ruidocolor!3, colbacktitle=\ruidocolor!35!gray]
+    \mbox{$\displaystyle #1$}
+  \end{tcolorbox}}
+\newcommand{\krausbox}[1]{%
+  \begin{tcolorbox}[caja ruido, title=Operadores de Kraus, left=5pt, right=5pt]
+    $\displaystyle\begin{aligned}#1\end{aligned}$
+  \end{tcolorbox}}
+% \ruidofigura{ellipsoid}{caption}{label}{channel formula}{Kraus rows}: the row under the
+% explanation of each noise. The Bloch sphere and its caption on the left, and on the right
+% the channel box and, a bit below, the Kraus box, both centered next to the figure
+\newcommand{\ruidofigura}[5]{%
+  \par\medskip\noindent
+  \begin{minipage}[c]{0.43\linewidth}
+    \centering
+    \bloch[7.3cm]{#1}% #2 (caption) and #3 (label) are kept as arguments but not printed
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.55\linewidth}
+    \canalbox{#4}
+    \par\vspace{14pt}
+    \krausbox{#5}
+  \end{minipage}\par}
+% Bloch axes in the Pauli colors, since r_x = tr(rho X) and so on
+\newcommand{\ejex}{\textcolor{qpaulix}{x}}
+\newcommand{\ejey}{\textcolor{qpauliy}{y}}
+\newcommand{\ejez}{\textcolor{qpauliz}{z}}
+\usetikzlibrary{arrows.meta}
+
+% The sphere is always seen from the same place, view={115}{20} (azimuth 115, elevation 20),
+% with x coming out toward the reader, y to the right and z up. (vx, vy, vz) is the unit
+% vector that points from the sphere toward the reader.
+\def\blochvx{0.85165}
+\def\blochvy{0.39713}
+\def\blochvz{0.34202}
+\tikzset{bloch label/.style={font=\footnotesize, inner sep=1.5pt}}
+
+% \bloch[size]{content}
+%   size     width of the picture, 7.4cm by default
+%   content  what goes inside the sphere, like an \elipsoide or a state vector, drawn
+%            with pgfplots coordinates (axis cs:x,y,z)
+% It is drawn from back to front, so the content sits between the back and the front of
+% the sphere. Every curve needs samples y=0, otherwise pgfplots samples it as a 2D grid,
+% which draws it dozens of times and makes the build very slow.
+\newcommand{\bloch}[2][7.4cm]{%
+  \begin{tikzpicture}
+  \begin{axis}[view={115}{20}, axis equal image, hide axis, width=#1, height=#1,
+      xmin=-1, xmax=1, ymin=-1, ymax=1, zmin=-1, zmax=1, clip=false]
+    % back half of the equator, dashed (the angles that face away from the reader)
+    \addplot3[gray!60, dashed, thin, domain=115:295, samples=40, samples y=0]
+      ({cos(x)}, {sin(x)}, 0);
+    % the axes, sticking out of the sphere a little
+    \draw[qpaulix, thin] (axis cs:-1.08,0,0) -- (axis cs:1.08,0,0);
+    \draw[qpauliy, thin] (axis cs:0,-1.08,0) -- (axis cs:0,1.08,0);
+    \draw[qpauliz, thin] (axis cs:0,0,-1.07) -- (axis cs:0,0,1.07);
+    #2
+    % front half of the equator
+    \addplot3[gray!75, thin, domain=-65:115, samples=40, samples y=0]
+      ({cos(x)}, {sin(x)}, 0);
+    % outline of the sphere: the great circle perpendicular to v, cos(t) e + sin(t) f, with
+    % e = (-0.42262, 0.90631, 0) horizontal on the page and f = (-0.30998, -0.14454, 0.93969)
+    \addplot3[gray!85, domain=0:360, samples=90, samples y=0]
+      ({-0.42262*cos(x) - 0.30998*sin(x)}, {0.90631*cos(x) - 0.14454*sin(x)}, {0.93969*sin(x)});
+    % labels
+    \node[bloch label, qpaulix, left] at (axis cs:1.08,0,0) {$x$};
+    \node[bloch label, qpauliy, above left] at (axis cs:0,1.08,0) {$y$};
+    \node[bloch label, qpauliz, right] at (axis cs:0,0,0.97) {$z$};
+    \node[bloch label, above, inner sep=2pt] at (axis cs:0,0,1.1) {$|0\rangle$};
+    \node[bloch label, below, inner sep=2pt] at (axis cs:0,0,-1.1) {$|1\rangle$};
+  \end{axis}
+  \end{tikzpicture}}
+
+% \elipsoide[z0]{a}{b}{c}{color}
+%   a, b, c  semi-axes along x, y and z (1 is the radius of the sphere)
+%   z0       height of the center, 0 by default (only amplitude damping moves it)
+%   color    the color of the channel
+% Only the half of the ellipsoid that faces the reader is drawn, so its patches never
+% overlap and don't need to be sorted by depth. The idea is that the ellipsoid is the unit
+% sphere stretched by D = diag(a, b, c), and the half we see is the stretch of the half
+% sphere around w = D^{-1} v. That half sphere we can write with two angles,
+%   u(t, s) = cos(t) w + sin(t) (cos(s) e + sin(s) f),   t in [0, 90], s in [0, 360],
+% where e and f complete w to an orthonormal basis, and then we draw D u + (0, 0, z0).
+% In the pgfplots formulas t and s are called x and y.
+\newcommand{\elipsoide}[5][0]{%
+  % w = D^{-1} v, normalized
+  \pgfmathsetmacro{\wX}{\blochvx/#2}%
+  \pgfmathsetmacro{\wY}{\blochvy/#3}%
+  \pgfmathsetmacro{\wZ}{\blochvz/#4}%
+  \pgfmathsetmacro{\wN}{sqrt(\wX*\wX + \wY*\wY + \wZ*\wZ)}%
+  \pgfmathsetmacro{\wX}{\wX/\wN}%
+  \pgfmathsetmacro{\wY}{\wY/\wN}%
+  \pgfmathsetmacro{\wZ}{\wZ/\wN}%
+  % e is horizontal and perpendicular to w, and f = w x e
+  \pgfmathsetmacro{\wR}{sqrt(\wX*\wX + \wY*\wY)}%
+  \pgfmathsetmacro{\eX}{-\wY/\wR}%
+  \pgfmathsetmacro{\eY}{\wX/\wR}%
+  \pgfmathsetmacro{\fX}{-\wZ*\wX/\wR}%
+  \pgfmathsetmacro{\fY}{-\wZ*\wY/\wR}%
+  \pgfmathsetmacro{\fZ}{\wR}%
+  % the coordinates of u, with the numbers already written in by \edef, because pgfplots
+  % evaluates plain numbers much faster than macros inside a formula
+  \edef\uX{(cos(x)*(\wX) + sin(x)*cos(y)*(\eX) + sin(x)*sin(y)*(\fX))}%
+  \edef\uY{(cos(x)*(\wY) + sin(x)*cos(y)*(\eY) + sin(x)*sin(y)*(\fY))}%
+  \edef\uZ{(cos(x)*(\wZ) + sin(x)*sin(y)*(\fZ))}%
+  % the surface, shaded from light to dark as u turns toward (0.5, 0.3, 0.8)
+  \edef\elipsoidesurf{\noexpand\addplot3[surf, shader=interp, fill opacity=0.85,
+    colormap={canal}{color=(#5!25) color=(#5!90!black)},
+    domain=0:90, y domain=0:360, samples=12, samples y=37,
+    point meta={0.5*\uX + 0.3*\uY + 0.8*\uZ}]
+    ({#2*\uX}, {#3*\uY}, {#1 + #4*\uZ});}%
+  \elipsoidesurf}
+
+% ---- Quantum circuits ----------------------------------------------------------
+\usepackage{quantikz}
+
+% ---- Noise thresholds (chapter 5) ----------------------------------------------
+\newcommand{\dmaj}{\delta_{\mathrm{maj}}}
+\newcommand{\dcoh}{\delta_{\mathrm{coh}}}
+\newcommand{\dadv}{\delta_{\mathrm{adv}}}
+% robustos porque \max y \min son frágiles en argumentos móviles, o sea
+% que sin esto no se pueden usar en un epígrafe
+\DeclareRobustCommand{\pmax}{p_{\max}}
+\DeclareRobustCommand{\pmin}{p_{\min}}
+% the noise channel as a gate, crimson like its Kraus operators
+\newcommand{\Egate}{\gate[style={draw=qcrimson, fill=qcrimson!8}]{\canal_\delta}}
+% Threshold tables. The columns are X so a colored cell fills its whole column, and two
+% colored cells side by side join into one block. \fondo{color} is the background of the
+% cases the text points at, the channel color made transparent
+\usepackage{tabularx}
+\usepackage{colortbl}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\fondo}[1]{\cellcolor{#1!14}}
+% gray background for rows that have no channel, and gray text for the values the text sets aside
+\newcommand{\fondogris}{\cellcolor{black!9}}
+\newcommand{\apagado}[1]{\textcolor{black!40}{#1}}
+% The arrow under each channel, one piece per cell. Each piece spans its cell and the
+% padding on both sides, so the pieces join into a single arrow. \flechae is a whole
+% piece, \flechar the same piece snapped in the middle, and \flechap and \flechapr are
+% the last piece, with the tip. The argument is the color
+\newlength{\trozo}
+\tikzset{flechatabla/.style={line width=0.7pt, line cap=round, line join=round}}
+\newcommand{\flechatrozo}[1]{\setlength{\trozo}{\linewidth}\makebox[\linewidth]{%
+  \tikz[baseline=-0.6ex, flechatabla]{%
+    \useasboundingbox (-0.5\trozo-\tabcolsep,-1.6mm) rectangle (0.5\trozo+\tabcolsep,1.6mm);#1}}}
+\newcommand{\flechae}[1]{\flechatrozo{\draw[#1] (-0.5\trozo-\tabcolsep,0) -- (0.5\trozo+\tabcolsep,0);}}
+\newcommand{\flechar}[1]{\flechatrozo{%
+  \draw[#1] (-0.5\trozo-\tabcolsep,0) -- (-1.9mm,0) -- (-1.0mm,1.4mm);
+  \draw[#1] (1.0mm,-1.4mm) -- (1.9mm,0) -- (0.5\trozo+\tabcolsep,0);}}
+\newcommand{\flechap}[1]{\flechatrozo{%
+  \draw[#1, -{Stealth[length=5pt, width=4pt]}] (-0.5\trozo-\tabcolsep,0) -- (0.5\trozo-1mm,0);}}
+\newcommand{\flechapr}[1]{\flechatrozo{%
+  \draw[#1] (-0.5\trozo-\tabcolsep,0) -- (-1.9mm,0) -- (-1.0mm,1.4mm);
+  \draw[#1, -{Stealth[length=5pt, width=4pt]}] (1.0mm,-1.4mm) -- (1.9mm,0) -- (0.5\trozo-1mm,0);}}
+
+% ---- zqw object tree -----------------------------------------------------------
+\usepackage{forest}
+\useforestlibrary{edges}  % 'forked edges', the right-angle look of the object tree
+
+% ---- zqw console ---------------------------------------------------------------
+% the shell's own color code, kept in the text: commands green, algorithms teal,
+% experiments violet, graphs fuchsia, everything else plain monospace
+\newcommand{\zqwcmd}[1]{\textcolor{qgreen}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwalgo}[1]{\textcolor{qteal}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwexp}[1]{\textcolor{qviolet}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwgraph}[1]{\textcolor{qfuchsia}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwarg}[1]{\texttt{#1}}
+
+% ---- Figure placeholders (graphs still to be regenerated) -----------------------
+\newcommand{\placeholder}[1]{%
+  \begin{tikzpicture}
+    \node[draw=gray!70, dashed, thick, rounded corners=3pt, inner sep=16pt,
+          text width=0.72\textwidth, align=center, font=\small\itshape, text=gray!80]
+      {#1};
+  \end{tikzpicture}}
+
+% ---- Bibliography -------------------------------------------------------------
+\usepackage[backend=biber, style=numeric, sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+
+% ---- Links (load last) ---------------------------------------------------------
+\usepackage[colorlinks=true, linkcolor=qteal, citecolor=qviolet, urlcolor=qfuchsia]{hyperref}
+
+% The table of contents keeps the color code of the headings, teal chapters,
+% violet sections and fuchsia subsections, with the text in bold and the dots
+% and page numbers not. Hyperref paints every entry in linkcolor, so each level sets the link
+% color right before its entry. The index is read inside a group, so none of
+% this leaks past it.
+\makeatletter
+\let\toc@chapter\l@chapter
+\let\toc@section\l@section
+\let\toc@subsection\l@subsection
+\renewcommand*{\l@chapter}{\def\@linkcolor{qteal}\toc@chapter}
+\renewcommand*{\l@section}{\def\@linkcolor{qviolet}\bfseries\toc@section}
+\renewcommand*{\l@subsection}{\def\@linkcolor{qfuchsia}\bfseries\toc@subsection}
+\patchcmd{\toc@chapter}{\hss}{\hss\normalfont}{}{} % regular page number
+\patchcmd{\@dottedtocline}{\hbox{.}}{\hbox{\normalfont.}}{}{} % regular dots
+\makeatother
+
+% Each citation number gets a button on top of its link, with the entry title as
+% tooltip. The viewer otherwise shows the text under the link, which is the number.
+\makeatletter
+\newcount\citetip@n
+\newsavebox\citetip@box
+\newcommand*{\citetip}[3]{%
+  \global\advance\citetip@n\@ne
+  \sbox\citetip@box{#3}%
+  \pdfstringdef\citetip@str{#1}%
+  \leavevmode\hbox{%
+    \usebox\citetip@box
+    \kern-\dimexpr\wd\citetip@box+1pt\relax
+    \pdfextension annot
+      width \dimexpr\wd\citetip@box+2pt\relax
+      height \dimexpr\ht\citetip@box+1pt\relax
+      depth \dimexpr\dp\citetip@box+1pt\relax
+      {/Subtype/Widget/FT/Btn/Ff 65536/F 4/T(citetip\the\citetip@n)%
+       /TU(\citetip@str)/A<</S/GoTo/D(#2)>>}%
+    \kern\dimexpr\wd\citetip@box+1pt\relax}}
+\DeclareFieldFormat{bibhyperref}{%
+  \citetip{\thefield{title}}{cite.\the\c@refsection @\thefield{entrykey}}{\bibhyperref{#1}}}
+\makeatother
+
+% =============================================================================
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% COVER: the Exactas seal in the top left corner and the UBA seal in the bottom
+% right one, each in its own color and transparency, cut by the edges
+% -----------------------------------------------------------------------------
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[opacity=0.12] at ([xshift=3.5cm, yshift=-3.5cm]current page.north west)
+      {\includegraphics[width=10.5cm]{fcen-logo-teal}};
+    \node[opacity=0.22] at ([xshift=-4cm, yshift=4cm]current page.south east)
+      {\includegraphics[width=14cm]{uba-logo-violet}};
+  \end{tikzpicture}
+
+  \vspace*{-0.8cm}
+
+  % the institution in the top right corner, 1cm into the right margin: the
+  % university in bold and spaced out in violet, the faculty in teal, the department
+  % in italics, and a fuchsia line on the right as tall as the three of them
+  \noindent\makebox[\linewidth][r]{\hbox{%
+    \begin{tabular}[c]{@{}r@{}}
+      {\color{qviolet}\small\bfseries\addfontfeatures{LetterSpace=18}UNIVERSIDAD DE BUENOS AIRES}\\[2.5mm]
+      {\color{qteal}\large Facultad de Ciencias Exactas y Naturales}\\[1mm]
+      {\color{qdark}\itshape Departamento de Computación}
+    \end{tabular}%
+    \hspace{4mm}{\color{qfuchsia}\vrule width 1.2pt}}\hspace*{-1cm}}
+
+  \vfill
+
+  \centering
+  {\bfseries\fontsize{22}{29}\selectfont
+    Flechas de Mayorización y Coherencia\\
+    en Algoritmos Cuánticos bajo Ruido\par}
+  \vspace{5mm}
+  {\color{qfuchsia}\rule{25mm}{1pt}\par}
+  \vspace{5mm}
+  {\color{qfuchsia}\Large\itshape Análisis numérico en Grover y QFT\par}
+
+  \vspace{2.5cm}
+
+  {\color{qdark}\fontsize{13}{16}\selectfont Tesis de Licenciatura en Ciencias de la Computación\par}
+  \vspace{1.4cm}
+  {\color{qteal}\fontsize{24}{30}\selectfont Zoe Marino\par}
+
+  \vfill
+
+  % directors and place in the bottom left corner, 1cm into the left margin, with
+  % a fuchsia line on the left, mirroring the institution block
+  {\raggedright\noindent\hspace*{-1cm}\hbox{%
+    {\color{qfuchsia}\vrule width 1.2pt}\hspace{4mm}%
+    \begin{tabular}[c]{@{}l@{}}
+      {\color{qfuchsia}\scshape Directores}\\[1mm]
+      {\color{qdark}Gustavo M. Bosyk}\\
+      {\color{qdark}Guido Bellomo}\\[6mm]
+      {\color{qdark}Buenos Aires, \the\year}
+    \end{tabular}}\par}
+\end{titlepage}
+
+\tableofcontents
+
+% -----------------------------------------------------------------------------
+% CHAPTERS
+% -----------------------------------------------------------------------------
+\input{chapters/chapter-introduccion}
+\input{chapters/chapter-marco-teorico}
+\input{chapters/chapter-zqw}
+\input{chapters/chapter-flecha-mayorizacion}
+\input{chapters/chapter-robustez-ruido}
+\input{chapters/chapter-robustez-qft}
+\input{chapters/chapter-conclusiones}
+
+% -----------------------------------------------------------------------------
+% APPENDIX
+% -----------------------------------------------------------------------------
+\appendix
+\input{chapters/chapter-apendice}
+
+% -----------------------------------------------------------------------------
+% BIBLIOGRAPHY
+% -----------------------------------------------------------------------------
+\printbibliography[title=Bibliografía]
+
+\end{document}
