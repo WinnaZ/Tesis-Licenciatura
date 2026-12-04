@@ -321,7 +321,7 @@ Comentarios de gbosyk y de gbell **[gbell]** sobre el PDF limpio del 2 de diciem
 
 ### Capítulo 1 · Introducción
 
-- [ ] **1.1** · pág. 3 · «y no queda claro cómo llegar a uno nuevo.»
+- [x] **1.1** · pág. 3 · «y no queda claro cómo llegar a uno nuevo.»
   > podes citar este de shor que motiva el problema y la pregutna de la tesis https://dl.acm.org/doi/pdf/10.1145/602382.602408
 
 - [ ] **1.2** **[gbell]** · pág. 4 · «Entonces hay dos formas de mirar a un algoritmo mientras corre, la flecha de mayorización, que pide que la distribución se concentre paso a paso, y la flecha de coherencia, que pide que la coherencia baje paso a paso.»
