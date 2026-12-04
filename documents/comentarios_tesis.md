@@ -330,7 +330,7 @@ Comentarios de gbosyk y de gbell **[gbell]** sobre el PDF limpio del 2 de diciem
 - [x] **1.3** · pág. 4 · «baje paso a paso.» (la flecha de coherencia, misma oración que 1.2)
   > diria mas que baje que se consuma (como cualquier recurso, energia, plata, tiempo etc) para lograr el obejtivo
 
-- [ ] **1.4** **[gbell]** · pág. 4 · «Ahí quedaron abiertas dos cosas, medir qué le pasa a la flecha de coherencia con ruido y ver qué parte de la equivalencia entre las dos flechas sobrevive cuando el estado deja de ser puro.»
+- [x] **1.4** **[gbell]** · pág. 4 · «Ahí quedaron abiertas dos cosas, medir qué le pasa a la flecha de coherencia con ruido y ver qué parte de la equivalencia entre las dos flechas sobrevive cuando el estado deja de ser puro.»
   > Podrías agregar también que quedaba abierto un análisis más fino del mecanismo de ruptura. Me parece bueno mencionarlo acá porque la intro prepara al lector y lo dispone a prestar atención a lo que viene.
 
 - [ ] **1.5** · pág. 5 · «desarrolló zqw,»
