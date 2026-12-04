@@ -333,10 +333,10 @@ Comentarios de gbosyk y de gbell **[gbell]** sobre el PDF limpio del 2 de diciem
 - [x] **1.4** **[gbell]** · pág. 4 · «Ahí quedaron abiertas dos cosas, medir qué le pasa a la flecha de coherencia con ruido y ver qué parte de la equivalencia entre las dos flechas sobrevive cuando el estado deja de ser puro.»
   > Podrías agregar también que quedaba abierto un análisis más fino del mecanismo de ruptura. Me parece bueno mencionarlo acá porque la intro prepara al lector y lo dispone a prestar atención a lo que viene.
 
-- [ ] **1.5** · pág. 5 · «desarrolló zqw,»
+- [x] **1.5** · pág. 5 · «desarrolló zqw,»
   > referencia al repo... lo vas a hacer publico no?
 
-- [ ] **1.6** **[gbell]** · pág. 5 · «Para correr todo eso se desarrolló zqw,»
+- [x] **1.6** **[gbell]** · pág. 5 · «Para correr todo eso se desarrolló zqw,»
   > referencia? no sé si vas a hacer público el repo... aunque no lo hagas, podés poner una nota al pie de que está "available upon reasonable request" o algo así, no recuerdo bien cómo se expresa jaja
 
 ### Capítulo 2 · Marco Teórico
