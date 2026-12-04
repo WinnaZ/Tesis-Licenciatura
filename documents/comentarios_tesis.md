@@ -324,10 +324,10 @@ Comentarios de gbosyk y de gbell **[gbell]** sobre el PDF limpio del 2 de diciem
 - [x] **1.1** · pág. 3 · «y no queda claro cómo llegar a uno nuevo.»
   > podes citar este de shor que motiva el problema y la pregutna de la tesis https://dl.acm.org/doi/pdf/10.1145/602382.602408
 
-- [ ] **1.2** **[gbell]** · pág. 4 · «Entonces hay dos formas de mirar a un algoritmo mientras corre, la flecha de mayorización, que pide que la distribución se concentre paso a paso, y la flecha de coherencia, que pide que la coherencia baje paso a paso.»
+- [x] **1.2** **[gbell]** · pág. 4 · «Entonces hay dos formas de mirar a un algoritmo mientras corre, la flecha de mayorización, que pide que la distribución se concentre paso a paso, y la flecha de coherencia, que pide que la coherencia baje paso a paso.»
   > Acá hablaría de "consumo" de coherencia, que es más fiel a la idea de la coherencia como recurso para el cómputo.
 
-- [ ] **1.3** · pág. 4 · «baje paso a paso.» (la flecha de coherencia, misma oración que 1.2)
+- [x] **1.3** · pág. 4 · «baje paso a paso.» (la flecha de coherencia, misma oración que 1.2)
   > diria mas que baje que se consuma (como cualquier recurso, energia, plata, tiempo etc) para lograr el obejtivo
 
 - [ ] **1.4** **[gbell]** · pág. 4 · «Ahí quedaron abiertas dos cosas, medir qué le pasa a la flecha de coherencia con ruido y ver qué parte de la equivalencia entre las dos flechas sobrevive cuando el estado deja de ser puro.»
