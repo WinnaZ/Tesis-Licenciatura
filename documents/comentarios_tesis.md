@@ -1,6 +1,6 @@
 # Comentarios sobre la tesis
 
-El Capítulo 1 y el apéndice no tienen comentarios.
+En la primera revisión, el Capítulo 1 y el apéndice no tienen comentarios.
 
 ## Capítulo 2 · Marco Teórico
 
@@ -314,3 +314,57 @@ El Capítulo 1 y el apéndice no tienen comentarios.
 
 - [x] **7.2** · pág. 72 · título de la Sección 7.1, Orden entre $\delta_{\text{maj}}$ y $\delta_{\text{adv}}$
   > este analisis es de Grover solo?7.1 a 7.3 son osbervaciones de GRover, acalralo en el titulo porque sino confunde
+
+## Segunda revisión · 3 de diciembre
+
+Comentarios de gbosyk y de gbell **[gbell]** sobre el PDF limpio del 2 de diciembre (commit 0d62f1d, 117 páginas). Las páginas son las impresas en ese PDF, que coinciden con las del build actual. La numeración sigue la de la primera revisión en cada capítulo. Los capítulos 3, 4 y 7 y el apéndice no tienen comentarios nuevos.
+
+### Capítulo 1 · Introducción
+
+- [ ] **1.1** · pág. 3 · «y no queda claro cómo llegar a uno nuevo.»
+  > podes citar este de shor que motiva el problema y la pregutna de la tesis https://dl.acm.org/doi/pdf/10.1145/602382.602408
+
+- [ ] **1.2** **[gbell]** · pág. 4 · «Entonces hay dos formas de mirar a un algoritmo mientras corre, la flecha de mayorización, que pide que la distribución se concentre paso a paso, y la flecha de coherencia, que pide que la coherencia baje paso a paso.»
+  > Acá hablaría de "consumo" de coherencia, que es más fiel a la idea de la coherencia como recurso para el cómputo.
+
+- [ ] **1.3** · pág. 4 · «baje paso a paso.» (la flecha de coherencia, misma oración que 1.2)
+  > diria mas que baje que se consuma (como cualquier recurso, energia, plata, tiempo etc) para lograr el obejtivo
+
+- [ ] **1.4** **[gbell]** · pág. 4 · «Ahí quedaron abiertas dos cosas, medir qué le pasa a la flecha de coherencia con ruido y ver qué parte de la equivalencia entre las dos flechas sobrevive cuando el estado deja de ser puro.»
+  > Podrías agregar también que quedaba abierto un análisis más fino del mecanismo de ruptura. Me parece bueno mencionarlo acá porque la intro prepara al lector y lo dispone a prestar atención a lo que viene.
+
+- [ ] **1.5** · pág. 5 · «desarrolló zqw,»
+  > referencia al repo... lo vas a hacer publico no?
+
+- [ ] **1.6** **[gbell]** · pág. 5 · «Para correr todo eso se desarrolló zqw,»
+  > referencia? no sé si vas a hacer público el repo... aunque no lo hagas, podés poner una nota al pie de que está "available upon reasonable request" o algo así, no recuerdo bien cómo se expresa jaja
+
+### Capítulo 2 · Marco Teórico
+
+- [ ] **2.59** **[gbell]** · pág. 12 · «Todo **estado** de un qubit se puede escribir como»
+  > estado puro
+
+- [ ] **2.60** **[gbell]** · pág. 19 · «o **balanceada(vale** 1 en exactamente la mitad de las entradas»
+  > falta un espacio
+
+- [ ] **2.61** **[gbell]** · pág. 19 · «Queremos determinar en **que** caso cae nuestra $f$.»
+  > qué
+
+- [ ] **2.62** **[gbell]** · pág. 22 · $D = H^{\otimes n} (\mathbb{I} - 2|0\rangle\langle 0|) H^{\otimes n}$, resaltado $|0\rangle\langle 0|$
+  > faltaría el exponente tensor n, no?
+
+- [ ] **2.63** **[gbell]** · pág. 27 · «Y si los ángulos no corresponden justo a ningún número,»
+  > no corresponden a una fase representable con n bits
+
+- [ ] **2.64** **[gbell]** · pág. 30 · «En una computadora **clasica**, eso es cualquier cosa que corrompa la información»
+  > tilde
+
+### Capítulo 5 · Robustez de las Flechas en Grover con Ruido
+
+- [ ] **5.11** · pág. 69 · Figura 5.12 (probabilidad de éxito contra la iteración, ruido por iteración, depolarizing, $n = 6$)
+  > Aclara en todo los graficos de este estilo que lso delta usados estan entre delta_maj y delta_adv (o poner los valores de estos ultimos en cada caso asi no tniene que volver a mirar la tabla)
+
+### Capítulo 6 · Robustez de las Flechas en QFT con Ruido
+
+- [ ] **6.5** **[gbell]** · pág. 80 · «Lo que protege a la QFT es cómo cambia la distribución en cada paso.»
+  > Después de esta frase agregaría: "Este argumento recupera, en presencia de ruido de defasaje, el mecanismo de mayorización natural (natural majorization) identificado por Orús, Latorre y Martín-Delgado [18] para la QFT ideal." Está bueno porque se vincula explícitamente este argumento con el mecanismo de natural majorization, que se basa justamente en la estructura de los pares de estados que combina cada Hadamard. No llegamos a discutirlo, pero vale la pena mencionarlo al pasar al menos y citar.
