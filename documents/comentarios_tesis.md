@@ -361,7 +361,7 @@ Comentarios de gbosyk y de gbell **[gbell]** sobre el PDF limpio del 2 de diciem
 
 ### Capítulo 5 · Robustez de las Flechas en Grover con Ruido
 
-- [ ] **5.11** · pág. 69 · Figura 5.12 (probabilidad de éxito contra la iteración, ruido por iteración, depolarizing, $n = 6$)
+- [x] **5.11** · pág. 69 · Figura 5.12 (probabilidad de éxito contra la iteración, ruido por iteración, depolarizing, $n = 6$)
   > Aclara en todo los graficos de este estilo que lso delta usados estan entre delta_maj y delta_adv (o poner los valores de estos ultimos en cada caso asi no tniene que volver a mirar la tabla)
 
 ### Capítulo 6 · Robustez de las Flechas en QFT con Ruido
