@@ -366,5 +366,5 @@ Comentarios de gbosyk y de gbell **[gbell]** sobre el PDF limpio del 2 de diciem
 
 ### Capítulo 6 · Robustez de las Flechas en QFT con Ruido
 
-- [ ] **6.5** **[gbell]** · pág. 80 · «Lo que protege a la QFT es cómo cambia la distribución en cada paso.»
+- [x] **6.5** **[gbell]** · pág. 80 · «Lo que protege a la QFT es cómo cambia la distribución en cada paso.»
   > Después de esta frase agregaría: "Este argumento recupera, en presencia de ruido de defasaje, el mecanismo de mayorización natural (natural majorization) identificado por Orús, Latorre y Martín-Delgado [18] para la QFT ideal." Está bueno porque se vincula explícitamente este argumento con el mecanismo de natural majorization, que se basa justamente en la estructura de los pares de estados que combina cada Hadamard. No llegamos a discutirlo, pero vale la pena mencionarlo al pasar al menos y citar.
