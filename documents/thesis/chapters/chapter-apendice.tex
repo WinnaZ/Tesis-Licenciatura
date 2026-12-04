@@ -17,7 +17,11 @@ La segunda mide lo mismo para la flecha de coherencia. Llamemos $\Delta\widetild
 \]
 con $\widetilde{C}_{\ell_1}$ la coherencia normalizada de la Definición~\ref{def:coherencia-l1-normalizada}. Es positivo mientras la coherencia baje, que es lo que esa flecha pide, y negativo cuando sube.
 
-Las columnas de las tablas son el peor valor de cada una sobre todo el barrido, o sea sobre todos los pasos y todas las intensidades de ruido. Un valor del orden de $10^{-16}$ es cero numérico y uno del orden de $10^{-2}$ es una violación de verdad.
+Estas dos columnas son el peor valor de cada una sobre todo el barrido, o sea sobre todos los pasos y todas las intensidades de ruido. Un valor del orden de $10^{-16}$ es cero numérico y uno del orden de $10^{-2}$ es una violación de verdad.
+
+Las tablas traen también el paso en que se rompe la flecha de mayorización en $\dmaj$, o sea, el paso cuya curva de Lorenz queda por debajo de la del anterior. En Grover cada paso es una iteración, y en QFT cada paso procesa un qubit, así que con $n$ qubits hay $n$ pasos más uno final con la capa de \textcolor{qnavy}{SWAP}.
+
+La de coherencia no necesita esa columna, ya que en $\dcoh$ se rompe siempre en el mismo lugar, en la última iteración en Grover y en el paso del último qubit en QFT.
 
 Las figuras muestran la probabilidad de éxito contra la intensidad del ruido para los seis canales, con un círculo en $\dmaj$ y, en Grover, un cuadrado en $\dadv$.
 
@@ -40,19 +44,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 920 & 1116 & 1.21 & $\varnothing$ & $-9 \cdot 10^{-2}$ & $3 \cdot 10^{-9}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 1369 & 1961 & 1.43 & 18800 & $-1 \cdot 10^{-1}$ & $-1 \cdot 10^{-1}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 4835 & 4601 & \fondo{nphasedamping}0.95 & $\varnothing$ & $-7 \cdot 10^{-2}$ & $9 \cdot 10^{-4}$ \\
-    \textcolor{nbitflip}{Bit flip} & 1046 & 1352 & 1.29 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $1 \cdot 10^{-6}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 1211 & 1152 & \fondo{nphaseflip}0.95 & $\varnothing$ & $-7 \cdot 10^{-2}$ & $4 \cdot 10^{-12}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 680 & 943 & 1.39 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $4 \cdot 10^{-8}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 920 & 1116 & 1.21 & $\varnothing$ & 3 & $-9 \cdot 10^{-2}$ & $3 \cdot 10^{-9}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 1369 & 1961 & 1.43 & 18800 & 3 & $-1 \cdot 10^{-1}$ & $-1 \cdot 10^{-1}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 4835 & 4601 & \fondo{nphasedamping}0.95 & $\varnothing$ & 3 & $-7 \cdot 10^{-2}$ & $9 \cdot 10^{-4}$ \\
+    \textcolor{nbitflip}{Bit flip} & 1046 & 1352 & 1.29 & $\varnothing$ & 3 & $-1 \cdot 10^{-1}$ & $1 \cdot 10^{-6}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 1211 & 1152 & \fondo{nphaseflip}0.95 & $\varnothing$ & 3 & $-7 \cdot 10^{-2}$ & $4 \cdot 10^{-12}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 680 & 943 & 1.39 & $\varnothing$ & 3 & $-1 \cdot 10^{-1}$ & $4 \cdot 10^{-8}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por compuerta para $n = 4$, con $\pmin = 0.776$. Los umbrales están en unidades de $10^{-6}$. Con fondo, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 4$, con $\pmin = 0.776$ y $3$ iteraciones. Los umbrales están en unidades de $10^{-6}$. Con fondo, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización.}
   \label{tab:ap-compuerta_grueso-n4}
 \end{table}
 
@@ -72,19 +77,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 637 & 628 & \fondo{ndepolarizing}0.99 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 978 & 1071 & 1.10 & 8400 & $-6 \cdot 10^{-2}$ & $-1 \cdot 10^{-1}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 3001 & 2684 & \fondo{nphasedamping}0.89 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $5 \cdot 10^{-9}$ \\
-    \textcolor{nbitflip}{Bit flip} & 707 & 708 & 1.00 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $5 \cdot 10^{-15}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 751 & 672 & \fondo{nphaseflip}0.89 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 514 & 543 & 1.06 & $\varnothing$ & $-6 \cdot 10^{-2}$ & $-7 \cdot 10^{-18}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 637 & 628 & \fondo{ndepolarizing}0.99 & $\varnothing$ & 4 & $-5 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 978 & 1071 & 1.10 & 8400 & 4 & $-6 \cdot 10^{-2}$ & $-1 \cdot 10^{-1}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 3001 & 2684 & \fondo{nphasedamping}0.89 & $\varnothing$ & 4 & $-5 \cdot 10^{-2}$ & $5 \cdot 10^{-9}$ \\
+    \textcolor{nbitflip}{Bit flip} & 707 & 708 & 1.00 & $\varnothing$ & 4 & $-5 \cdot 10^{-2}$ & $5 \cdot 10^{-15}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 751 & 672 & \fondo{nphaseflip}0.89 & $\varnothing$ & 4 & $-5 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 514 & 543 & 1.06 & $\varnothing$ & 4 & $-6 \cdot 10^{-2}$ & $-7 \cdot 10^{-18}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por compuerta para $n = 5$, con $\pmin = 0.632$. Los umbrales están en unidades de $10^{-6}$. Con fondo, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 5$, con $\pmin = 0.632$ y $4$ iteraciones. Los umbrales están en unidades de $10^{-6}$. Con fondo, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización.}
   \label{tab:ap-compuerta_grueso-n5}
 \end{table}
 
@@ -104,19 +110,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 89 & 371 & 4.15 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $-2 \cdot 10^{-17}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 143 & 628 & 4.39 & 2821 & $-5 \cdot 10^{-2}$ & $-3 \cdot 10^{-2}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 402 & 1575 & 3.92 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
-    \textcolor{nbitflip}{Bit flip} & 90 & 383 & 4.26 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 101 & 394 & 3.90 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $-7 \cdot 10^{-18}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 79 & 342 & 4.33 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 89 & 371 & 4.15 & $\varnothing$ & 6 & $-5 \cdot 10^{-2}$ & $-2 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 143 & 628 & 4.39 & 2821 & 6 & $-5 \cdot 10^{-2}$ & $-3 \cdot 10^{-2}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 402 & 1575 & 3.92 & $\varnothing$ & 6 & $-4 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 90 & 383 & 4.26 & $\varnothing$ & 6 & $-5 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 101 & 394 & 3.90 & $\varnothing$ & 6 & $-4 \cdot 10^{-2}$ & $-7 \cdot 10^{-18}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 79 & 342 & 4.33 & $\varnothing$ & 6 & $-5 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por compuerta para $n = 6$, con $\pmin = 0.451$. Los umbrales están en unidades de $10^{-6}$.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 6$, con $\pmin = 0.451$ y $6$ iteraciones. Los umbrales están en unidades de $10^{-6}$.}
   \label{tab:ap-compuerta_grueso-n6}
 \end{table}
 
@@ -136,19 +143,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 91 & 221 & 2.43 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $-2 \cdot 10^{-17}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 147 & 378 & 2.57 & 2486 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 430 & 964 & 2.24 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-8 \cdot 10^{-17}$ \\
-    \textcolor{nbitflip}{Bit flip} & 95 & 233 & 2.45 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $-7 \cdot 10^{-18}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 108 & 241 & 2.23 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-3 \cdot 10^{-18}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 76 & 195 & 2.57 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $-5 \cdot 10^{-18}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 91 & 221 & 2.43 & $\varnothing$ & 8 & $-3 \cdot 10^{-2}$ & $-2 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 147 & 378 & 2.57 & 2486 & 8 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 430 & 964 & 2.24 & $\varnothing$ & 8 & $-2 \cdot 10^{-2}$ & $-8 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 95 & 233 & 2.45 & $\varnothing$ & 8 & $-3 \cdot 10^{-2}$ & $-7 \cdot 10^{-18}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 108 & 241 & 2.23 & $\varnothing$ & 8 & $-2 \cdot 10^{-2}$ & $-3 \cdot 10^{-18}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 76 & 195 & 2.57 & $\varnothing$ & 8 & $-3 \cdot 10^{-2}$ & $-5 \cdot 10^{-18}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por compuerta para $n = 7$, con $\pmin = 0.348$. Los umbrales están en unidades de $10^{-6}$.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 7$, con $\pmin = 0.348$ y $8$ iteraciones. Los umbrales están en unidades de $10^{-6}$.}
   \label{tab:ap-compuerta_grueso-n7}
 \end{table}
 
@@ -168,19 +176,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 20 & 143 & 7.07 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 32 & 240 & 7.50 & 1204 & $-2 \cdot 10^{-2}$ & $-5 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 97 & 632 & 6.52 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-4 \cdot 10^{-17}$ \\
-    \textcolor{nbitflip}{Bit flip} & 21 & 149 & 7.10 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-7 \cdot 10^{-18}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 25 & 158 & 6.32 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-3 \cdot 10^{-18}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 17 & 127 & 7.47 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-6 \cdot 10^{-18}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 20 & 143 & 7.07 & $\varnothing$ & 12 & $-2 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 32 & 240 & 7.50 & 1204 & 12 & $-2 \cdot 10^{-2}$ & $-5 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 97 & 632 & 6.52 & $\varnothing$ & 12 & $-2 \cdot 10^{-2}$ & $-4 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 21 & 149 & 7.10 & $\varnothing$ & 12 & $-2 \cdot 10^{-2}$ & $-7 \cdot 10^{-18}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 25 & 158 & 6.32 & $\varnothing$ & 12 & $-2 \cdot 10^{-2}$ & $-3 \cdot 10^{-18}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 17 & 127 & 7.47 & $\varnothing$ & 12 & $-2 \cdot 10^{-2}$ & $-6 \cdot 10^{-18}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por compuerta para $n = 8$, con $\pmin = 0.259$. Los umbrales están en unidades de $10^{-6}$.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 8$, con $\pmin = 0.259$ y $12$ iteraciones. Los umbrales están en unidades de $10^{-6}$.}
   \label{tab:ap-compuerta_grueso-n8}
 \end{table}
 
@@ -200,19 +209,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 11 & 94 & 8.93 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-9 \cdot 10^{-18}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 17 & 160 & 9.41 & 815 & $-2 \cdot 10^{-2}$ & $-2 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 48 & 415 & 8.65 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
-    \textcolor{nbitflip}{Bit flip} & 11 & 96 & 8.73 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-4 \cdot 10^{-18}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 12 & 105 & 8.75 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $-3 \cdot 10^{-18}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 9 & 82 & 9.11 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-6 \cdot 10^{-18}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 11 & 94 & 8.93 & $\varnothing$ & 17 & $-2 \cdot 10^{-2}$ & $-9 \cdot 10^{-18}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 17 & 160 & 9.41 & 815 & 17 & $-2 \cdot 10^{-2}$ & $-2 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 48 & 415 & 8.65 & $\varnothing$ & 17 & $-1 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 11 & 96 & 8.73 & $\varnothing$ & 17 & $-2 \cdot 10^{-2}$ & $-4 \cdot 10^{-18}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 12 & 105 & 8.75 & $\varnothing$ & 17 & $-1 \cdot 10^{-2}$ & $-3 \cdot 10^{-18}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 9 & 82 & 9.11 & $\varnothing$ & 17 & $-2 \cdot 10^{-2}$ & $-6 \cdot 10^{-18}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por compuerta para $n = 9$, con $\pmin = 0.193$. Los umbrales están en unidades de $10^{-6}$.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por compuerta para $n = 9$, con $\pmin = 0.193$ y $17$ iteraciones. Los umbrales están en unidades de $10^{-6}$.}
   \label{tab:ap-compuerta_grueso-n9}
 \end{table}
 
@@ -234,19 +244,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0204 & 0.0253 & 1.24 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0503 & 0.0685 & 1.36 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 0.0648 & 0.1774 & 2.74 & 0.1339 & $-6 \cdot 10^{-2}$ & $-5 \cdot 10^{-2}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0271 & 0.0249 & \fondo{nbitflip}0.92 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $1 \cdot 10^{-1}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 0.0165 & 0.0465 & 2.82 & 0.0347 & $-1 \cdot 10^{-1}$ & $-8 \cdot 10^{-2}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0144 & 0.0180 & 1.25 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0204 & 0.0253 & 1.24 & $\varnothing$ & 3 & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0503 & 0.0685 & 1.36 & $\varnothing$ & 3 & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0648 & 0.1774 & 2.74 & 0.1339 & 3 & $-6 \cdot 10^{-2}$ & $-5 \cdot 10^{-2}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0271 & 0.0249 & \fondo{nbitflip}0.92 & $\varnothing$ & 3 & $-5 \cdot 10^{-2}$ & $1 \cdot 10^{-1}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0165 & 0.0465 & 2.82 & 0.0347 & 3 & $-1 \cdot 10^{-1}$ & $-8 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0144 & 0.0180 & 1.25 & $\varnothing$ & 3 & $-1 \cdot 10^{-1}$ & $5 \cdot 10^{-2}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por iteración para $n = 4$, con $\pmin = 0.776$. Con fondo, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 4$, con $\pmin = 0.776$ y $3$ iteraciones. Con fondo, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización.}
   \label{tab:ap-iteracion-n4}
 \end{table}
 
@@ -266,19 +277,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0313 & 0.0321 & 1.03 & $\varnothing$ & $-6 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0838 & 0.0995 & 1.19 & $\varnothing$ & $-6 \cdot 10^{-2}$ & $4 \cdot 10^{-2}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 0.1645 & 0.2035 & 1.24 & 0.2089 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0453 & 0.0336 & \fondo{nbitflip}0.74 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $1 \cdot 10^{-1}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 0.0430 & 0.0538 & 1.25 & 0.0553 & $-5 \cdot 10^{-2}$ & $-3 \cdot 10^{-2}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0225 & 0.0234 & 1.04 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0313 & 0.0321 & 1.03 & $\varnothing$ & 4 & $-6 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0838 & 0.0995 & 1.19 & $\varnothing$ & 4 & $-6 \cdot 10^{-2}$ & $4 \cdot 10^{-2}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.1645 & 0.2035 & 1.24 & 0.2089 & 4 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0453 & 0.0336 & \fondo{nbitflip}0.74 & $\varnothing$ & 4 & $-2 \cdot 10^{-2}$ & $1 \cdot 10^{-1}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0430 & 0.0538 & 1.25 & 0.0553 & 4 & $-5 \cdot 10^{-2}$ & $-3 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0225 & 0.0234 & 1.04 & $\varnothing$ & 4 & $-5 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por iteración para $n = 5$, con $\pmin = 0.632$. Con fondo, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 5$, con $\pmin = 0.632$ y $4$ iteraciones. Con fondo, los casos en que la ventaja se pierde antes de que se rompa la flecha de mayorización.}
   \label{tab:ap-iteracion-n5}
 \end{table}
 
@@ -298,19 +310,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0084 & 0.0310 & 3.69 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $5 \cdot 10^{-3}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0241 & 0.1039 & 4.31 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $6 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 0.0450 & 0.1901 & 4.22 & 0.0505 & $-4 \cdot 10^{-2}$ & $-4 \cdot 10^{-2}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0116 & 0.0357 & 3.08 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $6 \cdot 10^{-2}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 0.0114 & 0.0501 & 4.39 & 0.0128 & $-4 \cdot 10^{-2}$ & $-4 \cdot 10^{-2}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0058 & 0.0229 & 3.95 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $3 \cdot 10^{-3}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0084 & 0.0310 & 3.69 & $\varnothing$ & 6 & $-4 \cdot 10^{-2}$ & $5 \cdot 10^{-3}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0241 & 0.1039 & 4.31 & $\varnothing$ & 6 & $-5 \cdot 10^{-2}$ & $6 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0450 & 0.1901 & 4.22 & 0.0505 & 6 & $-4 \cdot 10^{-2}$ & $-4 \cdot 10^{-2}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0116 & 0.0357 & 3.08 & $\varnothing$ & 6 & $-2 \cdot 10^{-2}$ & $6 \cdot 10^{-2}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0114 & 0.0501 & 4.39 & 0.0128 & 6 & $-4 \cdot 10^{-2}$ & $-4 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0058 & 0.0229 & 3.95 & $\varnothing$ & 6 & $-5 \cdot 10^{-2}$ & $3 \cdot 10^{-3}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por iteración para $n = 6$, con $\pmin = 0.451$.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 6$, con $\pmin = 0.451$ y $6$ iteraciones.}
   \label{tab:ap-iteracion-n6}
 \end{table}
 
@@ -330,19 +343,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0117 & 0.0262 & 2.24 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $1 \cdot 10^{-3}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0194 & 0.0943 & 4.86 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $8 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 0.0666 & 0.1575 & 2.36 & 0.0834 & $-2 \cdot 10^{-2}$ & $-8 \cdot 10^{-3}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0174 & 0.0316 & 1.82 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $3 \cdot 10^{-2}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 0.0170 & 0.0411 & 2.42 & 0.0213 & $-2 \cdot 10^{-2}$ & $-8 \cdot 10^{-3}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0083 & 0.0196 & 2.36 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $6 \cdot 10^{-4}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0117 & 0.0262 & 2.24 & $\varnothing$ & 8 & $-3 \cdot 10^{-2}$ & $1 \cdot 10^{-3}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0194 & 0.0943 & 4.86 & $\varnothing$ & 2 & $-4 \cdot 10^{-2}$ & $8 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0666 & 0.1575 & 2.36 & 0.0834 & 8 & $-2 \cdot 10^{-2}$ & $-8 \cdot 10^{-3}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0174 & 0.0316 & 1.82 & $\varnothing$ & 8 & $-1 \cdot 10^{-2}$ & $3 \cdot 10^{-2}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0170 & 0.0411 & 2.42 & 0.0213 & 8 & $-2 \cdot 10^{-2}$ & $-8 \cdot 10^{-3}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0083 & 0.0196 & 2.36 & $\varnothing$ & 8 & $-3 \cdot 10^{-2}$ & $6 \cdot 10^{-4}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por iteración para $n = 7$, con $\pmin = 0.348$.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 7$, con $\pmin = 0.348$ y $8$ iteraciones.}
   \label{tab:ap-iteracion-n7}
 \end{table}
 
@@ -362,19 +376,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0033 & 0.0198 & 6.00 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $1 \cdot 10^{-4}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0082 & 0.0747 & 9.11 & $\varnothing$ & $-5 \cdot 10^{-2}$ & $4 \cdot 10^{-4}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 0.0181 & 0.1216 & 6.72 & 0.0197 & $-1 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0046 & 0.0259 & 5.63 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 0.0046 & 0.0314 & 6.83 & 0.0050 & $-1 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0023 & 0.0149 & 6.48 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $1 \cdot 10^{-4}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0033 & 0.0198 & 6.00 & $\varnothing$ & 12 & $-2 \cdot 10^{-2}$ & $1 \cdot 10^{-4}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0082 & 0.0747 & 9.11 & $\varnothing$ & 2 & $-5 \cdot 10^{-2}$ & $4 \cdot 10^{-4}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0181 & 0.1216 & 6.72 & 0.0197 & 12 & $-1 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0046 & 0.0259 & 5.63 & $\varnothing$ & 12 & $-1 \cdot 10^{-2}$ & $2 \cdot 10^{-2}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0046 & 0.0314 & 6.83 & 0.0050 & 12 & $-1 \cdot 10^{-2}$ & $-1 \cdot 10^{-2}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0023 & 0.0149 & 6.48 & $\varnothing$ & 12 & $-2 \cdot 10^{-2}$ & $1 \cdot 10^{-4}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por iteración para $n = 8$, con $\pmin = 0.259$.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 8$, con $\pmin = 0.259$ y $12$ iteraciones.}
   \label{tab:ap-iteracion-n8}
 \end{table}
 
@@ -394,19 +409,20 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{l*{6}{C}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
     \toprule
-    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dadv$ & $\dadv/\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0020 & 0.0152 & 7.60 & $\varnothing$ & $-1 \cdot 10^{-2}$ & $8 \cdot 10^{-6}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0036 & 0.0600 & 16.67 & 0.0224 & $-6 \cdot 10^{-2}$ & $-1 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & 0.0096 & 0.0955 & 9.95 & 0.0121 & $-1 \cdot 10^{-2}$ & $-6 \cdot 10^{-3}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0028 & 0.0211 & 7.54 & $\varnothing$ & $-9 \cdot 10^{-3}$ & $8 \cdot 10^{-3}$ \\
-    \textcolor{nphaseflip}{Phase flip} & 0.0024 & 0.0245 & 10.21 & 0.0031 & $-1 \cdot 10^{-2}$ & $-6 \cdot 10^{-3}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0014 & 0.0115 & 8.21 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $3 \cdot 10^{-5}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0020 & 0.0152 & 7.60 & $\varnothing$ & 17 & $-1 \cdot 10^{-2}$ & $8 \cdot 10^{-6}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0036 & 0.0600 & 16.67 & 0.0224 & 2 & $-6 \cdot 10^{-2}$ & $-1 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & 0.0096 & 0.0955 & 9.95 & 0.0121 & 17 & $-1 \cdot 10^{-2}$ & $-6 \cdot 10^{-3}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0028 & 0.0211 & 7.54 & $\varnothing$ & 17 & $-9 \cdot 10^{-3}$ & $8 \cdot 10^{-3}$ \\
+    \textcolor{nphaseflip}{Phase flip} & 0.0024 & 0.0245 & 10.21 & 0.0031 & 17 & $-1 \cdot 10^{-2}$ & $-6 \cdot 10^{-3}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0014 & 0.0115 & 8.21 & $\varnothing$ & 17 & $-2 \cdot 10^{-2}$ & $3 \cdot 10^{-5}$ \\
     \bottomrule
-  \end{tabularx}
-  \caption{Umbrales con ruido por iteración para $n = 9$, con $\pmin = 0.193$.}
+  \end{tabular*}
+  \caption{Umbrales con ruido por iteración para $n = 9$, con $\pmin = 0.193$ y $17$ iteraciones.}
   \label{tab:ap-iteracion-n9}
 \end{table}
 
@@ -423,8 +439,6 @@ Por eso los umbrales de las tablas de esta sección están en unidades de $10^{-
 
 QFT no tiene umbral de ventaja, así que estas tablas tienen un umbral menos. En su lugar, en el epígrafe va $\pmax(0)$, la probabilidad de éxito sin ruido. En la figura de cada tamaño lo que se grafica es la probabilidad del elemento más probable al final, que con \camp{} desde un $\delta$ de entre $0.17$ y $0.18$, y con \cbpf{} en $n = 8$ y $n = 9$ desde cerca de $0.2$, deja de ser la respuesta.
 
-Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\ref{fig:qft-probabilidad-pasos} y~\ref{fig:qft-coherencia-pasos}. A la izquierda está la probabilidad del elemento más probable, sin ruido, en $\dmaj$ y en $\delta = 0.1$ y $0.2$, y a la derecha la coherencia $\ell_1$ normalizada, sin ruido, en $\dmaj$ y en $\dcoh$. El tramo partido marca dónde se rompe cada flecha, y en todos los tamaños la primera ruptura cae en el paso del último qubit.
-
 \clearpage
 
 \begin{center}
@@ -434,16 +448,16 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lcccc}
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccccc}
     \toprule
-    Canal & $\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0858 & $\varnothing$ & $-2 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.1353 & 0.6285 & $-5 \cdot 10^{-2}$ & $-2 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $-8 \cdot 10^{-16}$ & $-2 \cdot 10^{-16}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.1629 & $\varnothing$ & $-8 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
-    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-15}$ & $-2 \cdot 10^{-16}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.1163 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0858 & $\varnothing$ & 4 & $-2 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.1353 & 0.6285 & 4 & $-5 \cdot 10^{-2}$ & $-2 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-8 \cdot 10^{-16}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.1629 & $\varnothing$ & 3 & $-8 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-15}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.1163 & $\varnothing$ & 3 & $-4 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
     \bottomrule
   \end{tabular*}
   \caption{Umbrales de QFT para $n = 4$, con $\pmax(0) = 0.4066$.}
@@ -457,13 +471,6 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
   \label{fig:ap-qft-n4}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.485\textwidth]{ap_qft_pasos_probabilidad_n4}\hspace{0.01\textwidth}\includegraphics[width=0.485\textwidth]{ap_qft_pasos_coherencia_n4}
-  \caption{QFT con \camp{} paso a paso, $n = 4$.}
-  \label{fig:ap-qft-pasos-n4}
-\end{figure}
-
 \clearpage
 
 \begin{center}
@@ -473,16 +480,16 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lcccc}
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccccc}
     \toprule
-    Canal & $\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0491 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-16}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0691 & 0.4601 & $-7 \cdot 10^{-2}$ & $-3 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-15}$ & $-1 \cdot 10^{-16}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0461 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $-1 \cdot 10^{-16}$ \\
-    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $-2 \cdot 10^{-15}$ & $-1 \cdot 10^{-16}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0630 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0491 & $\varnothing$ & 5 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0691 & 0.4601 & 5 & $-7 \cdot 10^{-2}$ & $-3 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-15}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0461 & $\varnothing$ & 5 & $-1 \cdot 10^{-1}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-2 \cdot 10^{-15}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0630 & $\varnothing$ & 4 & $-4 \cdot 10^{-2}$ & $-2 \cdot 10^{-16}$ \\
     \bottomrule
   \end{tabular*}
   \caption{Umbrales de QFT para $n = 5$, con $\pmax(0) = 0.4056$.}
@@ -496,13 +503,6 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
   \label{fig:ap-qft-n5}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.485\textwidth]{ap_qft_pasos_probabilidad_n5}\hspace{0.01\textwidth}\includegraphics[width=0.485\textwidth]{ap_qft_pasos_coherencia_n5}
-  \caption{QFT con \camp{} paso a paso, $n = 5$.}
-  \label{fig:ap-qft-pasos-n5}
-\end{figure}
-
 \clearpage
 
 \begin{center}
@@ -512,16 +512,16 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lcccc}
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccccc}
     \toprule
-    Canal & $\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0371 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $-6 \cdot 10^{-17}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0574 & 0.3658 & $-9 \cdot 10^{-2}$ & $-2 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $-2 \cdot 10^{-15}$ & $-8 \cdot 10^{-17}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0315 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $-6 \cdot 10^{-17}$ \\
-    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $-3 \cdot 10^{-15}$ & $-1 \cdot 10^{-16}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0410 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0371 & $\varnothing$ & 6 & $-3 \cdot 10^{-2}$ & $-6 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0574 & 0.3658 & 6 & $-9 \cdot 10^{-2}$ & $-2 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-2 \cdot 10^{-15}$ & $-8 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0315 & $\varnothing$ & 6 & $-1 \cdot 10^{-1}$ & $-6 \cdot 10^{-17}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-3 \cdot 10^{-15}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0410 & $\varnothing$ & 5 & $-4 \cdot 10^{-2}$ & $-1 \cdot 10^{-16}$ \\
     \bottomrule
   \end{tabular*}
   \caption{Umbrales de QFT para $n = 6$, con $\pmax(0) = 0.4054$.}
@@ -535,13 +535,6 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
   \label{fig:ap-qft-n6}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.485\textwidth]{ap_qft_pasos_probabilidad_n6}\hspace{0.01\textwidth}\includegraphics[width=0.485\textwidth]{ap_qft_pasos_coherencia_n6}
-  \caption{QFT con \camp{} paso a paso, $n = 6$.}
-  \label{fig:ap-qft-pasos-n6}
-\end{figure}
-
 \clearpage
 
 \begin{center}
@@ -551,16 +544,16 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lcccc}
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccccc}
     \toprule
-    Canal & $\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0299 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $-3 \cdot 10^{-17}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0439 & 0.3048 & $-9 \cdot 10^{-2}$ & $-2 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $-4 \cdot 10^{-15}$ & $-4 \cdot 10^{-17}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0226 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $-4 \cdot 10^{-17}$ \\
-    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $-5 \cdot 10^{-15}$ & $-1 \cdot 10^{-16}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0298 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0299 & $\varnothing$ & 7 & $-3 \cdot 10^{-2}$ & $-3 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0439 & 0.3048 & 7 & $-9 \cdot 10^{-2}$ & $-2 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-4 \cdot 10^{-15}$ & $-4 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0226 & $\varnothing$ & 7 & $-1 \cdot 10^{-1}$ & $-4 \cdot 10^{-17}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-5 \cdot 10^{-15}$ & $-1 \cdot 10^{-16}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0298 & $\varnothing$ & 6 & $-4 \cdot 10^{-2}$ & $-1 \cdot 10^{-16}$ \\
     \bottomrule
   \end{tabular*}
   \caption{Umbrales de QFT para $n = 7$, con $\pmax(0) = 0.4053$.}
@@ -574,13 +567,6 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
   \label{fig:ap-qft-n7}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.485\textwidth]{ap_qft_pasos_probabilidad_n7}\hspace{0.01\textwidth}\includegraphics[width=0.485\textwidth]{ap_qft_pasos_coherencia_n7}
-  \caption{QFT con \camp{} paso a paso, $n = 7$.}
-  \label{fig:ap-qft-pasos-n7}
-\end{figure}
-
 \clearpage
 
 \begin{center}
@@ -590,16 +576,16 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lcccc}
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccccc}
     \toprule
-    Canal & $\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0251 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0335 & 0.2617 & $-9 \cdot 10^{-2}$ & $-1 \cdot 10^{-3}$ \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-14}$ & $-3 \cdot 10^{-17}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0179 & $\varnothing$ & $-1 \cdot 10^{-1}$ & $-3 \cdot 10^{-17}$ \\
-    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-14}$ & $-6 \cdot 10^{-17}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0233 & $\varnothing$ & $-4 \cdot 10^{-2}$ & $-6 \cdot 10^{-17}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0251 & $\varnothing$ & 8 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0335 & 0.2617 & 8 & $-9 \cdot 10^{-2}$ & $-1 \cdot 10^{-3}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-14}$ & $-3 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0179 & $\varnothing$ & 8 & $-1 \cdot 10^{-1}$ & $-3 \cdot 10^{-17}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-14}$ & $-6 \cdot 10^{-17}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0233 & $\varnothing$ & 7 & $-4 \cdot 10^{-2}$ & $-6 \cdot 10^{-17}$ \\
     \bottomrule
   \end{tabular*}
   \caption{Umbrales de QFT para $n = 8$, con $\pmax(0) = 0.4053$.}
@@ -613,13 +599,6 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
   \label{fig:ap-qft-n8}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.485\textwidth]{ap_qft_pasos_probabilidad_n8}\hspace{0.01\textwidth}\includegraphics[width=0.485\textwidth]{ap_qft_pasos_coherencia_n8}
-  \caption{QFT con \camp{} paso a paso, $n = 8$.}
-  \label{fig:ap-qft-pasos-n8}
-\end{figure}
-
 \clearpage
 
 \begin{center}
@@ -629,16 +608,16 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
 
 \begin{table}[H]
   \centering
-  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lcccc}
+  \begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}lccccc}
     \toprule
-    Canal & $\dmaj$ & $\dcoh$ & $M$ mín & $\Delta\widetilde{C}$ mín \\
+    Canal & $\dmaj$ & $\dcoh$ & Paso & $M$ mín & $\Delta\widetilde{C}$ mín \\
     \midrule
-    \textcolor{ndepolarizing}{Depolarizing} & 0.0216 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
-    \textcolor{nampdamping}{Amplitude damping} & 0.0332 & 0.2294 & $-8 \cdot 10^{-2}$ & $-4 \cdot 10^{-4}$ \\
-    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $-5 \cdot 10^{-15}$ & $-1 \cdot 10^{-17}$ \\
-    \textcolor{nbitflip}{Bit flip} & 0.0143 & 0.2283 & $-1 \cdot 10^{-1}$ & $-2 \cdot 10^{-5}$ \\
-    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-14}$ & $-7 \cdot 10^{-18}$ \\
-    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0190 & $\varnothing$ & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{ndepolarizing}{Depolarizing} & 0.0216 & $\varnothing$ & 9 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nampdamping}{Amplitude damping} & 0.0332 & 0.2294 & 9 & $-8 \cdot 10^{-2}$ & $-4 \cdot 10^{-4}$ \\
+    \textcolor{nphasedamping}{Phase damping} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-5 \cdot 10^{-15}$ & $-1 \cdot 10^{-17}$ \\
+    \textcolor{nbitflip}{Bit flip} & 0.0143 & 0.2283 & 9 & $-1 \cdot 10^{-1}$ & $-2 \cdot 10^{-5}$ \\
+    \textcolor{nphaseflip}{Phase flip} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $-1 \cdot 10^{-14}$ & $-7 \cdot 10^{-18}$ \\
+    \textcolor{nbitphaseflip}{Bit-phase flip} & 0.0190 & $\varnothing$ & 8 & $-3 \cdot 10^{-2}$ & $-1 \cdot 10^{-17}$ \\
     \bottomrule
   \end{tabular*}
   \caption{Umbrales de QFT para $n = 9$, con $\pmax(0) = 0.4053$.}
@@ -650,13 +629,6 @@ Cada tamaño lleva además una figura de \camp{} paso a paso, como las Figuras~\
   \includegraphics[width=0.85\textwidth]{ap_qft_n9}
   \caption{QFT, $n = 9$.}
   \label{fig:ap-qft-n9}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.485\textwidth]{ap_qft_pasos_probabilidad_n9}\hspace{0.01\textwidth}\includegraphics[width=0.485\textwidth]{ap_qft_pasos_coherencia_n9}
-  \caption{QFT con \camp{} paso a paso, $n = 9$.}
-  \label{fig:ap-qft-pasos-n9}
 \end{figure}
 
 \clearpage
