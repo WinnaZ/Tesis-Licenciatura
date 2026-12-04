@@ -341,22 +341,22 @@ Comentarios de gbosyk y de gbell **[gbell]** sobre el PDF limpio del 2 de diciem
 
 ### Capítulo 2 · Marco Teórico
 
-- [ ] **2.59** **[gbell]** · pág. 12 · «Todo **estado** de un qubit se puede escribir como»
+- [x] **2.59** **[gbell]** · pág. 12 · «Todo **estado** de un qubit se puede escribir como»
   > estado puro
 
-- [ ] **2.60** **[gbell]** · pág. 19 · «o **balanceada(vale** 1 en exactamente la mitad de las entradas»
+- [x] **2.60** **[gbell]** · pág. 19 · «o **balanceada(vale** 1 en exactamente la mitad de las entradas»
   > falta un espacio
 
-- [ ] **2.61** **[gbell]** · pág. 19 · «Queremos determinar en **que** caso cae nuestra $f$.»
+- [x] **2.61** **[gbell]** · pág. 19 · «Queremos determinar en **que** caso cae nuestra $f$.»
   > qué
 
-- [ ] **2.62** **[gbell]** · pág. 22 · $D = H^{\otimes n} (\mathbb{I} - 2|0\rangle\langle 0|) H^{\otimes n}$, resaltado $|0\rangle\langle 0|$
+- [x] **2.62** **[gbell]** · pág. 22 · $D = H^{\otimes n} (\mathbb{I} - 2|0\rangle\langle 0|) H^{\otimes n}$, resaltado $|0\rangle\langle 0|$
   > faltaría el exponente tensor n, no?
 
-- [ ] **2.63** **[gbell]** · pág. 27 · «Y si los ángulos no corresponden justo a ningún número,»
+- [x] **2.63** **[gbell]** · pág. 27 · «Y si los ángulos no corresponden justo a ningún número,»
   > no corresponden a una fase representable con n bits
 
-- [ ] **2.64** **[gbell]** · pág. 30 · «En una computadora **clasica**, eso es cualquier cosa que corrompa la información»
+- [x] **2.64** **[gbell]** · pág. 30 · «En una computadora **clasica**, eso es cualquier cosa que corrompa la información»
   > tilde
 
 ### Capítulo 5 · Robustez de las Flechas en Grover con Ruido

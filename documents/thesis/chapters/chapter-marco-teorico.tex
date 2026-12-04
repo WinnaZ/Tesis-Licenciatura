@@ -313,7 +313,7 @@ y después de la medición el estado pasa a ser $|x\rangle$. Por ejemplo, el qub
 \]
 nos da $0$ o $1$ con probabilidad $1/2$ cada uno, así que su distribución es $\textcolor{qviolet}{(1/2,\ 1/2)}$, la misma que la moneda balanceada de la Sección~\ref{sec:orden-conocido}.
 
-Para un solo qubit hay una forma muy útil de \cambioverde{representar} \borradoverde{dibujar }los estados. Todo estado de un qubit se puede escribir como
+Para un solo qubit hay una forma muy útil de \cambioverde{representar} \borradoverde{dibujar }los estados. Todo estado \cambioamarillo{puro} de un qubit se puede escribir como
 \[
 \textcolor{qviolet}{|\psi\rangle} = \cos\frac{\theta}{2}\,|0\rangle + e^{i\varphi} \sin\frac{\theta}{2}\,|1\rangle,
 \]
@@ -595,7 +595,7 @@ Un \emph{algoritmo cuántico} es un circuito que prepara $n$ qubits en un estado
 \subsection{El algoritmo de Deutsch-Jozsa}
 \label{sec:deutsch-jozsa}
 
-Tenemos una función $\textcolor{qfuchsia}{f} : \{0,1\}^n \to \{0,1\}$ y nos prometen que  o es \emph{constante} (vale lo mismo en todas las entradas), o \emph{balanceada}(vale $1$ en exactamente la mitad de las entradas y $0$ en la otra mitad). Queremos determinar en que caso cae nuestra $\textcolor{qfuchsia}{f}$.
+Tenemos una función $\textcolor{qfuchsia}{f} : \{0,1\}^n \to \{0,1\}$ y nos prometen que  o es \emph{constante} (vale lo mismo en todas las entradas), o \emph{balanceada} \cambioamarillo{(vale} $1$ en exactamente la mitad de las entradas y $0$ en la otra mitad). Queremos determinar en \borradoamarillo{que} \cambioamarillo{qué} caso cae nuestra $\textcolor{qfuchsia}{f}$.
 
 Una \textbf{computadora clásica} \cambioverde{(Figura~\ref{fig:dj-clasico})} tiene que ir evaluando $\textcolor{qfuchsia}{f}$ de a una entrada. En el peor caso, las primeras $\frac{2^n}{2}$ evaluaciones dan todas lo mismo y recién la siguiente nos dice cuál es, así que necesitamos $\frac{2^n}{2} + 1$ evaluaciones. Por ejemplo, con $n = 2$ y la función balanceada que vale $1$ en $\textcolor{qorange}{10}$ y en $\textcolor{qgreen}{11}$, necesitamos tres evaluaciones.
 
@@ -740,7 +740,7 @@ Entonces, lo que va a hacer el difusor es reflejar cualquier estado respecto de 
 que mirado amplitud por amplitud es lo mismo que la inversión sobre la media que describimos arriba.
 El operador se escribe como
 \[
-D = \PH^{\otimes n}\left(\mathbb{I} - 2|0\rangle\langle 0|\right)\PH^{\otimes n} = \mathbb{I} - 2|\psi\rangle\langle\psi|,
+D = \PH^{\otimes n}\left(\mathbb{I} - 2\borradoamarillo{|0\rangle\langle 0|}\cambioamarillo{\left(|0\rangle\langle 0|\right)^{\otimes n}}\right)\PH^{\otimes n} = \mathbb{I} - 2|\psi\rangle\langle\psi|,
 \]
 que es la inversión sobre la media, $2|\psi\rangle\langle\psi| - \mathbb{I}$, con un signo global de más. Ese signo no cambia ninguna probabilidad, pero por eso en el ejemplo de abajo las amplitudes quedan negativas después de aplicar el difusor.
 
@@ -950,7 +950,7 @@ Al primer qubit se le aplica $\PH$, que lo pone a girar según su propio bit, y 
 
 Para $n$ qubits son $n$ compuertas $\PH$ y $n(n-1)/2$ fases controladas, o sea del orden de $n^2$ compuertas. La transformada de Fourier clásica sobre los mismos $N = 2^n$ números necesita, con el mejor algoritmo conocido, del orden de $N \log N = n\, 2^n$ operaciones \cite{nielsen2010quantum}. Pero esa ventaja no se puede usar directamente, porque las amplitudes no se pueden leer, y al medir solo vemos un $y$ al azar.
 
-Donde la QFT se vuelve útil es en el camino inverso. Como es una compuerta, se puede deshacer, y la transformación inversa agarra qubits que ya están girando con los ángulos de un número $y$ y los hace caer a todos juntos en $|y\rangle$. Es lo mismo que hacía $\PH$ con $|+\rangle$ en la Sección~\ref{sec:coherencia-cuantica}, pero con muchas monedas a la vez. Las amplitudes interfieren y toda la probabilidad termina en un solo estado. Y si los ángulos no corresponden justo a ningún número, las monedas no caen todas parejas, y la probabilidad se reparte entre los estados más cercanos.
+Donde la QFT se vuelve útil es en el camino inverso. Como es una compuerta, se puede deshacer, y la transformación inversa agarra qubits que ya están girando con los ángulos de un número $y$ y los hace caer a todos juntos en $|y\rangle$. Es lo mismo que hacía $\PH$ con $|+\rangle$ en la Sección~\ref{sec:coherencia-cuantica}, pero con muchas monedas a la vez. Las amplitudes interfieren y toda la probabilidad termina en un solo estado. Y si los ángulos no corresponden \borradoamarillo{justo a ningún número} \cambioamarillo{a una fase representable con $n$ bits}, las monedas no caen todas parejas, y la probabilidad se reparte entre los estados más cercanos.
 
 Mirada con lo que vimos hasta ahora, la QFT sobre un estado de la base hace lo contrario de Grover. Arranca en una distribución determinista, la más concentrada de todas, y termina en $\unif{2^n}$, la de máxima incertidumbre. Y la coherencia va de $0$ al máximo, porque termina con todas las amplitudes del mismo módulo, igual que la superposición uniforme. En el camino inverso pasa todo al revés, la probabilidad se concentra y la coherencia se gasta.
 
@@ -1020,7 +1020,7 @@ P_{\mathrm{cl}}(\textcolor{qblue}{14}) = \frac{15}{16} = 0.9375.
 \subsection{Ruido clásico}
 \label{sec:ruido-clasico}
 
-Llamamos \emph{ruido} a las perturbaciones no deseadas que se superponen a una señal útil y que tienden a ocultar la información que lleva \cite{ieee1977dictionary}. En una computadora clasica, eso es cualquier cosa que corrompa la información mientras se procesa, se transmite o se guarda.
+Llamamos \emph{ruido} a las perturbaciones no deseadas que se superponen a una señal útil y que tienden a ocultar la información que lleva \cite{ieee1977dictionary}. En una computadora \borradoamarillo{clasica} \cambioamarillo{clásica}, eso es cualquier cosa que corrompa la información mientras se procesa, se transmite o se guarda.
 
 Por ejemplo, pensemos en un bit guardado en un disco rígido. Con el tiempo, los campos magnéticos del entorno pueden hacer que el bit se invierta, así que lo podemos modelar diciendo que el bit se invierte con probabilidad $p$ y se queda igual con probabilidad $1 - p$ \cite{nielsen2010quantum}. Si $(p_0, p_1)$ son las probabilidades de que el bit valga $0$ o $1$ antes del ruido, después del ruido pasan a ser
 \[
