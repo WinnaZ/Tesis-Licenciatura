@@ -184,13 +184,13 @@ El experimento \zqwexp{shots} de la sección anterior corrió sobre Grover, y su
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{zqw_run_shots_qft}
-  \caption{El mismo experimento de más arriba, ahora sobre la QFT. Lo único que cambió es el algoritmo que recibe.}
+  \caption{El mismo experimento de más arriba, ahora sobre QFT. Lo único que cambió es el algoritmo que recibe.}
   \label{fig:zqw-shots-qft}
 \end{figure}
 
-El experimento le pide al algoritmo su versión con $k$ pasos, la corre con $1024$ mediciones y guarda el estado que sale. Esas son las mismas tres preguntas que le hacía a Grover, y la QFT las contesta a su manera sin que el experimento se entere.
+El experimento le pide al algoritmo su versión con $k$ pasos, la corre con $1024$ mediciones y guarda el estado que sale. Esas son las mismas tres preguntas que le hacía a Grover, y QFT las contesta a su manera sin que el experimento se entere.
 
-Lo interesante es que los números van para el otro lado. En Grover la probabilidad del estado más probable subía de $0.4639$ a $0.8896$ y a $0.9736$, y acá baja de $0.5107$ a $0.2607$ y a $0.1436$. La razón es la entrada, porque sobre un estado de la base computacional la QFT devuelve amplitudes de módulo constante, o sea que desparrama en vez de concentrar.
+Lo interesante es que los números van para el otro lado. En Grover la probabilidad del estado más probable subía de $0.4639$ a $0.8896$ y a $0.9736$, y acá baja de $0.5107$ a $0.2607$ y a $0.1436$. La razón es la entrada, porque sobre un estado de la base computacional, QFT devuelve amplitudes de módulo constante, o sea que desparrama en vez de concentrar.
 
 Un algoritmo que concentra y uno que desparrama, el mismo experimento, el mismo gráfico y ninguna línea de código distinta.
 

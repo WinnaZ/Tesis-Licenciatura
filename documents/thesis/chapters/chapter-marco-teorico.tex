@@ -877,9 +877,9 @@ Si nos pasamos de esa cantidad, la probabilidad de medir una solución empieza a
 
 Otro algoritmo que \borradoamarillo{conviene conocer} \cambioamarillo{analizamos} es la \emph{transformada cuántica de Fourier}, o QFT. \borradoamarillo{A diferencia de Grover, no resuelve un problema por sí sola, sino que es una pieza que aparece adentro de muchos otros algoritmos,} \cambioamarillo{Aplicar la transformada de Fourier a un estado cuántico de forma eficiente ya es una tarea bien definida por sí misma, y además aparece como subrutina en muchos algoritmos importantes,} como la estimación de fase o el algoritmo de Shor \cite{nielsen2010quantum}.
 
-Una primera explicación intuitiva vuelve a las monedas. Un estado de la base es como un conjunto de monedas que ya cayeron, cada qubit en cara o en \borradoamarillo{seca} \cambioamarillo{ceca}. La QFT las vuelve a tirar a todas, y cada una queda girando, así que al medir cualquier resultado sale con la misma probabilidad.
+Una primera explicación intuitiva vuelve a las monedas. Un estado de la base es como un conjunto de monedas que ya cayeron, cada qubit en cara o en \borradoamarillo{seca} \cambioamarillo{ceca}. QFT las vuelve a tirar a todas, y cada una queda girando, así que al medir cualquier resultado sale con la misma probabilidad.
 
-Pero no giran todas igual\borradoamarillo{. Como vimos en la Sección~\ref{sec:estados-medicion},} \cambioamarillo{, ya que} un qubit que da $0$ o $1$ con probabilidad $1/2$ está sobre el ecuador de la esfera de Bloch\cambioamarillo{, como vimos en la Sección~\ref{sec:estados-medicion},} y todavía le queda un ángulo, hacia dónde apunta sobre ese ecuador. La QFT guarda el número de entrada justamente en esos ángulos.
+Pero no giran todas igual\borradoamarillo{. Como vimos en la Sección~\ref{sec:estados-medicion},} \cambioamarillo{, ya que} un qubit que da $0$ o $1$ con probabilidad $1/2$ está sobre el ecuador de la esfera de Bloch\cambioamarillo{, como vimos en la Sección~\ref{sec:estados-medicion},} y todavía le queda un ángulo, hacia dónde apunta sobre ese ecuador. QFT guarda el número de entrada justamente en esos ángulos.
 
 \borradoamarillo{Es como un reloj con varias agujas. Todas se mueven a medida que el número crece, pero cada una a una velocidad distinta. Una da media vuelta por cada unidad del número, otra un cuarto de vuelta, otra un octavo, y así. Mirando hacia dónde apuntan todas a la vez se puede leer el número, igual que con las agujas de un reloj se lee la hora.}
 
@@ -899,7 +899,7 @@ Con un solo qubit, $N = 2$ y la fase vale $(-1)^{xy}$, así que
 \[
 \mathrm{QFT}\,|0\rangle = \frac{|0\rangle + |1\rangle}{\sqrt{2}}, \qquad \mathrm{QFT}\,|1\rangle = \frac{|0\rangle - |1\rangle}{\sqrt{2}},
 \]
-que es exactamente lo que hace $\PH$. O sea, la QFT de un qubit es la compuerta de Hadamard, y la de muchos qubits es la generalización de lo que hace $\PH$.
+que es exactamente lo que hace $\PH$. O sea, QFT de un qubit es la compuerta de Hadamard, y la de muchos qubits es la generalización de lo que hace $\PH$.
 
 Lo que permite armarla con pocas compuertas es que el estado de salida se puede escribir qubit por qubit \cite{nielsen2010quantum},
 \[
@@ -944,15 +944,15 @@ Al primer qubit se le aplica $\PH$, que lo pone a girar según su propio bit, y 
     \lstick{$|x_2\rangle$} & \qw & \ctrl{-1} & \qw & \gate{\PH} & \gate{R_2} & \qw & \qw & \qw \\
     \lstick{$|x_3\rangle$} & \qw & \qw & \ctrl{-2} & \qw & \ctrl{-1} & \gate{\PH} & \targX{} & \qw
   \end{quantikz}
-  \caption{Circuito de la QFT con $n = 3$. En cada paso un qubit recibe su $\PH$ y las fases controladas por los qubits de abajo, y al final el intercambio da vuelta el orden.}
+  \caption{Circuito de QFT con $n = 3$. En cada paso un qubit recibe su $\PH$ y las fases controladas por los qubits de abajo, y al final el intercambio da vuelta el orden.}
   \label{fig:qft-circuito}
 \end{figure}
 
 Para $n$ qubits son $n$ compuertas $\PH$ y $n(n-1)/2$ fases controladas, o sea del orden de $n^2$ compuertas. La transformada de Fourier clásica sobre los mismos $N = 2^n$ números necesita, con el mejor algoritmo conocido, del orden de $N \log N = n\, 2^n$ operaciones \cite{nielsen2010quantum}. Pero esa ventaja no se puede usar directamente, porque las amplitudes no se pueden leer, y al medir solo vemos un $y$ al azar.
 
-Donde la QFT se vuelve útil es en el camino inverso. Como es una compuerta, se puede deshacer, y la transformación inversa agarra qubits que ya están girando con los ángulos de un número $y$ y los hace caer a todos juntos en $|y\rangle$. Es lo mismo que hacía $\PH$ con $|+\rangle$ en la Sección~\ref{sec:coherencia-cuantica}, pero con muchas monedas a la vez. Las amplitudes interfieren y toda la probabilidad termina en un solo estado. Y si los ángulos no corresponden \borradoamarillo{justo a ningún número} \cambioamarillo{a una fase representable con $n$ bits}, las monedas no caen todas parejas, y la probabilidad se reparte entre los estados más cercanos.
+Donde QFT se vuelve útil es en el camino inverso. Como es una compuerta, se puede deshacer, y la transformación inversa agarra qubits que ya están girando con los ángulos de un número $y$ y los hace caer a todos juntos en $|y\rangle$. Es lo mismo que hacía $\PH$ con $|+\rangle$ en la Sección~\ref{sec:coherencia-cuantica}, pero con muchas monedas a la vez. Las amplitudes interfieren y toda la probabilidad termina en un solo estado. Y si los ángulos no corresponden \borradoamarillo{justo a ningún número} \cambioamarillo{a una fase representable con $n$ bits}, las monedas no caen todas parejas, y la probabilidad se reparte entre los estados más cercanos.
 
-Mirada con lo que vimos hasta ahora, la QFT sobre un estado de la base hace lo contrario de Grover. Arranca en una distribución determinista, la más concentrada de todas, y termina en $\unif{2^n}$, la de máxima incertidumbre. Y la coherencia va de $0$ al máximo, porque termina con todas las amplitudes del mismo módulo, igual que la superposición uniforme. En el camino inverso pasa todo al revés, la probabilidad se concentra y la coherencia se gasta.
+Mirada con lo que vimos hasta ahora, QFT sobre un estado de la base hace lo contrario de Grover. Arranca en una distribución determinista, la más concentrada de todas, y termina en $\unif{2^n}$, la de máxima incertidumbre. Y la coherencia va de $0$ al máximo, porque termina con todas las amplitudes del mismo módulo, igual que la superposición uniforme. En el camino inverso pasa todo al revés, la probabilidad se concentra y la coherencia se gasta.
 
 \subsection{Ventaja cuántica}
 \label{sec:ventaja-grover-gawron}

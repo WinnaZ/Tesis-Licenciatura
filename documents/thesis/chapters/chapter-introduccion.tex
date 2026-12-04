@@ -35,13 +35,13 @@
 \section*{\cambioamarillo{Alcance de esta tesis}}
 \cambioamarillo{Esta tesis parte de un trabajo previo \cite{marino2026majorization}, donde se estudió la flecha de mayorización en Grover con dos canales de ruido, tres tamaños y un solo modelo de ruido, y se vio que se rompía antes de que se perdiera la ventaja. Ahí quedaron abiertas tres cosas, medir qué le pasa a la flecha de coherencia con ruido, ver qué parte de la equivalencia entre las dos flechas sobrevive cuando el estado deja de ser puro y analizar más en detalle cómo se rompe la flecha de mayorización.}
 
-\cambioamarillo{Acá ese estudio se extiende a seis canales de ruido, a tamaños de cuatro a nueve qubits y a dos modelos de ruido, uno que aplica el canal después de cada compuerta del circuito y otro que lo aplica una vez por iteración. Además de la flecha de mayorización se mide la de coherencia, y todo se repite con la QFT para ver si lo que pasa es de Grover o de la flecha.}
+\cambioamarillo{Acá ese estudio se extiende a seis canales de ruido, a tamaños de cuatro a nueve qubits y a dos modelos de ruido, uno que aplica el canal después de cada compuerta del circuito y otro que lo aplica una vez por iteración. Además de la flecha de mayorización se mide la de coherencia, y todo se repite con QFT para ver si lo que pasa es de Grover o de la flecha.}
 
 \cambioamarillo{Para correr todo eso se desarrolló zqw \cite{marino2026zqw}, una terminal interactiva escrita en Python sobre Qiskit, donde se puede correr un algoritmo, meterle el canal de ruido que queramos, guardar la corrida entera paso por paso y dibujar sus gráficos con un comando. Todas las corridas de esta tesis se hicieron ahí, y algunas tardaron días, como la de Grover con nueve qubits y ruido después de cada compuerta, que tardó más de diez.}
 
 \section*{\cambioamarillo{Resultados principales}}
 \cambioamarillo{Lo principal es que, en Grover, la flecha de mayorización avisa antes, ya que de seis qubits en adelante se rompe antes de que se pierda la ventaja con los seis canales y en los dos modelos de ruido, y en nueve qubits lo hace con varias veces menos ruido.}
 
-\cambioamarillo{Además, con ruido, tanto en Grover como en la QFT, la flecha de mayorización siempre se rompe antes que la de coherencia.}
+\cambioamarillo{Además, con ruido, tanto en Grover como en QFT, la flecha de mayorización siempre se rompe antes que la de coherencia.}
 
-\cambioamarillo{Y entre los dos algoritmos, la QFT resultó más robusta que Grover en casi todos los casos, y una explicación posible es que Grover concentra cada vez menos a medida que se acerca al óptimo, así que su última iteración es la más frágil.}
+\cambioamarillo{Y entre los dos algoritmos, QFT resultó más robusta que Grover en casi todos los casos, y una explicación posible es que Grover concentra cada vez menos a medida que se acerca al óptimo, así que su última iteración es la más frágil.}

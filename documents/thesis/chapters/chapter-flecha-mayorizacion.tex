@@ -69,28 +69,28 @@ Todo esto vale para el Grover ideal, sin ruido \cite{marino2026majorization}.
 \subsection{\texorpdfstring{\cambioamarillo{En QFT}}{En QFT}}
 \label{sec:flecha-en-qft}
 
-\cambioamarillo{La QFT también es de los algoritmos ordenados, pero solo si arranca con la ropa correcta. Como vimos en la Sección~\ref{sec:qft}, sobre un estado de la base desparrama la probabilidad en vez de juntarla, y de hecho ahí cada paso está mayorizado por el anterior, que es la flecha al revés~\cite{orus2004systematic}. Donde sí concentra es sobre el estado que le deja la estimación de fase, que tiene todas las amplitudes del mismo módulo y una fase que avanza parejo,}
+\cambioamarillo{QFT también es de los algoritmos ordenados, pero solo si arranca con la ropa correcta. Como vimos en la Sección~\ref{sec:qft}, sobre un estado de la base desparrama la probabilidad en vez de juntarla, y de hecho ahí cada paso está mayorizado por el anterior, que es la flecha al revés~\cite{orus2004systematic}. Donde sí concentra es sobre el estado que le deja la estimación de fase, que tiene todas las amplitudes del mismo módulo y una fase que avanza parejo,}
 \[
 |\psi\rangle = \frac{1}{\sqrt{N}} \sum_{k=0}^{N-1} e^{2\pi i \varphi k}\, |k\rangle.
 \]
 
 \begin{teorema}[Flecha de mayorización en QFT \cite{orus2002natural}]
 \label{teo:flecha-qft}
-\cambioamarillo{Si la QFT se aplica sobre el estado que deja la estimación de fase, las probabilidades de medir cada uno de los $N$ resultados están mayorizadas paso a paso.}
+\cambioamarillo{Si QFT se aplica sobre el estado que deja la estimación de fase, las probabilidades de medir cada uno de los $N$ resultados están mayorizadas paso a paso.}
 \end{teorema}
 
-\cambioamarillo{La razón es que, en cualquier paso de la QFT, los estados que mezcla cada Hadamard difieren solo en una fase. Entonces los Hadamard son los que van ordenando la distribución, y las fases controladas no cambian ninguna probabilidad, así que tampoco la pueden desordenar.}
+\cambioamarillo{La razón es que, en cualquier paso de QFT, los estados que mezcla cada Hadamard difieren solo en una fase. Entonces los Hadamard son los que van ordenando la distribución, y las fases controladas no cambian ninguna probabilidad, así que tampoco la pueden desordenar.}
 
 \cambioamarillo{En la Figura~\ref{fig:lorenz-qft} se ve la flecha con $4$ qubits. Cada curva queda por encima de la anterior o coincide con ella, porque con esta fase el primer paso deja la distribución uniforme igual, y el SWAP del final solo reordena los resultados.}
 
 \begin{figure}[H]
   \centering
   \cambioimagen{\includegraphics[width=0.85\textwidth]{zqw_lorenz_qft_4q_flecha}}
-  \caption{\cambioamarillo{Curvas de Lorenz de la QFT aplicada al estado de la estimación de fase, con $4$ qubits y $\varphi = 0.28125$, una por paso. Cada una queda por encima de la anterior o coincide con ella.}}
+  \caption{\cambioamarillo{Curvas de Lorenz de QFT aplicada al estado de la estimación de fase, con $4$ qubits y $\varphi = 0.28125$, una por paso. Cada una queda por encima de la anterior o coincide con ella.}}
   \label{fig:lorenz-qft}
 \end{figure}
 
-\cambioamarillo{Todo esto vale para la QFT ideal, sin ruido~\cite{marino2026majorization}.}
+\cambioamarillo{Todo esto vale para QFT ideal, sin ruido~\cite{marino2026majorization}.}
 
 \section{Flecha de Coherencia}
 \label{sec:flecha-coherencia}
@@ -187,8 +187,8 @@ Igual que con la flecha de mayorización, todo esto vale para estados puros, o s
 \subsection{\texorpdfstring{\cambioamarillo{En QFT}}{En QFT}}
 \label{sec:coherencia-en-qft}
 
-\cambioamarillo{Lo mismo pasa con la QFT, que sobre el estado que deja la estimación de fase pasa solo por estados puros y tiene flecha de mayorización (Teorema~\ref{teo:flecha-qft}), así que el Teorema~\ref{teo:flechas-equivalentes} le da también la flecha de coherencia, y se va gastando la coherencia paso a paso. Esto encaja con lo que encontraron Liu, Shang y Zhang, que en Grover, en Deutsch-Jozsa y en Shor la coherencia termina en el mínimo cuando el algoritmo termina bien, y que en Shor el paso que la gasta es justamente la transformada de Fourier~\cite{liu2019coherence}.}
+\cambioamarillo{Lo mismo pasa con QFT, que sobre el estado que deja la estimación de fase pasa solo por estados puros y tiene flecha de mayorización (Teorema~\ref{teo:flecha-qft}), así que el Teorema~\ref{teo:flechas-equivalentes} le da también la flecha de coherencia, y se va gastando la coherencia paso a paso. Esto encaja con lo que encontraron Liu, Shang y Zhang, que en Grover, en Deutsch-Jozsa y en Shor la coherencia termina en el mínimo cuando el algoritmo termina bien, y que en Shor el paso que la gasta es justamente la transformada de Fourier~\cite{liu2019coherence}.}
 
 \cambioamarillo{En el ejemplo de la Figura~\ref{fig:lorenz-qft}, con $4$ qubits, $C_{\ell_1}$ baja de $15$, que es el máximo para $N = 16$, a $6.44$, y se queda igual en los mismos dos pasos en los que la distribución no cambia.}
 
-\cambioamarillo{Igual que antes, todo esto vale para la QFT ideal, sin ruido.}
+\cambioamarillo{Igual que antes, todo esto vale para QFT ideal, sin ruido.}
