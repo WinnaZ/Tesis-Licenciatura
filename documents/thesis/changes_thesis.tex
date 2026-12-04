@@ -131,8 +131,9 @@
 \newcommand{\Cbpf}{\textcolor{nbitphaseflip}{Bit-phase flip}}
 % \bloque[color]{titulo}: el subtitulo en negrita que ya se usaba a mano para
 % separar "Por compuerta" de "Por iteracion", ahora como macro, para cortar
-% las secciones largas donde cambia el tema
-\newcommand{\bloque}[2][qdark]{%
+% las secciones largas donde cambia el tema. Va en violeta, como las subsubsecciones;
+% los de un modelo de ruido llevan su color (qgreen por compuerta, qnavy por iteracion)
+\newcommand{\bloque}[2][qviolet]{%
   \par\vspace{11pt}\noindent{\bfseries\color{#1}\let\colormarca\relax#2}%
   \par\nopagebreak\vspace{3pt}\noindent\ignorespaces}
 \newcommand{\PHm}{\textcolor{qhadamard}{\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}}}
@@ -442,14 +443,14 @@
 % violet sections and fuchsia subsections, with the text in bold and the dots
 % and page numbers not. Hyperref paints every entry in linkcolor, so each level sets the link
 % color right before its entry. The index is read inside a group, so none of
-% this leaks past it.
+% this leaks past it. Marked text in an entry keeps the entry's color (\colormarca off).
 \makeatletter
 \let\toc@chapter\l@chapter
 \let\toc@section\l@section
 \let\toc@subsection\l@subsection
-\renewcommand*{\l@chapter}{\def\@linkcolor{qteal}\toc@chapter}
-\renewcommand*{\l@section}{\def\@linkcolor{qviolet}\bfseries\toc@section}
-\renewcommand*{\l@subsection}{\def\@linkcolor{qfuchsia}\bfseries\toc@subsection}
+\renewcommand*{\l@chapter}{\let\colormarca\relax\def\@linkcolor{qteal}\toc@chapter}
+\renewcommand*{\l@section}{\let\colormarca\relax\def\@linkcolor{qviolet}\bfseries\toc@section}
+\renewcommand*{\l@subsection}{\let\colormarca\relax\def\@linkcolor{qfuchsia}\bfseries\toc@subsection}
 \patchcmd{\toc@chapter}{\hss}{\hss\normalfont}{}{} % regular page number
 \patchcmd{\@dottedtocline}{\hbox{.}}{\hbox{\normalfont.}}{}{} % regular dots
 \makeatother

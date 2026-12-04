@@ -113,7 +113,7 @@ Esto genera que, cuantas más compuertas tenga el circuito, más error se acumul
 Ninguna de las dos es más correcta que la otra, son preguntas distintas y cada una tiene su costo. La de por compuerta es la que más se parece a lo experimental, porque así funcionan las computadoras cuánticas de verdad, la probabilidad de que aparezca un error va con cada compuerta que se aplica. A cambio, en general es mucho más cara de simular, porque hay que transpilar el circuito entero y aplicar un canal por compuerta. La de por iteración es menos fiel a la máquina, pero aplica muchos menos canales, así que es más barata, puede llegar a problemas más grandes y sirve para mirar el comportamiento de algoritmos más pesados. Además, en este modelo los seis canales son exactamente los de la Sección~\ref{sec:modelos-ruido}, con los mismos operadores de Kraus y el mismo $\delta$.
 
 \vspace{8pt}
-\noindent{\bfseries Qué esperamos que le pase a la flecha de mayorización}\par\nopagebreak\vspace{3pt}
+\noindent{\bfseries\color{qviolet}Qué esperamos que le pase a la flecha de mayorización}\par\nopagebreak\vspace{3pt}
 \noindent En Grover sin ruido cada iteración le suma probabilidad al estado marcado, pero no siempre lo mismo. Las del medio son las que más le suman, y a medida que la probabilidad se acerca a su máximo cada iteración suma menos, así que la última es la que menos suma.
 
 El ruido, en cambio, le saca un poco en cada iteración, y cuánto le saca depende sobre todo de cuántas veces se aplica el canal en esa iteración, no de en qué iteración estamos.

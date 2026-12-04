@@ -18,7 +18,7 @@ y lo que hace la QFT es leer esa $\varphi$, juntando la probabilidad en el eleme
 
 Como ese estado no depende de cuál sea la operación cuya fase estamos estimando, se lo puede preparar directo, y eso deja el experimento concentrado en la parte que mayoriza.
 
-\bloque[qnavy]{La flecha es de la QFT y no de la estimación de fase}
+\bloque{La flecha es de la QFT y no de la estimación de fase}
 Eso quiere decir que la flecha que se mide en este capítulo es la de la QFT sola, y no la de la estimación de fase entera. En el circuito entero la flecha de mayorización no se mantiene, y para verlo no hace falta simular nada.
 
 La estimación de fase arranca con todos los qubits en $|0\rangle$, o sea con la distribución más concentrada que hay. Después le aplica un \textcolor{qhadamard}{Hadamard} a cada qubit, y eso deja la distribución uniforme, que es la menos concentrada. Entonces el primer paso hace justo lo contrario de lo que pide la flecha. La curva de Lorenz pasa de ser la más alta posible a ser la diagonal, así que se violan todas las sumas parciales salvo la última, que vale $1$ en las dos.
@@ -43,7 +43,7 @@ Con la coherencia pasa lo mismo\borradoamarillo{. Los} \cambioamarillo{, los} \t
 
 Entonces la flecha de mayorización es una propiedad de la QFT y no del algoritmo que la usa \cite{marino2026majorization}. El algoritmo primero desparrama la probabilidad y después la QFT la junta.
 
-\bloque[qnavy]{La elección de la fase}
+\bloque{La elección de la fase}
 Falta elegir $\varphi$\borradoamarillo{. Con} \cambioamarillo{, y la elección importa porque con} $n$ qubits la QFT puede escribir exactamente las fases de la forma $j/2^n$, así que si $\varphi$ es una de esas, la probabilidad se junta entera en un solo elemento y el algoritmo acierta con probabilidad $1$. Si no, se reparte entre los dos vecinos y el máximo baja.
 
 Entonces la probabilidad de éxito depende de qué tan lejos cayó $\varphi$ de la grilla, y eso ensuciaría la comparación entre tamaños. Para que no pase, se la eligió justo en el medio entre dos puntos de la grilla,
@@ -77,7 +77,7 @@ La capa de \textcolor{qnavy}{SWAP} del final queda sin ruido, porque el canal va
   \label{fig:qft-ruido}
 \end{figure}
 
-\bloque[qnavy]{Qué esperamos que le pase a la flecha}
+\bloque{Qué esperamos que le pase a la flecha}
 Antes de mirar los números conviene decir qué esperamos. En Grover la flecha se rompe en la última iteración porque es la que menos le suma al estado marcado, o sea que hay un paso más débil que los demás y el ruido lo encuentra. \borradoamarillo{La QFT no tiene esa forma. Cada paso duplica} \cambioamarillo{La QFT, en cambio, duplica en cada paso} la probabilidad del elemento más probable, así que ningún paso es el flojo, y lo esperable es que aguante más ruido que Grover.
 
 Hay una diferencia importante con el capítulo anterior\borradoamarillo{. De} \cambioamarillo{, y es que de} la QFT se puede hablar de las dos flechas pero no de la ventaja\borradoamarillo{, porque el criterio de Gawron cuenta cuántas veces hay que repetir una búsqueda no estructurada para tener confianza en el resultado, y eso no tiene análogo acá} \cambioamarillo{, porque el criterio de ventaja cuántica de la Definición~\ref{def:ventaja-cuantica} sirve para cualquier algoritmo del modelo oracular, como Grover, y lo que compara es cuántas veces consultan al oráculo el algoritmo cuántico y el clásico. La QFT no consulta a ningún oráculo y lo que entrega es un estado, no una respuesta que se mide, así que no hay consultas para contar ni una probabilidad de éxito para comparar con $\pmin$.} Entonces en este capítulo hay dos umbrales y no tres.
@@ -87,11 +87,11 @@ Hay una diferencia importante con el capítulo anterior\borradoamarillo{. De} \c
   \renewcommand{\arraystretch}{1.35}
   \begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
     \toprule
-    {\bfseries Canales de ruido} & \textcolor{ndepolarizing}{Depolarizing}, \textcolor{nampdamping}{Amplitude damping} \\
+    \textcolor{qviolet}{\bfseries Canales de ruido} & \textcolor{ndepolarizing}{Depolarizing}, \textcolor{nampdamping}{Amplitude damping} \\
     & \textcolor{nphasedamping}{Phase damping}, \textcolor{nbitflip}{Bit flip} \\
     & \textcolor{nphaseflip}{Phase flip}, \textcolor{nbitphaseflip}{Bit-phase flip} \\
-    {\bfseries Qubits} & $n = 4, \dots, 9$ \\
-    {\bfseries Intensidad del ruido} & $\delta \in [0,\ 1]$, paso $10^{-4}$, de $n = 4$ a $n = 8$ \\
+    \textcolor{qviolet}{\bfseries Qubits} & $n = 4, \dots, 9$ \\
+    \textcolor{qviolet}{\bfseries Intensidad del ruido} & $\delta \in [0,\ 1]$, paso $10^{-4}$, de $n = 4$ a $n = 8$ \\
     & $\delta \in [0,\ 0.25]$, paso $10^{-4}$, en $n = 9$ \\
     \bottomrule
   \end{tabular}
