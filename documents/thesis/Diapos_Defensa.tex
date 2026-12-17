@@ -1,0 +1,2732 @@
+% !TEX program = lualatex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Diapositivas de la defensa de la tesis, en castellano.
+% Salen de Thesis_Slides.tex (las de julio, en inglés) y de los capítulos de la tesis:
+% el tema, los colores y los diagramas son los de las viejas, y el contenido, la notación
+% y los colores de cada objeto son los de la tesis.
+% Se compila con lualatex, igual que la tesis (las fuentes son las mismas).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+	10pt,
+	xcolor=table, % colortbl, para el fondo de los casos que señalan las tablas de umbrales
+]{beamer}
+
+% las imágenes de la tesis primero, después las de documents/Images (whoami, logos, figuras viejas)
+\graphicspath{{images/}{../Images/}{../}{./}}
+
+%----------------------------------------------------------------------------------------
+%	FUENTES (las de la tesis)
+%----------------------------------------------------------------------------------------
+
+\usefonttheme{serif}
+\usefonttheme{professionalfonts} % que beamer no toque las fuentes de la matemática
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Schola}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+\usepackage{amsmath, amssymb}
+\usepackage[scaled=1.075,ncf,vvarbb]{newtxmath}
+
+\usepackage[spanish, es-nodecimaldot, es-tabla, es-noshorthands]{babel} % sin shorthands, para que no choquen con las capas de beamer
+
+%----------------------------------------------------------------------------------------
+%	PAQUETES
+%----------------------------------------------------------------------------------------
+
+\usepackage{pgfpages} % notas del orador
+%\setbeameroption{show notes on second screen=right}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, shapes.geometric, fadings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{quantikz}
+\usepackage[skins, breakable]{tcolorbox}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\usepackage{ifthen} % las caritas de la última diapositiva
+\usepackage{ragged2e}
+\usepackage{forest} % el árbol de objetos de zqw
+\useforestlibrary{edges}
+
+%----------------------------------------------------------------------------------------
+%	TEMA
+%----------------------------------------------------------------------------------------
+
+\usetheme{Madrid}
+\useinnertheme{circles}
+\useoutertheme[subsection=false,footline=authorinstitutetitle]{miniframes}
+
+% los puntitos de la barra de arriba más chicos y más juntos, para que entren todas las secciones
+\setbeamertemplate{mini frame}{%
+  \begin{pgfpicture}{0pt}{0pt}{0.07cm}{0.07cm}
+    \pgfpathcircle{\pgfpoint{0.035cm}{0.035cm}}{0.035cm}
+    \pgfusepath{fill,stroke}
+  \end{pgfpicture}}
+\setbeamertemplate{mini frame in current section}{%
+  \begin{pgfpicture}{0pt}{0pt}{0.07cm}{0.07cm}
+    \pgfpathcircle{\pgfpoint{0.035cm}{0.035cm}}{0.035cm}
+    \pgfusepath{stroke}
+  \end{pgfpicture}}
+\setbeamertemplate{mini frame in current subsection}{%
+  \begin{pgfpicture}{0pt}{0pt}{0.07cm}{0.07cm}
+    \pgfpathcircle{\pgfpoint{0.035cm}{0.035cm}}{0.035cm}
+    \pgfusepath{stroke}
+  \end{pgfpicture}}
+\setbeamertemplate{mini frame in other section}[default][50]
+\setbeamertemplate{mini frame in other subsection}[default][50]
+\setbeamersize{mini frame size=.1cm,mini frame offset=0cm}
+
+\newif\ifseparador % las diapos que separan secciones no llevan número
+
+% una sola barra abajo
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.5cm,rightskip=.5cm]{author in head/foot}%
+    \usebeamerfont{author in head/foot}%
+    \insertshortauthor%
+    \hfill\insertshorttitle\hfill%
+    \insertshortdate\ifseparador\else\hspace{1.5em}\insertframenumber\,/\,\inserttotalframenumber\fi%
+  \end{beamercolorbox}%
+}
+
+%----------------------------------------------------------------------------------------
+%	COLORES (los de Thesis_Slides.tex y los de la tesis)
+%----------------------------------------------------------------------------------------
+
+\definecolor{qteal}{HTML}{008080}
+\definecolor{qviolet}{HTML}{800080}
+\definecolor{qfuchsia}{HTML}{D61F92}
+\definecolor{qdark}{HTML}{1c1c2e}
+\definecolor{qbg}{HTML}{F0F0F0}
+\definecolor{qgreen}{HTML}{046307}
+\definecolor{qorange}{HTML}{DF5A00}
+\definecolor{qgold}{HTML}{B8860B}
+\definecolor{qlightgreen}{HTML}{4C9A2A}  % |x> en Grover
+\definecolor{qlightviolet}{HTML}{9966CC} % |psi_i> en una mezcla
+\definecolor{qnavy}{HTML}{1F4E9B}        % ruido por iteración, SWAP
+\definecolor{qcrimson}{HTML}{9E1B32}     % el canal de ruido y sus operadores de Kraus
+\definecolor{qolive}{HTML}{9A8C00}
+\definecolor{qblue}{HTML}{0277BD}
+\definecolor{qred}{HTML}{C1121F}         % p_{a'}
+\definecolor{qapple}{HTML}{8DB600}       % p_{b'}
+\definecolor{qpaulix}{HTML}{C8321F}
+\definecolor{qpauliy}{HTML}{2A6E12}
+\definecolor{qpauliz}{HTML}{1F1FD0}
+\definecolor{qhadamard}{HTML}{D4A000}
+% los seis canales, con los colores de la tesis y de los gráficos de zqw
+\definecolor{nbitflip}{HTML}{FF8C00}
+\definecolor{nphaseflip}{HTML}{8B4513}
+\definecolor{nbitphaseflip}{HTML}{228B22}
+\definecolor{ndepolarizing}{HTML}{DB7093}
+\definecolor{nampdamping}{HTML}{008080}
+\definecolor{nphasedamping}{HTML}{9370DB}
+
+\setbeamercolor{background canvas}{bg=qbg}
+\setbeamercolor{normal text}{fg=qdark}
+\setbeamercolor{structure}{fg=qteal}
+\setbeamercolor{palette primary}{bg=qdark,    fg=white}
+\setbeamercolor{palette secondary}{bg=qviolet, fg=white}
+\setbeamercolor{palette tertiary}{bg=qteal,   fg=white}
+\setbeamercolor{palette quaternary}{bg=qdark,  fg=white}
+\setbeamercolor{section in head/foot}{bg=qteal, fg=white}
+\setbeamercolor{mini frame}{fg=white, bg=qteal}
+\setbeamercolor{mini frame in current section}{fg=white, bg=white}
+\setbeamercolor{mini frame shaded}{fg=white!50, bg=qteal}
+\setbeamercolor{frametitle}{bg=qteal, fg=white}
+\setbeamercolor{framesubtitle}{fg=white!80}
+\setbeamercolor{author in head/foot}{bg=qteal, fg=white}
+\setbeamercolor{title in head/foot}{bg=qteal,  fg=white}
+\setbeamercolor{date in head/foot}{bg=qteal,   fg=white}
+\setbeamercolor{title}{bg=qdark, fg=white}
+\setbeamercolor{subtitle}{fg=qteal}
+\setbeamercolor{author}{fg=qviolet}
+\setbeamercolor{institute}{fg=qdark}
+\setbeamercolor{date}{fg=qfuchsia}
+\setbeamercolor{titlegraphic}{fg=white}
+\setbeamercolor{block title}{bg=qviolet,    fg=white}
+\setbeamercolor{block body}{bg=qviolet!8,   fg=qdark}
+\setbeamercolor{block title alerted}{bg=qfuchsia, fg=white}
+\setbeamercolor{block body alerted}{bg=qfuchsia!8, fg=qdark}
+\setbeamercolor{block title example}{bg=qteal,    fg=white}
+\setbeamerfont{block title}{size=\normalsize} % que los títulos de bloque entren en una línea
+\setbeamercolor{block body example}{bg=qteal!10,  fg=qdark}
+\setbeamercolor{alerted text}{fg=qfuchsia}
+\setbeamercolor{itemize item}{fg=qteal}
+\setbeamercolor{itemize subitem}{fg=qviolet}
+\setbeamercolor{enumerate item}{fg=qteal}
+
+% la franja de abajo del título, que dice de qué flecha habla la diapositiva
+\setbeamercolor{franjamay}{bg=qorange!15, fg=qorange}
+\setbeamercolor{franjacoh}{bg=qgreen!13, fg=qgreen}
+\newcommand{\franja}[3]{%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=2.5ex, dp=1.1ex, leftskip=.3cm, rightskip=.3cm plus1fil]{#1}%
+    \normalsize\textbf{#2}\hfill{\small\color{qdark}#3}%
+  \end{beamercolorbox}}
+\newcommand{\franjamay}[2][Flecha de mayorización]{\framesubtitle{\franja{franjamay}{#1}{#2}}}
+\newcommand{\franjacoh}[2][Flecha de coherencia]{\framesubtitle{\franja{franjacoh}{#1}{#2}}}
+\makeatletter
+% el título de siempre, pero con el subtítulo afuera de la barra
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[sep=0.3cm, left, wd=\paperwidth]{frametitle}
+    \usebeamerfont{frametitle}%
+    \vbox{}\vskip-1ex%
+    \strut\insertframetitle\strut\par%
+    \vskip-1ex%
+  \end{beamercolorbox}%
+  \ifx\insertframesubtitle\@empty\else\nointerlineskip\insertframesubtitle\fi
+}
+\makeatother
+
+%----------------------------------------------------------------------------------------
+%	SEPARADORES DE SECCIÓN
+%----------------------------------------------------------------------------------------
+
+% los dos sellos de la portada de la tesis, cortados por los bordes: van en la portada,
+% en los separadores y en la diapo final, adentro de un tikzpicture con remember picture, overlay
+\newcommand{\sellos}{%
+	\node[inner sep=0pt, opacity=0.12] at ([xshift=1.5cm, yshift=-1.4cm]current page.north west)
+		{\includegraphics[width=4.7cm]{fcen-logo-teal}};
+	\node[inner sep=0pt, opacity=0.22] at ([xshift=-1.6cm, yshift=1.5cm]current page.south east)
+		{\includegraphics[width=5.6cm]{uba-logo-violet}};}
+
+% al empezar cada sección, menos la primera, una diapo con su nombre y la estética de la portada;
+% no lleva número, no cuenta en el total y no agrega un puntito a la barra de arriba
+\makeatletter
+\let\separador@conpuntito\beamer@writeslidentry
+\def\separador@sinpuntito{%
+  \addtocontents{nav}{\protect\headcommand{\protect\beamer@framepages{\beamer@framestartpage}{\beamer@frameendpage}}}%
+  \clearpage\beamer@notesactions}
+\AtBeginSection{%
+  \ifnum\value{section}>1\relax
+    \separadortrue
+    \let\beamer@writeslidentry\separador@sinpuntito
+    \begingroup
+    \setbeamertemplate{navigation symbols}{}%
+    \begin{frame}[plain, noframenumbering]
+      \begin{tikzpicture}[remember picture, overlay]
+        \sellos
+        \node[inner sep=0pt, text=qteal] (sec) at ([yshift=2mm]current page.center)
+          {\parbox{0.92\paperwidth}{\centering\hyphenpenalty=10000\fontsize{25}{35}\selectfont\bfseries\insertsection\strut\par}};% una o dos líneas, siempre centradas
+        \draw[qfuchsia, line width=1pt] ([xshift=-1.1cm, yshift=-4.5mm]sec.south) -- ([xshift=1.1cm, yshift=-4.5mm]sec.south);
+      \end{tikzpicture}
+    \end{frame}
+    \endgroup
+    \let\beamer@writeslidentry\separador@conpuntito
+    \separadorfalse
+  \fi}
+\makeatother
+
+%----------------------------------------------------------------------------------------
+%	MACROS DE LAS DIAPOSITIVAS VIEJAS
+%----------------------------------------------------------------------------------------
+
+\newcommand{\cardheight}{2.6cm}
+\newcommand{\ackcard}[2]{%
+	\begin{tcolorbox}[
+		enhanced, breakable,
+		colback=qviolet!8, colframe=qdark,
+		colbacktitle=qviolet, coltitle=white,
+		fonttitle=\bfseries,
+		boxrule=0.5pt, arc=2mm,
+		top=2mm, bottom=2mm, left=3mm, right=3mm,
+		height=\cardheight, valign=center,
+		title={#1},
+		width=\linewidth,
+	]
+		\small\RaggedRight #2
+	\end{tcolorbox}%
+}
+
+\newcommand{\reactionface}[1]{%
+	\begin{tikzpicture}[scale=0.55, line width=1.1pt]
+		\def\mood{#1}
+		\draw (0,1.55) circle (0.55);
+		\ifthenelse{\equal{\mood}{reject}}{
+			\draw[qorange] (0.2067,1.4252) arc (20:160:0.22);
+			\filldraw (-0.2,1.7) circle (0.05);
+			\filldraw (0.2,1.7) circle (0.05);
+		}{
+			\draw[qgreen] (-0.2067,1.2748) arc (200:340:0.22);
+			\filldraw (-0.2,1.7) circle (0.05);
+			\filldraw (0.2,1.7) circle (0.05);
+		}
+		\draw (0,1) -- (0,-0.3);
+		\draw (0,-0.3) -- (-0.35,-1);
+		\draw (0,-0.3) -- (0.35,-1);
+		\ifthenelse{\equal{\mood}{reject}}{
+			\draw[qorange] (0,0.7) -- (-0.55,0.2);
+			\draw[qorange] (0,0.7) -- (0.55,0.2);
+			\draw[qorange] (-0.55,0.2) -- (0.15,0.55);
+			\draw[qorange] (0.55,0.2) -- (-0.15,0.55);
+		}{
+			\draw[qgreen] (0,0.7) -- (-0.5,0.3);
+			\draw[qgreen] (0,0.7) -- (0.65,0.9);
+			\filldraw[qgreen] (0.65,0.9) circle (0.06);
+		}
+	\end{tikzpicture}%
+}
+
+% una figura con el marco de color de las diapositivas viejas: \marco[color]{ancho}{archivo}
+\newcommand{\marco}[3][qfuchsia]{{\setlength{\fboxrule}{2pt}\fcolorbox{#1}{white}{\includegraphics[width=#2]{#3}}}}
+
+% una figura de zqw con los recuadros rojos de su ampliación: \marcorecuadros{ancho}{archivo}
+\newcommand{\marcorecuadros}[2]{{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{%
+  \begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=#1]{#2}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \input{images/#2_recuadros}
+    \end{scope}
+  \end{tikzpicture}}}}
+
+%----------------------------------------------------------------------------------------
+%	MACROS DE LA TESIS
+%----------------------------------------------------------------------------------------
+
+\newcommand{\PX}{\textcolor{qpaulix}{X}}
+\newcommand{\PY}{\textcolor{qpauliy}{Y}}
+\newcommand{\PZ}{\textcolor{qpauliz}{Z}}
+\newcommand{\PXm}{\textcolor{qpaulix}{\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}}}
+\newcommand{\PYm}{\textcolor{qpauliy}{\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}}}
+\newcommand{\PZm}{\textcolor{qpauliz}{\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}}}
+\newcommand{\PHm}{\textcolor{qhadamard}{\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}}}
+\newcommand{\PH}{\textcolor{qhadamard}{H}}
+\newcommand{\cdep}{\textcolor{ndepolarizing}{depolarizing}}
+\newcommand{\camp}{\textcolor{nampdamping}{amplitude damping}}
+\newcommand{\cpdm}{\textcolor{nphasedamping}{phase damping}}
+\newcommand{\cbfl}{\textcolor{nbitflip}{bit flip}}
+\newcommand{\cpfl}{\textcolor{nphaseflip}{phase flip}}
+\newcommand{\cbpf}{\textcolor{nbitphaseflip}{bit-phase flip}}
+\newcommand{\Cdep}{\textcolor{ndepolarizing}{Depolarizing}}
+\newcommand{\Camp}{\textcolor{nampdamping}{Amplitude damping}}
+\newcommand{\Cpdm}{\textcolor{nphasedamping}{Phase damping}}
+\newcommand{\Cbfl}{\textcolor{nbitflip}{Bit flip}}
+\newcommand{\Cpfl}{\textcolor{nphaseflip}{Phase flip}}
+\newcommand{\Cbpf}{\textcolor{nbitphaseflip}{Bit-phase flip}}
+
+% la función del oráculo, siempre en fucsia
+\newcommand{\fof}[1]{\textcolor{qfuchsia}{f(}#1\textcolor{qfuchsia}{)}}
+\newcommand{\fx}{\fof{x}}
+\newcommand{\Uf}{U_{\textcolor{qfuchsia}{f}}}
+
+% los ejemplos de mayorización, cada distribución con su color
+\newcommand{\pa}{\textcolor{qorange}{p_a}}
+\newcommand{\pb}{\textcolor{qgreen}{p_b}}
+\newcommand{\pap}{\textcolor{qred}{p_{a'}}}
+\newcommand{\pbp}{\textcolor{qapple}{p_{b'}}}
+\newcommand{\unif}[1]{\textcolor{qfuchsia}{u_{#1}}}
+\newcommand{\edet}{\textcolor{qgold}{e_1}}
+
+% el canal cuántico y sus operadores de Kraus, en carmesí
+\newcommand{\canal}{\mathcal{E}}
+\newcommand{\kraus}[2][]{\textcolor{qcrimson}{E_{#2}^{#1}}}
+
+% los umbrales
+\newcommand{\dmaj}{\delta_{\mathrm{maj}}}
+\newcommand{\dcoh}{\delta_{\mathrm{coh}}}
+\newcommand{\dadv}{\delta_{\mathrm{adv}}}
+\DeclareRobustCommand{\pmax}{p_{\max}}
+\DeclareRobustCommand{\pmin}{p_{\min}}
+\newcommand{\Egate}{\gate[style={draw=qcrimson, fill=qcrimson!8}]{\canal_\delta}}
+\newsavebox{\dibujocompuerta} % los circuitos que se abren en "Dónde metemos el ruido"
+\newsavebox{\dibujoiteracion}
+
+% las tablas de umbrales: fondo del color del canal y la flecha entera o partida
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\fondo}[1]{\cellcolor{#1!14}}
+\newcommand{\fondogris}{\cellcolor{black!9}}
+\newcommand{\apagado}[1]{\textcolor{black!40}{#1}}
+\newlength{\trozo}
+\tikzset{flechatabla/.style={line width=0.7pt, line cap=round, line join=round}}
+\newcommand{\flechatrozo}[1]{\setlength{\trozo}{\linewidth}\makebox[\linewidth]{%
+  \tikz[baseline=-0.6ex, flechatabla]{%
+    \useasboundingbox (-0.5\trozo-\tabcolsep,-1.3mm) rectangle (0.5\trozo+\tabcolsep,1.3mm);#1}}}
+\newcommand{\flechae}[1]{\flechatrozo{\draw[#1] (-0.5\trozo-\tabcolsep,0) -- (0.5\trozo+\tabcolsep,0);}}
+\newcommand{\flechar}[1]{\flechatrozo{%
+  \draw[#1] (-0.5\trozo-\tabcolsep,0) -- (-1.9mm,0) -- (-1.0mm,1.2mm);
+  \draw[#1] (1.0mm,-1.2mm) -- (1.9mm,0) -- (0.5\trozo+\tabcolsep,0);}}
+\newcommand{\flechap}[1]{\flechatrozo{%
+  \draw[#1, -{Stealth[length=5pt, width=4pt]}] (-0.5\trozo-\tabcolsep,0) -- (0.5\trozo-1mm,0);}}
+\newcommand{\flechapr}[1]{\flechatrozo{%
+  \draw[#1] (-0.5\trozo-\tabcolsep,0) -- (-1.9mm,0) -- (-1.0mm,1.2mm);
+  \draw[#1, -{Stealth[length=5pt, width=4pt]}] (1.0mm,-1.2mm) -- (1.9mm,0) -- (0.5\trozo-1mm,0);}}
+
+% los comandos de zqw, con el código de colores de la terminal
+\newcommand{\zqwcmd}[1]{\textcolor{qgreen}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwalgo}[1]{\textcolor{qteal}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwexp}[1]{\textcolor{qviolet}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwgraph}[1]{\textcolor{qfuchsia}{\texttt{\textbf{#1}}}}
+\newcommand{\zqwarg}[1]{\texttt{#1}}
+
+% la esfera de Bloch y los elipsoides de los canales, igual que en la tesis
+\newcommand{\ejex}{\textcolor{qpaulix}{x}}
+\newcommand{\ejey}{\textcolor{qpauliy}{y}}
+\newcommand{\ejez}{\textcolor{qpauliz}{z}}
+\def\blochvx{0.85165}
+\def\blochvy{0.39713}
+\def\blochvz{0.34202}
+\tikzset{bloch label/.style={font=\footnotesize, inner sep=1.5pt}}
+\newcommand{\bloch}[2][7.4cm]{%
+  \begin{tikzpicture}
+  \begin{axis}[view={115}{20}, axis equal image, hide axis, width=#1, height=#1,
+      xmin=-1, xmax=1, ymin=-1, ymax=1, zmin=-1, zmax=1, clip=false]
+    \addplot3[gray!60, dashed, thin, domain=115:295, samples=40, samples y=0]
+      ({cos(x)}, {sin(x)}, 0);
+    \draw[qpaulix, thin] (axis cs:-1.08,0,0) -- (axis cs:1.08,0,0);
+    \draw[qpauliy, thin] (axis cs:0,-1.08,0) -- (axis cs:0,1.08,0);
+    \draw[qpauliz, thin] (axis cs:0,0,-1.07) -- (axis cs:0,0,1.07);
+    #2
+    \addplot3[gray!75, thin, domain=-65:115, samples=40, samples y=0]
+      ({cos(x)}, {sin(x)}, 0);
+    \addplot3[gray!85, domain=0:360, samples=90, samples y=0]
+      ({-0.42262*cos(x) - 0.30998*sin(x)}, {0.90631*cos(x) - 0.14454*sin(x)}, {0.93969*sin(x)});
+    \node[bloch label, qpaulix, left] at (axis cs:1.08,0,0) {$x$};
+    \node[bloch label, qpauliy, above left] at (axis cs:0,1.08,0) {$y$};
+    \node[bloch label, qpauliz, right] at (axis cs:0,0,0.97) {$z$};
+    \node[bloch label, above, inner sep=2pt] at (axis cs:0,0,1.1) {$|0\rangle$};
+    \node[bloch label, below, inner sep=2pt] at (axis cs:0,0,-1.1) {$|1\rangle$};
+  \end{axis}
+  \end{tikzpicture}}
+\newcommand{\elipsoide}[5][0]{%
+  \pgfmathsetmacro{\wX}{\blochvx/#2}%
+  \pgfmathsetmacro{\wY}{\blochvy/#3}%
+  \pgfmathsetmacro{\wZ}{\blochvz/#4}%
+  \pgfmathsetmacro{\wN}{sqrt(\wX*\wX + \wY*\wY + \wZ*\wZ)}%
+  \pgfmathsetmacro{\wX}{\wX/\wN}%
+  \pgfmathsetmacro{\wY}{\wY/\wN}%
+  \pgfmathsetmacro{\wZ}{\wZ/\wN}%
+  \pgfmathsetmacro{\wR}{sqrt(\wX*\wX + \wY*\wY)}%
+  \pgfmathsetmacro{\eX}{-\wY/\wR}%
+  \pgfmathsetmacro{\eY}{\wX/\wR}%
+  \pgfmathsetmacro{\fX}{-\wZ*\wX/\wR}%
+  \pgfmathsetmacro{\fY}{-\wZ*\wY/\wR}%
+  \pgfmathsetmacro{\fZ}{\wR}%
+  \edef\uX{(cos(x)*(\wX) + sin(x)*cos(y)*(\eX) + sin(x)*sin(y)*(\fX))}%
+  \edef\uY{(cos(x)*(\wY) + sin(x)*cos(y)*(\eY) + sin(x)*sin(y)*(\fY))}%
+  \edef\uZ{(cos(x)*(\wZ) + sin(x)*sin(y)*(\fZ))}%
+  \edef\elipsoidesurf{\noexpand\addplot3[surf, shader=interp, fill opacity=0.85,
+    colormap={canal}{color=(#5!25) color=(#5!90!black)},
+    domain=0:90, y domain=0:360, samples=12, samples y=37,
+    point meta={0.5*\uX + 0.3*\uY + 0.8*\uZ}]
+    ({#2*\uX}, {#3*\uY}, {#1 + #4*\uZ});}%
+  \elipsoidesurf}
+
+%----------------------------------------------------------------------------------------
+%	DATOS DE LA PRESENTACIÓN
+%----------------------------------------------------------------------------------------
+
+\title[Flechas de Mayorización y Coherencia bajo Ruido]{Flechas de Mayorización y Coherencia\\ en Algoritmos Cuánticos bajo Ruido}
+
+\subtitle{Análisis numérico en Grover y QFT}
+
+\author{Zoe Marino}
+
+\institute[UBA]{%
+  Departamento de Computación, FCEyN, Universidad de Buenos Aires\\
+  \smallskip
+  \textit{zmarino@dc.uba.ar}
+}
+
+\date[2026]{Tesis de Licenciatura en Ciencias de la Computación\\[2pt]
+  {\color{qdark}\small Directores: Gustavo M. Bosyk y Guido Bellomo}\\[4pt]
+  Buenos Aires, 2026}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Intro}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\setbeamertemplate{navigation symbols}{}
+\begin{frame}[plain]
+	% la portada de la tesis: el sello de Exactas arriba a la izquierda y el de la UBA abajo
+	% a la derecha, cortados por los bordes, y el logo de QuICC abajo en el centro
+	\begin{tikzpicture}[remember picture, overlay, every node/.style={inner sep=0pt}]
+		\sellos
+
+		% la institución, con la línea fucsia a la derecha
+		\node[anchor=north east] (inst) at ([xshift=-0.85cm, yshift=-0.6cm]current page.north east)
+			{\begin{tabular}{@{}r@{}}
+				{\color{qviolet}\scriptsize\bfseries\addfontfeatures{LetterSpace=18}UNIVERSIDAD DE BUENOS AIRES}\\[0.8mm]
+				{\color{qteal}\small Facultad de Ciencias Exactas y Naturales}\\[0.2mm]
+				{\color{qdark}\footnotesize\itshape Departamento de Computación}
+			\end{tabular}};
+		\draw[qfuchsia, line width=1pt] ([xshift=2.5mm]inst.north east) -- ([xshift=2.5mm]inst.south east);
+
+		% el título
+		\node[align=center, text=black] (tit) at ([yshift=1.15cm]current page.center)
+			{\bfseries\fontsize{15}{20}\selectfont Flechas de Mayorización y Coherencia\\[1.2mm]
+			 \bfseries\fontsize{15}{20}\selectfont en Algoritmos Cuánticos bajo Ruido};
+		\draw[qfuchsia, line width=0.9pt] ([xshift=-0.9cm, yshift=-3.5mm]tit.south) -- ([xshift=0.9cm, yshift=-3.5mm]tit.south);
+		\node[anchor=north, text=qfuchsia] (sub) at ([yshift=-6.5mm]tit.south)
+			{\large\itshape Análisis numérico en Grover y QFT};
+		\node[anchor=north, text=qdark] (lic) at ([yshift=-7mm]sub.south)
+			{\small Tesis de Licenciatura en Ciencias de la Computación};
+		\node[anchor=north, text=qteal] at ([yshift=-4.5mm]lic.south)
+			{\fontsize{17}{21}\selectfont Zoe Marino};
+
+		% los directores, con la línea fucsia a la izquierda
+		\node[anchor=south west] (dir) at ([xshift=0.85cm, yshift=0.6cm]current page.south west)
+			{\footnotesize\begin{tabular}{@{}l@{}}
+				{\color{qfuchsia}\scshape Directores}\\
+				{\color{qdark}Gustavo M. Bosyk}\\
+				{\color{qdark}Guido Bellomo}\\[1.5mm]
+				{\color{qdark}Buenos Aires, 2026}
+			\end{tabular}};
+		\draw[qfuchsia, line width=1pt] ([xshift=-2.5mm]dir.north west) -- ([xshift=-2.5mm]dir.south west);
+
+		% el logo del grupo
+		\node[anchor=south] at ([yshift=0.6cm]current page.south)
+			{\includegraphics[height=1.45cm]{quicc-logo-dark}};
+	\end{tikzpicture}
+\end{frame}}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{whoami}
+
+	\begin{center}
+		% el gif de la terminal: en modo presentación cada superposición pasa sola a la siguiente
+		% sin el duration=0 la transición de cada página dura 1 segundo, y en Evince va a una letra por segundo
+		\transreplace[duration=0]%
+		\input{images/whoami_paginas}
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+% la pregunta del medio va en degradé, del fucsia de las barras del principio al dorado de las del final:
+% cada texto es una máscara, y en la diapo se pinta el rectángulo con el degradé
+\begin{tikzfadingfrompicture}[name=juntando-signo]
+	\path (-0.35,-0.75) rectangle (0.35,0.75);
+	\node[text=transparent!0, font=\bfseries\fontsize{34}{34}\selectfont, inner sep=0pt] at (0,0) {?};
+\end{tikzfadingfrompicture}
+\begin{tikzfadingfrompicture}[name=juntando-texto]
+	\path (-1.8,-0.7) rectangle (1.8,0.7);
+	\node[text=transparent!0, anchor=north, align=center, font=\small, text width=3.6cm, inner sep=0pt] at (0,0.5)
+		{¿Cómo va juntando\\la probabilidad?};
+\end{tikzfadingfrompicture}
+
+\begin{frame}
+	\frametitle{Planteo del problema}
+
+	Todos los algoritmos cuánticos terminan midiendo, y medir es como tirar un dado cargado.
+
+	\vspace{1mm}
+	{\centering
+	\begin{tikzpicture}[thick,
+		pie/.style={anchor=north, align=center, font=\small, text width=3.6cm, inner sep=0pt}]
+		% el circuito
+		\draw (0,0) -- (10.9,0);
+		\node[left] at (0,0) {\small $|0\rangle^{\otimes n}$};
+		\draw[fill=white] (0.3,-0.35) rectangle (1.1,0.35) node[midway] {\small $\PH^{\otimes n}$};
+		\draw[dashed, rounded corners] (2.3,-0.55) rectangle (4.4,0.55);
+		\node[above] at (3.35,0.55) {\footnotesize paso $1$};
+		\draw[fill=white] (2.5,-0.35) rectangle (3.2,0.35) node[midway] {\small $\Uf$};
+		\draw[fill=white] (3.5,-0.35) rectangle (4.2,0.35) node[midway] {\small $U$};
+		\node[fill=qbg, inner sep=3pt] at (5.45,0) {$\cdots$};
+		\draw[dashed, rounded corners] (6.5,-0.55) rectangle (8.6,0.55);
+		\node[above] at (7.55,0.55) {\footnotesize paso $T$};
+		\draw[fill=white] (6.7,-0.35) rectangle (7.4,0.35) node[midway] {\small $\Uf$};
+		\draw[fill=white] (7.7,-0.35) rectangle (8.4,0.35) node[midway] {\small $U$};
+		\draw[fill=white] (9.9,-0.35) rectangle (10.6,0.35);
+		\draw (10.0433,-0.1252) arc (200:340:0.22);
+		\draw[line width=0.8pt] (10.25,-0.05) -- (10.3345,0.1313);
+
+		% la distribución al principio y al final
+		\onslide<2->{
+			\draw[densely dotted, qdark!60] (1.7,-0.08) -- (1.7,-1.85);
+			\fill[qfuchsia] (0.305,-2.40) rectangle ++(0.27,0.34);
+			\fill[qfuchsia] (0.665,-2.40) rectangle ++(0.27,0.34);
+			\fill[qfuchsia] (1.025,-2.40) rectangle ++(0.27,0.34);
+			\fill[qfuchsia] (1.385,-2.40) rectangle ++(0.27,0.34);
+			\fill[qfuchsia] (1.745,-2.40) rectangle ++(0.27,0.34);
+			\fill[qfuchsia] (2.105,-2.40) rectangle ++(0.27,0.34);
+			\fill[qfuchsia] (2.465,-2.40) rectangle ++(0.27,0.34);
+			\fill[qfuchsia] (2.825,-2.40) rectangle ++(0.27,0.34);
+			\draw (0.15,-2.40) -- (3.25,-2.40);
+			\node[pie] at (1.7,-2.60) {Al principio puede salir\\cualquier resultado.};
+
+			\draw[densely dotted, qdark!60] (9.25,-0.08) -- (9.25,-1.85);
+			\fill[qgold] (7.855,-2.40) rectangle ++(0.27,0.06);
+			\fill[qgold] (8.215,-2.40) rectangle ++(0.27,0.06);
+			\fill[qgold] (8.575,-2.40) rectangle ++(0.27,0.06);
+			\fill[qgold] (8.935,-2.40) rectangle ++(0.27,0.06);
+			\fill[qgold] (9.295,-2.40) rectangle ++(0.27,0.06);
+			\fill[qgold] (9.655,-2.40) rectangle ++(0.27,1.32);
+			\fill[qgold] (10.015,-2.40) rectangle ++(0.27,0.06);
+			\fill[qgold] (10.375,-2.40) rectangle ++(0.27,0.06);
+			\draw (7.7,-2.40) -- (10.8,-2.40);
+			\node[pie] at (9.25,-2.60) {Al final casi siempre\\sale la respuesta.};
+		}
+
+		% la pregunta
+		\onslide<3->{
+			\begin{scope}[transform canvas={shift={(5.45,-1.72)}}]% la máscara se ubica en el origen del lienzo, por eso se corre el lienzo
+				\shade[path fading=juntando-signo, fit fading=false, left color=qfuchsia, right color=qgold]
+					(-0.3,-0.75) rectangle (0.3,0.75);
+			\end{scope}
+			\begin{scope}[transform canvas={shift={(5.45,-3.10)}}]
+				\shade[path fading=juntando-texto, fit fading=false, left color=qfuchsia, right color=qgold]
+					(-1.45,-0.7) rectangle (1.45,0.7);
+			\end{scope}
+		}
+
+		% la motivación
+		\onslide<4->{
+			\node[anchor=north, fill=white, draw=qfuchsia, line width=1.2pt, rounded corners=5pt, inner sep=6pt, text width=11cm, align=center] at (4.95,-3.78)
+				{¿Hay alguna propiedad que compartan los algoritmos cuánticos\\con ventaja, y que sirva para saber qué buscar en uno nuevo?};
+		}
+	\end{tikzpicture}\par}
+
+	\note{
+		Al diseñar un algoritmo clásico podemos apoyarnos en las técnicas de diseño de algoritmos, como dividir y conquistar, programación dinámica, greedy o flujo. Ninguna garantiza que el algoritmo salga, pero dan un lugar por donde empezar a buscarlo.
+
+		Para los algoritmos cuánticos todavía no hay técnicas así. Se conocen algunos que le ganan a los mejores algoritmos clásicos, como el de Grover para buscar en un conjunto sin ninguna estructura o el de Shor para factorizar, pero cada uno salió de una idea propia y no queda claro cómo llegar a uno nuevo.
+
+		Un lugar por donde empezar a mirar es cómo terminan los algoritmos cuánticos que funcionan. El dado devuelve un solo resultado y favorece a los que tienen más probabilidad, así que para que el algoritmo sirva al final tiene que estar cargado hacia la respuesta correcta.
+
+		Cada línea horizontal es un qubit y cada caja una compuerta. Un algoritmo iterativo repite un paso ($\Uf$ y después $U$) $T$ veces, y la distribución de probabilidad pasa de ser plana a estar concentrada en la respuesta.
+
+		Por ejemplo, Grover arranca en la superposición uniforme, donde todos los resultados son igual de probables, y termina con casi toda la probabilidad en el elemento que estamos buscando.
+	}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section[Mayorización y coherencia]{Mayorización y~coherencia}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Mayorización}
+
+\begin{frame}
+	\frametitle{Una noción de orden conocida}
+
+	Pensemos en tirar una \textcolor{qviolet}{moneda}.
+
+	\begin{center}
+	\begin{tikzpicture}[scale=1]
+		\draw[thick, qteal] (0,0) -- (10,0);
+
+		\draw[thick, qteal] (0,0.12) -- (0,-0.12);
+		\node[below] at (0,-0.3) {Ceca};
+		\node[below] at (0,-1) {\includegraphics[width=1.0cm]{seca.png}};
+
+		\draw[thick, qteal] (10,0.12) -- (10,-0.12);
+		\node[below] at (10,-0.3) {Cara};
+		\node[below] at (10,-1) {\includegraphics[width=1.0cm]{cara.png}};
+
+		\filldraw[qviolet] (5,0) circle (2.2pt) node[above=6pt] {$(1/2,\ 1/2)$};
+	\end{tikzpicture}
+	\end{center}
+
+	Si la moneda está balanceada, va a caer cara o ceca con la misma probabilidad, así que el \textcolor{qviolet}{punto} que representa su distribución queda justo en el medio entre ``siempre ceca'' y ``siempre cara''. Esta es la distribución de máxima incertidumbre.
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Una noción de orden conocida}
+
+	Ahora tomemos dos monedas desbalanceadas, $\textcolor{qorange}{a}$ y $\textcolor{qgreen}{b}$, con distribuciones $\pa$ y $\pb$ (primero ceca, después cara).
+
+	\begin{center}
+	\begin{tikzpicture}[scale=1]
+		\node[above] at (6,1.4) {\includegraphics[width=0.95cm]{cara_a.png}};
+		\node[above] at (9,1.4) {\includegraphics[width=0.95cm]{cara_b.png}};
+
+		\draw[thick, qteal] (0,0.8) -- (10,0.8);
+
+		\draw[thick, qteal] (0,0.92) -- (0,0.68);
+		\node[below] at (0,0.65) {\includegraphics[width=0.95cm]{seca.png}};
+
+		\draw[thick, qteal] (10,0.92) -- (10,0.68);
+		\node[below] at (10,0.65) {\includegraphics[width=0.95cm]{cara.png}};
+
+		\filldraw[qorange] (6,0.8) circle (2.2pt);
+		\filldraw[qgreen] (9,0.8) circle (2.2pt);
+
+		\onslide<2->{
+			\node[above=6pt, text=qorange] at (6,0.8) {$p_a=(0.4,\ 0.6)$};
+			\node[above=6pt, text=qgreen] at (9,0.8) {$p_b=(0.1,\ 0.9)$};
+		}
+
+		\onslide<3->{\node[align=center, text width=5cm] at (5,-0.1) {¿Cuál de las dos monedas tiene menos incertidumbre?};}
+	\end{tikzpicture}
+	\end{center}
+
+	\onslide<4->{$\pb$ está más cerca de un resultado seguro, así que la moneda $\textcolor{qgreen}{b}$ es la más predecible.}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Una noción de orden no tan conocida}
+
+	¿Y con tres resultados? Cada vértice del triángulo es un resultado seguro y el centro es la uniforme $\unif{3}$.
+
+	\begin{center}
+	\begin{tikzpicture}[scale=0.48]
+		\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
+
+		\node[below left=2pt, text=qteal] at (0,0) {$(1,0,0)$};
+		\node[below right=2pt, text=qteal] at (5,0) {$(0,1,0)$};
+		\node[above=2pt, text=qteal] at (2.5,4) {$(0,0,1)$};
+
+		\filldraw[qorange] (2.375,1.8) circle (2.2pt) node[above left=2pt, text=qorange] {$p_a$};
+		\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[right=3pt, text=qgreen] {$p_b$};
+		\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt) node[below=3pt, text=qfuchsia] {$u_3$};
+	\end{tikzpicture}
+	\end{center}
+
+	\vspace{-2mm}
+	\begin{center}
+		$\pa = (\textcolor{qorange}{0.3},\ \textcolor{qorange}{0.25},\ \textcolor{qorange}{0.45}) \qquad \pb = (\textcolor{qgreen}{0.15},\ \textcolor{qgreen}{0.35},\ \textcolor{qgreen}{0.50})$
+	\end{center}
+
+	\pause
+	\vspace{-2mm}
+	\begin{center}
+		\alert{¿Cuál de las dos tiene menos incertidumbre ahora?}
+	\end{center}
+
+	\pause
+	\vspace{-3mm}
+	\begin{center}
+		Ya no es tan fácil compararlas.
+	\end{center}
+
+	\pause
+	\vspace{-3mm}
+	\begin{center}
+		Necesitamos una forma de comparar vectores de probabilidad completos.
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Mayorización}
+
+	El nombre de cada resultado no cambia la incertidumbre, así que primero ordenamos cada vector de mayor a menor, $x^\downarrow$.
+
+	\medskip
+
+	\begin{block}{Mayorización (Marshall, Olkin y Arnold, 2011)}
+		Dados $x, y \in \Delta_d$, decimos que $x$ está \alert{mayorizado} por $y$, y lo escribimos $x \prec y$, si
+		\[
+			\sum_{i=1}^{k} x_i^\downarrow \leq \sum_{i=1}^{k} y_i^\downarrow \qquad \forall\, k = 1, \dots, d-1.
+		\]
+	\end{block}
+
+	\pause
+	\medskip
+
+	Los $k$ resultados más probables de $y$ juntan al menos tanta probabilidad como los $k$ más probables de $x$, para cualquier $k$. La probabilidad de $y$ está más concentrada.
+
+	\pause
+	\medskip
+
+	{\small Para $k = d$ no hace falta pedir nada, porque las dos sumas dan $1$.}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ejemplo de mayorización}
+
+	Volvamos al ejemplo del triángulo. Ya ordenados, $\textcolor{qorange}{p_a^\downarrow} = (\textcolor{qorange}{0.45},\ \textcolor{qorange}{0.3},\ \textcolor{qorange}{0.25})$ y $\textcolor{qgreen}{p_b^\downarrow} = (\textcolor{qgreen}{0.50},\ \textcolor{qgreen}{0.35},\ \textcolor{qgreen}{0.15})$.
+
+	\begin{columns}[c]
+		\begin{column}{0.76\textwidth}
+			\small
+			\begin{exampleblock}{¿Vale $p_b \prec p_a$?}
+				\onslide<2->{\begin{itemize}
+					\item[] $k=1:\quad \textcolor{qgreen}{0.50} \leq \textcolor{qorange}{0.45}$ ? \quad \textcolor{qorange}{\xmark}
+				\end{itemize}}
+				\onslide<3->{\begin{center}
+					\alert{Ya en $k = 1$ falla, así que no.}
+				\end{center}}
+			\end{exampleblock}
+
+			\onslide<4->{
+			\begin{exampleblock}{¿Y $p_a \prec p_b$?}
+				\onslide<5->{\begin{itemize}
+					\item[] $k=1:\quad \textcolor{qorange}{0.45} \leq \textcolor{qgreen}{0.50}$ ? \quad \textcolor{qgreen}{\cmark}
+				\end{itemize}}
+				\onslide<6->{\begin{itemize}
+					\item[] $k=2:\quad \textcolor{qorange}{0.45} + \textcolor{qorange}{0.3} \leq \textcolor{qgreen}{0.50} + \textcolor{qgreen}{0.35}$ ? \quad \textcolor{qgreen}{\cmark}
+				\end{itemize}}
+				\onslide<7->{\begin{itemize}
+					\item[] $k=3:\quad \textcolor{qorange}{0.45} + \textcolor{qorange}{0.3} + \textcolor{qorange}{0.25} = \textcolor{qgreen}{0.50} + \textcolor{qgreen}{0.35} + \textcolor{qgreen}{0.15}$
+				\end{itemize}}
+				\onslide<8->{\begin{center}
+					\alert{$\pa \prec \pb$, y $\pb$ es la de menos incertidumbre.}
+				\end{center}}
+			\end{exampleblock}}
+		\end{column}
+		\begin{column}{0.22\textwidth}
+			\begin{center}
+			\begin{tikzpicture}[scale=0.38]
+				\draw[thick, qteal] (0,0) -- (5,0) -- (2.5,4) -- cycle;
+				\filldraw[qorange] (2.375,1.8) circle (2.2pt) node[above left=2pt, text=qorange] {$p_a$};
+				\filldraw[qgreen] (3.0,2.0) circle (2.2pt) node[right=2pt, text=qgreen] {$p_b$};
+				\filldraw[qfuchsia] (2.5,1.333) circle (2.2pt);
+			\end{tikzpicture}
+			\end{center}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Curvas de Lorenz}
+
+\begin{frame}
+	\frametitle{Curvas de Lorenz}
+
+	\small
+	\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+	\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
+
+	\begin{block}{Definición}
+		Para un vector de probabilidad $x \in \Delta_d$ definimos sus sumas parciales
+		\begin{equation*}
+			S_0(x) = 0,
+			\qquad
+			S_n(x) = \sum_{i=1}^{n} x_i.
+		\end{equation*}
+
+		\uncover<2->{
+			La \alert{curva de Lorenz} $L_x : [0, d] \to [0, 1]$ es la interpolación lineal de los puntos
+			\begin{equation*}
+				\bigl(n, S_n(x^\downarrow)\bigr),
+				\qquad
+				n = 0, \dots, d.
+			\end{equation*}
+		}
+	\end{block}
+
+	\begin{uncoverenv}<3->
+	\begin{alertblock}{Caracterización con curvas de Lorenz}
+		Para $x, y \in \Delta_d$,
+		\begin{equation*}
+			\boxed{
+				x \prec y
+				\quad\Longleftrightarrow\quad
+				L_x(t) \leq L_y(t)
+				\quad
+				\forall\, t \in [0, d].
+			}
+		\end{equation*}
+	\end{alertblock}
+	\end{uncoverenv}
+
+	\begin{uncoverenv}<4->
+	\begin{center}
+		\alert{$x$ está mayorizado por $y$ exactamente cuando la curva de Lorenz de $x$ queda toda por debajo de la de $y$.}
+	\end{center}
+	\end{uncoverenv}
+
+	\note{
+		En particular,
+		\[
+		L_x(0) = 0, \qquad L_x(n) = S_n(x^\downarrow), \qquad L_x(d) = 1,
+		\]
+		y como la pendiente de cada tramo es $x_n^\downarrow$, toda curva de Lorenz es no decreciente y cóncava.
+
+		La curva de Lorenz tiene todas las sumas parciales que aparecen en la definición de mayorización. Entonces comparar dos distribuciones es lo mismo que comparar sus curvas.
+
+		Alcanza con mirar los puntos enteros, porque entre dos enteros las dos curvas son rectas.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Curvas de Lorenz: distribuciones comparables}
+
+	\footnotesize
+
+	\begin{columns}[T,onlytextwidth]
+
+		\column{0.58\textwidth}
+
+		\centering
+
+		\begin{tikzpicture}[scale=0.95]
+			\begin{axis}[
+				width=0.78\linewidth,
+				height=0.82\linewidth,
+				scale only axis,
+				xmin=0, xmax=3,
+				ymin=0, ymax=1.06,
+				xtick={0,1,2,3},
+				ytick={0,0.25,0.5,0.75,1},
+				minor tick num=1,
+				grid=both,
+				xlabel={$n$},
+				ylabel={$\displaystyle S_n(z^\downarrow)$},
+				every axis plot/.append style={line width=2pt, mark=*, mark size=2.3pt},
+				clip=false
+				]
+
+				\only<1->{
+					\addplot[qfuchsia, mark options={draw=qfuchsia, fill=qfuchsia}]
+					coordinates {(0,0) (1,0.333) (2,0.667) (3,1)};
+					\node[text=qfuchsia, font=\bfseries, anchor=north west] at (axis cs:2.02,0.69) {$L_{u_3}$};
+				}
+
+				\only<2->{
+					\addplot[qgold, mark options={draw=qgold, fill=qgold}]
+					coordinates {(0,0) (1,1) (2,1) (3,1)};
+					\node[text=qgold, font=\bfseries, anchor=south] at (axis cs:2.52,1) {$L_{e_1}$};
+				}
+
+				\only<3->{
+					\addplot[qorange, mark options={draw=qorange, fill=qorange}]
+					coordinates {(0,0) (1,0.45) (2,0.75) (3,1)};
+					\node[text=qorange, font=\bfseries, anchor=south east] at (axis cs:1.98,0.77) {$L_{p_a}$};
+				}
+
+				\only<4->{
+					\addplot[qgreen, mark options={draw=qgreen, fill=qgreen}]
+					coordinates {(0,0) (1,0.50) (2,0.85) (3,1)};
+					\node[text=qgreen, font=\bfseries, anchor=south east] at (axis cs:1.23,0.66) {$L_{p_b}$};
+				}
+
+			\end{axis}
+		\end{tikzpicture}
+
+		\column{0.40\textwidth}
+
+		\raggedright
+
+		\uncover<1->{
+			\begin{equation*}
+				\unif{3} = \left(\frac13, \frac13, \frac13\right)
+			\end{equation*}
+			\begin{center}
+				\scriptsize distribución uniforme
+			\end{center}
+		}
+
+		\vspace{-0.20cm}
+
+		\uncover<2->{
+			\begin{equation*}
+				\edet = (1, 0, 0)
+			\end{equation*}
+			\begin{center}
+				\scriptsize distribución determinista
+			\end{center}
+		}
+
+		\vspace{-0.20cm}
+
+		\uncover<3->{
+			\begin{equation*}
+				\textcolor{qorange}{p_a^\downarrow} = (\textcolor{qorange}{0.45}, \textcolor{qorange}{0.30}, \textcolor{qorange}{0.25})
+			\end{equation*}
+		}
+
+		\vspace{-0.20cm}
+
+		\uncover<4->{
+			\begin{equation*}
+				\textcolor{qgreen}{p_b^\downarrow} = (\textcolor{qgreen}{0.50}, \textcolor{qgreen}{0.35}, \textcolor{qgreen}{0.15})
+			\end{equation*}
+		}
+
+	\end{columns}
+
+	\only<5->{
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[black, opacity=0.18] (current page.south west) rectangle (current page.north east);
+			\node[
+			fill=white, draw=qfuchsia, line width=1.2pt, rounded corners=5pt,
+			inner sep=7pt, text width=0.82\paperwidth, align=flush center
+			]
+			at (current page.center)
+			{
+				\footnotesize
+				{\large \textbf{\textcolor{qfuchsia}{Conclusión}}}
+
+				\vspace{0.07cm}
+
+				Las curvas de Lorenz quedan una arriba de la otra,
+
+				\begin{equation*}
+					\textcolor{qfuchsia}{L_{u_3}}(t)
+					\leq
+					\textcolor{qorange}{L_{p_a}}(t)
+					\leq
+					\textcolor{qgreen}{L_{p_b}}(t)
+					\leq
+					\textcolor{qgold}{L_{e_1}}(t)
+					\qquad
+					\forall\, t \in [0, 3],
+				\end{equation*}
+
+				así que
+
+				\begin{equation*}
+					\boxed{
+						\unif{3} \prec \pa \prec \pb \prec \edet
+					}.
+				\end{equation*}
+
+				\textcolor{qfuchsia}{Estas cuatro distribuciones están totalmente ordenadas por mayorización.}
+			};
+		\end{tikzpicture}
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Curvas de Lorenz: distribuciones incomparables}
+
+	\scriptsize
+
+	Tomemos
+	\begin{equation*}
+		\pap = (\textcolor{qred}{0.5}, \textcolor{qred}{0.5}, \textcolor{qred}{0}),
+		\qquad
+		\pbp = (\textcolor{qapple}{0.6}, \textcolor{qapple}{0.2}, \textcolor{qapple}{0.2}).
+	\end{equation*}
+
+	\begin{columns}[T,onlytextwidth]
+
+		\column{0.50\textwidth}
+
+		\centering
+
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=0.80\linewidth,
+				height=0.55\textheight,
+				scale only axis,
+				xmin=0, xmax=3,
+				ymin=0, ymax=1.05,
+				xtick={0,1,2,3},
+				ytick={0,0.2,0.4,0.6,0.8,1},
+				minor tick num=1,
+				grid=both,
+				xlabel={$n$},
+				ylabel={$S_n(z^\downarrow)$},
+				every axis plot/.append style={line width=2pt, mark=*, mark size=2.3pt},
+				clip=false
+				]
+
+				\only<2->{
+					\addplot[qred, mark options={draw=qred, fill=qred}]
+					coordinates {(0,0) (1,0.5)};
+				}
+				\only<3->{
+					\addplot[qred, mark options={draw=qred, fill=qred}]
+					coordinates {(1,0.5) (2,1)};
+				}
+				\only<4->{
+					\addplot[qred, mark options={draw=qred, fill=qred}]
+					coordinates {(2,1) (3,1)};
+				}
+
+				\only<2->{
+					\addplot[qapple, mark options={draw=qapple, fill=qapple}]
+					coordinates {(0,0) (1,0.6)};
+				}
+				\only<3->{
+					\addplot[qapple, mark options={draw=qapple, fill=qapple}]
+					coordinates {(1,0.6) (2,0.8)};
+				}
+				\only<4->{
+					\addplot[qapple, mark options={draw=qapple, fill=qapple}]
+					coordinates {(2,0.8) (3,1)};
+				}
+
+				\only<2->{
+					\node[text=qred, font=\bfseries, anchor=north west] at (axis cs:0.68,0.31) {$L_{p_{a'}}$};
+					\node[text=qapple, font=\bfseries, anchor=south east] at (axis cs:0.75,0.48) {$L_{p_{b'}}$};
+				}
+
+			\end{axis}
+		\end{tikzpicture}
+
+		\column{0.43\textwidth}
+
+		\leftskip=0.6cm
+
+		\uncover<2->{
+			Para la componente más grande,
+			\begin{equation*}
+				S_1(\pbp) = \textcolor{qapple}{0.6} > \textcolor{qred}{0.5} = S_1(\pap).
+			\end{equation*}
+		}
+
+		\uncover<3->{
+			Para las dos más grandes,
+			\begin{equation*}
+				S_2(\pbp) = \textcolor{qapple}{0.8} < \textcolor{qred}{1} = S_2(\pap).
+			\end{equation*}
+		}
+
+		\uncover<4->{
+			La curva de $\pbp$ arranca por arriba de la de $\pap$, pero después queda por debajo. Las curvas se cruzan.
+		}
+
+	\end{columns}
+
+	\only<5->{
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[black, opacity=0.18] (current page.south west) rectangle (current page.north east);
+			\node[
+			fill=white, draw=qfuchsia, line width=1.2pt, rounded corners=5pt,
+			inner sep=7pt, text width=0.82\paperwidth, align=flush center
+			]
+			at (current page.center)
+			{
+				\footnotesize
+				{\large \textbf{\textcolor{qfuchsia}{Incomparables}}}
+
+				\vspace{0.07cm}
+
+				Como ninguna curva queda toda por debajo de la otra,
+
+				\begin{equation*}
+					\boxed{
+						\pap \nprec \pbp,
+						\qquad
+						\pbp \nprec \pap
+					}.
+				\end{equation*}
+
+				Ninguna de las dos distribuciones mayoriza a la otra.
+
+				\vspace{0.07cm}
+
+				\textcolor{qfuchsia}{A partir de $d = 3$, la mayorización deja de ser un orden total.}\par
+			};
+		\end{tikzpicture}
+	}
+
+	\note{
+		\textbf{Mayorización y entropía.}
+
+		La entropía mide lo mismo, cuánta incertidumbre tiene una distribución, pero lo resume en un solo número.
+
+		\textbf{Entropía de Shannon (Shannon, 1948)}
+
+		\begin{center}
+		$\displaystyle H(x) = -\sum_{i=1}^{d} x_i \log x_i, \qquad H(\edet) = 0 \leq H(x) \leq \log d = H(\unif{d})$
+		\end{center}
+
+		Las dos formas de medir van de la mano. La entropía es \emph{Schur-cóncava}, o sea que respeta el orden de la mayorización,
+		\begin{center}
+		$x \prec y \implies H(x) \geq H(y).$
+		\end{center}
+
+		\textbf{Lo que no vale es la vuelta}
+
+		La entropía siempre contesta cuál de las dos distribuciones tiene más incertidumbre. La mayorización pide las $d$ desigualdades a la vez, y cuando alguna falla se niega a contestar. Por ejemplo, la entropía de $\pbp$ es más grande que la de $\pap$, pero sus curvas de Lorenz se cruzan.
+
+		\textbf{Propiedades de la mayorización.}
+
+		\textbf{Extremos.} $\unif{d} = (1/d, \dots, 1/d)$, $\edet = (1, 0, \dots, 0)$, y $\unif{d} \prec x \prec \edet$ para todo $x \in \Delta_d$.
+
+		\textbf{Transitividad.} Si $x \prec y$ y $y \prec z$, entonces $x \prec z$.
+
+		\textbf{Orden total, no.} $\pap$ y $\pbp$ son \emph{incomparables}, y por eso la mayorización es solo un orden parcial.
+
+		La uniforme está mayorizada por cualquier otra distribución, y la determinista mayoriza a cualquier otra, que es lo mismo que veíamos con las monedas.
+
+		Que $\pap$ no mayorice a $\pbp$ no quiere decir que $\pbp$ mayorice a $\pap$, como muestra este ejemplo.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Qubits y coherencia}
+
+\begin{frame}
+	\frametitle{El estado de un qubit}
+
+	\begin{columns}[c]
+		\begin{column}{0.44\textwidth}
+			El estado de un qubit es un punto de la \emph{esfera de Bloch}.
+
+			\medskip
+			Cuanto más arriba está, más probable es que al medir salga $0$.
+
+			\bigskip
+			\uncover<2->{En la superficie están los \textcolor{qviolet}{\textbf{estados puros}}.}
+
+			\bigskip
+			\uncover<3->{Adentro están los \textcolor{qlightviolet}{\textbf{mixtos}}, y en el centro el más mixto de todos, que es como una moneda balanceada.}
+		\end{column}
+		\begin{column}{0.54\textwidth}
+			\centering
+			\bloch[7.2cm]{%
+				% el borde se marca con los puros y el interior se pinta con los mixtos
+				\only<3->{\addplot3[draw=none, fill=qlightviolet, fill opacity=0.16, domain=0:360, samples=90, samples y=0]
+					({-0.42262*cos(x) - 0.30998*sin(x)}, {0.90631*cos(x) - 0.14454*sin(x)}, {0.93969*sin(x)});}
+				\only<2->{\addplot3[qviolet, line width=1.6pt, domain=0:360, samples=90, samples y=0]
+					({-0.42262*cos(x) - 0.30998*sin(x)}, {0.90631*cos(x) - 0.14454*sin(x)}, {0.93969*sin(x)});}
+				\draw[qviolet, thin, densely dashed] (axis cs:0,0,0) -- (axis cs:0.354,0.612,0.707);
+				\fill[qviolet] (axis cs:0.354,0.612,0.707) circle (2.6pt);
+				\node[qviolet, above right, inner sep=2pt] at (axis cs:0.354,0.612,0.707) {$|\psi\rangle$};
+				\only<3->{
+					\fill[qlightviolet] (axis cs:0.1,0.42,-0.5) circle (2.6pt);
+					\node[qlightviolet, right, inner sep=4pt] at (axis cs:0.1,0.42,-0.5) {$\rho$};
+					\fill[qdark] (axis cs:0,0,0) circle (2.2pt);
+					\node[above left, font=\small, inner sep=3pt] at (axis cs:0,0,0) {$I/2$};
+				}
+			}
+		\end{column}
+	\end{columns}
+
+	\note{
+		\textbf{Cómo leer la esfera.}
+
+		La altura es la distribución de probabilidad, arriba de todo siempre sale $0$, abajo de todo siempre sale $1$, y en el ecuador es mitad y mitad. La distancia al eje vertical es la coherencia. Y cuanto más cerca del centro está un punto, más mixto es el estado.
+
+		Puro quiere decir que sabemos exactamente en qué estado está. Mixto, que solo sabemos con qué probabilidad está en cada uno.
+
+		\textbf{Qubits y medición.}
+
+		Un qubit, intuitivamente, es como si pudiera tener cualquier valor entre $0$ y $1$. Cuando lo medimos siempre obtenemos $0$ o $1$, y lo que puede tomar cualquier valor es la probabilidad de que salga cada uno.
+
+		\textbf{Qubit (Nielsen y Chuang, 2010)}
+
+		\begin{center}
+		$|\psi\rangle = \alpha|0\rangle + \beta|1\rangle, \qquad |\alpha|^2 + |\beta|^2 = 1, \qquad \alpha, \beta \in \mathbb{C}$
+		\end{center}
+
+		Volviendo a las monedas, con $|0\rangle$ como ceca y $|1\rangle$ como cara,
+		\[
+		|\textcolor{qorange}{a}\rangle = \sqrt{0.4}\,|0\rangle + \sqrt{0.6}\,|1\rangle,
+		\qquad
+		|\textcolor{qgreen}{b}\rangle = \sqrt{0.1}\,|0\rangle + \sqrt{0.9}\,|1\rangle,
+		\]
+		y al medir $|\textcolor{qorange}{a}\rangle$ obtenemos ceca con probabilidad $0.4$ y cara con probabilidad $0.6$, que es justamente $\pa$.
+
+		Con $n$ qubits hay $2^n$ estados base, y cada estado tiene asociado un vector de probabilidad
+		\[
+		p(\psi) = \big(|\langle x|\psi\rangle|^2\big)_{x \in \{0,1\}^n} \in \Delta_{2^n},
+		\]
+		que vamos a poder comparar con mayorización, igual que hicimos con las monedas.
+
+		\textbf{Matrices de densidad.}
+
+		Puede pasar que no sepamos en qué estado está el sistema, y solo sepamos que está en $\textcolor{qlightviolet}{|\psi_i\rangle}$ con probabilidad $q_i$. Para describir esa mezcla usamos la matriz
+		\[
+		\rho = \sum_i q_i\, \textcolor{qlightviolet}{|\psi_i\rangle\langle\psi_i|}.
+		\]
+		Si sabemos exactamente en qué estado está, es un \emph{estado puro}, $\rho = \textcolor{qviolet}{|\psi\rangle\langle\psi|}$, y si no, es un \emph{estado mixto}.
+
+		La probabilidad de medir $x$ es el \textcolor{qorange}{elemento diagonal}, así que la distribución que vamos a comparar con mayorización es la diagonal de $\rho$,
+		\[
+		p(\rho) = \big(\textcolor{qorange}{\langle x|\rho|x\rangle}\big)_{x \in \{0,1\}^n} \in \Delta_{2^n}.
+		\]
+
+		\textbf{Misma distribución, distinto estado.}
+
+		El qubit $|+\rangle = (|0\rangle + |1\rangle)/\sqrt{2}$ y una moneda clásica que da $0$ o $1$ con probabilidad $1/2$ tienen la misma distribución, $\textcolor{qviolet}{(1/2,\ 1/2)}$, pero sus matrices de densidad son distintas,
+		\[
+		|+\rangle\langle+| = \begin{pmatrix} \textcolor{qorange}{\tfrac{1}{2}} & \textcolor{qgreen}{\tfrac{1}{2}} \\[4pt] \textcolor{qgreen}{\tfrac{1}{2}} & \textcolor{qorange}{\tfrac{1}{2}} \end{pmatrix},
+		\qquad
+		\frac{1}{2}|0\rangle\langle 0| + \frac{1}{2}|1\rangle\langle 1| = \begin{pmatrix} \textcolor{qorange}{\tfrac{1}{2}} & \textcolor{qgreen}{0} \\[4pt] \textcolor{qgreen}{0} & \textcolor{qorange}{\tfrac{1}{2}} \end{pmatrix} = \frac{I}{2}.
+		\]
+
+		Las dos tienen la misma \textcolor{qorange}{diagonal}, pero $|+\rangle\langle+|$ tiene \textcolor{qgreen}{elementos fuera de la diagonal}, que son los que guardan la superposición.
+
+		Eso que tiene $|+\rangle$ y le falta a la moneda es lo que llamamos \emph{coherencia}.
+
+		$|+\rangle$ e $I/2$ dan la misma distribución, $(1/2,\ 1/2)$, pero uno está en la superficie y el otro en el centro. Eso que tiene $|+\rangle$ y le falta a $I/2$ es lo que llamamos \emph{coherencia}.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Coherencia}
+
+	\begin{block}{Coherencia (Baumgratz, Cramer y Plenio, 2014)}
+		Un estado $\rho$ tiene \alert{coherencia} en la base computacional si tiene algún elemento distinto de cero \textcolor{qgreen}{fuera de la diagonal}, o sea, si hay $x \neq y$ con
+		\[
+			\textcolor{qgreen}{\rho_{xy}} = \langle x|\rho|y\rangle \neq 0.
+		\]
+	\end{block}
+
+	\bigskip
+
+	\begin{center}
+		\alert{La coherencia mide la superposición de un estado en una base dada.}
+
+		\medskip
+
+		Es propia de los estados cuánticos y no tiene análogo clásico.
+	\end{center}
+
+	\note{
+		La coherencia siempre se mide respecto de una base, y acá es siempre la computacional, que es en la que medimos.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Norma $\ell_1$ de coherencia}
+
+	\begin{block}{Norma $\ell_1$ de coherencia (Baumgratz, Cramer y Plenio, 2014)}
+		La suma de los módulos de todos los elementos fuera de la diagonal,
+		\[
+			C_{\ell_1}(\rho) = \sum_{\substack{x, y \in \{0,1\}^n \\ x \neq y}} |\textcolor{qgreen}{\rho_{xy}}|.
+		\]
+	\end{block}
+
+	\begin{uncoverenv}<2->
+	\begin{center}
+		\begin{tikzpicture}
+			\node at (0.78,0.36) {$|+\rangle$};
+			\foreach \i/\j/\v in {0/0/\tfrac{1}{2}, 0/1/\tfrac{1}{2}, 1/0/\tfrac{1}{2}, 1/1/\tfrac{1}{2}} {
+				\ifnum\i=\j
+					\filldraw[fill=qorange!35, draw=qorange, line width=0.8pt] (0.00+0.82*\j,-0.82*\i) rectangle ++(0.73,-0.73);
+				\else
+					\filldraw[fill=qgreen!22, draw=qgreen, line width=0.8pt] (0.00+0.82*\j,-0.82*\i) rectangle ++(0.73,-0.73);
+				\fi
+				\node at (0.00+0.82*\j+0.365,-0.82*\i-0.365) {$\v$};
+			}
+			\node[right] at (1.85,-0.775) {$\textcolor{qgreen}{\tfrac{1}{2} + \tfrac{1}{2}} = 1$};
+			\node at (6.98,0.36) {$I/2$};
+			\foreach \i/\j/\v in {0/0/\tfrac{1}{2}, 0/1/0, 1/0/0, 1/1/\tfrac{1}{2}} {
+				\ifnum\i=\j
+					\filldraw[fill=qorange!35, draw=qorange, line width=0.8pt] (6.20+0.82*\j,-0.82*\i) rectangle ++(0.73,-0.73);
+				\else
+					\filldraw[fill=qgreen!22, draw=qgreen, line width=0.8pt] (6.20+0.82*\j,-0.82*\i) rectangle ++(0.73,-0.73);
+				\fi
+				\node at (6.20+0.82*\j+0.365,-0.82*\i-0.365) {$\v$};
+			}
+			\node[right] at (8.05,-0.775) {$\textcolor{qgreen}{0 + 0} = 0$};
+		\end{tikzpicture}
+	\end{center}
+	\end{uncoverenv}
+
+	\begin{uncoverenv}<3->
+	Para comparar tamaños la dividimos por su máximo, y queda entre $0$ y $1$,
+	\[
+		\widetilde{C}_{\ell_1}(\rho) = \frac{C_{\ell_1}(\rho)}{2^n - 1}.
+	\]
+	\end{uncoverenv}
+
+	\note{
+		La coherencia es la suma de lo verde. $|+\rangle$ y la moneda balanceada tienen la misma diagonal, o sea la misma distribución, pero solo $|+\rangle$ tiene algo afuera.
+
+		El máximo es $2^n - 1$, y se alcanza en la superposición uniforme $\PH^{\otimes n}|0\rangle^{\otimes n}$.
+
+		En el otro extremo están los estados de la base, como $|0\rangle^{\otimes n}$, que tienen la distribución determinista $\edet$ y coherencia $0$. Son puros pero incoherentes, así que puro no quiere decir coherente.
+	}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section[zqw]{La terminal zqw}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}
+	\frametitle{zqw}
+
+	Todos los números y todos los gráficos de esta tesis salen de zqw, una terminal interactiva escrita en Python sobre Qiskit.
+
+	\begin{center}
+		\marco[qdark]{0.75\linewidth}{zqw_inicio}
+	\end{center}
+
+	\note{
+		zqw quiere decir \emph{Zoe's Quantum Workspace}. Desde ahí podemos correr un algoritmo, meterle el canal de ruido que queramos, guardar la corrida entera con todos sus pasos y dibujar cualquiera de los gráficos, todo con comandos de una línea.
+
+		\textbf{Diseño polimórfico.}
+
+		Un algoritmo es un objeto, un canal de ruido es otro, la historia de una corrida es otro y un gráfico es otro.
+
+		\textbf{Ingalls, 1981} \emph{El receptor es el que mejor sabe cómo llevar a cabo la operación.}
+
+		Gracias a eso un experimento puede correr cualquier algoritmo, con cualquier canal de ruido, y dejar el resultado listo para cualquier gráfico, sin que ninguna de esas piezas tenga que conocer a las demás por dentro.
+
+		\textbf{Las dos caras de un canal.}
+
+		Cada canal está definido una sola vez, por sus operadores de Kraus, y sabe presentarse de dos maneras, escrito adentro del circuito qubit por qubit, o como el canal que Aer inyecta después de cada compuerta.
+
+		Para cinco de los seis las dos caras son el mismo canal, con una diferencia del orden de $10^{-15}$. El que se porta distinto es depolarizing, porque los operadores de Kraus lo escriben como
+		\[
+		\rho \mapsto (1-\alpha)\,\rho + \frac{\alpha}{3}\,(\PX \rho \PX + \PY \rho \PY + \PZ \rho \PZ),
+		\]
+		y Aer lo escribe como
+		\[
+		\rho \mapsto (1-\lambda)\,\rho + \lambda\,\frac{\mathbb{I}}{2}.
+		\]
+		Son el mismo canal cuando
+		\[
+		\lambda = \frac{4\alpha}{3},
+		\]
+		así que el parámetro que barremos no significa lo mismo de un lado que del otro.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\begin{center}
+		{\color{qteal}\Huge\bfseries Demo}
+	\end{center}
+
+	\note{
+		\textbf{El workflow.}
+
+		Los comandos van en \zqwcmd{verde}, los algoritmos en \zqwalgo{turquesa}, los experimentos en \zqwexp{violeta} y los gráficos en \zqwgraph{fucsia}.
+
+		\zqwcmd{run} \zqwalgo{grover} \zqwarg{n=4 m=1} corre el algoritmo solo y muestra qué pasa en cada iteración.
+
+		\zqwcmd{run} \zqwexp{shots} \zqwarg{algo=Grover(n=4,m=1) s=1024} le pasa el mismo Grover a un experimento, que lo corre con $1024$ mediciones por paso.
+
+		El mismo experimento sobre el mismo Grover, ahora con un canal de phase damping. Ni el experimento ni el gráfico se enteran de que algo cambió.
+
+		En la corrida de Grover el estado marcado fue $|0101\rangle$, y las barras suben de a pares, de $0.0625$ a $0.4727$, después a $0.9084$ y al final a $0.9613$.
+
+		\textbf{Manejo de la persistencia.}
+
+		Un estado con ruido es una matriz densidad, o sea $4^n$ números complejos de $16$ bytes cada uno. Pero de todo lo que le preguntamos después a una corrida, lo único que necesita la matriz entera es volver a evolucionarla, y la matriz es cara de guardar y barata de volver a calcular.
+
+		Todas las matrices de todos los barridos habrían ocupado $3.96$ TB, en disco quedaron $88.8$ GB, y las partes livianas, que son lo único que se lee, ocupan $6.3$ GB.
+
+		La pregunta de qué guardar no es cuánto ocupa cada cosa, sino cuál se puede volver a calcular y cuál no.
+
+		El archivo se escribe en dos partes, primero la versión liviana de la corrida y después la completa, y leer la liviana nunca toca los gigabytes que vienen atrás. Cada experimento de robustez recibe un parámetro \texttt{lighten} que decide si se guarda la matriz.
+
+		La coherencia $\ell_1$ se anota antes de tirar la matriz, porque necesita cada elemento fuera de la diagonal por separado y no se reconstruye después.
+	}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Grover}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Grover}
+
+\begin{frame}
+	\frametitle{El algoritmo de Grover}
+
+	Grover resuelve la búsqueda en un conjunto sin ninguna estructura. Con $n$ qubits, el espacio de búsqueda son los $N = 2^n$ estados de la base computacional.
+
+	\pause
+
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.48\textwidth}
+			\begin{block}{Clásico}
+				\centering
+				$O(N)$ consultas, y encuentra al elemento \alert{seguro}.
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\begin{block}{Grover}
+				\centering
+				$O(\sqrt{N})$ consultas, y lo encuentra con \alert{probabilidad alta}.
+			\end{block}
+		\end{column}
+	\end{columns}
+
+	\pause
+
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.56\textwidth}
+			\begin{center}
+	\scalebox{0.9}{\begin{quantikz}
+		\lstick{$|0\rangle^{\otimes n}$} & \gate{\PH^{\otimes n}} & \gate{O}\gategroup[steps=2,style={dotted,rounded corners}]{$\times k$} & \gate{D} & \qw & \meter{}
+	\end{quantikz}}
+	\end{center}
+
+			{\centering \alert{Repetimos $k$ veces el oráculo y el difusor.}\par}
+		\end{column}
+		\begin{column}{0.41\textwidth}
+			\pause
+			\begin{block}{¿Cuántas iteraciones?}
+		\begin{center}
+			$k_{\text{opt}} \approx \left\lfloor \dfrac{\pi}{4}\sqrt{\dfrac{N}{M}} \right\rfloor$, \qquad con $M$ la cantidad de soluciones.
+		\end{center}
+	\end{block}
+		\end{column}
+	\end{columns}
+
+	\note{
+		Es un algoritmo particularmente relevante porque muchos otros problemas algorítmicos pueden ser reducidos a una búsqueda.
+
+		Por ejemplo, para buscar entre $N = 1\,000\,000$ elementos un algoritmo clásico hace hasta un millón de consultas, y Grover del orden de mil.
+
+		Cada iteración rota el estado un ángulo fijo hacia las soluciones. Si nos pasamos, el estado se pasa de largo y se empieza a alejar de ellas.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{El oráculo y el difusor}
+
+	Queremos encontrar alguna solución de un conjunto $S$ usando la función
+	\[
+		\fx =
+		\begin{cases}
+			1 & \text{si } x \in S \\
+			0 & \text{si } x \notin S
+		\end{cases}.
+	\]
+
+	\begin{block}{Oráculo}
+		Reconoce las soluciones, y las marca negando su amplitud,
+		\[
+			O\textcolor{qlightgreen}{|x\rangle} = (-1)^{\fx}\textcolor{qlightgreen}{|x\rangle}.
+		\]
+	\end{block}
+
+	\pause
+
+	\begin{block}{Difusor}
+		Hace una inversión sobre la media. Cada amplitud se refleja respecto del promedio $\mu$ de todas,
+		\[
+			\alpha_x \longrightarrow 2\mu - \alpha_x,
+			\qquad
+			D = I - 2|\psi\rangle\langle\psi|, \quad |\psi\rangle = \PH^{\otimes n}|0\rangle^{\otimes n}.
+		\]
+	\end{block}
+
+	\note{
+		Reconocer una solución no es lo mismo que encontrarla, y esa diferencia es, de manera informal, la que separa a P de NP.
+
+		El cambio de signo por sí solo no cambia la probabilidad de medir la solución, porque $|{-\alpha_x}|^2 = |\alpha_x|^2$. El difusor es el que lo convierte en probabilidad, las soluciones quedaron por debajo del promedio y terminan muy por encima de él.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Grover con 4 qubits}
+
+	$N = 16$ estados y dos soluciones, $|\textcolor{qorange}{0110}\rangle$ y $|\textcolor{qorange}{1111}\rangle$, en naranja.
+
+	\begin{center}
+		\only<1>{\marco{0.58\linewidth}{grover_4q_amplitud_0}}%
+		\only<2>{\marco{0.58\linewidth}{grover_4q_amplitud_1}}%
+		\only<3>{\marco{0.58\linewidth}{grover_4q_amplitud_2}}%
+		\only<4>{\marco{0.58\linewidth}{grover_4q_amplitud_3}}%
+		\only<5>{\marco{0.58\linewidth}{grover_4q_amplitud_4}}%
+		\only<6>{\marco{0.58\linewidth}{grover_4q_amplitud_5}}%
+		\only<7>{\marco{0.58\linewidth}{grover_4q_amplitud_6}}%
+		\only<8>{\marco{0.58\linewidth}{grover_4q_amplitud_7}}%
+		\only<9>{\marco{0.58\linewidth}{grover_4q_amplitud_8}}%
+
+		\smallskip
+		\small
+		\only<1>{Estado inicial. Todas las amplitudes en $1/4$.}%
+		\only<2>{Iteración 1: oráculo. Las soluciones quedan en $-1/4$, pero la probabilidad de medirlas sigue igual.}%
+		\only<3>{Iteración 1: difusor. Las soluciones pasan a $-5/8$ y la probabilidad de medir una sube de $1/8$ a $25/32$.}%
+		\only<4>{Iteración 2: oráculo.}%
+		\only<5>{Iteración 2: difusor. Con dos iteraciones ya tenemos casi un $95\%$ de probabilidad de medir una solución.}%
+		\only<6>{Iteración 3: oráculo. Nos pasamos de $k_{\text{opt}} = 2$.}%
+		\only<7>{Iteración 3: difusor. La probabilidad de medir una solución cae a $169/512$, más o menos un $33\%$.}%
+		\only<8>{Iteración 4: oráculo.}%
+		\only<9>{Iteración 4: difusor. Con $4$ iteraciones cae a poco más del $1\%$.}%
+	\end{center}
+
+	\note{
+		El oráculo les cambia el signo a las dos soluciones, pero recién cuando aplicamos el difusor se nota la diferencia. Las amplitudes quedan negativas porque $D$ es la inversión sobre la media con un signo global de más, que no cambia ninguna probabilidad.
+	}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section[Flechas]{Flechas de mayorización y coherencia}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Ventaja cuántica}
+
+\begin{frame}
+	\frametitle{Ventaja cuántica}
+
+	\begin{block}{Ventaja cuántica en complejidad de consultas}
+		Sea $q$ la cantidad de consultas de una corrida del algoritmo cuántico y $Q$ la del clásico. El algoritmo cuántico tiene \emph{ventaja cuántica} si las $R$ corridas que necesita para acertar con confianza $C$ no cuestan más que el clásico,
+		\[
+			R\, q \leq Q.
+		\]
+	\end{block}
+
+	\begin{uncoverenv}<2->
+	\begin{center}
+		\begin{tikzpicture}[barra/.style={rounded corners=2pt, line width=0.8pt}]
+			\filldraw[barra, draw=qdark!70, fill=qdark!14] (0,0) rectangle (9.2,0.62);
+			\node at (4.6,0.31) {$Q$};
+			\node[left] at (-0.1,0.31) {Clásico};
+			\foreach \i in {0,1,2} {
+				\filldraw[barra, draw=qteal, fill=qteal!18] (2.75*\i,-0.95) rectangle ++(2.65,0.62);
+				\node at (2.75*\i+1.325,-0.64) {$q$};
+			}
+			\node[left] at (-0.1,-0.64) {Cuántico};
+			\node[font=\small] at (4.6,-1.4) {En lo que gasta el clásico entran $r$ corridas del cuántico.};
+		\end{tikzpicture}
+	\end{center}
+	\end{uncoverenv}
+
+	\begin{uncoverenv}<3->
+	Hay ventaja si cada corrida acierta con probabilidad al menos
+	\[
+		\textcolor{qviolet}{\pmin} = 1 - (1-C)^{1/r}.
+	\]
+	\end{uncoverenv}
+
+	\note{
+		Como el algoritmo cuántico no siempre acierta, se repite. Si una corrida acierta con probabilidad $p$, para acertar con confianza $C$ hay que repetirla
+		\[
+		R = \left\lceil \frac{\ln(1-C)}{\ln(1-p)} \right\rceil
+		\]
+		veces. En el dibujo entran tres, y en general entran $r = \lfloor Q/q \rfloor$. Hay ventaja si con esas $r$ alcanza, o sea, si $1 - (1-p)^r \geq C$, y de ahí se despeja $\pmin$.
+
+		En un problema de búsqueda lo que se cuenta es la cantidad de veces que consultamos a $\textcolor{qfuchsia}{f}$. Como Grover no siempre acierta, se repite.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ventaja cuántica en Grover}
+
+	\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{0pt}
+
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.48\textwidth}
+			\centering
+			El \textbf{clásico} usa $O(N)$\\consultas, en promedio
+			\[
+				Q = \frac{N}{2}
+			\]
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\centering
+			\textcolor{qteal}{\textbf{Grover}} usa $O(\sqrt{N})$\\consultas, una por iteración
+			\[
+				q \approx \frac{\pi}{4}\sqrt{N}
+			\]
+		\end{column}
+	\end{columns}
+
+	\begin{uncoverenv}<2->
+	\bigskip
+	{\centering
+		\small
+		\setlength{\tabcolsep}{4pt}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabularx}{\textwidth}{l*{7}{C}}
+		\toprule
+		Qubits & \fondogris 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+		\midrule
+		Iteraciones & \fondogris 2 & 3 & 4 & 6 & 8 & 12 & 17 \\
+		Éxito & \fondogris 0.945 & 0.961 & 0.999 & 0.997 & 0.996 & 1.000 & 0.999 \\
+		\textcolor{qviolet}{$\pmin$} & \fondogris\textcolor{qviolet}{0.950} & \textcolor{qviolet}{0.776} & \textcolor{qviolet}{0.632} & \textcolor{qviolet}{0.451} & \textcolor{qviolet}{0.348} & \textcolor{qviolet}{0.259} & \textcolor{qviolet}{0.193} \\
+		\bottomrule
+		\end{tabularx}\par}
+	\end{uncoverenv}
+
+	\begin{uncoverenv}<3->
+	\medskip
+	{\centering\alert{Cuanto más grande el problema, menos tiene que acertar para ganar.}\par}
+
+	\medskip
+	{\centering\small En $n = 3$ Grover no tiene ventaja ni siquiera sin ruido,\\así que los barridos arrancan en $n = 4$.\par}
+	\end{uncoverenv}
+
+	\note{
+		Acá no alcanza con el orden, porque para saber cuántas corridas de Grover entran en lo que gasta el clásico hace falta la constante. El promedio $N/2$ es el criterio de Gawron et al. En el peor caso el clásico hace alrededor de $N$ consultas, entran más o menos el doble de corridas y $\pmin$ baja, así que usar el promedio es más exigente con Grover. Con el peor caso $\dadv$ no puede ser más chico, así que cuando $\dmaj < \dadv$ con el promedio, también vale con el peor caso.
+
+		La tabla es con una sola solución, las iteraciones óptimas y confianza $C = 0.95$. En lo que gasta el clásico entran
+		\[
+		r = \left\lfloor \frac{2\sqrt{N}}{\pi} \right\rfloor
+		\]
+		corridas de Grover.
+
+		$\pmin$ baja a medida que crece $n$, porque cuanto más grande es el problema más consultas necesita el algoritmo clásico, y al cuántico le alcanza con acertar menos para seguir ganando.
+
+		\textbf{Por ejemplo, $N = 16$ y $C = 0.95$.}
+
+		Entran $r = 2$ corridas, así que cada una tiene que acertar con probabilidad al menos
+		\[
+		\pmin = 1 - 0.05^{1/2} \approx 0.78.
+		\]
+		Después de $k_{\text{opt}} = 3$ iteraciones Grover acierta con $\sin^2(7\theta) \approx 0.96$, que es más que $0.78$, así que tiene ventaja cuántica.
+
+		Este es solo uno de los criterios posibles, el de Gawron et al. Para Grover pedimos confianza $C$ y para el clásico usamos su costo promedio, así que es más exigente con Grover, y que se cumpla alcanza para decir que hay ventaja.
+
+		Con un criterio más justo, el clásico necesita alrededor de $CN$ consultas, que para $C$ mayor que $1/2$ es más que $N/2$, así que si Grover tiene ventaja con el criterio de Gawron también la tiene con el más justo.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Mayorización en Grover}
+
+\begin{frame}
+	\frametitle{Flecha de mayorización}
+
+	\small
+	\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+
+	Pensemos en un algoritmo cuántico que pasa por los estados $|\Psi_m\rangle$, con $m = 0, 1, \dots, T$, y llamemos $p^m$ al vector de probabilidad de medir en la base computacional en el paso $m$.
+
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.55\textwidth}
+			\begin{block}{Flecha de mayorización (Latorre y Martín-Delgado, 2002)}
+				El algoritmo tiene una \alert{flecha de mayorización} si
+				\[
+					p^m \prec p^{m+1} \qquad \forall\, m = 0, 1, \dots, T-1.
+				\]
+			\end{block}
+		\end{column}
+		\begin{column}{0.42\textwidth}
+			\pause
+			La concentración crece paso a paso y nunca retrocede. En términos de curvas de Lorenz, la curva de cada paso nunca queda por debajo de la del paso anterior.
+		\end{column}
+	\end{columns}
+
+	\pause
+
+	\begin{block}{Teorema (Latorre y Martín-Delgado, 2002)}
+		Si Grover arranca en el estado simétrico $|\psi\rangle = \PH^{\otimes n}|0\rangle^{\otimes n}$, las probabilidades de medir cada uno de los $N$ resultados están mayorizadas paso a paso, hasta que la probabilidad de la solución llega a su máximo.
+	\end{block}
+
+	\begin{center}
+	\begin{tikzpicture}
+		\draw[->, ultra thick, qorange] (0,0) -- (7,0) node[midway, above] {\textcolor{qorange}{$p^0 \prec p^1 \prec \cdots \prec p^{k}$}};
+	\end{tikzpicture}
+	\end{center}
+
+	\note{
+		Orús, Latorre y Martín-Delgado (2004) la encontraron en QFT, Grover, la búsqueda adiabática y las caminatas cuánticas, y no en algoritmos sin ventaja, como el que determina la paridad.
+
+		Pensemos en ordenar la ropa del armario. Si lo primero que hacemos es sacar toda la ropa y tirarla arriba de la cama, pasamos por un estado mucho más desordenado que al principio, y ese algoritmo no tiene flecha de mayorización. Los que sí la tienen son los que en cada paso nos acercan a la solución, o como mucho nos dejan igual, pero nunca nos alejan.
+
+		Como la mayorización es transitiva, $p^m \prec p^T$ para todo $m$. La flecha también aparece en algoritmos que no son eficientes, así que en todo caso sería una condición necesaria, pero no suficiente.
+
+		Grover ideal tiene flecha de mayorización.
+
+		\textbf{¿Por qué?.}
+
+		Con una sola solución, en cualquier momento todos los estados que no son la solución tienen la misma probabilidad, así que el vector ordenado es
+		\[
+		p^{\downarrow} = \Big(p,\ \frac{1-p}{N-1},\ \dots,\ \frac{1-p}{N-1}\Big),
+		\]
+		con $p = \sin^2\big((2k+1)\theta\big)$ la probabilidad de medir la solución. Las sumas parciales quedan
+		\[
+		S_j = p + (j-1)\,\frac{1-p}{N-1}, \qquad j = 1, \dots, N.
+		\]
+
+		Como el factor que acompaña a $p$ es $1 - \frac{j-1}{N-1} \geq 0$, todas las sumas parciales crecen cuando crece $p$.
+
+		Mientras $p$ siga creciendo, cada paso mayoriza al anterior. Si nos pasamos del paso óptimo, $p$ baja, las sumas parciales bajan con ella y la flecha se rompe.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Curvas de Lorenz en Grover}
+
+	\begin{center}
+		\only<1>{\marco{0.62\linewidth}{zqw_lorenz_grover_4q_flecha}}%
+		\only<2>{\marco{0.62\linewidth}{zqw_lorenz_grover_4q_pasado}}%
+
+		\smallskip
+		\small
+		\only<1>{El estado inicial y las dos iteraciones, con $4$ qubits y dos soluciones. Cada curva queda por encima de la anterior.}%
+		\only<2>{Las cuatro iteraciones. Después del paso óptimo las curvas bajan, así que la flecha se rompe.}%
+	\end{center}
+
+	\note{
+		Todo esto vale para el Grover ideal, sin ruido.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Coherencia}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Flecha de coherencia}
+
+	\small
+	\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+
+	\begin{block}{Flecha de coherencia}
+		Sea $\rho_m$ la matriz de densidad del paso $m$ y $C$ una medida de coherencia. El algoritmo tiene una \alert{flecha de coherencia} para $C$ si
+		\[
+			C(\rho_m) \geq C(\rho_{m+1}) \qquad \forall\, m = 0, 1, \dots, T-1.
+		\]
+	\end{block}
+
+	\pause
+
+	\begin{block}{Teorema (Marino, Bosyk y Bellomo, 2026)}
+		Sea un algoritmo cuántico que pasa por estados puros $|\Psi_0\rangle, \dots, |\Psi_T\rangle$. Las siguientes dos afirmaciones son equivalentes.
+		\begin{itemize}
+			\item[(i)] El algoritmo tiene flecha de mayorización.
+			\item[(ii)] El algoritmo tiene flecha de coherencia para toda medida de coherencia.
+		\end{itemize}
+	\end{block}
+
+	\note{
+		Es la misma idea que la flecha de mayorización, pero va para el otro lado. La concentración sube paso a paso y la coherencia baja.
+
+		Grover arranca en la superposición uniforme, que es el estado con más coherencia, y si hay una sola solución termina muy cerca de un estado de la base, que no tiene nada. La pregunta es si se gasta la coherencia de a poco, sin recuperar nunca nada.
+
+		\textbf{Operación incoherente (Baumgratz, Cramer y Plenio, 2014)}
+
+		Un canal cuántico es una \emph{operación incoherente} si admite una representación de Kraus en la que cada operador manda estados incoherentes a estados incoherentes.
+
+		\textbf{Medida de coherencia (Baumgratz, Cramer y Plenio, 2014)}
+
+		Una función $C$ que vale cero en los estados incoherentes, es mayor o igual a cero en el resto, y no crece con operaciones incoherentes,
+		\[
+		C\big(\Lambda(\rho)\big) \leq C(\rho) \qquad \text{para toda operación incoherente } \Lambda.
+		\]
+
+		La norma $\ell_1$ es una medida de coherencia.
+
+		\textbf{Las dos flechas.}
+
+		La parte más importante sale de un resultado de Du, Bai y Guo (2015). Para estados puros, se puede pasar de $|\Psi_m\rangle$ a $|\Psi_{m+1}\rangle$ con una operación incoherente si y solo si $p^m \prec p^{m+1}$.
+
+		Concentrar la distribución es exactamente lo que se puede hacer sin crear coherencia.
+
+		Que (i) implica (ii) sale de ahí, porque si cada paso es una operación incoherente, ninguna medida de coherencia puede crecer en ningún paso.
+
+		Para volver de (ii) a (i) se usa que, para estados puros, $C_k = 1 - \sum_{i=1}^{k} p_i^{\downarrow}$ también es una medida de coherencia. Si todas las $C_k$ bajan en cada paso, todas las sumas parciales suben, y eso es justo que cada paso mayoriza al anterior.
+
+		\textbf{Coherencia en Grover.}
+
+		En un estado puro con amplitudes $a_x$, el módulo de cada elemento de la matriz de densidad queda fijado por la diagonal,
+		\[
+		|\textcolor{qgreen}{\rho_{xy}}| = |a_x|\,|a_y| = \sqrt{\textcolor{qorange}{p_x}\,\textcolor{qorange}{p_y}},
+		\]
+		así que $C_{\ell_1}$ depende solo de la distribución. En Grover con una sola solución queda
+		\[
+		C_{\ell_1} = \Big(\sqrt{p} + \sqrt{(N-1)(1-p)}\Big)^2 - 1.
+		\]
+
+		Al principio $p = 1/N$ y da $N - 1$, la coherencia de la superposición uniforme. Mientras $p$ crece, $C_{\ell_1}$ baja, y cuando $p$ se acerca a $1$ se acerca a $0$.
+
+		Grover se gasta la coherencia paso a paso, y si nos pasamos del paso óptimo la flecha de coherencia se rompe en el mismo paso que la de mayorización.
+
+		Todo esto vale para estados puros, o sea, para los algoritmos ideales.
+	}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section[Ruido]{Modelos de ruido}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Canal cuántico}
+
+\begin{frame}
+	\frametitle{Ruido cuántico}
+
+	\vspace{-3mm}
+	{\centering\setlength{\tabcolsep}{0pt}
+	\begin{tabular}{@{}*{3}{>{\centering\arraybackslash}p{0.325\textwidth}}@{}}
+		\bloch[3.7cm]{\elipsoide{0.6}{0.6}{0.6}{ndepolarizing}} &
+		\bloch[3.7cm]{\elipsoide[0.3]{0.837}{0.837}{0.7}{nampdamping}} &
+		\bloch[3.7cm]{\elipsoide{0.837}{0.837}{1}{nphasedamping}} \\[-5pt]
+		{\small \Cdep} & {\small \Camp} & {\small \Cpdm}
+	\end{tabular}\par}
+
+	\vspace{-1mm}
+	\begin{block}{\small Canal cuántico}
+		\footnotesize\centering
+		Una transformación lineal completamente positiva que preserva la traza,\\[1pt]
+		$\canal(\rho) = \sum_k \kraus{k}\, \rho\, \kraus[\dagger]{k}, \qquad \sum_k \kraus[\dagger]{k} \kraus{k} = I.$
+	\end{block}
+
+	\vspace{-0.8mm}
+	{\centering\setlength{\tabcolsep}{0pt}
+	\begin{tabular}{@{}*{3}{>{\centering\arraybackslash}p{0.325\textwidth}}@{}}
+		\bloch[3.7cm]{\elipsoide{1}{0.4}{0.4}{nbitflip}} &
+		\bloch[3.7cm]{\elipsoide{0.4}{0.4}{1}{nphaseflip}} &
+		\bloch[3.7cm]{\elipsoide{0.4}{1}{0.4}{nbitphaseflip}} \\[-5pt]
+		{\small \Cbfl} & {\small \Cpfl} & {\small \Cbpf}
+	\end{tabular}\par}
+
+	\note{
+		Cada canal deforma la esfera de Bloch a su manera, y adentro de cada esfera está en qué se convierte con $\delta = 0.3$.
+
+		Los sistemas microscópicos son difíciles de controlar y de aislar del entorno, y esa interacción introduce ruido, así que cualquier computadora cuántica va a tener ruido.
+
+		Hoy las mejores computadoras cuánticas cometen del orden de un error cada $300$ a $1000$ operaciones, o sea, entre un $0.1\%$ y un $0.3\%$ por operación (Brandão, 2026).
+
+		En esta tesis los canales son de un qubit y dependen de una intensidad $\delta \in [0, 1]$. Para $n$ qubits se aplica el mismo canal sobre cada qubit.
+
+		Escribirlo como suma es la \emph{forma de Kraus}, y todo canal se puede escribir así. Cada operador $\kraus{k}$ es un error posible, y el canal aplica alguno de ellos al azar.
+
+		En una computadora clásica este ruido es muy poco frecuente, entre $2 \cdot 10^{-7}$ y $6 \cdot 10^{-7}$ de probabilidad de que un bit dado se invierta en un año.
+
+		Una compuerta $U$ es el caso particular de un canal con un solo operador de Kraus, $\kraus{0} = U$.
+
+		\textbf{Seis modelos de ruido.}
+
+		\begin{center}
+
+		\renewcommand{\arraystretch}{1.6}
+		\begin{tabular}{@{}lll@{}}
+		\toprule
+		\textcolor{qgreen}{\bfseries Canal} & \textcolor{qgreen}{\bfseries Qué hace} & \multicolumn{1}{c}{\textcolor{qgreen}{\bfseries $\canal(\rho)$}} \\
+		\midrule
+		\Cdep & achica hacia el centro & $\Big(1 - \frac{4\delta}{3}\Big)\rho + \frac{4\delta}{3}\,\frac{I}{2}$ \\
+		\Camp & decae de $|1\rangle$ a $|0\rangle$ & $\left(\begin{smallmatrix} \textcolor{qorange}{\rho_{00} + \delta\rho_{11}} & \textcolor{qgreen}{\sqrt{1-\delta}\,\rho_{01}} \\[2pt] \textcolor{qgreen}{\sqrt{1-\delta}\,\rho_{10}} & \textcolor{qorange}{(1-\delta)\,\rho_{11}} \end{smallmatrix}\right)$ \\
+		\Cpdm & borra la superposición & $\left(\begin{smallmatrix} \textcolor{qorange}{\rho_{00}} & \textcolor{qgreen}{\sqrt{1-\delta}\,\rho_{01}} \\[2pt] \textcolor{qgreen}{\sqrt{1-\delta}\,\rho_{10}} & \textcolor{qorange}{\rho_{11}} \end{smallmatrix}\right)$ \\
+		\Cbfl & $\PX$ con probabilidad $\delta$ & $(1 - \delta)\,\rho + \delta\, \PX\rho\PX$ \\
+		\Cpfl & $\PZ$ con probabilidad $\delta$ & $(1 - \delta)\,\rho + \delta\, \PZ\rho\PZ$ \\
+		\Cbpf & $\PY$ con probabilidad $\delta$ & $(1 - \delta)\,\rho + \delta\, \PY\rho\PY$ \\
+		\bottomrule
+		\end{tabular}
+		\end{center}
+
+		Cinco de los seis son \emph{unitales}, o sea que dejan quieto al estado máximamente mixto $I/2$. El único que no es \camp{}, que empuja todo hacia $|0\rangle$.
+
+		\Cpdm{} y \cpfl{} tienen la misma forma, dejan quieto el eje $z$ y achican el plano $x$-$y$, \cpdm{} por un factor $\sqrt{1-\delta}$ y \cpfl{} por un factor $1 - 2\delta$.
+
+		En los tres de tipo flip el factor $1 - 2\delta$ llega a cero en $\delta = 1/2$, y de ahí en más un $\delta$ más grande no es más ruido.
+	}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section[Robustez]{Robustez de las flechas en Grover con ruido}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Planteo}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Tres umbrales de ruido}
+
+	\small
+	\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+	\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{2pt}
+
+	Vamos subiendo el ruido de a poco y, para cada valor, corremos Grover entero.
+
+	\begin{block}{$\dmaj$ (Marino, Bosyk y Bellomo, 2026)}
+		El ruido más chico con el que la flecha de mayorización se rompe en algún paso,
+		\[
+			\dmaj = \min\{\, \delta \geq 0 \;:\; \exists\, m \text{ tal que } p^m \not\prec p^{m+1} \,\}.
+		\]
+	\end{block}
+
+	\pause
+
+	\begin{block}{$\dcoh$}
+		El ruido más chico con el que la coherencia crece en algún paso,
+		\[
+			\dcoh = \min\{\, \delta \geq 0 \;:\; \exists\, m \text{ tal que } \widetilde{C}_{\ell_1}(\rho_{m+1}) > \widetilde{C}_{\ell_1}(\rho_m) \,\}.
+		\]
+	\end{block}
+
+	\pause
+
+	\begin{block}{$\dadv$ (Gawron et al., 2012)}
+		El ruido más chico con el que se pierde la ventaja,
+		\[
+			\dadv = \min\{\, \delta \geq 0 \;:\; \pmax(\delta) \leq \pmin \,\}.
+		\]
+	\end{block}
+
+	{\scriptsize $\pmax(\delta)$ es la probabilidad de éxito más alta que alcanza la corrida con ruido $\delta$, y $\pmin$ la que hace falta para tener ventaja.}
+
+	\note{
+		Las computadoras cuánticas reales son ruidosas, y el ruido en general empuja al estado hacia la distribución uniforme, justo la dirección contraria a la que lo empuja el algoritmo.
+
+		¿Qué le pasa a cada flecha en esa pelea? ¿Con cuánto ruido se rompe, y qué tiene que ver ese punto con el punto en el que Grover deja de tener ventaja cuántica?
+
+		Las computadoras cuánticas de hoy tienen ruido y no tienen corrección de errores, así que cualquier ventaja cuántica cercana tiene que sobrevivir a ese ruido, no solo al caso ideal.
+
+		\textbf{Un aviso temprano.}
+
+		Sin ruido las dos flechas van juntas, ya que Grover pasa solo por estados puros y el teorema dice que, para estados puros, mientras se mantenga la flecha de mayorización también se mantiene la de coherencia.
+
+		Con ruido el estado deja de ser puro y el teorema ya no aplica. Entonces nada obliga a que las dos flechas se rompan con el mismo ruido, y $\dmaj$ y $\dcoh$ pueden dar distinto.
+
+		\textbf{Si $\delta_{\mathrm{maj}} < \delta_{\mathrm{adv}}$}
+
+		La flecha de mayorización se rompe antes de que la ventaja se pierda, y eso la convierte en un aviso temprano de que el algoritmo se está degradando.
+
+		Con el criterio más justo de ventaja $\dadv$ no puede ser más chico, porque el $\pmin$ que hace falta es menor, así que si $\dmaj$ es más chico que $\dadv$, también lo es con ese criterio.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Dónde metemos el ruido}
+
+	{\small Grover se corrió de dos maneras distintas.}
+
+	\bigskip
+
+	{\setbeamercolor{block title}{bg=qgreen, fg=white}
+	\setbeamercolor{block body}{bg=qgreen!8, fg=qdark}
+	\begin{block}{Por compuerta}
+		El canal de ruido va después de cada compuerta elemental del circuito.
+		\begin{center}
+		\begin{quantikz}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{\PH^{\otimes n}} & \Egate & \gate{O} & \Egate & \gate{D} & \Egate & \qw & \meter{}
+		\end{quantikz}
+		\end{center}
+	\end{block}}
+
+	\onslide<3->
+
+	{\setbeamercolor{block title}{bg=qnavy, fg=white}
+	\setbeamercolor{block body}{bg=qnavy!8, fg=qdark}
+	\begin{block}{Por iteración}
+		El canal se aplica una sola vez por iteración, sobre todos los qubits, después del oráculo y el difusor. Es el modelo de Gawron et al.
+		\begin{center}
+		\begin{quantikz}
+			\lstick{$|0\rangle^{\otimes n}$} & \gate{\PH^{\otimes n}} & \gate{O} & \gate{D} & \gate[style={draw=qcrimson, fill=qcrimson!8}]{\canal_\delta^{\otimes n}} & \qw & \meter{}
+		\end{quantikz}
+		\end{center}
+	\end{block}}
+
+	\onslide
+
+	% los circuitos completos, los mismos dibujos de la tesis
+	\sbox{\dibujocompuerta}{\resizebox{!}{7.2cm}{%
+		\begin{tikzpicture}[scale=1.21, every node/.style={transform shape}]
+			\node (top) at (0,0) {%
+				\begin{quantikz}[row sep={0.95cm,between origins}, column sep=0.8cm]
+					\lstick{$|0\rangle_1$} & \gate{\PH} & \Egate & \gate[4,style={minimum width=1.1cm, draw=qteal, fill=qteal!18}]{O}\gategroup[4,steps=2,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \gate[4,style={minimum width=1.1cm, draw=qgreen, fill=qgreen!20}]{D} & \meter{} & \cw \\
+					\lstick{$|0\rangle_2$} & \gate{\PH} & \Egate & & & \meter{} & \cw \\
+					\setwiretype{n} \lstick{$\vdots\ $} & \vdots & \vdots & & & \vdots & \\
+					\lstick{$|0\rangle_n$} & \gate{\PH} & \Egate & & & \meter{} & \cw
+				\end{quantikz}};
+			\node (topzoom) [draw=qteal, fill=qteal!6, rounded corners=4pt, inner sep=8pt, scale=0.88] at (-0.4,4.3) {%
+				\begin{quantikz}[row sep={0.78cm,between origins}, column sep=0.45cm]
+					& \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \qw \\
+					& \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \qw \\
+					& \gate{\PX} & \Egate & \control{} & \Egate & \gate{\PX} & \Egate & \qw
+				\end{quantikz}};
+			\node (bot) [draw=qgreen, fill=qgreen!7, rounded corners=4pt, inner sep=8pt, scale=0.88] at (2.5,-4.3) {%
+				\begin{quantikz}[row sep={0.78cm,between origins}, column sep=0.36cm]
+					& \gate{\PH} & \Egate & \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \gate{\PH} & \Egate & \qw \\
+					& \gate{\PH} & \Egate & \gate{\PX} & \Egate & \ctrl{1} & \Egate & \gate{\PX} & \Egate & \gate{\PH} & \Egate & \qw \\
+					& \gate{\PH} & \Egate & \gate{\PX} & \Egate & \control{} & \Egate & \gate{\PX} & \Egate & \gate{\PH} & \Egate & \qw
+				\end{quantikz}};
+			\draw[qteal, line width=0.6pt] ([xshift=-0.14cm, yshift=1.49cm]top.center) -- (topzoom.south west);
+			\draw[qteal, line width=0.6pt] ([xshift=1.02cm, yshift=1.49cm]top.center) -- (topzoom.south east);
+			\draw[qgreen, line width=0.6pt] ([xshift=1.25cm, yshift=-1.98cm]top.center) -- (bot.north west);
+			\draw[qgreen, line width=0.6pt] ([xshift=2.40cm, yshift=-1.98cm]top.center) -- (bot.north east);
+		\end{tikzpicture}}}
+	\sbox{\dibujoiteracion}{\resizebox{8.8cm}{!}{%
+		\begin{tikzpicture}[scale=1.15, every node/.style={transform shape}]
+		  \node {%
+		  \begin{quantikz}[row sep={0.95cm,between origins}, column sep=0.8cm]
+		    \lstick{$|0\rangle_1$} & \gate{\PH} & \gate[4,style={minimum width=1.1cm, draw=qteal, fill=qteal!18}]{O}\gategroup[4,steps=3,style={dashed,rounded corners, inner xsep=6pt}]{$\times k$} & \gate[4,style={minimum width=1.1cm, draw=qgreen, fill=qgreen!20}]{D} & \gate[4,style={draw=qcrimson, fill=qcrimson!8, minimum width=1.1cm}]{\canal_\delta^{\otimes n}} & \meter{} & \cw \\
+		    \lstick{$|0\rangle_2$} & \gate{\PH} & & & & \meter{} & \cw \\
+		    \setwiretype{n} \lstick{$\vdots\ $} & \vdots & & & & \vdots & \\
+		    \lstick{$|0\rangle_n$} & \gate{\PH} & & & & \meter{} & \cw
+		  \end{quantikz}};
+		  \end{tikzpicture}}}
+	\begin{tikzpicture}[remember picture,overlay,
+		ventana/.style={fill=white, line width=1.2pt, rounded corners=5pt, inner sep=6pt, align=center}]
+		\only<2>{
+			\fill[black, opacity=0.18] (current page.south west) rectangle (current page.north east);
+			\node[ventana, draw=qgreen] at (current page.center) {\usebox{\dibujocompuerta}\\[1mm]
+				\scriptsize Arriba está el oráculo por dentro y abajo el difusor, con $n = 3$ y el estado marcado $|000\rangle$.};
+		}
+		\only<4>{
+			\fill[black, opacity=0.18] (current page.south west) rectangle (current page.north east);
+			\node[ventana, draw=qnavy] at (current page.center) {\usebox{\dibujoiteracion}\\[1mm]
+				\scriptsize El canal se aplica una sola vez al final de cada iteración,\\ \scriptsize sin importar cuántas compuertas tenga adentro.};
+		}
+	\end{tikzpicture}%
+
+	\note{
+		Ninguna de las dos es más correcta que la otra. La de por compuerta es la que más se parece a lo experimental, porque en las computadoras cuánticas de verdad la probabilidad de que aparezca un error va con cada compuerta que se aplica, pero es mucho más cara de simular. La de por iteración es menos fiel a la máquina, pero aplica muchos menos canales, así que puede llegar a problemas más grandes.
+
+		\textbf{Ruido por compuerta.}
+
+		Cuantas más compuertas tenga el circuito, más error se acumula, así que un oráculo más caro ensucia más el estado, y un problema más grande ensucia más que uno chico aunque el ruido de cada compuerta sea el mismo.
+
+		\textbf{Qué esperamos.}
+
+		En Grover sin ruido cada iteración le suma probabilidad al estado marcado, pero no siempre lo mismo. A medida que la probabilidad se acerca a su máximo cada iteración suma menos, así que la última es la que menos suma.
+
+		El ruido, en cambio, le saca un poco en cada iteración, y cuánto le saca depende sobre todo de cuántas veces se aplica el canal en esa iteración, no de en qué iteración estamos.
+
+		La última iteración es la que tiene menos margen, y lo esperable es que la flecha de mayorización se rompa primero ahí.
+
+		Y como el ruido por compuerta aplica el canal muchas más veces por iteración, también es esperable que con él la flecha se rompa con un $\delta$ mucho más chico.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Ruido por compuerta}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ruido por compuerta}
+	\franjamay{}
+
+	\vspace{-1mm}
+	{\footnotesize Grover con un solo estado marcado. Para cada $\delta$ se corre hasta la iteración óptima.\par}
+
+	\smallskip
+	{\centering
+		\scriptsize
+		\setlength{\tabcolsep}{4pt}
+		\renewcommand{\arraystretch}{0.78}
+		\begin{tabularx}{\textwidth}{ll*{6}{C}}
+		\toprule
+		Canal & Umbral & $n = 4$ & 5 & 6 & 7 & 8 & 9 \\
+		\midrule
+		\textcolor{ndepolarizing}{Depolarizing} & $\dmaj$ & 0.920 & \fondo{ndepolarizing}0.637 & 0.089 & 0.091 & 0.020 & 0.011 \\
+		& $\dadv$ & 1.116 & \fondo{ndepolarizing}0.628 & 0.371 & 0.221 & 0.143 & 0.094 \\
+		& & \flechae{ndepolarizing} & \fondo{ndepolarizing}\flechar{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechap{ndepolarizing} \\[1pt]
+		\textcolor{nampdamping}{Amplitude damping} & $\dmaj$ & 1.369 & 0.978 & 0.143 & 0.147 & 0.032 & 0.017 \\
+		& $\dadv$ & 1.961 & 1.071 & 0.628 & 0.378 & 0.240 & 0.160 \\
+		& & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechap{nampdamping} \\[1pt]
+		\textcolor{nphasedamping}{Phase damping} & $\dmaj$ & \fondo{nphasedamping}4.835 & \fondo{nphasedamping}3.001 & 0.402 & 0.430 & 0.097 & 0.048 \\
+		& $\dadv$ & \fondo{nphasedamping}4.601 & \fondo{nphasedamping}2.684 & 1.575 & 0.964 & 0.632 & 0.415 \\
+		& & \fondo{nphasedamping}\flechar{nphasedamping} & \fondo{nphasedamping}\flechar{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechap{nphasedamping} \\[1pt]
+		\textcolor{nbitflip}{Bit flip} & $\dmaj$ & 1.046 & 0.707 & 0.090 & 0.095 & 0.021 & 0.011 \\
+		& $\dadv$ & 1.352 & 0.708 & 0.383 & 0.233 & 0.149 & 0.096 \\
+		& & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechap{nbitflip} \\[1pt]
+		\textcolor{nphaseflip}{Phase flip} & $\dmaj$ & \fondo{nphaseflip}1.211 & \fondo{nphaseflip}0.751 & 0.101 & 0.108 & 0.025 & 0.012 \\
+		& $\dadv$ & \fondo{nphaseflip}1.152 & \fondo{nphaseflip}0.672 & 0.394 & 0.241 & 0.158 & 0.105 \\
+		& & \fondo{nphaseflip}\flechar{nphaseflip} & \fondo{nphaseflip}\flechar{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechap{nphaseflip} \\[1pt]
+		\textcolor{nbitphaseflip}{Bit-phase flip} & $\dmaj$ & 0.680 & 0.514 & 0.079 & 0.076 & 0.017 & 0.009 \\
+		& $\dadv$ & 0.943 & 0.543 & 0.342 & 0.195 & 0.127 & 0.082 \\
+		& & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechap{nbitphaseflip} \\[1pt]
+		\bottomrule
+		\end{tabularx}\par}
+
+	\smallskip
+	{\scriptsize En unidades de $10^{-3}$.\par}
+
+	\note{
+		Después de cada iteración se guardó la matriz de densidad exacta, sin medir, y de esas matrices salen los umbrales.
+
+		El barrido va de $\delta = 0$ a $0.25$ con paso $10^{-4}$, y de $0$ a $0.005$ con paso $10^{-6}$ a $5 \cdot 10^{-6}$ cerca de los umbrales.
+
+		En las CNOT el canal se aplica sobre cada uno de los dos qubits, en lugar de un único canal de dos qubits, así que los umbrales no son directamente comparables con los del trabajo previo. La diferencia se nota sobre todo en \cdep{}.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ruido por compuerta}
+	\franjamay{$n = 6$}
+
+	{\centering
+		\marco{0.79\linewidth}{zqw_robustez_compuerta_n6_zoom}
+	\par}
+
+	\note{
+		Con \cdep{}, en rosa, el círculo marca $\dmaj$ y el cuadrado $\dadv$. La flecha de mayorización se rompe con unas cuatro veces menos ruido del que hace falta para perder la ventaja, cuando Grover todavía acierta con probabilidad $0.80$.
+
+		En el barrido grueso, de $0$ a $0.25$ con paso $10^{-4}$, no se ve nada. Ya en el primer punto de la grilla la probabilidad de éxito bajó de $0.997$ a entre $0.769$ y $0.941$ según el canal. Todo lo que se analiza pasa en el primer $0.6\%$ del rango, así que se volvió a correr ahí con paso $10^{-6}$, cien veces más fino. Para $n = 9$ el barrido grueso tardó diez días y medio.
+
+		La línea punteada roja es $\pmin$.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ruido por compuerta}
+	\franjamay[La última iteración rompe la flecha de mayorización]{}
+
+	{\small \Cdep{} con $n = 6$, justo en $\delta = \dmaj$.\par}
+
+	\smallskip
+	{\centering
+		% la figura de siempre con sus recuadros; en el primer click el ampliado está tapado
+		{\setlength{\fboxrule}{2pt}\fcolorbox{qfuchsia}{white}{%
+		\begin{tikzpicture}[recuadro/.style={draw=red, line width=1pt}]
+			\node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.75\linewidth]{zqw_lorenz_grover_n6_compuerta}};
+			\begin{scope}[x={(img.south east)}, y={(img.north west)}]
+				\only<1>{\fill[white] (0.44,0) rectangle (0.905,1);}
+				\only<2->{\input{images/zqw_lorenz_grover_n6_compuerta_recuadros}}
+			\end{scope}
+		\end{tikzpicture}}}\par}
+
+	\smallskip
+
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.46\textwidth}
+			\centering\small Parece que cada curva queda por encima de la anterior.
+		\end{column}
+		\begin{column}{0.46\textwidth}
+			\centering\small\uncover<2->{Pero de cerca, la iteración $6$ arranca por debajo de la $5$.}
+		\end{column}
+	\end{columns}
+
+	\smallskip
+	{\centering\uncover<3->{\alert{La última iteración baja la probabilidad de medir la solución.}}\par}
+
+	\note{
+		\Cdep{} con $n = 6$ y $\delta = \dmaj$, una curva por iteración. Se rompe como esperábamos, en la última iteración y en el estado marcado. La curva de la iteración $6$ queda $1.9 \cdot 10^{-4}$ por debajo de la de la $5$ en el primer punto, y enseguida la vuelve a cruzar.
+
+		Justo antes de $\dmaj$, la última iteración todavía le suma un poco al estado marcado, que pasa de $0.80150$ a $0.80154$. En $\dmaj$ ya le resta, y pasa de $0.80026$ a $0.80007$.
+
+		Sin ruido, cada iteración le suma probabilidad a la solución, y la última es la que menos suma, $0.033$ contra $0.147$ de la anterior. Como el ruido le saca en todas, en la última alcanza con muy poco para que termine bajando.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ruido por compuerta}
+	\franjacoh{}
+
+	{\small El $\dcoh$ de cada canal. Donde no hay número, la flecha no se rompe.\par}
+
+	\bigskip
+	{\centering
+		\footnotesize
+		\setlength{\tabcolsep}{4pt}
+		\renewcommand{\arraystretch}{1.15}
+		\begin{tabularx}{\textwidth}{l*{6}{C}}
+		\toprule
+		Canal & $n = 4$ & 5 & 6 & 7 & 8 & 9 \\
+		\midrule
+		\textcolor{ndepolarizing}{Depolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechap{ndepolarizing} \\[5pt]
+		\textcolor{nampdamping}{Amplitude damping} & \fondo{nampdamping}18.800 & \fondo{nampdamping}8.400 & \fondo{nampdamping}2.821 & \fondo{nampdamping}2.486 & \fondo{nampdamping}1.204 & \fondo{nampdamping}0.815 \\
+		& \fondo{nampdamping}\flechar{nampdamping} & \fondo{nampdamping}\flechar{nampdamping} & \fondo{nampdamping}\flechar{nampdamping} & \fondo{nampdamping}\flechar{nampdamping} & \fondo{nampdamping}\flechar{nampdamping} & \fondo{nampdamping}\flechapr{nampdamping} \\[5pt]
+		\textcolor{nphasedamping}{Phase damping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechap{nphasedamping} \\[5pt]
+		\textcolor{nbitflip}{Bit flip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechap{nbitflip} \\[5pt]
+		\textcolor{nphaseflip}{Phase flip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechap{nphaseflip} \\[5pt]
+		\textcolor{nbitphaseflip}{Bit-phase flip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechap{nbitphaseflip} \\[5pt]
+		\bottomrule
+		\end{tabularx}\par}
+
+	\smallskip
+	{\footnotesize En unidades de $10^{-3}$.\par}
+
+	\note{
+		La flecha de coherencia solo se rompe con \camp{}. En todos los tamaños se rompe bastante después que la de mayorización, entre $9$ y $48$ veces después, y también después de que se pierde la ventaja.
+
+		Donde no hay número es que no se rompe en todo el rango que corrimos.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ruido por compuerta}
+	\franjacoh{\camp{}, $n = 6$}
+
+	{\centering
+		\marco{0.80\linewidth}{zqw_coherencia_compuerta_amplitudedamping_n6}\par}
+
+	\note{
+		\Camp{} es el único canal que no es unital. Los otros cinco llevan la corrida hacia el estado máximamente mixto, que no tiene coherencia. Con \camp{} la corrida se queda en un estado que todavía tiene coherencia, así que la coherencia deja de bajar, se planta en un valor y ahí es donde se rompe la flecha.
+
+		Cuanto más ruido se le mete, más alto queda ese piso. El tramo partido marca cada paso en que se rompe la flecha de coherencia.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Ruido por iteración}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ruido por iteración}
+	\franjamay{}
+
+	\vspace{-1mm}
+	{\footnotesize Ahora el canal se aplica una sola vez por iteración, sobre todos los qubits.\par}
+
+	\smallskip
+	{\centering
+		\scriptsize
+		\setlength{\tabcolsep}{4pt}
+		\renewcommand{\arraystretch}{0.78}
+		\begin{tabularx}{\textwidth}{ll*{6}{C}}
+		\toprule
+		Canal & Umbral & $n = 4$ & 5 & 6 & 7 & 8 & 9 \\
+		\midrule
+		\textcolor{ndepolarizing}{Depolarizing} & $\dmaj$ & 0.0204 & 0.0313 & 0.0084 & 0.0117 & 0.0033 & 0.0020 \\
+		& $\dadv$ & 0.0253 & 0.0321 & 0.0310 & 0.0262 & 0.0198 & 0.0152 \\
+		& & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechap{ndepolarizing} \\[1pt]
+		\textcolor{nampdamping}{Amplitude damping} & $\dmaj$ & 0.0503 & 0.0838 & 0.0241 & 0.0194 & 0.0082 & 0.0036 \\
+		& $\dadv$ & 0.0685 & 0.0995 & 0.1039 & 0.0943 & 0.0747 & 0.0600 \\
+		& & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechap{nampdamping} \\[1pt]
+		\textcolor{nphasedamping}{Phase damping} & $\dmaj$ & 0.0648 & 0.1645 & 0.0450 & 0.0666 & 0.0181 & 0.0096 \\
+		& $\dadv$ & 0.1774 & 0.2035 & 0.1901 & 0.1575 & 0.1216 & 0.0955 \\
+		& & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechae{nphasedamping} & \flechap{nphasedamping} \\[1pt]
+		\textcolor{nbitflip}{Bit flip} & $\dmaj$ & \fondo{nbitflip}0.0271 & \fondo{nbitflip}0.0453 & 0.0116 & 0.0174 & 0.0046 & 0.0028 \\
+		& $\dadv$ & \fondo{nbitflip}0.0249 & \fondo{nbitflip}0.0336 & 0.0357 & 0.0316 & 0.0259 & 0.0211 \\
+		& & \fondo{nbitflip}\flechar{nbitflip} & \fondo{nbitflip}\flechar{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechap{nbitflip} \\[1pt]
+		\textcolor{nphaseflip}{Phase flip} & $\dmaj$ & 0.0165 & 0.0430 & 0.0114 & 0.0170 & 0.0046 & 0.0024 \\
+		& $\dadv$ & 0.0465 & 0.0538 & 0.0501 & 0.0411 & 0.0314 & 0.0245 \\
+		& & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechae{nphaseflip} & \flechap{nphaseflip} \\[1pt]
+		\textcolor{nbitphaseflip}{Bit-phase flip} & $\dmaj$ & 0.0144 & 0.0225 & 0.0058 & 0.0083 & 0.0023 & 0.0014 \\
+		& $\dadv$ & 0.0180 & 0.0234 & 0.0229 & 0.0196 & 0.0149 & 0.0115 \\
+		& & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechap{nbitphaseflip} \\[1pt]
+		\bottomrule
+		\end{tabularx}\par}
+
+	\note{
+		Acá el canal se aplica muchas menos veces, así que los umbrales son mucho más grandes y alcanza con un solo barrido, de $\delta = 0$ a $0.25$ con paso $10^{-4}$.
+
+		El $\dadv$ de \cpdm{} en $n = 5$ da $0.2035$, que coincide con el valor que reporta Gawron para el mismo caso.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ruido por iteración}
+	\franjamay{$n = 6$}
+
+	{\centering
+		\marco{0.79\linewidth}{zqw_robustez_iteracion_n6}
+	\par}
+
+	\note{
+		Las curvas caen mucho más despacio que con ruido por compuerta, y los umbrales quedan entre $0.006$ y $0.19$. Los círculos marcan $\dmaj$ y los cuadrados $\dadv$.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Qué le hace el ruido a la coherencia}
+
+	\begin{center}
+	\begin{tikzpicture}[
+		diag/.style={fill=qorange!35, draw=qorange, line width=0.8pt},
+		afuera/.style={fill=qgreen!22, draw=qgreen, line width=0.8pt},
+		diagt/.style={fill=qorange!5, draw=qorange, line width=0.8pt, densely dashed},
+		afuerat/.style={fill=qgreen!4, draw=qgreen, line width=0.8pt, densely dashed}]
+		% lo que toca el ruido queda pálido y punteado
+		\useasboundingbox (0,0.7) rectangle (11.4,-5.9);
+		\only<1>{
+			\begin{scope}[shift={(2.3,-1.1)}]
+			\foreach \i in {0,...,3} \foreach \j in {0,...,3} {
+				\ifnum\i=\j
+					\filldraw[diag] (0.72*\j,-0.72*\i) rectangle ++(0.62,-0.62);
+				\else
+					\filldraw[afuera] (0.72*\j,-0.72*\i) rectangle ++(0.62,-0.62);
+				\fi
+			}
+			\node[font=\large] at (-0.55,-1.4) {$\rho$};
+			\node[right, align=left, qorange] at (3.5,-0.75) {La mayorización\\mira la diagonal.};
+			\node[right, align=left, qgreen] at (3.5,-2.05) {La coherencia mira\\todo lo de afuera.};
+			\end{scope}
+		}
+		\onslide<2->{\draw[qdark!35, line width=0.5pt] (0,-4.5) -- (11.4,-4.5) node[midway, fill=qbg, text=qdark, font=\footnotesize, inner xsep=6pt] {con ruido por iteración};}
+		\onslide<2->{
+			\node[above, align=center, font=\small] at (1.80,-0.55) {\Cbfl{}};
+			\begin{scope}[shift={(0.72,-0.7)}]
+			\foreach \i in {0,...,3} \foreach \j in {0,...,3} {
+				\ifnum\i=\j
+					\filldraw[diagt] (0.56*\j,-0.56*\i) rectangle ++(0.48,-0.48);
+				\else
+					\filldraw[afuera] (0.56*\j,-0.56*\i) rectangle ++(0.48,-0.48);
+				\fi
+			}
+			\end{scope}
+			\node[below, align=center, font=\small] at (1.80,-2.95) {Mueve la diagonal,\\en Grover la coherencia\\casi no cambia.};
+			\node[below, align=center, qgreen] at (1.80,-5.0) {No rompe\\la flecha.};
+		}
+		\onslide<3->{
+			\node[above, align=center, font=\small] at (5.70,-0.55) {\Cpdm{}\\y \cpfl{}};
+			\begin{scope}[shift={(4.62,-0.7)}]
+			\foreach \i in {0,...,3} \foreach \j in {0,...,3} {
+				\ifnum\i=\j
+					\filldraw[diag] (0.56*\j,-0.56*\i) rectangle ++(0.48,-0.48);
+				\else
+					\filldraw[afuerat] (0.56*\j,-0.56*\i) rectangle ++(0.48,-0.48);
+				\fi
+			}
+			\end{scope}
+			\node[below, align=center, font=\small] at (5.70,-2.95) {No afectan la diagonal,\\cambian solo\\lo de afuera.};
+			\node[below, align=center, qfuchsia] at (5.70,-5.0) {Rompen\\la flecha.};
+		}
+		\onslide<4->{
+			\node[above, align=center, font=\small] at (9.60,-0.55) {\Cdep{},\\\cbpf{}\\y \camp{}};
+			\begin{scope}[shift={(8.52,-0.7)}]
+			\foreach \i in {0,...,3} \foreach \j in {0,...,3} {
+				\ifnum\i=\j
+					\filldraw[diagt] (0.56*\j,-0.56*\i) rectangle ++(0.48,-0.48);
+				\else
+					\filldraw[afuerat] (0.56*\j,-0.56*\i) rectangle ++(0.48,-0.48);
+				\fi
+			}
+			\end{scope}
+			\node[below, align=center, font=\small] at (9.60,-2.95) {Afectan\\las dos partes.};
+			\node[below, align=center, qfuchsia] at (9.60,-5.0) {Solo la rompe\\\camp{}.};
+		}
+	\end{tikzpicture}
+	\end{center}
+
+	\note{
+		Qué parte de la matriz afecta cada canal vale para cualquier estado. Que la flecha se rompa o no depende del algoritmo y de dónde se mete el ruido.
+
+		Con \cbfl{} la coherencia no queda igual para cualquier estado, por ejemplo a $(|0\rangle + i|1\rangle)/\sqrt{2}$ se la baja. Lo que hace es intercambiar elementos de afuera de la diagonal entre sí, y como al final de cada iteración de Grover casi todos son positivos, la suma de los módulos casi no cambia. Con $n = 7$, $8$ y $9$ queda exactamente igual.
+
+		Es lo que se ve en los seis canales, no una regla general. Las compuertas de la iteración siguiente mezclan la diagonal con lo de afuera, así que mover solo la diagonal no garantiza que la flecha aguante. Y un canal de ruido no puede mover la diagonal y dejar intacto cada elemento de afuera.
+
+		Si \cpdm{} y \cpfl{} bajan la coherencia, ¿por qué rompen la flecha? Porque en la última iteración las compuertas de Grover la suben más de lo que el ruido la baja.
+
+		Los seis canales son operaciones incoherentes, porque cada uno de sus operadores de Kraus manda un estado de la base a otro estado de la base, a lo sumo multiplicado por un número. Y con una operación incoherente la coherencia no puede crecer.
+
+		Entonces el ruido empuja a las dos flechas para lados distintos. A la de coherencia la ayuda, porque siempre baja la coherencia, y a la de mayorización la perjudica, porque en general desparrama la probabilidad.
+
+		La flecha de coherencia solo se puede romper si la iteración de Grover, actuando sobre un estado que ya no es puro, deja más coherencia de la que había. En $\dcoh$ se rompe siempre por muy poco, en los $19$ casos la coherencia sube entre $10^{-6}$ y $10^{-3}$.
+
+		No alcanza con mirar si el canal es unital. Con ruido por compuerta la rompe solo \camp{}, que es el único que no es unital. Los otros cinco llevan la corrida hacia el estado máximamente mixto, que no tiene coherencia, y con \camp{} la corrida se queda en un estado que todavía tiene, así que la coherencia se planta y deja de bajar.
+
+		Con ruido por iteración la rompen \cpdm{} y \cpfl{} en todos los tamaños, que sí son unitales, y \camp{} solo en $n = 9$.
+
+		\Cpdm{} y \cpfl{} son los dos canales que dejan quieta la diagonal y achican solo lo de afuera. Ninguno de los seis toca solo la diagonal.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ruido por iteración}
+	\franjacoh{}
+
+	{\small El $\dcoh$ de cada canal. Donde no hay número, la flecha no se rompe.\par}
+
+	\bigskip
+	{\centering
+		\footnotesize
+		\setlength{\tabcolsep}{4pt}
+		\renewcommand{\arraystretch}{1.15}
+		\begin{tabularx}{\textwidth}{l*{6}{C}}
+		\toprule
+		Canal & $n = 4$ & 5 & 6 & 7 & 8 & 9 \\
+		\midrule
+		\textcolor{ndepolarizing}{Depolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechae{ndepolarizing} & \flechap{ndepolarizing} \\[5pt]
+		\textcolor{nampdamping}{Amplitude damping} &  &  &  &  &  & \fondo{nampdamping}0.0224 \\
+		& \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \flechae{nampdamping} & \fondo{nampdamping}\flechapr{nampdamping} \\[5pt]
+		\textcolor{nphasedamping}{Phase damping} & \fondo{nphasedamping}0.1339 & \fondo{nphasedamping}0.2089 & \fondo{nphasedamping}0.0505 & \fondo{nphasedamping}0.0834 & \fondo{nphasedamping}0.0197 & \fondo{nphasedamping}0.0121 \\
+		& \fondo{nphasedamping}\flechar{nphasedamping} & \fondo{nphasedamping}\flechar{nphasedamping} & \fondo{nphasedamping}\flechar{nphasedamping} & \fondo{nphasedamping}\flechar{nphasedamping} & \fondo{nphasedamping}\flechar{nphasedamping} & \fondo{nphasedamping}\flechapr{nphasedamping} \\[5pt]
+		\textcolor{nbitflip}{Bit flip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechae{nbitflip} & \flechap{nbitflip} \\[5pt]
+		\textcolor{nphaseflip}{Phase flip} & \fondo{nphaseflip}0.0347 & \fondo{nphaseflip}0.0553 & \fondo{nphaseflip}0.0128 & \fondo{nphaseflip}0.0213 & \fondo{nphaseflip}0.0050 & \fondo{nphaseflip}0.0031 \\
+		& \fondo{nphaseflip}\flechar{nphaseflip} & \fondo{nphaseflip}\flechar{nphaseflip} & \fondo{nphaseflip}\flechar{nphaseflip} & \fondo{nphaseflip}\flechar{nphaseflip} & \fondo{nphaseflip}\flechar{nphaseflip} & \fondo{nphaseflip}\flechapr{nphaseflip} \\[5pt]
+		\textcolor{nbitphaseflip}{Bit-phase flip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechae{nbitphaseflip} & \flechap{nbitphaseflip} \\[5pt]
+		\bottomrule
+		\end{tabularx}\par}
+
+	\note{
+		Se rompe con \cpdm{} y \cpfl{} en todos los tamaños, y con \camp{} solo en $n = 9$. En los trece casos se rompe después que la de mayorización.
+
+		Contando los dos modelos, la flecha de coherencia se rompe en $19$ de los $72$ casos, y en los $19$ la de mayorización ya se había roto antes. \Cdep{}, \cbfl{} y \cbpf{} no la rompen nunca.
+
+		Donde no hay número es que no se rompe en todo el rango que corrimos.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Ruido por iteración}
+	\franjacoh{\only<1>{\cpdm{}}\only<2>{\cpfl{}}, $n = 6$}
+
+	{\centering
+		\only<1>{\marco{0.80\linewidth}{zqw_coherencia_iteracion_phasedamping_n6}}%
+		\only<2>{\marco{0.80\linewidth}{zqw_coherencia_iteracion_phaseflip_n6}}%
+	\par}
+
+	\note{
+		Sin ruido la coherencia baja en cada iteración hasta casi cero. Con ruido baja más rápido al principio pero se planta al final, hasta que en $\dcoh$ la última iteración deja de bajarla y con más ruido la hace subir. El tramo partido marca cada paso en que se rompe la flecha de coherencia.
+
+		El orden también vale iteración por iteración, salvo con un canal. Con los cinco canales unitales, en los dos modelos y en todos los tamaños, no hay una sola iteración en la que la flecha de mayorización se cumpla y la coherencia suba.
+
+		La excepción es \camp{}, que con ruido por compuerta tiene iteraciones donde la mayorización se cumple y la coherencia sube, en todos los tamaños. Su punto fijo es $|0\cdots0\rangle$, la distribución más concentrada que hay, así que con ese canal la distribución se puede concentrar por el ruido y no por la iteración.
+
+		\textbf{La flecha de coherencia.}
+
+		\begin{center}
+		\scriptsize
+		\setlength{\tabcolsep}{4pt}
+		\renewcommand{\arraystretch}{1.1}
+		\begin{tabularx}{\textwidth}{ll*{6}{C}}
+		\toprule
+		& & \multicolumn{6}{c}{$n$} \\
+		\cmidrule(lr){3-8}
+		Canal & Modelo & 4 & 5 & 6 & 7 & 8 & 9 \\
+		\midrule
+		\textcolor{nampdamping}{Amplitude damping} & \textcolor{qgreen}{compuerta} ($10^{-6}$) & 18800 & 8400 & 2821 & 2486 & 1204 & 815 \\
+		& & \flechar{nampdamping!45} & \flechar{nampdamping!45} & \flechar{nampdamping!45} & \flechar{nampdamping!45} & \flechar{nampdamping!45} & \flechapr{nampdamping!45} \\[1pt]
+		& \textcolor{qnavy}{iteración} & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & $\varnothing$ & 0.0224 \\
+		& & \flechae{nampdamping!45} & \flechae{nampdamping!45} & \flechae{nampdamping!45} & \flechae{nampdamping!45} & \flechae{nampdamping!45} & \flechapr{nampdamping!45} \\[1pt]
+		\addlinespace[3pt]
+		\textcolor{nphasedamping}{Phase damping} & \textcolor{qnavy}{iteración} & 0.1339 & 0.2089 & 0.0505 & 0.0834 & 0.0197 & 0.0121 \\
+		& & \flechar{nphasedamping!45} & \flechar{nphasedamping!45} & \flechar{nphasedamping!45} & \flechar{nphasedamping!45} & \flechar{nphasedamping!45} & \flechapr{nphasedamping!45} \\[1pt]
+		\addlinespace[3pt]
+		\textcolor{nphaseflip}{Phase flip} & \textcolor{qnavy}{iteración} & 0.0347 & 0.0553 & 0.0128 & 0.0213 & 0.0050 & 0.0031 \\
+		& & \flechar{nphaseflip!45} & \flechar{nphaseflip!45} & \flechar{nphaseflip!45} & \flechar{nphaseflip!45} & \flechar{nphaseflip!45} & \flechapr{nphaseflip!45} \\[1pt]
+		\bottomrule
+		\end{tabularx}
+		\end{center}
+
+		{\scriptsize El $\dcoh$ de los casos en que se rompe. Con los otros canales y modelos la flecha de coherencia no se rompe en todo el rango barrido.}
+
+		En los $19$ casos en que se rompe la flecha de coherencia, la de mayorización ya se había roto antes. \Cdep{}, \cbfl{} y \cbpf{} no la rompen nunca.
+
+		Con ruido por compuerta solo se rompe con \camp{}, entre $9$ y $48$ veces después que la de mayorización, y también después de que se pierde la ventaja. Con ruido por iteración, en los trece casos se rompe después que la de mayorización, y salvo \cpdm{} y \cpfl{} en $n = 5$, antes de que se pierda la ventaja.
+	}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section[Cierre]{Conclusiones y~trabajo~futuro}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Conclusiones}
+
+\begin{frame}
+	\frametitle{Conclusiones}
+
+	Sin ruido las dos flechas son la misma cosa, y con ruido se separan.
+
+	\medskip
+	\begin{center}
+		{\large\alert{La primera en romperse es la de mayorización.}}
+	\end{center}
+
+	\medskip
+	\begin{center}
+	\begin{tikzpicture}[
+		eje/.style={-{Stealth[length=7pt]}, line width=1.2pt, qdark},
+		pie/.style={below=5pt, font=\small, align=center}]
+		% dos ejes de ruido, porque entre la coherencia y la ventaja no hay un orden fijo
+		\path (0,0.8) (10.4,-3.5);
+		\onslide<2->{
+			\draw[eje] (0,0) -- (10.2,0) node[above left, font=\scriptsize] {más ruido};
+			\node[above right, inner xsep=0pt, font=\scriptsize] at (0,0) {todos los $n$};
+			\filldraw[qorange] (2.3,0) circle (3.2pt);
+			\node[above=5pt, qorange] at (2.3,0) {$\dmaj$};
+			\node[pie] at (2.3,0) {se rompe la flecha\\de mayorización};
+			\node[diamond, fill=qgreen, inner sep=2.6pt] at (6.6,0) {};
+			\node[above=5pt, qgreen] at (6.6,0) {$\dcoh$};
+			\node[pie] at (6.6,0) {se rompe la de coherencia,\\en $19$ de los $72$ casos};
+		}
+		\onslide<3->{
+			\draw[eje] (0,-2.4) -- (10.2,-2.4) node[above left, font=\scriptsize] {más ruido};
+			\node[above right, inner xsep=0pt, font=\scriptsize] at (0,-2.4) {$n \geq 6$};
+			\filldraw[qorange] (2.3,-2.4) circle (3.2pt);
+			\node[above=5pt, qorange] at (2.3,-2.4) {$\dmaj$};
+			\node[pie] at (2.3,-2.4) {se rompe la flecha\\de mayorización};
+			\node[rectangle, fill=qviolet, inner sep=3.2pt] at (6.6,-2.4) {};
+			\node[above=5pt, qviolet] at (6.6,-2.4) {$\dadv$};
+			\node[pie] at (6.6,-2.4) {se pierde\\la ventaja};
+		}
+	\end{tikzpicture}
+	\end{center}
+
+	\note{
+		La equivalencia se apoya enteramente en que el estado sea puro, y el ruido es justamente lo que lo deja de ser. Las dos cosas están medidas en todos los tamaños y canales, pero no demostradas.
+
+		En los $19$ casos en que se rompe la de coherencia, la de mayorización ya se había roto antes. En los otros $53$ la de coherencia no se rompe en todo el rango. Entre $\dcoh$ y $\dadv$ no hay un orden fijo.
+
+		El Teorema dice que en cualquier algoritmo que pase por estados puros, mientras se cumpla la flecha de mayorización también se cumple la de coherencia.
+
+		La pregunta fue qué queda de todo eso cuando el estado se mezcla.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{$\dmaj$ antes que $\dadv$ en Grover}
+
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.49\textwidth}
+			\centering
+			\marco{0.9\linewidth}{zqw_cociente_compuerta}\\[1mm]
+			{\footnotesize Ruido por compuerta}
+		\end{column}
+		\begin{column}{0.49\textwidth}
+			\centering
+			\marco{0.9\linewidth}{zqw_cociente_iteracion}\\[1mm]
+			{\footnotesize Ruido por iteración}
+		\end{column}
+	\end{columns}
+
+	\pause
+	\medskip
+
+	\begin{exampleblock}{Resultado}
+		Con más de $5$ qubits, la flecha de mayorización siempre se rompe antes de que se pierda la ventaja.
+	\end{exampleblock}
+
+	\smallskip
+	{\centering\alert{Avisa que el algoritmo se está degradando cuando todavía sirve.}\par}
+	\bigskip
+
+	\note{
+		De $n = 6$ en adelante, en los $48$ casos, $\dmaj < \dadv$ sin una sola excepción, y la brecha crece con el tamaño del problema. En $n = 9$ la flecha avisa entre $8.6$ y $9.4$ veces antes por compuerta, y entre $7.5$ y $16.7$ veces antes por iteración.
+
+		Un algoritmo con ruido se degrada, y hay dos formas de darse cuenta. Una es mirar la flecha de mayorización y ver si en algún paso se rompe. La otra es medir la probabilidad de éxito y ver si cayó por debajo de lo que hace falta para ganarle al algoritmo clásico.
+
+		Los $48$ casos son seis canales por cuatro tamaños por los dos modelos de ruido. $\dadv$ marca dónde desaparece la ventaja según la definición de Gawron et al., que es exigente con Grover. Con un criterio más justo $\dadv$ no puede ser más chico, así que este orden se mantiene.
+
+		Que la brecha crezca quiere decir que el aviso es más temprano justamente en los problemas grandes, que son los que importan.
+
+		Esto no vale en los tamaños chicos, y es una corrección a lo que se creía. En el trabajo previo, con tres tamaños y dos canales, el orden se cumplía siempre. Con seis tamaños y seis canales aparecen siete casos, en $n = 4$ y $n = 5$, donde la ventaja se pierde antes de que la flecha se rompa. Son tamaños donde Grover apenas tiene ventaja para perder, porque $\pmin$ está alto.
+
+		\textbf{Ruido por compuerta, el cociente.}
+
+		De $n = 6$ en adelante la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales, y en $n = 9$ entre $8.65$ y $9.41$ veces antes. En $n = 4$ y $n = 5$ no siempre pasa, con \cpdm{} y \cpfl{} en los dos tamaños y con \cdep{} en $n = 5$.
+
+		Arriba de la línea gris de rayas la flecha de mayorización se rompe primero. El cociente crece con $n$, pero no en todos los pasos, en $n = 5$ y en $n = 7$ baja respecto del tamaño anterior, en los seis canales a la vez.
+
+		En los $36$ casos la flecha de mayorización se rompe en la última iteración y en el estado marcado.
+
+		\Cpdm{} y \cpfl{} son el mismo canal en otra escala, \cpdm{} con intensidad $\delta$ es \cpfl{} con intensidad $\delta' \approx \delta/4$.
+
+		\textbf{Ruido por iteración, el cociente.}
+
+		De $n = 6$ en adelante la flecha de mayorización se rompe antes de que se pierda la ventaja en los seis canales. En $n = 9$ el cociente va de $7.54$ a $16.67$, y el más grande es el de \camp{}. Las excepciones son \cbfl{} en $n = 4$ y $n = 5$, con $0.0249$ contra $0.0271$ y $0.0336$ contra $0.0453$.
+
+		Las excepciones son $22$ y $117$ pasos del barrido, así que no es un problema de resolución.
+
+		La flecha se rompe en la última iteración y en el estado marcado, salvo \camp{} en $n$ de $7$ a $9$, que se rompe en la segunda iteración, y \cpdm{} y \cpfl{} en $n = 4$ y $n = 9$, que se rompen por la cola de la distribución.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Por qué sin ruido las dos flechas van juntas}
+
+	\begin{center}
+	\begin{tikzpicture}[
+		caja/.style={line width=0.9pt, rounded corners=4pt, text width=4.75cm, align=center, inner sep=6pt, minimum height=2.9cm},
+		baja/.style={-{Stealth[length=7pt]}, line width=1.4pt}]
+		\node[circle, draw=qviolet, fill=qviolet!12, line width=1.4pt, minimum size=1.15cm, font=\LARGE] (p) at (0,0) {$\textcolor{qviolet}{p}$};
+		\node[above, font=\small] at (p.north) {la probabilidad de medir la solución};
+		\node[caja, draw=qorange, fill=qorange!10] (m) at (-2.75,-2.75) {%
+			\textcolor{qorange}{\textbf{Mayorización}}\\[2.5mm]
+			{\footnotesize $\displaystyle p^{\downarrow} = \Big(\textcolor{qviolet}{p},\ \frac{1-\textcolor{qviolet}{p}}{N-1},\ \dots,\ \frac{1-\textcolor{qviolet}{p}}{N-1}\Big)$}\\[2.5mm]
+			{\small Si $\textcolor{qviolet}{p}$ crece, se concentra.}};
+		\node[caja, draw=qgreen, fill=qgreen!9] (c) at (2.75,-2.75) {%
+			\textcolor{qgreen}{\textbf{Coherencia}}\\[2.5mm]
+			{\footnotesize $\displaystyle C_{\ell_1} = \Big(\sqrt{\textcolor{qviolet}{p}} + \sqrt{(N-1)(1-\textcolor{qviolet}{p})}\Big)^2 - 1$}\\[2.5mm]
+			{\small Si $\textcolor{qviolet}{p}$ crece, baja.}};
+		\draw[baja, qorange] (p) -- (m.north);
+		\draw[baja, qgreen] (p) -- (c.north);
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{center}
+		\uncover<2->{\alert{Las dos flechas son dos lecturas del mismo número.}}
+	\end{center}
+
+	\note{
+		En el Grover ideal con una sola solución hay un solo número que manda, la probabilidad $p$ de medir la solución. Mientras $p$ crece la distribución se concentra y la coherencia baja, y si nos pasamos del paso óptimo las dos se rompen en el mismo paso. Lo que sostiene eso es que el estado sea puro.
+
+		La distribución sale de $p$ porque por simetría todos los resultados que no son la solución tienen la misma probabilidad.
+
+		Van para lados contrarios pero están pegadas, o sea que Grover va cambiando coherencia por concentración, y lo hace a un ritmo que $p$ fija entero. En el algoritmo ideal la pregunta de cuál se rompe antes directamente no existe.
+
+		En un estado puro las amplitudes quedan determinadas por $p$, y con ellas lo que está fuera de la diagonal, que es de donde sale la coherencia. Un estado mixto rompe esa atadura, porque la diagonal y lo de afuera pasan a moverse por separado.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\subsection{Trabajo futuro}
+
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Trabajo futuro}
+
+	\begin{center}
+	\begin{tikzpicture}[
+		caja/.style={anchor=west, rounded corners=4pt, line width=0.9pt, align=center, inner sep=6pt, minimum height=1.45cm},
+		hoy/.style={caja, draw=qdark!40, fill=white, text width=2.9cm},
+		sigue/.style={caja, draw=qteal, fill=qteal!10, text width=6.1cm}]
+		\node[font=\small, qdark!70] at (1.67,0.75) {Hasta acá};
+		\node[font=\small, qdark!70] at (8.01,0.75) {Lo que sigue};
+		\onslide<1->{
+			\node[right, qteal, font=\bfseries, inner xsep=0pt] at (0,0.05) {El tamaño};
+			\node[hoy] (h1) at (0,-1.10) {Medimos hasta\\$n = 9$ qubits.};
+			\node[sigue] (s1) at (4.75,-1.10) {Demostrar que la brecha entre\\$\dmaj$ y $\dadv$ sigue creciendo.};
+			\draw[-{Stealth[length=8pt]}, qteal, line width=1.4pt] (h1.east) -- (s1.west);
+		}
+		\onslide<2->{
+			\node[right, qteal, font=\bfseries, inner xsep=0pt] at (0,-2.75) {La generalidad};
+			\node[hoy] (h2) at (0,-3.90) {Miramos\\Grover.};
+			\node[sigue] (s2) at (4.75,-3.90) {Analizar más algoritmos cuánticos.};
+			\draw[-{Stealth[length=8pt]}, qteal, line width=1.4pt] (h2.east) -- (s2.west);
+		}
+	\end{tikzpicture}
+	\end{center}
+
+	\note{
+		\textbf{El tamaño.} Hay que demostrarlo porque medir más no alcanza. Correr $n = 10$ con ruido por compuerta llevaría semanas de cómputo, y seguiría siendo una tendencia medida.
+
+		\textbf{La generalidad.} Lo que vimos puede ser de los algoritmos que concentran y no de todos los que tienen flecha. En la tesis también está QFT, pero dos algoritmos no son una regla. Que las caminatas cuánticas y la búsqueda adiabática tienen flecha lo encontraron Orús, Latorre y Martín-Delgado.
+	}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+% primero la pregunta sola, y después todas las capturas del git log del repo juntas, que la tapan,
+% encimadas como ventanas:
+% \ventana{x}{y}{ancho}{imagen}, y la última queda arriba de todo
+\newcommand{\ventana}[4]{%
+	\node[draw=white!55!qdark, line width=0.4pt] at ([xshift=#1cm, yshift=#2cm]current page.center)
+		{\includegraphics[width=#3cm]{commits_#4}};}
+{\setbeamertemplate{navigation symbols}{}
+\begin{frame}[plain, noframenumbering]
+	\begin{tikzpicture}[remember picture, overlay, every node/.style={inner sep=0pt}]
+		\only<1>{
+			% como la portada: los dos sellos cortados por los bordes y la línea fucsia
+			\sellos
+			\draw[qfuchsia, line width=1pt] ([xshift=-1.1cm]current page.center) -- ([xshift=1.1cm]current page.center);
+			\node[anchor=south, text=qteal] at ([yshift=6mm]current page.center)
+				{\fontsize{32}{38}\selectfont\bfseries ¿Preguntas?};
+			\node[anchor=north, text=qfuchsia] at ([yshift=-6mm]current page.center)
+				{\fontsize{26}{32}\selectfont\itshape ¿Comentarios?};}
+		\only<2>{
+			\node[anchor=north, text=qteal] (gracias) at ([yshift=-0.35cm]current page.north)
+				{\large\bfseries Gracias por acompañarme en este descenso a la locura,};
+			\node[anchor=north, text=qfuchsia] at ([yshift=-1.6mm]gracias.south)
+				{\large\itshape no hubiera podido sin ustedes};
+			\ventana{-2.35}{1.85}{7.7}{dia19}
+			\ventana{3.5}{2.42}{5.4}{parrafo}
+			\ventana{2.7}{0.84}{7.0}{varios}
+			\ventana{-3.5}{-0.29}{5.4}{vomito}
+			\ventana{2.6}{-0.34}{7.2}{reloader}
+			\ventana{-2.7}{-4.0}{7.0}{dumpling}
+			\ventana{-3.7}{-3.26}{5.0}{argimiro}
+			\ventana{3.6}{-3.17}{5.2}{bigfiles}
+			\ventana{3.2}{-4.09}{6.0}{final}
+			\ventana{0}{-1.95}{7.5}{poli}}
+	\end{tikzpicture}
+\end{frame}}
+
+\end{document}
